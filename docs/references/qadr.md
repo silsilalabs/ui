@@ -1,6 +1,6 @@
 # Qadr Budget Tracker
 
-[Product source](https://github.com/silsilalabs/qadr-budget-tracker) · [Public website](https://qadr.danishali.dev) · [Android v1.1.0 reference release](https://github.com/silsilalabs/qadr-budget-tracker/releases/tag/v1.1.0)
+[Product source](https://github.com/silsilalabs/qadr-budget-tracker) · [Public website](https://qadr.silsilalabs.com) · [Android v1.1.0 reference release](https://github.com/silsilalabs/qadr-budget-tracker/releases/tag/v1.1.0)
 
 ## Shipped implementation references
 

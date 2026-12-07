@@ -2,6 +2,11 @@
 
 The implementation source of truth for the shared Qadr and Sabr design system. Read [DESIGN.md](DESIGN.md) for product decisions and [tokens.json](tokens.json) for exact values. [Qadr](https://github.com/silsilalabs/qadr-budget-tracker) and [Sabr](https://github.com/silsilalabs/sabr-health-tracker) remain the sources for app-specific behavior.
 
+### Design references
+
+- [Screen reference library](docs/references/README.md): Android and web captures and interaction specs for Qadr and Sabr, with exploratory material separated.
+- [Linked S](docs/proposals/linked-s/README.md): proposed Silsila Labs parent identity, not an app identity or an approved production change.
+
 ### Web
 
 This is a dependency-free npm-format package. Pin a reviewed release or commit (no registry publication is assumed):

@@ -1,6 +1,6 @@
 # Sabr Health Tracker
 
-[Product source](https://github.com/silsilalabs/sabr-health-tracker) · [Public website](https://sabr.danishali.dev) · [Android v0.22.0 reference release](https://github.com/silsilalabs/sabr-health-tracker/releases/tag/v0.22.0)
+[Product source](https://github.com/silsilalabs/sabr-health-tracker) · [Public website](https://sabr.silsilalabs.com) · [Android v0.22.0 reference release](https://github.com/silsilalabs/sabr-health-tracker/releases/tag/v0.22.0)
 
 ## Shipped implementation references
 

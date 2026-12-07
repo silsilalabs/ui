@@ -58,3 +58,17 @@ for (const [mode, neutral] of Object.entries(tokens.modes)) {
     });
   }
 }
+
+test('product logo variants preserve the original mark geometry', () => {
+  const paths = (svg) => [...svg.matchAll(/<path\b[^>]*\sd="([^"]+)"/gs)].slice(0, 2).map((m) => m[1]);
+  for (const name of ['qadr', 'sabr']) {
+    const original = paths(read(`@silsilalabs/ui/logos/${name}.svg`));
+    assert.equal(original.length, 2);
+    for (const kind of ['mark-ink', 'lockup', 'lockup-on-dark']) {
+      const svg = read(`@silsilalabs/ui/logos/${name}-${kind}.svg`);
+      assert.deepEqual(paths(svg), original, `${name} ${kind}`);
+      assert.doesNotMatch(svg, /<(script|image|text)\b/);
+      if (kind === 'mark-ink') assert.doesNotMatch(svg, /#F2B843/i);
+    }
+  }
+});

@@ -5,7 +5,7 @@ The implementation source of truth for the shared Qadr and Sabr design system. R
 ### Design references
 
 - [Screen reference library](docs/references/README.md): Android and web captures and interaction specs for Qadr and Sabr, with exploratory material separated.
-- [Linked S](docs/proposals/linked-s/README.md): proposed Silsila Labs parent identity, not an app identity or an approved production change.
+- [Silsila Labs studio logo](logos/SILSILA.md): approved Linked S mark, wordmark, and light/dark variants. Separate from both product identities.
 
 ### Web
 

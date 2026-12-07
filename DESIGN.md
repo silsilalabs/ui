@@ -7,6 +7,8 @@ Qadr and Sabr are siblings, not reskins. Share typography, spacing, navigation m
 | Qadr Budget Tracker | Open Ledger (04) | Plum + lilac | Accounts, transactions, and AED amounts |
 | Sabr Health Tracker | Heart/S (B) | Teal-green + mint | Medication, timing, and health readings |
 
+The studio identity is [Silsila Labs Linked S](logos/SILSILA.md). Keep the studio and product marks distinct.
+
 Future palette 03 is cobalt/powder blue; palette 04 is terracotta/peach. Neither has an assigned product. Amber is an accent within the marks, never the only status cue. Use the wordmarks **Qadr** and **Sabr** with no decorative trailing dots; normal sentence punctuation still applies.
 
 - **Type:** Inter when bundled, then platform/system sans. Display 32/36, title 24/30, section 18/24, body 16/24, label 14/20. Use tabular numbers for money, doses, and times. Use an appropriate Arabic fallback and logical layout properties for RTL; test rather than assuming an automatic mirror is enough.

@@ -30,6 +30,15 @@ test('public package includes both approved logo exports and semantic CSS', () =
   assert.equal(tokens.brands['future-terracotta'].status, 'reserved');
 });
 
+test('studio mark and lockups resolve without changing product tokens', () => {
+  for (const file of ['silsila.svg', 'silsila-mark-ink.svg', 'silsila-lockup.svg', 'silsila-lockup-on-dark.svg']) {
+    const svg = read(`@silsilalabs/ui/logos/${file}`);
+    assert.match(svg, /<svg\b/);
+    assert.match(svg, /Silsila Labs/);
+    assert.doesNotMatch(svg, /<script\b|<image\b|<text\b/);
+  }
+});
+
 for (const [mode, neutral] of Object.entries(tokens.modes)) {
   test(`${mode} shared text, status, and control pairs pass contrast thresholds`, () => {
     for (const fg of ['text','muted','control-border']) {

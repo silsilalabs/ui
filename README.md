@@ -5,6 +5,7 @@ The implementation source of truth for the shared Qadr and Sabr design system. R
 ### Design references
 
 - [Screen reference library](docs/references/README.md): Android and web captures and interaction specs for Qadr and Sabr, with exploratory material separated.
+- [Qadr and Sabr logo variants](logos/APP-MARKS.md): one-ink marks and horizontal light/dark wordmarks.
 - [Silsila Labs studio logo](logos/SILSILA.md): approved Linked S mark, wordmark, and light/dark variants. Separate from both product identities.
 
 ### Web

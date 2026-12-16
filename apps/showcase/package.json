@@ -1,0 +1,13 @@
+{
+  "name": "@silsilalabs/showcase",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Interactive Storybook 11 showcase for @silsilalabs/ui (not published)",
+  "type": "module",
+  "scripts": {
+    "test": "node -e \"console.log('Showcase Storybook setup begins in Phase 2')\""
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

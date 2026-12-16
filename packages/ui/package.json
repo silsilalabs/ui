@@ -1,0 +1,44 @@
+{
+  "name": "@silsilalabs/ui",
+  "version": "0.3.0",
+  "description": "Shared Silsila Labs design tokens, brand assets, and React UI components",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/silsilalabs/ui.git",
+    "directory": "packages/ui"
+  },
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./logos/qadr.svg": "./logos/qadr.svg",
+    "./logos/sabr.svg": "./logos/sabr.svg",
+    "./logos/silsila.svg": "./logos/silsila.svg",
+    "./logos/silsila-mark-ink.svg": "./logos/silsila-mark-ink.svg",
+    "./logos/silsila-lockup.svg": "./logos/silsila-lockup.svg",
+    "./logos/silsila-lockup-on-dark.svg": "./logos/silsila-lockup-on-dark.svg",
+    "./logos/qadr-mark-ink.svg": "./logos/qadr-mark-ink.svg",
+    "./logos/qadr-lockup.svg": "./logos/qadr-lockup.svg",
+    "./logos/qadr-lockup-on-dark.svg": "./logos/qadr-lockup-on-dark.svg",
+    "./logos/sabr-mark-ink.svg": "./logos/sabr-mark-ink.svg",
+    "./logos/sabr-lockup.svg": "./logos/sabr-lockup.svg",
+    "./logos/sabr-lockup-on-dark.svg": "./logos/sabr-lockup-on-dark.svg"
+  },
+  "files": [
+    "dist",
+    "logos",
+    "README.md"
+  ],
+  "dependencies": {
+    "@silsilalabs/tokens": "0.3.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

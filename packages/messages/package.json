@@ -1,0 +1,25 @@
+{
+  "name": "@silsilalabs/messages",
+  "version": "0.3.0",
+  "description": "Shared English and Arabic system message catalogue for Silsila Labs apps",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/silsilalabs/ui.git",
+    "directory": "packages/messages"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs || true"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

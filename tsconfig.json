@@ -3,7 +3,14 @@
   "include": [
     "packages/tokens/dist/*.ts",
     "packages/messages/src/**/*.ts",
+    "packages/messages/test/**/*.ts",
     "packages/ui/src/**/*.ts",
-    "packages/ui/src/**/*.tsx"
+    "packages/ui/src/**/*.tsx",
+    "packages/ui/test/**/*.ts",
+    "packages/ui/test/**/*.tsx",
+    "apps/showcase/.storybook/**/*.ts",
+    "apps/showcase/.storybook/**/*.tsx",
+    "apps/showcase/stories/**/*.ts",
+    "apps/showcase/stories/**/*.tsx"
   ]
 }

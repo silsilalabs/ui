@@ -1,2 +1,19 @@
-// Placeholder entry point — implemented in Phase 2 (Messages catalogue).
-export const MESSAGES_PHASE_PLACEHOLDER = true;
+export { ar } from './ar.js';
+export {
+  createMessages,
+  defaultCatalog,
+  directionForLocale,
+  type CreateMessagesOptions,
+  type Messages,
+} from './createMessages.js';
+export { en, type BuiltinMessageKey } from './en.js';
+export type {
+  BrandPlaceholders,
+  Direction,
+  Locale,
+  LocaleCatalogs,
+  MessageCatalog,
+  MessageParams,
+  MessageValue,
+  PluralForms,
+} from './types.js';

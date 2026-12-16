@@ -9,16 +9,33 @@
   "scripts": {
     "generate": "npm run generate --workspace=@silsilalabs/tokens && node scripts/sync-ui-assets.mjs",
     "generate:check": "npm run generate:check --workspace=@silsilalabs/tokens && node scripts/sync-ui-assets.mjs --check",
+    "build": "npm run build --workspace=@silsilalabs/messages && npm run build --workspace=@silsilalabs/ui",
+    "build:showcase": "npm run build --workspace=@silsilalabs/showcase",
+    "dev:showcase": "npm run dev --workspace=@silsilalabs/showcase",
     "typecheck": "tsc --noEmit",
     "lint": "prettier --check .",
     "format": "prettier --write .",
     "test": "npm run generate:check && npm run test --workspaces --if-present",
-    "check": "npm run generate:check && npm run typecheck && npm run lint && npm test"
+    "check": "npm run generate:check && npm run build && npm run typecheck && npm run lint && npm test"
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
     "@types/node": "^22.15.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.3.0",
+    "lucide-react": "^1.93.0",
     "prettier": "^3.10.2",
-    "typescript": "^7.0.2"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=22.12.0"

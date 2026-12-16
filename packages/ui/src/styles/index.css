@@ -1,0 +1,5 @@
+@layer sl.reset, sl.tokens, sl.components;
+
+@import '@silsilalabs/tokens/tokens.css';
+@import './reset.css';
+@import './foundations.css';

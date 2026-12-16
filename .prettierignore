@@ -1,7 +1,9 @@
 package-lock.json
 packages/tokens/dist/
+packages/messages/dist/
 packages/ui/dist/
 packages/ui/logos/
+apps/showcase/storybook-static/
 logos/
 docs/
 *.md

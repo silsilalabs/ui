@@ -12,8 +12,65 @@
     "**/*.css"
   ],
   "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
     "./tokens.css": "./dist/tokens.css",
     "./tokens.json": "./dist/tokens.json",
+    "./theme-provider": {
+      "types": "./dist/foundations/ThemeProvider.d.ts",
+      "import": "./dist/foundations/ThemeProvider.js"
+    },
+    "./messages": {
+      "types": "./dist/foundations/MessagesContext.d.ts",
+      "import": "./dist/foundations/MessagesContext.js"
+    },
+    "./stack": {
+      "types": "./dist/foundations/Stack.d.ts",
+      "import": "./dist/foundations/Stack.js"
+    },
+    "./inline": {
+      "types": "./dist/foundations/Inline.d.ts",
+      "import": "./dist/foundations/Inline.js"
+    },
+    "./grid": {
+      "types": "./dist/foundations/Grid.d.ts",
+      "import": "./dist/foundations/Grid.js"
+    },
+    "./text": {
+      "types": "./dist/foundations/Text.d.ts",
+      "import": "./dist/foundations/Text.js"
+    },
+    "./heading": {
+      "types": "./dist/foundations/Heading.d.ts",
+      "import": "./dist/foundations/Heading.js"
+    },
+    "./icon": {
+      "types": "./dist/foundations/Icon.d.ts",
+      "import": "./dist/foundations/Icon.js"
+    },
+    "./visually-hidden": {
+      "types": "./dist/foundations/VisuallyHidden.d.ts",
+      "import": "./dist/foundations/VisuallyHidden.js"
+    },
+    "./divider": {
+      "types": "./dist/foundations/Divider.d.ts",
+      "import": "./dist/foundations/Divider.js"
+    },
+    "./logo": {
+      "types": "./dist/foundations/Logo.d.ts",
+      "import": "./dist/foundations/Logo.js"
+    },
+    "./app-icon": {
+      "types": "./dist/foundations/AppIcon.d.ts",
+      "import": "./dist/foundations/AppIcon.js"
+    },
+    "./variants": {
+      "types": "./dist/lib/variants.d.ts",
+      "import": "./dist/lib/variants.js"
+    },
     "./logos/qadr.svg": "./logos/qadr.svg",
     "./logos/sabr.svg": "./logos/sabr.svg",
     "./logos/silsila.svg": "./logos/silsila.svg",
@@ -33,10 +90,19 @@
     "README.md"
   ],
   "dependencies": {
-    "@silsilalabs/tokens": "0.3.0"
+    "@internationalized/date": "^3.12.4",
+    "@silsilalabs/messages": "0.3.0",
+    "@silsilalabs/tokens": "0.3.0",
+    "react-aria-components": "^1.23.0"
+  },
+  "peerDependencies": {
+    "lucide-react": ">=1.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "scripts": {
-    "test": "node --test test/*.test.mjs"
+    "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly && node ../../scripts/sync-ui-assets.mjs",
+    "test": "node --test test/exports.test.mjs && vitest run"
   },
   "engines": {
     "node": ">=22.12.0"

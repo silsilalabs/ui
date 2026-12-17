@@ -67,9 +67,133 @@
       "types": "./dist/foundations/AppIcon.d.ts",
       "import": "./dist/foundations/AppIcon.js"
     },
+    "./button": {
+      "types": "./dist/components/Button.d.ts",
+      "import": "./dist/components/Button.js"
+    },
+    "./icon-button": {
+      "types": "./dist/components/IconButton.d.ts",
+      "import": "./dist/components/IconButton.js"
+    },
+    "./button-group": {
+      "types": "./dist/components/ButtonGroup.d.ts",
+      "import": "./dist/components/ButtonGroup.js"
+    },
+    "./fab": {
+      "types": "./dist/components/Fab.d.ts",
+      "import": "./dist/components/Fab.js"
+    },
+    "./form": {
+      "types": "./dist/components/Form.d.ts",
+      "import": "./dist/components/Form.js"
+    },
+    "./text-field": {
+      "types": "./dist/components/TextField.d.ts",
+      "import": "./dist/components/TextField.js"
+    },
+    "./text-area": {
+      "types": "./dist/components/TextArea.d.ts",
+      "import": "./dist/components/TextArea.js"
+    },
+    "./number-field": {
+      "types": "./dist/components/NumberField.d.ts",
+      "import": "./dist/components/NumberField.js"
+    },
+    "./money-field": {
+      "types": "./dist/components/MoneyField.d.ts",
+      "import": "./dist/components/MoneyField.js"
+    },
+    "./password-field": {
+      "types": "./dist/components/PasswordField.d.ts",
+      "import": "./dist/components/PasswordField.js"
+    },
+    "./search-field": {
+      "types": "./dist/components/SearchField.d.ts",
+      "import": "./dist/components/SearchField.js"
+    },
+    "./select": {
+      "types": "./dist/components/Select.d.ts",
+      "import": "./dist/components/Select.js"
+    },
+    "./combobox": {
+      "types": "./dist/components/Combobox.d.ts",
+      "import": "./dist/components/Combobox.js"
+    },
+    "./multi-select": {
+      "types": "./dist/components/MultiSelect.d.ts",
+      "import": "./dist/components/MultiSelect.js"
+    },
+    "./tag-input": {
+      "types": "./dist/components/TagInput.d.ts",
+      "import": "./dist/components/TagInput.js"
+    },
+    "./checkbox": {
+      "types": "./dist/components/Checkbox.d.ts",
+      "import": "./dist/components/Checkbox.js"
+    },
+    "./radio-group": {
+      "types": "./dist/components/RadioGroup.d.ts",
+      "import": "./dist/components/RadioGroup.js"
+    },
+    "./switch": {
+      "types": "./dist/components/Switch.d.ts",
+      "import": "./dist/components/Switch.js"
+    },
+    "./slider": {
+      "types": "./dist/components/Slider.d.ts",
+      "import": "./dist/components/Slider.js"
+    },
+    "./color-swatch-picker": {
+      "types": "./dist/components/ColorSwatchPicker.d.ts",
+      "import": "./dist/components/ColorSwatchPicker.js"
+    },
+    "./file-drop": {
+      "types": "./dist/components/FileDrop.d.ts",
+      "import": "./dist/components/FileDrop.js"
+    },
+    "./card": {
+      "types": "./dist/components/Card.d.ts",
+      "import": "./dist/components/Card.js"
+    },
+    "./badge": {
+      "types": "./dist/components/Badge.d.ts",
+      "import": "./dist/components/Badge.js"
+    },
+    "./chip": {
+      "types": "./dist/components/Chip.d.ts",
+      "import": "./dist/components/Chip.js"
+    },
+    "./tag": {
+      "types": "./dist/components/Tag.d.ts",
+      "import": "./dist/components/Tag.js"
+    },
+    "./avatar": {
+      "types": "./dist/components/Avatar.d.ts",
+      "import": "./dist/components/Avatar.js"
+    },
+    "./skeleton": {
+      "types": "./dist/components/Skeleton.d.ts",
+      "import": "./dist/components/Skeleton.js"
+    },
+    "./spinner": {
+      "types": "./dist/components/Spinner.d.ts",
+      "import": "./dist/components/Spinner.js"
+    },
+    "./empty-state": {
+      "types": "./dist/components/EmptyState.d.ts",
+      "import": "./dist/components/EmptyState.js"
+    },
+    "./error-state": {
+      "types": "./dist/components/ErrorState.d.ts",
+      "import": "./dist/components/ErrorState.js"
+    },
     "./variants": {
       "types": "./dist/lib/variants.d.ts",
       "import": "./dist/lib/variants.js"
+    },
+    "./validation": {
+      "types": "./dist/lib/validation.d.ts",
+      "import": "./dist/lib/validation.js"
     },
     "./logos/qadr.svg": "./logos/qadr.svg",
     "./logos/sabr.svg": "./logos/sabr.svg",

@@ -109,6 +109,21 @@ export const en = {
   'pagination.previous': 'Previous',
   'pagination.next': 'Next',
 
+  // Input & control labels
+  'input.selectPlaceholder': 'Select an option',
+  'input.searchPlaceholder': 'Search…',
+  'input.clear': 'Clear',
+  'input.removeItem': 'Remove {item}',
+  'input.increment': 'Increase',
+  'input.decrement': 'Decrease',
+  'input.customColor': 'Custom colour',
+  'input.fileDropTitle': 'Drop files here or choose from device',
+  'input.fileDropButton': 'Choose file',
+  'input.fileTooLarge': 'File exceeds the maximum allowed size.',
+  'input.tagPlaceholder': 'Add a tag…',
+  'error.title': 'Something went wrong',
+  'error.offlineTitle': 'You are offline',
+
   // Accessibility labels
   'a11y.required': 'Required',
   'a11y.optional': 'Optional',

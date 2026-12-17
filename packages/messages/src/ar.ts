@@ -122,6 +122,21 @@ export const ar: Readonly<Record<BuiltinMessageKey, MessageValue>> = {
   'pagination.previous': 'السابق',
   'pagination.next': 'التالي',
 
+  // Input & control labels
+  'input.selectPlaceholder': 'اختر خيارًا',
+  'input.searchPlaceholder': 'بحث…',
+  'input.clear': 'مسح',
+  'input.removeItem': 'إزالة {item}',
+  'input.increment': 'زيادة',
+  'input.decrement': 'إنقاص',
+  'input.customColor': 'لون مخصص',
+  'input.fileDropTitle': 'أسقط الملفات هنا أو اختر من جهازك',
+  'input.fileDropButton': 'اختيار ملف',
+  'input.fileTooLarge': 'يتجاوز الملف الحد الأقصى المسموح به للحجم.',
+  'input.tagPlaceholder': 'أضف وسمًا…',
+  'error.title': 'حدث خطأ ما',
+  'error.offlineTitle': 'أنت غير متصل بالإنترنت',
+
   // Accessibility labels
   'a11y.required': 'مطلوب',
   'a11y.optional': 'اختياري',

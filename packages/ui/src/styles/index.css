@@ -3,3 +3,6 @@
 @import '@silsilalabs/tokens/tokens.css';
 @import './reset.css';
 @import './foundations.css';
+@import './actions.css';
+@import './display.css';
+@import './forms.css';

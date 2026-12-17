@@ -55,6 +55,7 @@
     line-height: var(--sl-type-caption-line);
     font-weight: var(--sl-font-weight-medium);
     color: var(--sl-danger-fg);
+    animation: sl-shake calc(var(--sl-duration-slow) * 1.1) var(--sl-ease-standard);
   }
 
   /* ------------------------------------------------------------------------ */
@@ -297,7 +298,11 @@
   }
 
   .sl-listbox-popover[data-entering] {
-    animation: sl-popover-in var(--sl-duration-base) var(--sl-ease-enter);
+    animation: sl-popover-in var(--sl-duration-base) var(--sl-ease-emphasized);
+  }
+
+  .sl-listbox-popover[data-exiting] {
+    animation: sl-popover-out var(--sl-duration-fast) var(--sl-ease-exit);
   }
 
   .sl-listbox {
@@ -422,6 +427,7 @@
     border-radius: var(--sl-radius-control);
     box-shadow: var(--sl-shadow-lg);
     z-index: var(--sl-z-dropdown);
+    animation: sl-popover-in var(--sl-duration-fast) var(--sl-ease-emphasized);
   }
 
   /* ------------------------------------------------------------------------ */
@@ -440,6 +446,17 @@
     font-family: var(--sl-font-ui);
     font-size: var(--sl-type-body-size);
     line-height: var(--sl-type-body-line);
+  }
+
+  .sl-choice:not(:has(.sl-choice__text)) {
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--sl-touch-target-web);
+    padding-block: 0;
+  }
+
+  .sl-choice:not(:has(.sl-choice__text)) .sl-choice__box {
+    margin-block-start: 0;
   }
 
   .sl-choice[data-disabled] {
@@ -464,10 +481,19 @@
       transform var(--sl-duration-fast) var(--sl-ease-emphasized);
   }
 
+  .sl-choice:active:not([data-disabled]) .sl-choice__box {
+    transform: scale(0.92);
+  }
+
   .sl-choice[data-selected] .sl-choice__box,
   .sl-choice[data-indeterminate] .sl-choice__box {
     background-color: var(--sl-primary);
     border-color: var(--sl-primary);
+  }
+
+  .sl-choice[data-selected] .sl-choice__box .sl-icon,
+  .sl-choice[data-indeterminate] .sl-choice__box .sl-icon {
+    animation: sl-check-pop var(--sl-duration-fast) var(--sl-ease-emphasized);
   }
 
   .sl-choice[data-focus-visible] .sl-choice__box {

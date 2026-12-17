@@ -17,6 +17,7 @@ import {
   Stack,
   Tabs,
   Text,
+  useTheme,
 } from '@silsilalabs/ui';
 
 const meta: Meta = {
@@ -36,10 +37,15 @@ const meta: Meta = {
 export default meta;
 
 function ShellShowcase() {
+  const { brand, resolvedTheme } = useTheme();
   const [active, setActive] = useState('home');
   const [collapsed, setCollapsed] = useState(false);
   const [segment, setSegment] = useState('month');
   const [page, setPage] = useState(1);
+
+  const logoBrand =
+    brand === 'sabr' ? 'sabr' : brand === 'sifr' || brand === 'qadr' ? 'qadr' : 'silsila';
+  const logoVariant = resolvedTheme === 'light' ? 'lockup' : 'lockup-on-dark';
 
   const items = [
     {
@@ -82,7 +88,7 @@ function ShellShowcase() {
 
   return (
     <AppShell
-      brand={<Logo brand="sifr" variant="lockup" size="sm" />}
+      brand={<Logo brand={logoBrand} variant={logoVariant} size="sm" />}
       sidebarCollapsed={collapsed}
       onToggleSidebar={() => setCollapsed((c) => !c)}
       sidebarGroups={[
@@ -173,12 +179,16 @@ export const ResponsiveAppShell: StoryObj = {
   render: () => <ShellShowcase />,
 };
 
-export const SignInMagicLink: StoryObj = {
-  parameters: { layout: 'padded' },
-  render: () => (
+function SignInMagicLinkDemo() {
+  const { brand, resolvedTheme } = useTheme();
+  const logoBrand =
+    brand === 'sabr' ? 'sabr' : brand === 'sifr' || brand === 'qadr' ? 'qadr' : 'silsila';
+  const logoVariant = resolvedTheme === 'light' ? 'lockup' : 'lockup-on-dark';
+
+  return (
     <LoginForm
       mode="magic-link"
-      logo={<Logo brand="sifr" variant="mark" size="md" />}
+      logo={<Logo brand={logoBrand} variant={logoVariant} size="sm" />}
       googleSlot={
         <Button variant="ghost" fullWidth>
           Continue with Google
@@ -193,7 +203,12 @@ export const SignInMagicLink: StoryObj = {
         await new Promise((r) => setTimeout(r, 300));
       }}
     />
-  ),
+  );
+}
+
+export const SignInMagicLink: StoryObj = {
+  parameters: { layout: 'padded' },
+  render: () => <SignInMagicLinkDemo />,
 };
 
 export const SignInPassword: StoryObj = {

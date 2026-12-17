@@ -2,7 +2,6 @@ import { forwardRef, type HTMLAttributes } from 'react';
 import { Icon } from '../foundations/Icon.js';
 import { useMessages } from '../foundations/MessagesContext.js';
 import { cx } from '../lib/variants.js';
-import { Badge } from './Badge.js';
 import type { NavItem } from './Sidebar.js';
 
 export interface BottomNavProps extends HTMLAttributes<HTMLElement> {
@@ -29,17 +28,15 @@ export const BottomNav = forwardRef<HTMLElement, BottomNavProps>(function Bottom
         {items.map((item) => {
           const inner = (
             <>
-              <span className="sl-bottom-nav__pill" aria-hidden="true">
-                <Icon icon={item.icon} size="sm" />
+              <span className="sl-bottom-nav__pill">
+                <Icon icon={item.icon} size="sm" aria-hidden="true" />
+                {item.badge !== undefined && (
+                  <span className="sl-bottom-nav__badge" aria-label={String(item.badge)}>
+                    {item.badge}
+                  </span>
+                )}
               </span>
               <span>{item.label}</span>
-              {item.badge !== undefined && (
-                <span className="sl-bottom-nav__badge">
-                  <Badge tone="danger" variant="solid">
-                    {item.badge}
-                  </Badge>
-                </span>
-              )}
             </>
           );
 

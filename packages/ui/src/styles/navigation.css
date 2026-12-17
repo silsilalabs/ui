@@ -157,6 +157,7 @@
 
   .sl-tabs__panel {
     outline: none;
+    animation: sl-fade-in var(--sl-duration-fast) var(--sl-ease-enter);
   }
 
   /* ------------------------------------------------------------------------ */
@@ -200,7 +201,14 @@
     font-weight: var(--sl-font-weight-medium);
     white-space: nowrap;
     cursor: pointer;
-    transition: var(--sl-transition-colors), var(--sl-transition-shadow);
+    transition:
+      var(--sl-transition-colors),
+      var(--sl-transition-shadow),
+      transform var(--sl-duration-fast) var(--sl-ease-emphasized);
+  }
+
+  .sl-segmented__btn:active:not(:disabled) {
+    transform: scale(0.97);
   }
 
   .sl-segmented__btn[aria-checked='true'] {
@@ -485,13 +493,20 @@
   }
 
   .sl-bottom-nav__pill {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding-block: 3px;
+    padding-block: 4px;
     padding-inline: var(--sl-space-3);
     border-radius: var(--sl-radius-pill);
-    transition: var(--sl-transition-colors);
+    transition:
+      var(--sl-transition-colors),
+      transform var(--sl-duration-fast) var(--sl-ease-emphasized);
+  }
+
+  .sl-bottom-nav__item:active .sl-bottom-nav__pill {
+    transform: scale(0.92);
   }
 
   .sl-bottom-nav__item[aria-current='page'] {
@@ -506,8 +521,22 @@
 
   .sl-bottom-nav__badge {
     position: absolute;
-    inset-block-start: 2px;
-    inset-inline-end: calc(50% - 1.25rem);
+    inset-block-start: -4px;
+    inset-inline-end: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 1.125rem;
+    block-size: 1.125rem;
+    padding-inline: 4px;
+    border-radius: var(--sl-radius-pill);
+    background-color: var(--sl-danger-solid);
+    color: var(--sl-on-danger);
+    font-size: 0.6875rem;
+    line-height: 1;
+    font-weight: var(--sl-font-weight-bold);
+    border: 2px solid var(--sl-surface);
+    animation: sl-pop var(--sl-duration-slow) var(--sl-ease-emphasized);
   }
 
   /* ------------------------------------------------------------------------ */
@@ -570,5 +599,18 @@
     inline-size: 100%;
     max-inline-size: 26rem;
     margin-inline: auto;
+    animation: sl-scale-in var(--sl-duration-base) var(--sl-ease-enter);
+  }
+
+  .sl-login__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sl-space-2);
+    padding: var(--sl-space-5) var(--sl-space-4) var(--sl-space-4);
+    border-block-end: 1px solid var(--sl-line);
+  }
+
+  .sl-login__logo {
+    margin-block-end: var(--sl-space-1);
   }
 }

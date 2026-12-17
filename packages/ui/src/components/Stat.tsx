@@ -108,7 +108,7 @@ export const Stat = forwardRef<HTMLDivElement, StatProps>(function Stat(
       </div>
       <div className="sl-stat__value">{renderedValue}</div>
       {(delta !== undefined || helperText !== undefined) && (
-        <div className="sl-inline sl-inline--gap-2 sl-inline--align-center sl-inline--wrap">
+        <div className="sl-inline sl-gap-2 sl-align-center sl-inline--wrap">
           {delta}
           {helperText !== undefined && (
             <Text as="span" variant="caption" tone={hero ? 'inherit' : 'muted'}>

@@ -139,7 +139,7 @@ export const PeriodPicker = forwardRef<HTMLDivElement, PeriodPickerProps>(functi
         }
       >
         {({ close }) => (
-          <div className="sl-stack sl-stack--gap-3" style={{ minInlineSize: '16.5rem' }}>
+          <div className="sl-stack sl-gap-3" style={{ minInlineSize: '16.5rem' }}>
             {allowedGranularities.length > 1 && (
               <SegmentedControl
                 aria-label={t('date.pickDate')}
@@ -247,7 +247,7 @@ export const PeriodPicker = forwardRef<HTMLDivElement, PeriodPickerProps>(functi
               </div>
             )}
 
-            <div className="sl-inline sl-inline--justify-end">
+            <div className="sl-inline sl-justify-end">
               <Button variant="text" size="sm" onClick={() => selectCurrent(close)}>
                 {t('period.current')}
               </Button>

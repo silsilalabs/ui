@@ -139,7 +139,7 @@ export function Table<T>({
             {t('table.selectedCount', { count: selectedCount })}
           </Text>
           {bulkActions !== undefined && (
-            <div className="sl-inline sl-inline--gap-2 sl-inline--align-center">{bulkActions}</div>
+            <div className="sl-inline sl-gap-2 sl-align-center">{bulkActions}</div>
           )}
         </div>
       )}
@@ -169,8 +169,8 @@ export function Table<T>({
                     className={cx('sl-table-card', selected && 'sl-table-card--selected')}
                     onClick={onRowClick ? () => onRowClick(row) : undefined}
                   >
-                    <div className="sl-inline sl-inline--justify-between sl-inline--align-center sl-inline--gap-2">
-                      <div className="sl-inline sl-inline--align-center sl-inline--gap-2">
+                    <div className="sl-table-card__header">
+                      <div className="sl-table-card__title">
                         {selectable && (
                           <div onClick={(e) => e.stopPropagation()}>
                             <Checkbox

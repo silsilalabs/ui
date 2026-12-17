@@ -215,7 +215,10 @@
     min-block-size: 2.25rem;
     padding-block: var(--sl-space-1);
     padding-inline: var(--sl-space-3);
-    transition: var(--sl-transition-colors);
+    transition:
+      var(--sl-transition-colors),
+      transform var(--sl-duration-fast) var(--sl-ease-emphasized),
+      box-shadow var(--sl-duration-fast) var(--sl-ease-standard);
   }
 
   @media (pointer: coarse) {
@@ -226,6 +229,10 @@
 
   .sl-chip--interactive {
     cursor: pointer;
+  }
+
+  .sl-chip--interactive:active:not(:disabled) {
+    transform: scale(0.96);
   }
 
   .sl-chip--interactive:hover:not(:disabled) {

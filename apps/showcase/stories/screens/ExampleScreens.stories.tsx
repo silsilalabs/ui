@@ -198,8 +198,9 @@ function LoginScreenView() {
     <main
       style={{
         minBlockSize: '100vh',
-        display: 'grid',
-        placeItems: 'center',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
         padding: 'var(--sl-space-4)',
         backgroundColor: 'var(--sl-canvas)',
       }}

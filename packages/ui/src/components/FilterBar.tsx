@@ -174,9 +174,7 @@ export const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(function Fil
         )}
 
         {quickFilters !== undefined && (
-          <div className="sl-inline sl-inline--gap-2 sl-inline--wrap sl-inline--align-center">
-            {quickFilters}
-          </div>
+          <div className="sl-inline sl-gap-2 sl-inline--wrap sl-align-center">{quickFilters}</div>
         )}
 
         {moreFilters !== undefined && (
@@ -197,7 +195,7 @@ export const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(function Fil
               onOpenChange={setSheetOpen}
               title={moreFiltersTitle ?? t('action.moreFilters')}
               footer={
-                <div className="sl-inline sl-inline--justify-end sl-inline--gap-2">
+                <div className="sl-inline sl-justify-end sl-gap-2">
                   {onClearAll && (
                     <Button
                       variant="text"
@@ -215,7 +213,7 @@ export const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(function Fil
                 </div>
               }
             >
-              <div className="sl-stack sl-stack--gap-4">{moreFilters}</div>
+              <div className="sl-stack sl-gap-4">{moreFilters}</div>
             </Sheet>
           </>
         )}

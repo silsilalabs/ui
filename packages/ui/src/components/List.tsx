@@ -143,9 +143,7 @@ export const ListItem = forwardRef<HTMLLIElement, ListItemProps>(function ListIt
               onPress();
             }}
           >
-            {leading !== undefined && (
-              <span className="sl-inline sl-inline--align-center">{leading}</span>
-            )}
+            {leading !== undefined && <span className="sl-list-item__leading">{leading}</span>}
             <span className="sl-list-item__main">
               <Text as="span" variant="body" weight="medium">
                 {title}
@@ -165,9 +163,7 @@ export const ListItem = forwardRef<HTMLLIElement, ListItemProps>(function ListIt
           </button>
         ) : (
           <div className="sl-list-item__content">
-            {leading !== undefined && (
-              <div className="sl-inline sl-inline--align-center">{leading}</div>
-            )}
+            {leading !== undefined && <div className="sl-list-item__leading">{leading}</div>}
             <div className="sl-list-item__main">
               <Text as="span" variant="body" weight="medium">
                 {title}

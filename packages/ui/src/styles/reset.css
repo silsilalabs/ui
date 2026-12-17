@@ -1,4 +1,8 @@
 @layer sl.reset {
+  :where(*, *::before, *::after) {
+    box-sizing: border-box;
+  }
+
   :where(html) {
     font-family: var(--sl-font-ui);
     font-size: var(--sl-type-body-size);
@@ -12,10 +16,6 @@
     font-family: var(--sl-font-ui);
     color: var(--sl-text);
     background-color: var(--sl-canvas);
-  }
-
-  :where(.sl-theme-scope, .sl-theme-scope *, .sl-theme-scope *::before, .sl-theme-scope *::after) {
-    box-sizing: border-box;
   }
 
   :where([data-reduced-motion='true']) {

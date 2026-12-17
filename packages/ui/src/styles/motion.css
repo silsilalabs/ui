@@ -1,0 +1,348 @@
+@layer sl.components {
+  /* ------------------------------------------------------------------------ */
+  /* Core Motion Keyframes (driven strictly by --sl-duration-* & --sl-ease-*) */
+  /* ------------------------------------------------------------------------ */
+
+  @keyframes sl-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes sl-fade-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes sl-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes sl-fade-down {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes sl-slide-start {
+    from {
+      opacity: 0;
+      transform: translateX(-16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes sl-slide-end {
+    from {
+      opacity: 0;
+      transform: translateX(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes sl-scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes sl-scale-out {
+    from {
+      opacity: 1;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+
+  @keyframes sl-pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    65% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes sl-check-pop {
+    0% {
+      transform: scale(0.55);
+      opacity: 0;
+    }
+    70% {
+      transform: scale(1.12);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes sl-collapse-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes sl-shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    20% {
+      transform: translateX(-5px);
+    }
+    40% {
+      transform: translateX(5px);
+    }
+    60% {
+      transform: translateX(-3px);
+    }
+    80% {
+      transform: translateX(3px);
+    }
+  }
+
+  @keyframes sl-pulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.55;
+      transform: scale(0.92);
+    }
+  }
+
+  @keyframes sl-bounce-subtle {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(-5px);
+    }
+    70% {
+      transform: translateY(-2px);
+    }
+  }
+
+  @keyframes sl-glow {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--sl-primary) 35%, transparent);
+    }
+    50% {
+      box-shadow: 0 0 0 7px color-mix(in srgb, var(--sl-primary) 0%, transparent);
+    }
+  }
+
+  /* ------------------------------------------------------------------------ */
+  /* Reusable Opt-In Motion Utilities                                         */
+  /* ------------------------------------------------------------------------ */
+
+  .sl-anim-fade {
+    animation: sl-fade-in var(--sl-duration-base) var(--sl-ease-enter) both;
+  }
+
+  .sl-anim-fade-up {
+    animation: sl-fade-up var(--sl-duration-base) var(--sl-ease-enter) both;
+  }
+
+  .sl-anim-fade-down {
+    animation: sl-fade-down var(--sl-duration-base) var(--sl-ease-enter) both;
+  }
+
+  .sl-anim-slide-start {
+    animation: sl-slide-start var(--sl-duration-base) var(--sl-ease-emphasized) both;
+  }
+
+  .sl-anim-slide-end {
+    animation: sl-slide-end var(--sl-duration-base) var(--sl-ease-emphasized) both;
+  }
+
+  :dir(rtl) .sl-anim-slide-start,
+  [dir='rtl'] .sl-anim-slide-start {
+    animation-name: sl-slide-end;
+  }
+
+  :dir(rtl) .sl-anim-slide-end,
+  [dir='rtl'] .sl-anim-slide-end {
+    animation-name: sl-slide-start;
+  }
+
+  .sl-anim-scale-in {
+    animation: sl-scale-in var(--sl-duration-base) var(--sl-ease-emphasized) both;
+  }
+
+  .sl-anim-pop {
+    animation: sl-pop var(--sl-duration-slow) var(--sl-ease-emphasized) both;
+  }
+
+  .sl-anim-shake {
+    animation: sl-shake calc(var(--sl-duration-slow) * 1.1) var(--sl-ease-standard);
+  }
+
+  .sl-anim-pulse {
+    animation: sl-pulse calc(var(--sl-duration-slow) * 5) var(--sl-ease-standard) infinite;
+  }
+
+  .sl-anim-bounce {
+    animation: sl-bounce-subtle calc(var(--sl-duration-slow) * 2.4) var(--sl-ease-emphasized)
+      infinite;
+  }
+
+  .sl-anim-glow {
+    animation: sl-glow calc(var(--sl-duration-slow) * 5.5) var(--sl-ease-standard) infinite;
+  }
+
+  /* Staggered entrance choreography for Lists, Grids, and Stacks */
+  .sl-stagger > * {
+    animation: sl-fade-up var(--sl-duration-base) var(--sl-ease-enter) both;
+  }
+
+  .sl-stagger > :nth-child(1) {
+    animation-delay: calc(var(--sl-stagger-step, 45ms) * 0);
+  }
+  .sl-stagger > :nth-child(2) {
+    animation-delay: calc(var(--sl-stagger-step, 45ms) * 1);
+  }
+  .sl-stagger > :nth-child(3) {
+    animation-delay: calc(var(--sl-stagger-step, 45ms) * 2);
+  }
+  .sl-stagger > :nth-child(4) {
+    animation-delay: calc(var(--sl-stagger-step, 45ms) * 3);
+  }
+  .sl-stagger > :nth-child(5) {
+    animation-delay: calc(var(--sl-stagger-step, 45ms) * 4);
+  }
+  .sl-stagger > :nth-child(6) {
+    animation-delay: calc(var(--sl-stagger-step, 45ms) * 5);
+  }
+  .sl-stagger > :nth-child(7) {
+    animation-delay: calc(var(--sl-stagger-step, 45ms) * 6);
+  }
+  .sl-stagger > :nth-child(8) {
+    animation-delay: calc(var(--sl-stagger-step, 45ms) * 7);
+  }
+  .sl-stagger > :nth-child(n + 9) {
+    animation-delay: calc(var(--sl-stagger-step, 45ms) * 8);
+  }
+
+  /* Interactive hover presets */
+  .sl-hover-lift {
+    transition:
+      transform var(--sl-duration-fast) var(--sl-ease-emphasized),
+      box-shadow var(--sl-duration-fast) var(--sl-ease-standard),
+      border-color var(--sl-duration-fast) var(--sl-ease-standard);
+  }
+
+  .sl-hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sl-shadow-md);
+  }
+
+  .sl-hover-scale {
+    transition: transform var(--sl-duration-fast) var(--sl-ease-emphasized);
+  }
+
+  .sl-hover-scale:hover {
+    transform: scale(1.02);
+  }
+
+  .sl-hover-scale:active {
+    transform: scale(0.98);
+  }
+
+  /* Complete reduced-motion safety across all opt-in and ambient animations */
+  @media (prefers-reduced-motion: reduce) {
+    .sl-anim-fade,
+    .sl-anim-fade-up,
+    .sl-anim-fade-down,
+    .sl-anim-slide-start,
+    .sl-anim-slide-end,
+    .sl-anim-scale-in,
+    .sl-anim-pop,
+    .sl-anim-shake,
+    .sl-anim-pulse,
+    .sl-anim-bounce,
+    .sl-anim-glow,
+    .sl-stagger > *,
+    .sl-page-enter {
+      animation: none !important;
+    }
+
+    .sl-hover-lift:hover,
+    .sl-hover-scale:hover,
+    .sl-hover-scale:active {
+      transform: none;
+    }
+  }
+
+  [data-reduced-motion='true'] .sl-anim-fade,
+  [data-reduced-motion='true'] .sl-anim-fade-up,
+  [data-reduced-motion='true'] .sl-anim-fade-down,
+  [data-reduced-motion='true'] .sl-anim-slide-start,
+  [data-reduced-motion='true'] .sl-anim-slide-end,
+  [data-reduced-motion='true'] .sl-anim-scale-in,
+  [data-reduced-motion='true'] .sl-anim-pop,
+  [data-reduced-motion='true'] .sl-anim-shake,
+  [data-reduced-motion='true'] .sl-anim-pulse,
+  [data-reduced-motion='true'] .sl-anim-bounce,
+  [data-reduced-motion='true'] .sl-anim-glow,
+  [data-reduced-motion='true'] .sl-stagger > *,
+  [data-reduced-motion='true'] .sl-page-enter {
+    animation: none;
+  }
+
+  [data-reduced-motion='true'] .sl-hover-lift:hover,
+  [data-reduced-motion='true'] .sl-hover-scale:hover,
+  [data-reduced-motion='true'] .sl-hover-scale:active {
+    transform: none;
+  }
+}

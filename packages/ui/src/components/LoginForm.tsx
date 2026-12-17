@@ -10,7 +10,7 @@ import { rules, validateFields } from '../lib/validation.js';
 import { cx } from '../lib/variants.js';
 import { Alert } from './Alert.js';
 import { Button } from './Button.js';
-import { Panel, PanelBody, PanelFooter, PanelHeading } from './Card.js';
+import { Panel, PanelBody, PanelFooter } from './Card.js';
 import { Form } from './Form.js';
 import { PasswordField } from './PasswordField.js';
 import { TextField } from './TextField.js';
@@ -131,11 +131,17 @@ export function LoginForm({
 
   return (
     <Panel className={cx('sl-login', className)}>
-      <PanelHeading
-        title={title ?? t('auth.signInTitle')}
-        subtitle={subtitle ?? (mode === 'magic-link' ? t('auth.signInHint') : undefined)}
-        actions={logo}
-      />
+      <div className="sl-login__header">
+        {logo && <div className="sl-login__logo">{logo}</div>}
+        <Heading level={2} size="section">
+          {title ?? t('auth.signInTitle')}
+        </Heading>
+        {(subtitle ?? (mode === 'magic-link' ? t('auth.signInHint') : undefined)) && (
+          <Text variant="label" tone="muted">
+            {subtitle ?? t('auth.signInHint')}
+          </Text>
+        )}
+      </div>
       <PanelBody>
         <Stack gap="4">
           {displayError && <Alert tone="danger">{displayError}</Alert>}

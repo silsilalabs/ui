@@ -60,7 +60,7 @@ function SelectionShowcase() {
 
   return (
     <Stack gap="5" style={{ maxInlineSize: '46rem' }}>
-      <Grid columns="2" gap="4">
+      <Grid columns="auto-fit" minItemWidth="15rem" gap="4">
         <Select
           label="Category"
           options={CATEGORY_OPTIONS}
@@ -77,7 +77,7 @@ function SelectionShowcase() {
         />
       </Grid>
 
-      <Grid columns="2" gap="4">
+      <Grid columns="auto-fit" minItemWidth="15rem" gap="4">
         <MultiSelect
           label="Active filters"
           options={CATEGORY_OPTIONS}
@@ -94,7 +94,7 @@ function SelectionShowcase() {
 
       <Divider />
 
-      <Grid columns="2" gap="5">
+      <Grid columns="auto-fit" minItemWidth="15rem" gap="5">
         <Stack gap="3">
           <Checkbox label="Include worn jewellery" defaultSelected />
           <Checkbox label="Partial selection (indeterminate)" isIndeterminate />

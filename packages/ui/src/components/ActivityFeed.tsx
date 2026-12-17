@@ -30,7 +30,7 @@ export const ActivityFeed = forwardRef<HTMLOListElement, ActivityFeedProps>(func
             {item.marker ?? (item.icon ? <Icon icon={item.icon} size="xs" /> : null)}
           </div>
           <div className="sl-feed__body">
-            <div className="sl-inline sl-inline--justify-between sl-inline--align-center sl-inline--gap-2">
+            <div className="sl-feed__header">
               <Text as="span" variant="label" weight="semibold">
                 {item.title}
               </Text>

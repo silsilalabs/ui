@@ -2,7 +2,15 @@
 
 Shared React 19 component library, cascade-layered stylesheet, design tokens, and brand assets for Silsila Labs web apps.
 
-## Setup
+## Install
+
+```sh
+npm install @silsilalabs/ui lucide-react
+```
+
+Peer dependencies: `react@^19`, `react-dom@^19`, `lucide-react>=1.0.0`.
+
+## Setup & theming
 
 Import the library stylesheet once at your app entry point and wrap your app in `<ThemeProvider>`:
 
@@ -14,9 +22,14 @@ export function App() {
   return (
     <ThemeProvider
       brand="sifr"
-      theme="light"
+      theme="system"
       locale="en"
-      messages={{ app: 'Sifr', appFull: 'Sifr Budget Tracker', appAr: 'صفر' }}
+      messages={{
+        app: 'Sifr',
+        appFull: 'Sifr Budget Tracker',
+        appAr: 'صفر',
+        appFullAr: 'صفر لتتبع الميزانية',
+      }}
     >
       <Stack gap="4" padding="5">
         <Heading level={1}>Overview</Heading>
@@ -27,12 +40,80 @@ export function App() {
 }
 ```
 
+- Supported brands: `sifr` (alias `qadr`), `zewar`, `khabar`, `sabr`, `neutral`.
+- Supported themes: `light`, `dark`, `black` (OLED), `system`.
+- Passing `locale="ar"` sets `dir="rtl"` and configures React Aria `I18nProvider` (`ar-AE`), `Intl` number/date/currency formatting, and Arabic system messages automatically.
+
 ## Subpath exports & tree-shaking
 
-Every component can be imported from the root barrel (`@silsilalabs/ui`) or individually (for example `@silsilalabs/ui/theme-provider`, `@silsilalabs/ui/stack`, `@silsilalabs/ui/text`, `@silsilalabs/ui/icon`, `@silsilalabs/ui/logo`).
+Every component can be imported from the root barrel (`@silsilalabs/ui`) or individually for optimal tree-shaking (for example `@silsilalabs/ui/button`, `@silsilalabs/ui/table`, `@silsilalabs/ui/app-shell`, `@silsilalabs/ui/period-picker`).
 
-Backward-compatible exports from v0.3.0 (`@silsilalabs/ui/tokens.css`, `@silsilalabs/ui/tokens.json`, and `@silsilalabs/ui/logos/*.svg`) continue to work unchanged.
+Backward-compatible v0.3.0 exports (`@silsilalabs/ui/tokens.css`, `@silsilalabs/ui/tokens.json`, and `@silsilalabs/ui/logos/*.svg`) continue to work unchanged.
 
 ## Cascade layers
 
-Library CSS is declared in `@layer sl.reset, sl.tokens, sl.components;`. Unlayered CSS in your app always overrides library styles cleanly without `!important`.
+Library CSS lives in `@layer sl.reset, sl.tokens, sl.components;`. Unlayered CSS in your app always wins over library styles cleanly without `!important`.
+
+## Extending components
+
+Apps never copy library source. Extend `@silsilalabs/ui` using three supported patterns:
+
+1. **Theme (domain tokens)**: Define namespaced custom properties in your app's theme CSS built on library roles:
+
+   ```css
+   :root {
+     --sifr-income: var(--sl-success-fg);
+     --sifr-expense: var(--sl-danger-fg);
+     --sifr-transfer: var(--sl-info-fg);
+   }
+   ```
+
+2. **Wrap (domain child components)**: Compose a library primitive and forward `className` and native props:
+
+   ```tsx
+   import { Amount, ListItem, type ListItemProps } from '@silsilalabs/ui';
+
+   export interface TransactionRowProps
+     extends Omit<ListItemProps, 'title' | 'subtitle' | 'trailing'> {
+     readonly merchant: string;
+     readonly category: string;
+     readonly amountMinor: number;
+     readonly kind: 'income' | 'expense';
+   }
+
+   export function TransactionRow({
+     merchant,
+     category,
+     amountMinor,
+     kind,
+     className,
+     ...rest
+   }: TransactionRowProps) {
+     return (
+       <ListItem
+         className={className}
+         title={merchant}
+         subtitle={category}
+         trailing={<Amount value={amountMinor} tone={kind} size="sm" />}
+         {...rest}
+       />
+     );
+   }
+   ```
+
+3. **Slots**: Use named props such as `leading`, `trailing`, `actions`, `footer`, and `googleSlot` (`Panel`, `ListItem`, `TopBar`, `Dialog`, `Sheet`, `LoginForm`) to inject domain content without forking components.
+
+## How to add a component
+
+1. **Design tokens & messages first**: Never hard-code hex colours, durations, sizes, or user-facing strings. Add any new token to `packages/tokens/tokens.json` (`npm run generate`) and any new English + Arabic message key to `packages/messages/src/en.ts` and `ar.ts`.
+2. **Create the component** in `packages/ui/src/components/<Name>.tsx`:
+   - Use `forwardRef`, set `displayName`, accept `className` and native props, and support `exactOptionalPropertyTypes`.
+   - Build interactive primitives (menus, dialogs, selects, date pickers, disclosures) on `react-aria-components`.
+   - Use `variants()` / `cx()` from `src/lib/variants.ts` with `sl-` prefixed classes.
+3. **Add layered CSS** in `packages/ui/src/styles/` inside `@layer sl.components { ... }` using logical CSS properties (`inline-size`, `padding-inline`, `inset-inline-start`), `--sl-*` variables, 44px touch targets, visible `--sl-focus-ring`, and reduced-motion guards.
+4. **Wire exports**: Export the component and types from `packages/ui/src/index.ts`, add an entry in `packages/ui/vite.config.ts`, and add a subpath export in `packages/ui/package.json`.
+5. **Test & document**:
+   - Add Vitest + React Testing Library + `axe-core` tests in `packages/ui/test/`.
+   - Add a Storybook story in `apps/showcase/stories/` covering variants, states, RTL, and dark mode.
+   - Run `npm run format && npm run check && npm run build:showcase && npm run test:visual`.
+   - Add a changeset via `npm run changeset`.

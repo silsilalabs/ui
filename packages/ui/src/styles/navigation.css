@@ -539,6 +539,10 @@
     animation: sl-page-enter var(--sl-duration-base) var(--sl-ease-enter);
   }
 
+  .sl-page-enter {
+    animation: sl-page-enter var(--sl-duration-base) var(--sl-ease-enter);
+  }
+
   .sl-shell__bottom-slot {
     display: block;
   }

@@ -16,6 +16,7 @@
     "lint": "prettier --check .",
     "format": "prettier --write .",
     "test": "npm run generate:check && npm run test --workspaces --if-present",
+    "test:visual": "npm run test:visual --workspace=@silsilalabs/showcase",
     "check": "npm run generate:check && npm run build && npm run typecheck && npm run lint && npm test"
   },
   "devDependencies": {

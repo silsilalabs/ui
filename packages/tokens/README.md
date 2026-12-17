@@ -2,6 +2,12 @@
 
 Single source of truth for Silsila Labs design tokens: colours, typography, spacing, radius, elevation, z-index, breakpoints, motion, touch targets, and chart series.
 
+## Install
+
+```sh
+npm install @silsilalabs/tokens
+```
+
 ## Outputs
 
 Generated from [`tokens.json`](tokens.json) via `npm run generate`:

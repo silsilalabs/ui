@@ -281,6 +281,34 @@
     background-color: color-mix(in srgb, var(--sl-secondary) 38%, var(--sl-surface));
   }
 
+  .sl-list-item__trigger,
+  .sl-list-item__content {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--sl-space-3);
+  }
+
+  .sl-list-item__trigger {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    min-block-size: var(--sl-touch-target-web);
+  }
+
+  .sl-list-item__trigger:focus-visible {
+    outline: 2px solid var(--sl-focus-ring);
+    outline-offset: 2px;
+    border-radius: var(--sl-radius-control);
+  }
+
   .sl-list-item__main {
     flex: 1 1 auto;
     min-inline-size: 0;

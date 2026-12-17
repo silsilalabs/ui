@@ -3,7 +3,6 @@ import {
   useRef,
   useState,
   type HTMLAttributes,
-  type KeyboardEvent,
   type ReactNode,
   type TouchEvent,
 } from 'react';
@@ -90,14 +89,6 @@ export const ListItem = forwardRef<HTMLLIElement, ListItemProps>(function ListIt
     else if (revealDelta < -32) setSwiped(false);
   }
 
-  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    if (!onPress) return;
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      onPress();
-    }
-  }
-
   const menuItems: ActionMenuItem[] | undefined = swipeActions?.map((action) => ({
     id: action.id,
     label: action.label,
@@ -135,46 +126,68 @@ export const ListItem = forwardRef<HTMLLIElement, ListItemProps>(function ListIt
       )}
 
       <div
-        role={onPress ? 'button' : undefined}
-        tabIndex={onPress ? 0 : undefined}
-        onClick={
-          onPress
-            ? () => {
-                if (swiped) {
-                  setSwiped(false);
-                  return;
-                }
-                onPress();
-              }
-            : undefined
-        }
-        onKeyDown={handleKeyDown}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         className={cx('sl-list-item__row', onPress && 'sl-list-item__row--interactive')}
         style={transformValue ? { transform: transformValue } : undefined}
       >
-        {leading !== undefined && (
-          <div className="sl-inline sl-inline--align-center">{leading}</div>
+        {onPress ? (
+          <button
+            type="button"
+            className="sl-list-item__trigger"
+            onClick={() => {
+              if (swiped) {
+                setSwiped(false);
+                return;
+              }
+              onPress();
+            }}
+          >
+            {leading !== undefined && (
+              <span className="sl-inline sl-inline--align-center">{leading}</span>
+            )}
+            <span className="sl-list-item__main">
+              <Text as="span" variant="body" weight="medium">
+                {title}
+              </Text>
+              {subtitle !== undefined && (
+                <Text as="span" variant="label" tone="muted">
+                  {subtitle}
+                </Text>
+              )}
+              {meta !== undefined && (
+                <Text as="span" variant="caption" tone="muted">
+                  {meta}
+                </Text>
+              )}
+              {children}
+            </span>
+          </button>
+        ) : (
+          <div className="sl-list-item__content">
+            {leading !== undefined && (
+              <div className="sl-inline sl-inline--align-center">{leading}</div>
+            )}
+            <div className="sl-list-item__main">
+              <Text as="span" variant="body" weight="medium">
+                {title}
+              </Text>
+              {subtitle !== undefined && (
+                <Text as="span" variant="label" tone="muted">
+                  {subtitle}
+                </Text>
+              )}
+              {meta !== undefined && (
+                <Text as="span" variant="caption" tone="muted">
+                  {meta}
+                </Text>
+              )}
+              {children}
+            </div>
+          </div>
         )}
-        <div className="sl-list-item__main">
-          <Text as="span" variant="body" weight="medium">
-            {title}
-          </Text>
-          {subtitle !== undefined && (
-            <Text as="span" variant="label" tone="muted">
-              {subtitle}
-            </Text>
-          )}
-          {meta !== undefined && (
-            <Text as="span" variant="caption" tone="muted">
-              {meta}
-            </Text>
-          )}
-          {children}
-        </div>
         {(trailing !== undefined || menuItems !== undefined) && (
-          <div className="sl-list-item__trailing" onClick={(e) => e.stopPropagation()}>
+          <div className="sl-list-item__trailing">
             {trailing}
             {menuItems !== undefined && (
               <ActionMenu

@@ -19,6 +19,8 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build:showcase
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:visual
       - run: npm pack --dry-run --workspace=@silsilalabs/tokens
       - run: npm pack --dry-run --workspace=@silsilalabs/messages
       - run: npm pack --dry-run --workspace=@silsilalabs/ui

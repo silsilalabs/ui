@@ -7,6 +7,10 @@
     "url": "git+https://github.com/silsilalabs/ui.git",
     "directory": "packages/messages"
   },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "type": "module",
   "sideEffects": false,
   "exports": {

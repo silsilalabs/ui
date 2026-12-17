@@ -187,6 +187,46 @@
       "types": "./dist/components/ErrorState.d.ts",
       "import": "./dist/components/ErrorState.js"
     },
+    "./dialog": {
+      "types": "./dist/components/Dialog.d.ts",
+      "import": "./dist/components/Dialog.js"
+    },
+    "./confirm-dialog": {
+      "types": "./dist/components/ConfirmDialog.d.ts",
+      "import": "./dist/components/ConfirmDialog.js"
+    },
+    "./sheet": {
+      "types": "./dist/components/Sheet.d.ts",
+      "import": "./dist/components/Sheet.js"
+    },
+    "./popover": {
+      "types": "./dist/components/Popover.d.ts",
+      "import": "./dist/components/Popover.js"
+    },
+    "./action-menu": {
+      "types": "./dist/components/ActionMenu.d.ts",
+      "import": "./dist/components/ActionMenu.js"
+    },
+    "./toast": {
+      "types": "./dist/components/Toast.d.ts",
+      "import": "./dist/components/Toast.js"
+    },
+    "./alert": {
+      "types": "./dist/components/Alert.d.ts",
+      "import": "./dist/components/Alert.js"
+    },
+    "./inline-message": {
+      "types": "./dist/components/InlineMessage.d.ts",
+      "import": "./dist/components/InlineMessage.js"
+    },
+    "./offline-banner": {
+      "types": "./dist/components/OfflineBanner.d.ts",
+      "import": "./dist/components/OfflineBanner.js"
+    },
+    "./tooltip": {
+      "types": "./dist/components/Tooltip.d.ts",
+      "import": "./dist/components/Tooltip.js"
+    },
     "./variants": {
       "types": "./dist/lib/variants.d.ts",
       "import": "./dist/lib/variants.js"

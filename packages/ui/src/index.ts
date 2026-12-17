@@ -103,6 +103,41 @@ export { Skeleton, type SkeletonProps } from './components/Skeleton.js';
 export { Spinner, type SpinnerProps } from './components/Spinner.js';
 export { Tag, type TagProps } from './components/Tag.js';
 
+// Overlays & Feedback
+export { ActionMenu, type ActionMenuItem, type ActionMenuProps } from './components/ActionMenu.js';
+export {
+  Alert,
+  Banner,
+  type AlertProps,
+  type AlertTone,
+  type BannerProps,
+} from './components/Alert.js';
+export {
+  ConfirmDialog,
+  type ConfirmDialogProps,
+  type ConfirmPreset,
+} from './components/ConfirmDialog.js';
+export { Dialog, type DialogProps } from './components/Dialog.js';
+export {
+  InlineMessage,
+  type InlineMessageProps,
+  type InlineMessageTone,
+} from './components/InlineMessage.js';
+export { OfflineBanner, type OfflineBannerProps } from './components/OfflineBanner.js';
+export { Popover, type PopoverProps } from './components/Popover.js';
+export { Sheet, type SheetProps } from './components/Sheet.js';
+export {
+  ToastProvider,
+  useToast,
+  type ToastAction,
+  type ToastController,
+  type ToastEntry,
+  type ToastOptions,
+  type ToastProviderProps,
+  type ToastTone,
+} from './components/Toast.js';
+export { Tooltip, type TooltipProps } from './components/Tooltip.js';
+
 // Helpers
 export {
   rules,

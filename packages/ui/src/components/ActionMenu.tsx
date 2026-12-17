@@ -1,4 +1,11 @@
-import { Fragment, useEffect, useState, type ReactNode } from 'react';
+import {
+  Fragment,
+  useEffect,
+  useState,
+  type DOMAttributes,
+  type ReactElement,
+  type ReactNode,
+} from 'react';
 import { MoreVertical, type LucideIcon } from 'lucide-react';
 import {
   Button as AriaButton,
@@ -6,6 +13,7 @@ import {
   MenuItem as AriaMenuItem,
   MenuTrigger as AriaMenuTrigger,
   Popover as AriaPopover,
+  Pressable,
   Separator as AriaSeparator,
 } from 'react-aria-components';
 import { Icon } from '../foundations/Icon.js';
@@ -108,7 +116,9 @@ export function ActionMenu({ title, items, trigger, triggerLabel, className }: A
 
   return (
     <AriaMenuTrigger>
-      {trigger ?? (
+      {trigger ? (
+        <Pressable>{trigger as ReactElement<DOMAttributes<Element>, string>}</Pressable>
+      ) : (
         <AriaButton aria-label={label} className="sl-button sl-button--ghost sl-button--icon-only">
           <Icon icon={MoreVertical} size="sm" />
         </AriaButton>

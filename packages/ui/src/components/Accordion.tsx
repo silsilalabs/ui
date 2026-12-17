@@ -1,0 +1,74 @@
+import { forwardRef, type ReactNode } from 'react';
+import { ChevronDown } from 'lucide-react';
+import {
+  Button as AriaButton,
+  Disclosure as AriaDisclosure,
+  DisclosureGroup as AriaDisclosureGroup,
+  DisclosurePanel as AriaDisclosurePanel,
+  Heading as AriaHeading,
+  type Key,
+} from 'react-aria-components';
+import { Icon } from '../foundations/Icon.js';
+import { cx } from '../lib/variants.js';
+
+export interface AccordionItem {
+  readonly id: string;
+  readonly title: ReactNode;
+  readonly content: ReactNode;
+  readonly disabled?: boolean;
+}
+
+export interface AccordionProps {
+  readonly items: readonly AccordionItem[];
+  readonly allowsMultipleExpanded?: boolean;
+  readonly expandedKeys?: readonly string[];
+  readonly defaultExpandedKeys?: readonly string[];
+  readonly onExpandedChange?: (keys: string[]) => void;
+  readonly className?: string;
+}
+
+export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
+  {
+    items,
+    allowsMultipleExpanded = false,
+    expandedKeys,
+    defaultExpandedKeys,
+    onExpandedChange,
+    className,
+  },
+  ref,
+) {
+  return (
+    <AriaDisclosureGroup
+      ref={ref}
+      allowsMultipleExpanded={allowsMultipleExpanded}
+      {...(expandedKeys !== undefined ? { expandedKeys: new Set<Key>(expandedKeys) } : {})}
+      {...(defaultExpandedKeys !== undefined
+        ? { defaultExpandedKeys: new Set<Key>(defaultExpandedKeys) }
+        : {})}
+      {...(onExpandedChange !== undefined
+        ? { onExpandedChange: (keys: Set<Key>) => onExpandedChange(Array.from(keys, String)) }
+        : {})}
+      className={cx('sl-accordion', className)}
+    >
+      {items.map((item) => (
+        <AriaDisclosure
+          key={item.id}
+          id={item.id}
+          isDisabled={Boolean(item.disabled)}
+          className="sl-accordion__item"
+        >
+          <AriaHeading level={3} className="sl-accordion__heading">
+            <AriaButton slot="trigger" className="sl-accordion__trigger">
+              <span>{item.title}</span>
+              <Icon icon={ChevronDown} size="sm" className="sl-accordion__chevron" />
+            </AriaButton>
+          </AriaHeading>
+          <AriaDisclosurePanel className="sl-accordion__panel">{item.content}</AriaDisclosurePanel>
+        </AriaDisclosure>
+      ))}
+    </AriaDisclosureGroup>
+  );
+});
+
+Accordion.displayName = 'Accordion';

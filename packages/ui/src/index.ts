@@ -164,6 +164,62 @@ export {
 export { Tabs, type TabItem, type TabsProps } from './components/Tabs.js';
 export { TopBar, type TopBarProps } from './components/TopBar.js';
 
+// Data, Filters & Pickers
+export { Accordion, type AccordionItem, type AccordionProps } from './components/Accordion.js';
+export {
+  ActivityFeed,
+  type ActivityFeedItem,
+  type ActivityFeedProps,
+} from './components/ActivityFeed.js';
+export { Amount, formatAmount, type AmountProps, type AmountTone } from './components/Amount.js';
+export {
+  DatePicker,
+  DateRangePicker,
+  type DatePickerProps,
+  type DateRangePickerProps,
+  type DateRangeValue,
+} from './components/DatePicker.js';
+export {
+  ActiveFilters,
+  FilterBar,
+  FilterChip,
+  SortMenu,
+  type ActiveFilterItem,
+  type ActiveFiltersProps,
+  type FilterBarProps,
+  type FilterChipProps,
+  type SortMenuProps,
+  type SortOption,
+} from './components/FilterBar.js';
+export {
+  List,
+  ListItem,
+  type ListItemProps,
+  type ListProps,
+  type ListSwipeAction,
+} from './components/List.js';
+export {
+  PeriodPicker,
+  type PeriodGranularity,
+  type PeriodPickerProps,
+  type PeriodValue,
+} from './components/PeriodPicker.js';
+export {
+  ProgressBar,
+  ProgressRing,
+  type ProgressBarProps,
+  type ProgressRingProps,
+  type ProgressTone,
+} from './components/Progress.js';
+export { Stat, type StatProps } from './components/Stat.js';
+export {
+  Table,
+  type SortDirection,
+  type TableColumn,
+  type TableProps,
+  type TableSortState,
+} from './components/Table.js';
+
 // Helpers
 export {
   rules,

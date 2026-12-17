@@ -267,6 +267,46 @@
       "types": "./dist/components/TopBar.d.ts",
       "import": "./dist/components/TopBar.js"
     },
+    "./accordion": {
+      "types": "./dist/components/Accordion.d.ts",
+      "import": "./dist/components/Accordion.js"
+    },
+    "./activity-feed": {
+      "types": "./dist/components/ActivityFeed.d.ts",
+      "import": "./dist/components/ActivityFeed.js"
+    },
+    "./amount": {
+      "types": "./dist/components/Amount.d.ts",
+      "import": "./dist/components/Amount.js"
+    },
+    "./date-picker": {
+      "types": "./dist/components/DatePicker.d.ts",
+      "import": "./dist/components/DatePicker.js"
+    },
+    "./filter-bar": {
+      "types": "./dist/components/FilterBar.d.ts",
+      "import": "./dist/components/FilterBar.js"
+    },
+    "./list": {
+      "types": "./dist/components/List.d.ts",
+      "import": "./dist/components/List.js"
+    },
+    "./period-picker": {
+      "types": "./dist/components/PeriodPicker.d.ts",
+      "import": "./dist/components/PeriodPicker.js"
+    },
+    "./progress": {
+      "types": "./dist/components/Progress.d.ts",
+      "import": "./dist/components/Progress.js"
+    },
+    "./stat": {
+      "types": "./dist/components/Stat.d.ts",
+      "import": "./dist/components/Stat.js"
+    },
+    "./table": {
+      "types": "./dist/components/Table.d.ts",
+      "import": "./dist/components/Table.js"
+    },
     "./variants": {
       "types": "./dist/lib/variants.d.ts",
       "import": "./dist/lib/variants.js"

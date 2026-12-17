@@ -138,6 +138,19 @@ export const ar: Readonly<Record<BuiltinMessageKey, MessageValue>> = {
   'error.title': 'حدث خطأ ما',
   'error.offlineTitle': 'أنت غير متصل بالإنترنت',
 
+  // Dates, periods, tables & sorting
+  'date.pickDate': 'اختر تاريخًا',
+  'date.previousPeriod': 'الفترة السابقة',
+  'date.nextPeriod': 'الفترة التالية',
+  'period.month': 'شهر',
+  'period.quarter': 'ربع سنة',
+  'period.quarterLabel': 'الربع {quarter}',
+  'period.year': 'سنة',
+  'period.current': 'الحالي',
+  'table.selectAll': 'تحديد جميع الصفوف',
+  'table.selectRow': 'تحديد الصف',
+  'sort.label': 'ترتيب حسب',
+
   // Accessibility labels
   'a11y.required': 'مطلوب',
   'a11y.optional': 'اختياري',

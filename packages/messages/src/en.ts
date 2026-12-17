@@ -125,6 +125,19 @@ export const en = {
   'error.title': 'Something went wrong',
   'error.offlineTitle': 'You are offline',
 
+  // Dates, periods, tables & sorting
+  'date.pickDate': 'Choose date',
+  'date.previousPeriod': 'Previous period',
+  'date.nextPeriod': 'Next period',
+  'period.month': 'Month',
+  'period.quarter': 'Quarter',
+  'period.quarterLabel': 'Q{quarter}',
+  'period.year': 'Year',
+  'period.current': 'Current',
+  'table.selectAll': 'Select all rows',
+  'table.selectRow': 'Select row',
+  'sort.label': 'Sort by',
+
   // Accessibility labels
   'a11y.required': 'Required',
   'a11y.optional': 'Optional',

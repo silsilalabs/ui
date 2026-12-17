@@ -88,6 +88,7 @@ export const en = {
   'loading.saving': 'Saving…',
   'loading.checking': 'Checking…',
   'nav.main': 'Main navigation',
+  'nav.bottom': 'Bottom navigation',
   'nav.breadcrumb': 'Breadcrumb',
   'nav.skipToContent': 'Skip to content',
   'nav.more': 'More',

@@ -95,6 +95,7 @@ export const ar: Readonly<Record<BuiltinMessageKey, MessageValue>> = {
   'loading.saving': 'جارٍ الحفظ…',
   'loading.checking': 'جارٍ التحقّق…',
   'nav.main': 'التنقل الرئيسي',
+  'nav.bottom': 'التنقل السفلي',
   'nav.breadcrumb': 'مسار التنقل',
   'nav.skipToContent': 'انتقل إلى المحتوى',
   'nav.more': 'المزيد',

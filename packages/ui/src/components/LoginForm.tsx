@@ -1,0 +1,192 @@
+import { useState, type FormEvent, type ReactNode } from 'react';
+import { MailCheck } from 'lucide-react';
+import { Divider } from '../foundations/Divider.js';
+import { Heading } from '../foundations/Heading.js';
+import { Icon } from '../foundations/Icon.js';
+import { useMessages } from '../foundations/MessagesContext.js';
+import { Stack } from '../foundations/Stack.js';
+import { Text } from '../foundations/Text.js';
+import { rules, validateFields } from '../lib/validation.js';
+import { cx } from '../lib/variants.js';
+import { Alert } from './Alert.js';
+import { Button } from './Button.js';
+import { Panel, PanelBody, PanelFooter, PanelHeading } from './Card.js';
+import { Form } from './Form.js';
+import { PasswordField } from './PasswordField.js';
+import { TextField } from './TextField.js';
+
+export interface LoginSubmission {
+  readonly email: string;
+  readonly password?: string;
+}
+
+export interface LoginFormProps {
+  readonly mode?: 'magic-link' | 'password';
+  readonly title?: ReactNode;
+  readonly subtitle?: ReactNode;
+  readonly logo?: ReactNode;
+  readonly googleSlot?: ReactNode;
+  readonly footer?: ReactNode;
+  readonly error?: string | null;
+  readonly loading?: boolean;
+  readonly initialEmail?: string;
+  /** Controlled "check your email" state (defaults to internal state after magic-link submit). */
+  readonly linkSentTo?: string | null;
+  readonly onResetLinkSent?: () => void;
+  readonly onSubmit: (payload: LoginSubmission) => void | Promise<void>;
+  readonly className?: string;
+}
+
+export function LoginForm({
+  mode = 'magic-link',
+  title,
+  subtitle,
+  logo,
+  googleSlot,
+  footer,
+  error: externalError,
+  loading: externalLoading = false,
+  initialEmail = '',
+  linkSentTo: controlledSentTo,
+  onResetLinkSent,
+  onSubmit,
+  className,
+}: LoginFormProps) {
+  const messages = useMessages();
+  const { t } = messages;
+  const [email, setEmail] = useState(initialEmail);
+  const [password, setPassword] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [internalSentTo, setInternalSentTo] = useState<string | null>(null);
+
+  const isLoading = externalLoading || submitting;
+  const sentEmail = controlledSentTo !== undefined ? controlledSentTo : internalSentTo;
+  const displayError = externalError ?? submitError;
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSubmitError(null);
+
+    const trimmedEmail = email.trim().toLowerCase();
+    const nextErrors = validateFields(
+      { email: trimmedEmail, password },
+      {
+        email: [rules.required(), rules.email()],
+        ...(mode === 'password' ? { password: [rules.required()] } : {}),
+      },
+      messages,
+    );
+
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors);
+      return;
+    }
+
+    setFieldErrors({});
+    setSubmitting(true);
+    try {
+      await onSubmit({
+        email: trimmedEmail,
+        ...(mode === 'password' ? { password } : {}),
+      });
+      if (mode === 'magic-link' && controlledSentTo === undefined) {
+        setInternalSentTo(trimmedEmail);
+      }
+    } catch {
+      setSubmitError(t('auth.signInFailed'));
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  if (sentEmail) {
+    return (
+      <Panel className={cx('sl-login', className)}>
+        <PanelBody>
+          <Stack gap="4" align="center">
+            {logo}
+            <Icon icon={MailCheck} size="xl" tone="primary" />
+            <Heading level={2} size="title" align="center">
+              {t('auth.checkEmailTitle')}
+            </Heading>
+            <Text variant="body" tone="muted" align="center">
+              {t('auth.checkEmailBody', { email: sentEmail })}
+            </Text>
+            <Button
+              variant="ghost"
+              onClick={() => {
+                setInternalSentTo(null);
+                onResetLinkSent?.();
+              }}
+            >
+              {t('auth.tryDifferentEmail')}
+            </Button>
+          </Stack>
+        </PanelBody>
+      </Panel>
+    );
+  }
+
+  return (
+    <Panel className={cx('sl-login', className)}>
+      <PanelHeading
+        title={title ?? t('auth.signInTitle')}
+        subtitle={subtitle ?? (mode === 'magic-link' ? t('auth.signInHint') : undefined)}
+        actions={logo}
+      />
+      <PanelBody>
+        <Stack gap="4">
+          {displayError && <Alert tone="danger">{displayError}</Alert>}
+
+          {googleSlot && (
+            <>
+              {googleSlot}
+              <Divider label={t('auth.orWithEmail')} />
+            </>
+          )}
+
+          <Form onSubmit={(e) => void handleSubmit(e)}>
+            <TextField
+              label={t('auth.emailLabel')}
+              type="email"
+              name="email"
+              autoComplete="email"
+              required
+              disabled={isLoading}
+              placeholder={t('auth.emailPlaceholder')}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              error={fieldErrors.email}
+            />
+
+            {mode === 'password' && (
+              <PasswordField
+                label={t('auth.passwordLabel')}
+                name="password"
+                autoComplete="current-password"
+                required
+                disabled={isLoading}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                error={fieldErrors.password}
+              />
+            )}
+
+            <Button type="submit" variant="primary" fullWidth loading={isLoading}>
+              {isLoading
+                ? t('auth.sending')
+                : mode === 'magic-link'
+                  ? t('auth.sendLink')
+                  : t('auth.signIn')}
+            </Button>
+          </Form>
+        </Stack>
+      </PanelBody>
+      {footer && <PanelFooter>{footer}</PanelFooter>}
+    </Panel>
+  );
+}
+
+LoginForm.displayName = 'LoginForm';

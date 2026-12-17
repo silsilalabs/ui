@@ -1,4 +1,4 @@
-import { type ReactElement, type ReactNode } from 'react';
+import { type DOMAttributes, type ReactElement, type ReactNode } from 'react';
 import {
   Focusable,
   Tooltip as AriaTooltip,
@@ -26,7 +26,7 @@ export function Tooltip({
 }: TooltipProps) {
   return (
     <AriaTooltipTrigger delay={delay} closeDelay={closeDelay}>
-      <Focusable>{children}</Focusable>
+      <Focusable>{children as ReactElement<DOMAttributes<Element>, string>}</Focusable>
       <AriaTooltip placement={placement} offset={6} className={cx('sl-tooltip', className)}>
         {content}
       </AriaTooltip>

@@ -1,4 +1,4 @@
-import { type ReactElement, type ReactNode } from 'react';
+import { type DOMAttributes, type ReactElement, type ReactNode } from 'react';
 import {
   Dialog as AriaDialog,
   DialogTrigger as AriaDialogTrigger,
@@ -35,7 +35,7 @@ export function Popover({
       {...(defaultOpen !== undefined ? { defaultOpen } : {})}
       {...(onOpenChange !== undefined ? { onOpenChange } : {})}
     >
-      <Pressable>{trigger}</Pressable>
+      <Pressable>{trigger as ReactElement<DOMAttributes<Element>, string>}</Pressable>
       <AriaPopover placement={placement} offset={offset} className={cx('sl-popover', className)}>
         <AriaDialog className="sl-dialog">
           {({ close }) => (typeof children === 'function' ? children({ close }) : children)}

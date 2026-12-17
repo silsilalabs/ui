@@ -227,6 +227,46 @@
       "types": "./dist/components/Tooltip.d.ts",
       "import": "./dist/components/Tooltip.js"
     },
+    "./app-shell": {
+      "types": "./dist/components/AppShell.d.ts",
+      "import": "./dist/components/AppShell.js"
+    },
+    "./bottom-nav": {
+      "types": "./dist/components/BottomNav.d.ts",
+      "import": "./dist/components/BottomNav.js"
+    },
+    "./breadcrumbs": {
+      "types": "./dist/components/Breadcrumbs.d.ts",
+      "import": "./dist/components/Breadcrumbs.js"
+    },
+    "./link": {
+      "types": "./dist/components/Link.d.ts",
+      "import": "./dist/components/Link.js"
+    },
+    "./login-form": {
+      "types": "./dist/components/LoginForm.d.ts",
+      "import": "./dist/components/LoginForm.js"
+    },
+    "./pagination": {
+      "types": "./dist/components/Pagination.d.ts",
+      "import": "./dist/components/Pagination.js"
+    },
+    "./segmented-control": {
+      "types": "./dist/components/SegmentedControl.d.ts",
+      "import": "./dist/components/SegmentedControl.js"
+    },
+    "./sidebar": {
+      "types": "./dist/components/Sidebar.d.ts",
+      "import": "./dist/components/Sidebar.js"
+    },
+    "./tabs": {
+      "types": "./dist/components/Tabs.d.ts",
+      "import": "./dist/components/Tabs.js"
+    },
+    "./top-bar": {
+      "types": "./dist/components/TopBar.d.ts",
+      "import": "./dist/components/TopBar.js"
+    },
     "./variants": {
       "types": "./dist/lib/variants.d.ts",
       "import": "./dist/lib/variants.js"

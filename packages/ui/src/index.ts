@@ -138,6 +138,32 @@ export {
 } from './components/Toast.js';
 export { Tooltip, type TooltipProps } from './components/Tooltip.js';
 
+// Navigation, Shell & Sign-in
+export { AppShell, type AppShellProps } from './components/AppShell.js';
+export { BottomNav, type BottomNavProps } from './components/BottomNav.js';
+export {
+  Breadcrumbs,
+  type BreadcrumbItem,
+  type BreadcrumbsProps,
+} from './components/Breadcrumbs.js';
+export { Link, type LinkProps } from './components/Link.js';
+export { LoginForm, type LoginFormProps, type LoginSubmission } from './components/LoginForm.js';
+export { Pagination, type PaginationProps } from './components/Pagination.js';
+export {
+  SegmentedControl,
+  type SegmentedControlProps,
+  type SegmentedOption,
+} from './components/SegmentedControl.js';
+export {
+  Navbar,
+  Sidebar,
+  type NavItem,
+  type SidebarGroup,
+  type SidebarProps,
+} from './components/Sidebar.js';
+export { Tabs, type TabItem, type TabsProps } from './components/Tabs.js';
+export { TopBar, type TopBarProps } from './components/TopBar.js';
+
 // Helpers
 export {
   rules,

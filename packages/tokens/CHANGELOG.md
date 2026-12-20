@@ -1,5 +1,11 @@
 # @silsilalabs/tokens
 
+## 1.0.0-beta.1
+
+### Patch Changes
+
+- Switch package publishing to passwordless GitHub Actions OIDC Trusted Publishing with npm provenance and document release verification in package READMEs.
+
 ## 1.0.0-beta.0
 
 ### Major Changes

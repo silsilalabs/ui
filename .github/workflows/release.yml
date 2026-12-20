@@ -64,13 +64,8 @@ jobs:
 
       - name: Publish unpublished packages to npm
         if: steps.changesets.outputs.pending == '0'
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           git config user.name "Danish"
           git config user.email "76103337+danishali-codes@users.noreply.github.com"
-          if [ -n "$NPM_TOKEN" ]; then
-            echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc
-          fi
           npm run release
           git push origin main --follow-tags

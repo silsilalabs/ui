@@ -50,3 +50,7 @@ sifrMessages.t('budget.overLimit', { amount: 'AED 120.00' });
 1. Add the key to both [`src/en.ts`](src/en.ts) and [`src/ar.ts`](src/ar.ts) (TypeScript enforces 1:1 key parity).
 2. For counted strings, provide CLDR plural forms (`zero`, `one`, `two`, `few`, `many`, `other` in Arabic; `zero`/`one`/`other` in English).
 3. Run `npm run check` to verify parity and plural rule tests.
+
+## Releases & provenance
+
+Published to npm via passwordless GitHub Actions OIDC Trusted Publishing with npm provenance attestations from [`silsilalabs/ui`](https://github.com/silsilalabs/ui).

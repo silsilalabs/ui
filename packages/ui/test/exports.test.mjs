@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+const read = (specifier) => readFileSync(new URL(import.meta.resolve(specifier)), 'utf8');
+
+test('@silsilalabs/ui preserves v0.3.0 tokens.css, tokens.json, and logo exports', () => {
+  const uiCss = read('@silsilalabs/ui/tokens.css');
+  const tokensCss = read('@silsilalabs/tokens/tokens.css');
+  assert.equal(
+    uiCss,
+    tokensCss,
+    '@silsilalabs/ui/tokens.css must stay identical to @silsilalabs/tokens/tokens.css',
+  );
+
+  const uiJson = JSON.parse(read('@silsilalabs/ui/tokens.json'));
+  assert.equal(uiJson.brands.sifr.light.primary, '#54245F');
+  assert.equal(uiJson.brands.sabr.light.primary, '#07564D');
+
+  for (const brand of ['qadr', 'sabr']) {
+    assert.match(read(`@silsilalabs/ui/logos/${brand}.svg`), /<svg\b/);
+    assert.match(uiCss, new RegExp(`\\[data-brand="${brand}"\\]\\[data-theme="dark"\\]`));
+  }
+});
+
+test('studio mark and lockups resolve without scripts, images, or live text', () => {
+  for (const file of [
+    'silsila.svg',
+    'silsila-mark-ink.svg',
+    'silsila-lockup.svg',
+    'silsila-lockup-on-dark.svg',
+  ]) {
+    const svg = read(`@silsilalabs/ui/logos/${file}`);
+    assert.match(svg, /<svg\b/);
+    assert.match(svg, /Silsila Labs/);
+    assert.doesNotMatch(svg, /<script\b|<image\b|<text\b/);
+  }
+});
+
+test('product logo variants preserve the original mark geometry', () => {
+  const paths = (svg) =>
+    [...svg.matchAll(/<path\b[^>]*\sd="([^"]+)"/gs)].slice(0, 2).map((m) => m[1]);
+  for (const name of ['qadr', 'sabr']) {
+    const original = paths(read(`@silsilalabs/ui/logos/${name}.svg`));
+    assert.equal(original.length, 2);
+    for (const kind of ['mark-ink', 'lockup', 'lockup-on-dark']) {
+      const svg = read(`@silsilalabs/ui/logos/${name}-${kind}.svg`);
+      assert.deepEqual(paths(svg), original, `${name} ${kind}`);
+      assert.doesNotMatch(svg, /<(script|image|text)\b/);
+      if (kind === 'mark-ink') assert.doesNotMatch(svg, /#F2B843/i);
+    }
+  }
+});

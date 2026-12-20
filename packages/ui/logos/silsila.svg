@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 112 112" role="img" aria-labelledby="title">
+  <title id="title">Silsila Labs</title>
+  <rect width="112" height="112" rx="25" fill="#251C28"/>
+  <path fill="#FBF7F1" d="M72 36H43a11 11 0 0 0 0 22h19v3c0 6-4 10-10 10h-9a24 24 0 1 1 0-48h19c6 0 10 4 10 10v3Z"/>
+  <path fill="#FBF7F1" d="M30 77h38a11 11 0 0 0 0-22H48v-3c0-6 4-10 10-10h10a24 24 0 1 1 0 48H40c-6 0-10-4-10-10v-3Z"/>
+  <circle cx="89.5" cy="21" r="7.5" fill="#F2B843"/>
+</svg>

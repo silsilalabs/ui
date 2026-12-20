@@ -1,6 +1,6 @@
 # Qadr Budget Tracker
 
-[Product source](https://github.com/silsilalabs/qadr-budget-tracker) · [Public website](https://qadr.silsilalabs.com) · [Android v1.1.0 reference release](https://github.com/silsilalabs/qadr-budget-tracker/releases/tag/v1.1.0)
+[Product source](https://github.com/silsilalabs/sifr-budget-tracker) · [Public website](https://qadr.silsilalabs.com) · [Android v1.1.0 reference release](https://github.com/silsilalabs/sifr-budget-tracker/releases/tag/v1.1.0)
 
 ## Shipped implementation references
 
@@ -32,7 +32,7 @@ Desktop screenshots are from the shipped landing/workspace implementation with a
 
 ## Bank links and historical SMS review (Android direct build)
 
-Shipped behavior from the [v1.1.0 release](https://github.com/silsilalabs/qadr-budget-tracker/releases/tag/v1.1.0); use product source to confirm further changes.
+Shipped behavior from the [v1.1.0 release](https://github.com/silsilalabs/sifr-budget-tracker/releases/tag/v1.1.0); use product source to confirm further changes.
 
 1. **Bank Links:** expose Add, Backfill, Edit and Pause/Resume in the same management area; require confirmation for removal.
 2. **Backfill:** keep skipped OTPs, balance notices, duplicates and other grouped results collapsed until opened. Use masked previews, not raw OTP bodies.

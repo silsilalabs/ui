@@ -1,0 +1,274 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { breakpoints, chartColors, getPalette, tokens } from '@silsilalabs/tokens';
+import {
+  TOUCH_TARGET,
+  getNativePalette,
+  nativeTokens,
+  radius,
+  space,
+  type,
+} from '@silsilalabs/tokens/native';
+
+const read = (specifier) => readFileSync(new URL(import.meta.resolve(specifier)), 'utf8');
+const css = read('@silsilalabs/tokens/tokens.css');
+const rawJson = JSON.parse(read('@silsilalabs/tokens/tokens.json'));
+
+const luminance = (hex) => {
+  assert.match(hex, /^#[0-9a-f]{6}$/i, `Expected 6-digit hex, got ${hex}`);
+  const c = hex
+    .slice(1)
+    .match(/../g)
+    .map((part) => parseInt(part, 16) / 255)
+    .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return c[0] * 0.2126 + c[1] * 0.7152 + c[2] * 0.0722;
+};
+
+const contrast = (first, second) => {
+  const [low, high] = [luminance(first), luminance(second)].sort((a, b) => a - b);
+  return (high + 0.05) / (low + 0.05);
+};
+
+test('tokens.css uses cascade layers, preserves backward compatibility, and omits dp units', () => {
+  assert.match(css, /@layer sl\.reset, sl\.tokens, sl\.components;/);
+  assert.match(css, /@layer sl\.tokens \{/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(css, /\.sl-tabular\s*\{\s*font-variant-numeric:\s*tabular-nums;\s*\}/);
+  assert.doesNotMatch(css, /\d+dp;/, 'Android dp values must not be emitted to CSS');
+
+  // Backward-compatible v0.3.0 tokens + new v2 tokens
+  const requiredCssVars = [
+    'highlight',
+    'amber',
+    'font-ui',
+    'font-mono',
+    'font-weight-regular',
+    'font-weight-medium',
+    'font-weight-semibold',
+    'font-weight-bold',
+    'radius-control',
+    'radius-card',
+    'radius-sheet',
+    'radius-pill',
+    'space-1',
+    'space-2',
+    'space-3',
+    'space-4',
+    'space-5',
+    'space-6',
+    'space-7',
+    'space-8',
+    'type-display-size',
+    'type-display-line',
+    'type-title-size',
+    'type-title-line',
+    'type-section-size',
+    'type-section-line',
+    'type-body-size',
+    'type-body-line',
+    'type-label-size',
+    'type-label-line',
+    'type-caption-size',
+    'type-caption-line',
+    'z-base',
+    'z-sticky',
+    'z-dropdown',
+    'z-overlay',
+    'z-modal',
+    'z-toast',
+    'bp-phone-max',
+    'bp-tablet',
+    'bp-desktop',
+    'duration-fast',
+    'duration-base',
+    'duration-slow',
+    'ease-standard',
+    'ease-enter',
+    'ease-exit',
+    'ease-emphasized',
+    'transition-colors',
+    'transition-transform',
+    'transition-opacity',
+    'transition-shadow',
+    'touch-target-web',
+    'canvas',
+    'surface',
+    'surface-raised',
+    'sunken',
+    'text',
+    'muted',
+    'faint',
+    'line',
+    'control-border',
+    'focus-ring',
+    'scrim',
+    'overlay',
+    'primary',
+    'on-primary',
+    'secondary',
+    'on-secondary',
+    'icon-bg',
+    'success-bg',
+    'success-fg',
+    'success-solid',
+    'on-success',
+    'warning-bg',
+    'warning-fg',
+    'warning-solid',
+    'on-warning',
+    'danger-bg',
+    'danger-fg',
+    'danger-solid',
+    'on-danger',
+    'info-bg',
+    'info-fg',
+    'info-solid',
+    'on-info',
+    'shadow-sm',
+    'shadow-md',
+    'shadow-lg',
+    'shadow-xl',
+  ];
+  for (const name of requiredCssVars) {
+    assert.ok(css.includes(`--sl-${name}:`), `Missing --sl-${name} in tokens.css`);
+  }
+  assert.match(css, /@deprecated.*--sl-highlight[\s\S]*--sl-amber:/);
+});
+
+test('all active brands, qadr alias, and reserved brands resolve consistently across CSS, TS, and Native', () => {
+  for (const brand of [
+    'sifr',
+    'qadr',
+    'zewar',
+    'khabar',
+    'sabr',
+    'future-cobalt',
+    'future-terracotta',
+  ]) {
+    assert.match(css, new RegExp(`\\[data-brand="${brand}"\\]`));
+    assert.match(css, new RegExp(`\\[data-brand="${brand}"\\]\\[data-theme="dark"\\]`));
+    assert.ok(tokens.brands[brand], `Missing brand ${brand} in tokens.js`);
+    assert.ok(nativeTokens.palettes[brand], `Missing brand ${brand} in tokens.native.js`);
+  }
+
+  // Exact brand primary values
+  assert.equal(getPalette('sifr', 'light').primary, '#54245F');
+  assert.deepEqual(getPalette('qadr', 'light'), getPalette('sifr', 'light'));
+  assert.deepEqual(getPalette('qadr', 'dark'), getPalette('sifr', 'dark'));
+  assert.equal(getPalette('zewar', 'light').primary, '#294C80');
+  assert.equal(getPalette('zewar', 'dark').primary, '#AEC9F3');
+  assert.equal(getPalette('khabar', 'light').primary, '#7C2345');
+  assert.equal(getPalette('khabar', 'dark').primary, '#F2AFC7');
+  assert.equal(getPalette('sabr', 'light').primary, '#07564D');
+  assert.equal(getPalette('sabr', 'dark').primary, '#80D9C5');
+  assert.equal(rawJson.brands['future-cobalt'].status, 'reserved');
+  assert.equal(rawJson.brands['future-terracotta'].status, 'reserved');
+
+  // Breakpoints & numeric RN scales
+  assert.deepEqual(breakpoints, { phoneMax: 639, tablet: 640, desktop: 1024 });
+  assert.equal(TOUCH_TARGET, 48);
+  assert.equal(space[4], 16);
+  assert.equal(space[8], 64);
+  assert.equal(radius.control, 12);
+  assert.equal(radius.card, 16);
+  assert.equal(radius.sheet, 24);
+  assert.equal(radius.pill, 9999);
+  assert.deepEqual(type.body, { fontSize: 16, lineHeight: 24 });
+});
+
+test('tokens.native.js supports Sabr light, dark, and black OLED palettes with Palette-compatible keys', () => {
+  const sabrLight = getNativePalette('sabr', 'light');
+  const sabrDark = getNativePalette('sabr', 'dark');
+  const sabrBlack = getNativePalette('sabr', 'black');
+
+  assert.equal(sabrLight.dark, false);
+  assert.equal(sabrDark.dark, true);
+  assert.equal(sabrBlack.dark, true);
+
+  // Sabr OLED black surfaces
+  assert.equal(sabrBlack.bg, '#000000');
+  assert.equal(sabrBlack.card, '#0E0E11');
+  assert.equal(sabrBlack.sunken, '#18181D');
+  assert.equal(sabrBlack.border, '#1F1F25');
+  assert.equal(sabrBlack.tabBar, '#0E0E11');
+  assert.equal(sabrBlack.primary, '#80D9C5');
+  assert.equal(sabrBlack.primarySoft, '#193C36');
+  assert.equal(sabrLight.good, '#1B623D');
+  assert.equal(sabrLight.bad, '#9D332E');
+  assert.equal(sabrLight.warn, '#79500D');
+  assert.equal(sabrLight.info, '#325A91');
+});
+
+for (const mode of ['light', 'dark', 'black']) {
+  test(`${mode} mode neutral text, control border, and status pairs pass WCAG contrast`, () => {
+    const m = tokens.modes[mode];
+    const surfaces = ['canvas', 'surface', 'surface-raised', 'sunken'];
+
+    for (const fg of ['text', 'muted']) {
+      for (const bg of surfaces) {
+        const ratio = contrast(m[fg], m[bg]);
+        assert.ok(
+          ratio >= 4.5,
+          `${mode} ${fg} (${m[fg]}) on ${bg} (${m[bg]}) = ${ratio.toFixed(2)} < 4.5`,
+        );
+      }
+    }
+
+    for (const bg of ['canvas', 'surface', 'surface-raised']) {
+      const ratio = contrast(m['control-border'], m[bg]);
+      assert.ok(ratio >= 3.0, `${mode} control-border on ${bg} = ${ratio.toFixed(2)} < 3.0`);
+    }
+
+    for (const state of ['success', 'warning', 'danger', 'info']) {
+      const softRatio = contrast(m[`${state}-fg`], m[`${state}-bg`]);
+      assert.ok(
+        softRatio >= 4.5,
+        `${mode} ${state}-fg on ${state}-bg = ${softRatio.toFixed(2)} < 4.5`,
+      );
+
+      const solidRatio = contrast(m[`on-${state}`], m[`${state}-solid`]);
+      assert.ok(
+        solidRatio >= 4.5,
+        `${mode} on-${state} on ${state}-solid = ${solidRatio.toFixed(2)} < 4.5`,
+      );
+    }
+  });
+
+  for (const brand of Object.keys(tokens.brands)) {
+    test(`${brand} (${mode}) brand pairs and focus ring pass WCAG contrast`, () => {
+      const p = getPalette(brand, mode);
+      assert.ok(
+        contrast(p['on-primary'], p.primary) >= 4.5,
+        `${brand} ${mode} on-primary/primary = ${contrast(p['on-primary'], p.primary).toFixed(2)}`,
+      );
+      assert.ok(
+        contrast(p['on-secondary'], p.secondary) >= 4.5,
+        `${brand} ${mode} on-secondary/secondary = ${contrast(p['on-secondary'], p.secondary).toFixed(2)}`,
+      );
+      for (const bg of ['canvas', 'surface', 'surface-raised']) {
+        const ringRatio = contrast(p['focus-ring'], p[bg]);
+        assert.ok(
+          ringRatio >= 3.0,
+          `${brand} ${mode} focus-ring (${p['focus-ring']}) on ${bg} (${p[bg]}) = ${ringRatio.toFixed(2)} < 3.0`,
+        );
+      }
+    });
+  }
+}
+
+test('chart colours pass >= 3:1 non-text contrast against light, dark, and black surfaces', () => {
+  assert.equal(chartColors.light.length, 8);
+  assert.equal(chartColors.dark.length, 8);
+
+  for (const hex of chartColors.light) {
+    assert.ok(contrast(hex, tokens.modes.light.surface) >= 3.0, `light chart ${hex} on surface`);
+  }
+  for (const hex of chartColors.dark) {
+    assert.ok(contrast(hex, tokens.modes.dark.surface) >= 3.0, `dark chart ${hex} on dark surface`);
+    assert.ok(
+      contrast(hex, tokens.modes.black.surface) >= 3.0,
+      `dark chart ${hex} on black surface`,
+    );
+  }
+});

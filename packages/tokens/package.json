@@ -1,0 +1,45 @@
+{
+  "name": "@silsilalabs/tokens",
+  "version": "0.3.0",
+  "description": "Design tokens for Silsila Labs apps (CSS, TypeScript, and React Native)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/silsilalabs/ui.git",
+    "directory": "packages/tokens"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/tokens.d.ts",
+      "import": "./dist/tokens.js"
+    },
+    "./native": {
+      "types": "./dist/tokens.native.d.ts",
+      "import": "./dist/tokens.native.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./tokens.json",
+    "./tokens.ts": "./dist/tokens.ts",
+    "./tokens.native.ts": "./dist/tokens.native.ts"
+  },
+  "files": [
+    "dist",
+    "tokens.json",
+    "README.md"
+  ],
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "generate:check": "node scripts/generate.mjs --check",
+    "test": "node scripts/generate.mjs --check && node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

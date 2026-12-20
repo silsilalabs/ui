@@ -1,0 +1,32 @@
+{
+  "name": "@silsilalabs/showcase",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Interactive Storybook 11 showcase for @silsilalabs/ui (not published)",
+  "type": "module",
+  "dependencies": {
+    "@silsilalabs/messages": "0.3.0",
+    "@silsilalabs/tokens": "0.3.0",
+    "@silsilalabs/ui": "0.3.0",
+    "lucide-react": "^1.93.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "@storybook/addon-a11y": "^11.0.6",
+    "@storybook/addon-docs": "^11.0.6",
+    "@storybook/react-vite": "^11.0.6",
+    "storybook": "^11.0.6"
+  },
+  "scripts": {
+    "dev": "storybook dev -p 6006",
+    "build": "storybook build",
+    "test:visual": "playwright test",
+    "test:visual:update": "playwright test --update-snapshots"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

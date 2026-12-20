@@ -1,0 +1,31 @@
+@layer sl.reset {
+  :where(*, *::before, *::after) {
+    box-sizing: border-box;
+  }
+
+  :where(html) {
+    font-family: var(--sl-font-ui);
+    font-size: var(--sl-type-body-size);
+    line-height: var(--sl-type-body-line);
+    color: var(--sl-text);
+    background-color: var(--sl-canvas);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  :where(.sl-theme-scope) {
+    font-family: var(--sl-font-ui);
+    color: var(--sl-text);
+    background-color: var(--sl-canvas);
+  }
+
+  :where([data-reduced-motion='true']) {
+    --sl-duration-fast: 0.01ms;
+    --sl-duration-base: 0.01ms;
+    --sl-duration-slow: 0.01ms;
+  }
+
+  :where([class^='sl-'], [class*=' sl-']):focus-visible {
+    outline: 2px solid var(--sl-focus-ring);
+    outline-offset: 2px;
+  }
+}

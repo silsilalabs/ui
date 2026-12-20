@@ -83,3 +83,7 @@ npm run check
 ```
 
 Never edit generated files under `dist/`.
+
+## Releases & provenance
+
+Published to npm via passwordless GitHub Actions OIDC Trusted Publishing with npm provenance attestations from [`silsilalabs/ui`](https://github.com/silsilalabs/ui).

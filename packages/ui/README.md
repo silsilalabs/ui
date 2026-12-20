@@ -117,3 +117,7 @@ Apps never copy library source. Extend `@silsilalabs/ui` using three supported p
    - Add a Storybook story in `apps/showcase/stories/` covering variants, states, RTL, and dark mode.
    - Run `npm run format && npm run check && npm run build:showcase && npm run test:visual`.
    - Add a changeset via `npm run changeset`.
+
+## Releases & provenance
+
+Published to npm via passwordless GitHub Actions OIDC Trusted Publishing with npm provenance attestations from [`silsilalabs/ui`](https://github.com/silsilalabs/ui). Consumer apps receive updates automatically through weekly Dependabot PRs.

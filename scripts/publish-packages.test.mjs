@@ -23,29 +23,86 @@ test('prereleaseTag reads the prerelease identifier', () => {
 
 test('planRelease publishes new versions to latest', () => {
   assert.deepEqual(
-    planRelease({ version: '1.0.0-beta.2', published: false, latest: '1.0.0-beta.1' }),
-    ['publish', 'tag:beta'],
+    planRelease({
+      version: '1.0.0-beta.2',
+      published: false,
+      latest: '1.0.0-beta.1',
+      preCurrent: '1.0.0-beta.1',
+    }),
+    ['publish:latest', 'tag:beta'],
   );
   assert.deepEqual(planRelease({ version: '1.0.0', published: false, latest: '1.0.0-beta.2' }), [
-    'publish',
+    'publish:latest',
   ]);
+  assert.deepEqual(planRelease({ version: '0.1.0', published: false }), ['publish:latest']);
 });
 
 test('planRelease moves latest forward for versions published by hand', () => {
   assert.deepEqual(
-    planRelease({ version: '1.0.0-beta.2', published: true, latest: '1.0.0-beta.0' }),
+    planRelease({
+      version: '1.0.0-beta.2',
+      published: true,
+      latest: '1.0.0-beta.0',
+      preCurrent: '1.0.0-beta.2',
+    }),
+    ['move-latest'],
+  );
+  assert.deepEqual(
+    planRelease({
+      version: '1.0.0-beta.2',
+      published: true,
+      latest: '1.0.0-beta.0',
+      preCurrent: '1.0.0-beta.1',
+    }),
     ['move-latest', 'tag:beta'],
   );
 });
 
 test('planRelease never moves latest backwards', () => {
   assert.deepEqual(
-    planRelease({ version: '1.0.0-beta.2', published: true, latest: '1.0.0-beta.2' }),
-    ['tag:beta'],
-  );
-  assert.deepEqual(
-    planRelease({ version: '1.0.0-beta.1', published: true, latest: '1.0.0-beta.2' }),
-    ['tag:beta'],
+    planRelease({
+      version: '1.0.0-beta.2',
+      published: true,
+      latest: '1.0.0-beta.2',
+      preCurrent: '1.0.0-beta.2',
+    }),
+    [],
   );
   assert.deepEqual(planRelease({ version: '1.0.0', published: true, latest: '1.0.0' }), []);
+});
+
+test('planRelease never moves the prerelease tag backwards', () => {
+  assert.deepEqual(
+    planRelease({
+      version: '1.0.0-beta.1',
+      published: true,
+      latest: '1.0.0-beta.2',
+      preCurrent: '1.0.0-beta.2',
+    }),
+    [],
+  );
+});
+
+test('planRelease keeps latest when publishing an older unpublished version', () => {
+  assert.deepEqual(
+    planRelease({
+      version: '1.0.0-beta.1',
+      published: false,
+      latest: '1.0.0-beta.2',
+      preCurrent: '1.0.0-beta.0',
+    }),
+    ['publish:beta'],
+  );
+  assert.deepEqual(
+    planRelease({
+      version: '1.0.0-beta.1',
+      published: false,
+      latest: '1.0.0-beta.2',
+      preCurrent: '1.0.0-beta.2',
+    }),
+    ['publish:previous'],
+  );
+  assert.deepEqual(planRelease({ version: '1.0.1', published: false, latest: '1.1.0' }), [
+    'publish:previous',
+  ]);
 });

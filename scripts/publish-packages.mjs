@@ -9,7 +9,10 @@
 //   - already published    -> move "latest" to it with `npm dist-tag add` if
 //     "latest" points at an older version (needs "Allow npm dist-tag" on the
 //     package's trusted publisher; failures only warn)
+//   - no dist-tag ever moves backwards: an unpublished version older than
+//     "latest" is published under its prerelease tag (or "previous")
 //   - prerelease versions also get their prerelease tag (e.g. "beta")
+//   - registry errors other than "not found" stop the release
 //   - a git tag `<name>@<version>` is created locally for each package
 //
 // Usage: node scripts/publish-packages.mjs [--dry-run]
@@ -62,13 +65,30 @@ export function prereleaseTag(version) {
   return /^\d+$/.test(id) ? 'next' : id;
 }
 
-/** Decide what to do for one package given its local version and npm state. */
-export function planRelease({ version, published, latest }) {
+/** Whether `version` should replace `current` on a dist-tag (never backwards). */
+function isNewer(version, current) {
+  return !current || compareVersions(version, current) > 0;
+}
+
+/**
+ * Decide what to do for one package given its local version and npm state.
+ * `latest` and `preCurrent` are the versions the "latest" and prerelease
+ * dist-tags point at now (undefined when the tag doesn't exist).
+ */
+export function planRelease({ version, published, latest, preCurrent }) {
   const actions = [];
-  if (!published) actions.push('publish');
-  else if (!latest || compareVersions(version, latest) > 0) actions.push('move-latest');
   const pre = prereleaseTag(version);
-  if (pre && pre !== 'latest') actions.push(`tag:${pre}`);
+  const movesLatest = isNewer(version, latest);
+  if (!published) {
+    // npm publish always sets the tag it is given, so publish an older version
+    // under its prerelease tag (or "previous") to keep "latest" where it is.
+    const tag = movesLatest ? 'latest' : pre && isNewer(version, preCurrent) ? pre : 'previous';
+    actions.push(`publish:${tag}`);
+    if (tag === pre) return actions;
+  } else if (movesLatest) {
+    actions.push('move-latest');
+  }
+  if (pre && pre !== 'latest' && isNewer(version, preCurrent)) actions.push(`tag:${pre}`);
   return actions;
 }
 
@@ -92,16 +112,21 @@ function run(cmd, args, { dryRun = false, allowFail = false } = {}) {
 }
 
 function npmView(spec, field) {
+  let out;
   try {
-    const out = execFileSync('npm', ['view', spec, field, '--json'], {
+    out = execFileSync('npm', ['view', spec, field, '--json'], {
       cwd: root,
       encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'ignore'],
+      stdio: ['ignore', 'pipe', 'pipe'],
     }).trim();
-    return out ? JSON.parse(out) : undefined;
-  } catch {
-    return undefined; // E404: package or version not on the registry
+  } catch (error) {
+    // Only a not-found answer means "missing"; anything else (timeouts,
+    // registry errors) must stop the release before it publishes or tags.
+    const text = `${error.stdout ?? ''}${error.stderr ?? ''}`;
+    if (/E404|404 Not Found/.test(text)) return undefined;
+    throw new Error(`npm view ${spec} ${field} failed:\n${text}`);
   }
+  return out ? JSON.parse(out) : undefined;
 }
 
 function gitTagExists(tag) {
@@ -130,15 +155,18 @@ function main() {
     } = JSON.parse(readFileSync(resolve(root, 'packages', dir, 'package.json'), 'utf8'));
     if (isPrivate) continue;
     const published = npmView(`${name}@${version}`, 'version') !== undefined;
-    const latest = npmView(name, 'dist-tags.latest');
-    const actions = planRelease({ version, published, latest });
+    const distTags = npmView(name, 'dist-tags') ?? {};
+    const latest = distTags.latest;
+    const pre = prereleaseTag(version);
+    const preCurrent = pre ? distTags[pre] : undefined;
+    const actions = planRelease({ version, published, latest, preCurrent });
     console.log(
       `\n${name}@${version}: published=${published} latest=${latest ?? '-'} -> ${actions.join(', ') || 'nothing'}`,
     );
 
     for (const action of actions) {
-      if (action === 'publish') {
-        run('npm', ['publish', `--workspace=${name}`, '--tag', 'latest'], { dryRun });
+      if (action.startsWith('publish:')) {
+        run('npm', ['publish', `--workspace=${name}`, '--tag', action.slice(8)], { dryRun });
       } else if (action === 'move-latest') {
         const ok = run('npm', ['dist-tag', 'add', `${name}@${version}`, 'latest'], {
           dryRun,
@@ -152,8 +180,6 @@ function main() {
         }
       } else if (action.startsWith('tag:')) {
         const tag = action.slice(4);
-        const current = npmView(name, `dist-tags.${tag}`);
-        if (current === version) continue;
         const ok = run('npm', ['dist-tag', 'add', `${name}@${version}`, tag], {
           dryRun,
           allowFail: true,

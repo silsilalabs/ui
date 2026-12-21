@@ -9,7 +9,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          "Tick one row, then Shift+click (or Shift+Space) another to select every row between them; Shift on a ticked row clears the range. `InlineCombobox` edits one value in place, such as a transaction's category: it reads as text until hovered or focused, filters as you type and commits only when an option is picked, while Escape puts the old value back. Give each one an `aria-label` that names its row.",
+          "Tick one row, then Shift+click (or Shift+Space) another to select every row between them; Shift on a ticked row clears the range. `InlineCombobox` edits one value in place, such as a transaction's category: it reads as text until hovered or focused, filters as you type and commits only when an option is picked, while Escape puts the old value back. Give each one an `aria-label` that names its row. Set `resizableColumns` (or `resizable` on one column) to let people drag a header's edge, or focus it and use the arrow keys (Shift for bigger steps, Home and End for the limits); double-click puts the starting width back. Pass `columnWidths` and `onColumnResize` to save widths between visits.",
       },
     },
   },
@@ -87,4 +87,47 @@ function EditableTable() {
 
 export const RangeSelectAndInlineEdit: StoryObj = {
   render: () => <EditableTable />,
+};
+
+function ResizableTable() {
+  const [widths, setWidths] = useState<Record<string, number>>({});
+  const columns: TableColumn<Txn>[] = [
+    {
+      id: 'payee',
+      header: 'Payee',
+      cell: (r) => r.payee,
+      primary: true,
+      width: 220,
+      minWidth: 120,
+    },
+    {
+      id: 'category',
+      header: 'Category',
+      cell: (r) => CATEGORIES.find((c) => c.value === r.category)?.label,
+      width: 160,
+    },
+    {
+      id: 'amount',
+      header: 'Amount',
+      align: 'end',
+      width: 140,
+      cell: (r) => <Amount value={r.amount} currency="AED" />,
+    },
+  ];
+  return (
+    <Table
+      ariaLabel="Transactions"
+      layout="table"
+      resizableColumns
+      columns={columns}
+      rows={ROWS}
+      getRowId={(r) => r.id}
+      columnWidths={widths}
+      onColumnResize={(id, width) => setWidths((all) => ({ ...all, [id]: width }))}
+    />
+  );
+}
+
+export const ResizableColumns: StoryObj = {
+  render: () => <ResizableTable />,
 };

@@ -206,6 +206,22 @@ export default function Image() {
 
 Load the brand font in whichever renderer you use; the SVG asks for the UI font stack.
 
+## Email templates
+
+`@silsilalabs/ui/email` has email templates per brand, built on [React Email](https://react.email). Install `@react-email/components` (an optional peer dependency), then render on the server and send the HTML with your mail provider:
+
+```tsx
+import { render } from '@react-email/components';
+import { SignInCodeEmail } from '@silsilalabs/ui/email';
+
+const html = await render(<SignInCodeEmail brand="sifr" code="482913" minutes={10} />);
+const text = await render(<SignInCodeEmail brand="sifr" code="482913" minutes={10} />, {
+  plainText: true,
+});
+```
+
+Ready to use: `SignInCodeEmail`, `SignInLinkEmail`, `WelcomeEmail` and `NotificationEmail`. Build your own with `EmailLayout`, `EmailHeading`, `EmailText`, `EmailButton`, `EmailCode` and `EmailDivider`. Every template takes `brand`, `locale` (`en` or `ar`, which also sets right to left), `appName`, `logoSrc` and `footerNote`. Mail clients don't show SVG, so pass `logoSrc` with a hosted PNG such as the brand's `icon-192.png`; without one the header shows the app name.
+
 ## Your own brand
 
 Built-in brands are `sifr` (alias `qadr`), `zewar`, `khabar` and `sabr`. An app or a client project can add its own with `defineBrand`, without a release of this library. A brand sets only the accent roles; surfaces, text, status colours, spacing and motion stay shared, so every component works unchanged.

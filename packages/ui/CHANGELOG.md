@@ -1,5 +1,21 @@
 # @silsilalabs/ui
 
+## 1.0.0-beta.7
+
+### Minor Changes
+
+- 97313b9: Email templates per brand, built on React Email. `@silsilalabs/ui/email` adds `SignInCodeEmail`, `SignInLinkEmail`, `WelcomeEmail` and `NotificationEmail`, plus `EmailLayout`, `EmailHeading`, `EmailText`, `EmailButton`, `EmailCode`, `EmailDivider` and `emailTheme()` to build your own. Colours come from the brand tokens; built-in text is in English and Arabic, with Arabic plurals for the code expiry (`EMAIL_MESSAGES`; kept out of the shared catalog so apps that don't send email don't ship it). `@react-email/components` is an optional peer dependency.
+- 9763bb2: Link preview (Open Graph) images per brand. `@silsilalabs/ui/og` adds `ogImageSvg()`, a 1200x630 SVG from the brand's tokens and lockup with a title, description and eyebrow, light or dark and left-to-right or right-to-left, plus `OgImage` with the same layout for `ImageResponse` in `next/og`. Each brand also gets a ready-made `og-default.png` in `@silsilalabs/ui/icons/<brand>/`.
+- eeaec74: Table: column resizing. Turn it on with `resizableColumns` (or `resizable` on one column) and set starting widths with each column's `width`, `minWidth` and `maxWidth`. People drag a header's edge or focus it and use the arrow keys (Shift for bigger steps, Home and End for the limits, flipped in right-to-left); double-click restores the starting width. `columnWidths` and `onColumnResize` let an app save widths. New message `table.resizeColumn` in English and Arabic.
+  
+  Fix: a Table with `layout="table"` no longer disappears on screens narrower than 640px; only responsive tables switch to cards there.
+
+### Patch Changes
+
+- Updated dependencies [eeaec74]
+  - @silsilalabs/messages@1.0.0-beta.7
+  - @silsilalabs/tokens@1.0.0-beta.7
+
 ## 1.0.0-beta.6
 
 ### Minor Changes

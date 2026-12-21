@@ -525,6 +525,10 @@
       "types": "./dist/lib/og.d.ts",
       "import": "./dist/lib/og.js"
     },
+    "./email": {
+      "types": "./dist/email/Email.d.ts",
+      "import": "./dist/email/Email.js"
+    },
     "./rating": {
       "types": "./dist/components/Rating.d.ts",
       "import": "./dist/components/Rating.js"
@@ -552,12 +556,16 @@
     "react-aria-components": "^1.23.0"
   },
   "peerDependencies": {
+    "@react-email/components": ">=1.0.0",
     "lucide-react": ">=1.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-hook-form": "^7.55.0"
   },
   "peerDependenciesMeta": {
+    "@react-email/components": {
+      "optional": true
+    },
     "react-hook-form": {
       "optional": true
     }
@@ -571,6 +579,7 @@
   },
   "devDependencies": {
     "@hookform/resolvers": "^5.9.2",
+    "@react-email/components": "^1.0.12",
     "react-hook-form": "^7.94.0",
     "zod": "^4.6.7"
   }

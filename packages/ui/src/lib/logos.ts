@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export type BuiltinLogoBrand = 'silsila' | 'sifr' | 'qadr' | 'sabr';
+export type BuiltinLogoBrand = 'silsila' | 'sifr' | 'qadr' | 'sabr' | 'zewar' | 'khabar';
 export type LogoVariant = 'mark' | 'mark-ink' | 'lockup' | 'lockup-on-dark';
 export type LogoAssetSet = Readonly<Record<LogoVariant, string>>;
 
@@ -15,9 +15,11 @@ interface LogoModule {
  */
 const LOGO_LOADERS: Readonly<Record<BuiltinLogoBrand, () => Promise<LogoModule>>> = {
   silsila: () => import('./logo-assets/silsila.js'),
-  sifr: () => import('./logo-assets/qadr.js'),
+  sifr: () => import('./logo-assets/sifr.js'),
   qadr: () => import('./logo-assets/qadr.js'),
   sabr: () => import('./logo-assets/sabr.js'),
+  zewar: () => import('./logo-assets/zewar.js'),
+  khabar: () => import('./logo-assets/khabar.js'),
 };
 
 export const BUILTIN_LOGO_BRANDS = Object.keys(LOGO_LOADERS) as readonly BuiltinLogoBrand[];
@@ -27,6 +29,8 @@ export const LOGO_DEFAULT_ALT: Readonly<Record<BuiltinLogoBrand, string>> = {
   sifr: 'Sifr',
   qadr: 'Qadr',
   sabr: 'Sabr',
+  zewar: 'Zewar',
+  khabar: 'Khabar',
 };
 
 const cache = new Map<BuiltinLogoBrand, LogoAssetSet>();

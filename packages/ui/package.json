@@ -87,6 +87,18 @@
       "types": "./dist/lib/logo-assets/sabr.d.ts",
       "import": "./dist/lib/logo-assets/sabr.js"
     },
+    "./logo-assets/sifr": {
+      "types": "./dist/lib/logo-assets/sifr.d.ts",
+      "import": "./dist/lib/logo-assets/sifr.js"
+    },
+    "./logo-assets/zewar": {
+      "types": "./dist/lib/logo-assets/zewar.d.ts",
+      "import": "./dist/lib/logo-assets/zewar.js"
+    },
+    "./logo-assets/khabar": {
+      "types": "./dist/lib/logo-assets/khabar.d.ts",
+      "import": "./dist/lib/logo-assets/khabar.js"
+    },
     "./button": {
       "types": "./dist/components/Button.d.ts",
       "import": "./dist/components/Button.js"
@@ -350,7 +362,19 @@
     "./logos/qadr-lockup-on-dark.svg": "./logos/qadr-lockup-on-dark.svg",
     "./logos/sabr-mark-ink.svg": "./logos/sabr-mark-ink.svg",
     "./logos/sabr-lockup.svg": "./logos/sabr-lockup.svg",
-    "./logos/sabr-lockup-on-dark.svg": "./logos/sabr-lockup-on-dark.svg"
+    "./logos/sabr-lockup-on-dark.svg": "./logos/sabr-lockup-on-dark.svg",
+    "./logos/sifr.svg": "./logos/sifr.svg",
+    "./logos/zewar.svg": "./logos/zewar.svg",
+    "./logos/khabar.svg": "./logos/khabar.svg",
+    "./logos/sifr-mark-ink.svg": "./logos/sifr-mark-ink.svg",
+    "./logos/sifr-lockup.svg": "./logos/sifr-lockup.svg",
+    "./logos/sifr-lockup-on-dark.svg": "./logos/sifr-lockup-on-dark.svg",
+    "./logos/zewar-mark-ink.svg": "./logos/zewar-mark-ink.svg",
+    "./logos/zewar-lockup.svg": "./logos/zewar-lockup.svg",
+    "./logos/zewar-lockup-on-dark.svg": "./logos/zewar-lockup-on-dark.svg",
+    "./logos/khabar-mark-ink.svg": "./logos/khabar-mark-ink.svg",
+    "./logos/khabar-lockup.svg": "./logos/khabar-lockup.svg",
+    "./logos/khabar-lockup-on-dark.svg": "./logos/khabar-lockup-on-dark.svg"
   },
   "files": [
     "dist",

@@ -29,6 +29,8 @@ export const LogosAndAppIcons: StoryObj = {
           <Logo brand="silsila" variant="lockup" size="lg" clearSpace />
           <Logo brand="sifr" variant="lockup" size="lg" clearSpace />
           <Logo brand="sabr" variant="lockup" size="lg" clearSpace />
+          <Logo brand="zewar" variant="lockup" size="lg" clearSpace />
+          <Logo brand="khabar" variant="lockup" size="lg" clearSpace />
         </Inline>
       </Stack>
 
@@ -42,16 +44,8 @@ export const LogosAndAppIcons: StoryObj = {
           <AppIcon brand="silsila" size="lg" />
           <AppIcon brand="sifr" size="lg" />
           <AppIcon brand="sabr" size="lg" />
-          <AppIcon brand="zewar" size="lg" label="Zewar">
-            <Text as="span" variant="label" weight="bold" tone="inherit">
-              Z
-            </Text>
-          </AppIcon>
-          <AppIcon brand="khabar" size="lg" label="Khabar">
-            <Text as="span" variant="label" weight="bold" tone="inherit">
-              K
-            </Text>
-          </AppIcon>
+          <AppIcon brand="zewar" size="lg" />
+          <AppIcon brand="khabar" size="lg" />
         </Inline>
       </Stack>
 

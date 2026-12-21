@@ -22,7 +22,7 @@ export interface AppIconProps
   extends HTMLAttributes<HTMLSpanElement>, VariantProps<typeof appIconVariants> {
   /** Applies the brand's --sl-icon-bg and selects its built-in mark when available. */
   readonly brand?: BrandName | 'silsila';
-  /** Custom app icon SVG/image URL (e.g. Zewar or Khabar icon). */
+  /** Custom app icon SVG/image URL, overriding the built-in mark. */
   readonly src?: string;
   readonly label?: string;
   readonly decorative?: boolean;

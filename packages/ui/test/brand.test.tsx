@@ -9,6 +9,27 @@ async function expectNoAxeViolations(container: HTMLElement) {
 }
 
 describe('per-brand logo loading', () => {
+  it('only loads the brands that are rendered', async () => {
+    render(<Logo brand="silsila" variant="mark" />);
+    await waitFor(() => expect(getLoadedLogoAssets('silsila')).toBeDefined());
+    // Runs first in this file: no other brand has been requested yet.
+    for (const other of ['qadr', 'sabr', 'sifr', 'zewar', 'khabar'] as const) {
+      expect(getLoadedLogoAssets(other)).toBeUndefined();
+    }
+  });
+
+  it.each(['sifr', 'zewar', 'khabar'] as const)(
+    'renders the built-in %s mark, not another brand’s',
+    async (brand) => {
+      const { container } = render(<AppIcon brand={brand} />);
+      const assets = await loadLogoAssets(brand);
+      await waitFor(() =>
+        expect(container.querySelector('img.sl-app-icon__img')).toHaveAttribute('src', assets.mark),
+      );
+      expect(assets.mark).not.toBe((await loadLogoAssets('qadr')).mark);
+    },
+  );
+
   it('names the AppIcon tile while its mark loads, then renders the brand mark image', async () => {
     const { container } = render(<AppIcon brand="sabr" size="lg" />);
     // Accessible name is present from the first render.
@@ -24,12 +45,6 @@ describe('per-brand logo loading', () => {
     // Exactly one accessible image: the tile drops role=img once the <img> is in.
     expect(screen.getAllByRole('img', { name: 'Sabr' })).toHaveLength(1);
     await expectNoAxeViolations(container);
-  });
-
-  it('only loads the brands that are rendered', async () => {
-    render(<Logo brand="silsila" variant="mark" />);
-    await waitFor(() => expect(getLoadedLogoAssets('silsila')).toBeDefined());
-    expect(getLoadedLogoAssets('qadr')).toBeUndefined();
   });
 
   it('reserves space and keeps an accessible name while a Logo loads', async () => {

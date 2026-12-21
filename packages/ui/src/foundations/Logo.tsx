@@ -38,9 +38,9 @@ export interface LogoProps
   extends
     Omit<HTMLAttributes<HTMLSpanElement>, 'children'>,
     Omit<VariantProps<typeof logoVariants>, 'kind'> {
-  /** Built-in approved mark from logos/ (silsila, sifr/qadr, sabr). */
+  /** Built-in mark from logos/ (silsila, sifr, qadr, sabr, zewar, khabar). */
   readonly brand?: BuiltinLogoBrand;
-  /** Custom logo SVG URL for apps with their own mark (e.g. Zewar, Khabar). */
+  /** Custom logo SVG URL for apps with their own mark (e.g. an app outside the family). */
   readonly src?: string;
   readonly variant?: LogoVariant;
   /** When true and variant="lockup", automatically selects lockup-on-dark in dark/black themes. */

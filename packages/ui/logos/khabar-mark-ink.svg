@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+<title id="title">Khabar one-ink logo</title>
+<rect width="128" height="128" rx="27" fill="#FDF8F0"/>
+  <g fill="none" stroke="#251C28" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 42h60c5 0 8 3 8 8v34c0 5-3 8-8 8H36c-5 0-8-3-8-8z"/>
+    <path d="M53 56v22l18-11z"/>
+  </g>
+  <circle cx="104" cy="32" r="5.5" fill="#251C28"/>
+</svg>

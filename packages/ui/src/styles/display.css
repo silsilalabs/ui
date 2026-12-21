@@ -509,3 +509,88 @@
     margin-block-start: var(--sl-space-1);
   }
 }
+
+@layer sl.components {
+  /* ------------------------------------------------------------------------ */
+  /* CodeBlock & Kbd                                                          */
+  /* ------------------------------------------------------------------------ */
+
+  .sl-code-block {
+    margin: 0;
+    min-inline-size: 0;
+    background-color: var(--sl-sunken);
+    border: 1px solid var(--sl-line);
+    border-radius: var(--sl-radius-card);
+    overflow: hidden;
+  }
+
+  .sl-code-block__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sl-space-2);
+    min-block-size: var(--sl-touch-target-web);
+    padding-inline: var(--sl-space-3) var(--sl-space-1);
+    border-block-end: 1px solid var(--sl-line);
+    font-family: var(--sl-font-ui);
+    font-size: var(--sl-type-caption-size);
+    line-height: var(--sl-type-caption-line);
+    color: var(--sl-muted);
+  }
+
+  .sl-code-block__title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sl-code-block__pre {
+    margin: 0;
+    padding: var(--sl-space-3) var(--sl-space-4);
+    overflow-x: auto;
+    font-family: var(--sl-font-mono);
+    font-size: var(--sl-type-label-size);
+    line-height: 1.6;
+    color: var(--sl-text);
+    text-align: start;
+    tab-size: 2;
+  }
+
+  .sl-code-block--wrap .sl-code-block__pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .sl-code-block__pre:focus-visible {
+    outline: 2px solid var(--sl-focus-ring);
+    outline-offset: -2px;
+  }
+
+  .sl-kbd {
+    display: inline-block;
+    min-inline-size: 1.6em;
+    padding: 0.05em 0.4em;
+    font-family: var(--sl-font-mono);
+    font-size: 0.85em;
+    line-height: 1.4;
+    text-align: center;
+    color: var(--sl-text);
+    background-color: var(--sl-surface);
+    border: 1px solid var(--sl-control-border);
+    border-block-end-width: 2px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .sl-kbd-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    font: inherit;
+  }
+
+  .sl-kbd-group__plus {
+    color: var(--sl-muted);
+    font-size: 0.85em;
+  }
+}

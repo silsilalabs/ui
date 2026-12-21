@@ -616,3 +616,51 @@
     margin-block-end: var(--sl-space-1);
   }
 }
+
+@layer sl.components {
+  /* ------------------------------------------------------------------------ */
+  /* NavLink (header navigation)                                              */
+  /* ------------------------------------------------------------------------ */
+
+  .sl-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sl-space-2);
+    min-block-size: var(--sl-touch-target-web);
+    padding-inline: var(--sl-space-3);
+    font-family: var(--sl-font-ui);
+    font-size: var(--sl-type-body-size);
+    font-weight: var(--sl-font-weight-medium);
+    color: var(--sl-muted);
+    text-decoration: none;
+    border-radius: var(--sl-radius-control);
+    transition: var(--sl-transition-colors);
+  }
+
+  .sl-nav-link:hover {
+    color: var(--sl-text);
+    background-color: var(--sl-sunken);
+  }
+
+  .sl-nav-link--active {
+    color: var(--sl-text);
+    font-weight: var(--sl-font-weight-semibold);
+  }
+
+  .sl-nav-link--active::after {
+    content: '';
+    position: absolute;
+    inset-inline: var(--sl-space-3);
+    inset-block-end: 4px;
+    block-size: 2px;
+    border-radius: 2px;
+    background-color: var(--sl-primary);
+  }
+
+  @media (forced-colors: active) {
+    .sl-nav-link--active::after {
+      background-color: LinkText;
+    }
+  }
+}

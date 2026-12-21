@@ -419,6 +419,22 @@
     "./hooks": {
       "types": "./dist/hooks/index.d.ts",
       "import": "./dist/hooks/index.js"
+    },
+    "./nav-link": {
+      "types": "./dist/components/NavLink.d.ts",
+      "import": "./dist/components/NavLink.js"
+    },
+    "./code-block": {
+      "types": "./dist/components/CodeBlock.d.ts",
+      "import": "./dist/components/CodeBlock.js"
+    },
+    "./copy-button": {
+      "types": "./dist/components/CopyButton.d.ts",
+      "import": "./dist/components/CopyButton.js"
+    },
+    "./kbd": {
+      "types": "./dist/components/Kbd.d.ts",
+      "import": "./dist/components/Kbd.js"
     }
   },
   "files": [

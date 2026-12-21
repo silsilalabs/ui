@@ -439,6 +439,26 @@
     "./inline-combobox": {
       "types": "./dist/components/InlineCombobox.d.ts",
       "import": "./dist/components/InlineCombobox.js"
+    },
+    "./avatar-group": {
+      "types": "./dist/components/AvatarGroup.d.ts",
+      "import": "./dist/components/AvatarGroup.js"
+    },
+    "./image": {
+      "types": "./dist/components/Image.d.ts",
+      "import": "./dist/components/Image.js"
+    },
+    "./scroll-area": {
+      "types": "./dist/components/ScrollArea.d.ts",
+      "import": "./dist/components/ScrollArea.js"
+    },
+    "./notification-dot": {
+      "types": "./dist/components/NotificationDot.d.ts",
+      "import": "./dist/components/NotificationDot.js"
+    },
+    "./toggle-group": {
+      "types": "./dist/components/ToggleGroup.d.ts",
+      "import": "./dist/components/ToggleGroup.js"
     }
   },
   "files": [

@@ -149,6 +149,15 @@ export const en = {
   'a11y.notifications': 'Notifications',
   'a11y.opensInNewTab': '(opens in a new tab)',
   'a11y.code': 'Code',
+  'a11y.moreAvatars': {
+    one: '{count} more person',
+    other: '{count} more people',
+  },
+  'a11y.newNotifications': {
+    zero: 'No new notifications',
+    one: '{count} new notification',
+    other: '{count} new notifications',
+  },
 } as const satisfies MessageCatalog;
 
 export type BuiltinMessageKey = keyof typeof en;

@@ -150,6 +150,19 @@ export { TextField, type TextFieldProps } from './components/TextField.js';
 
 // Display & States
 export { Avatar, type AvatarProps } from './components/Avatar.js';
+export {
+  AvatarGroup,
+  type AvatarGroupPerson,
+  type AvatarGroupProps,
+} from './components/AvatarGroup.js';
+export { Image, type ImageProps } from './components/Image.js';
+export { ScrollArea, type ScrollAreaProps } from './components/ScrollArea.js';
+export { NotificationDot, type NotificationDotProps } from './components/NotificationDot.js';
+export {
+  ToggleGroup,
+  type ToggleGroupItem,
+  type ToggleGroupProps,
+} from './components/ToggleGroup.js';
 export { Badge, type BadgeProps } from './components/Badge.js';
 export {
   Card,

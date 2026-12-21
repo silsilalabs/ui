@@ -29,10 +29,9 @@ const canvasOf = (page: import('@playwright/test').Page, selector: string) =>
 const sabr = tokens.brands['sabr']!;
 
 test.describe('dark mode from prefers-color-scheme', () => {
-  test.skip(
-    ({ browserName }, testInfo) => testInfo.project.name !== 'desktop',
-    'one viewport is enough',
-  );
+  test.beforeEach(({}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'one viewport is enough');
+  });
 
   test('a bare page follows the OS before JavaScript runs', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark' });

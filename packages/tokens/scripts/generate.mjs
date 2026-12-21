@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildDtcgOutputs } from './dtcg.mjs';
 
 const sourceUrl = new URL('../tokens.json', import.meta.url);
 const distDir = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -1356,6 +1357,7 @@ const outputs = [
   ['tokens.native.ts', generateNativeTs(nativeObj)],
   ['tokens.native.js', generateNativeJs(nativeObj)],
   ['tokens.native.d.ts', generateNativeDts()],
+  ...buildDtcgOutputs({ shared, deprecated, brands, charts }, resolvedModes),
 ];
 
 const checkMode = process.argv.includes('--check');

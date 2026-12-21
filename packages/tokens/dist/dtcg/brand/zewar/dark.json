@@ -1,0 +1,20 @@
+{
+  "color": {
+    "primary": {
+      "$type": "color",
+      "$value": "#AEC9F3"
+    },
+    "on-primary": {
+      "$type": "color",
+      "$value": "#142540"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "#223957"
+    },
+    "on-secondary": {
+      "$type": "color",
+      "$value": "#E1EDFF"
+    }
+  }
+}

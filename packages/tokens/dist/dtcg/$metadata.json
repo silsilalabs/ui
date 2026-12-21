@@ -1,0 +1,21 @@
+{
+  "tokenSetOrder": [
+    "core",
+    "mode/light",
+    "mode/dark",
+    "mode/black",
+    "brand/neutral",
+    "brand/sifr/light",
+    "brand/sifr/dark",
+    "brand/zewar/light",
+    "brand/zewar/dark",
+    "brand/khabar/light",
+    "brand/khabar/dark",
+    "brand/sabr/light",
+    "brand/sabr/dark",
+    "brand/future-cobalt/light",
+    "brand/future-cobalt/dark",
+    "brand/future-terracotta/light",
+    "brand/future-terracotta/dark"
+  ]
+}

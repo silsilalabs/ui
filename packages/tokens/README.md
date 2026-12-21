@@ -139,6 +139,24 @@ Rules:
 - Reserve `--sl-faint` and `--sl-line` for disabled or decorative elements; use `--sl-text` and `--sl-muted` for readable copy (verified ≥ 4.5:1 AA).
 - Use `--sl-highlight` instead of the deprecated `--sl-amber`.
 
+## Design tokens (DTCG), Style Dictionary and Penpot
+
+`npm run generate` also writes the tokens in the W3C Design Tokens (DTCG) format to `dist/dtcg/`, from the same `tokens.json`:
+
+| File | Holds |
+| --- | --- |
+| `core.json` | Spacing, radii, fonts, type sizes, z-index, breakpoints, durations, easings, touch targets |
+| `mode/light.json`, `mode/dark.json`, `mode/black.json` | Colour roles and chart colours for each theme |
+| `brand/neutral.json` | The neutral brand's accents, as aliases of each theme's text and surfaces |
+| `brand/<name>/light.json`, `brand/<name>/dark.json` | Each brand's accents (dark is also used for black) |
+| `$themes.json`, `$metadata.json` | Which sets make up each brand and theme, and their order |
+
+- **Penpot:** in Penpot's Tokens panel, import the `dist/dtcg` folder (or a zip of it). Each brand and theme appears as a theme, such as "sifr dark", so the Penpot kit and the code use the same values.
+- **Style Dictionary (v4 and later):** point `source` at the sets for one theme and set `usesDtcg: true`. For example, Sabr dark is `core.json`, `mode/dark.json` and `brand/sabr/dark.json`. The tests build every theme this way and compare the values with `tokens.css`.
+- **Other tools:** the files are also published, as `@silsilalabs/tokens/dtcg/core.json` and so on.
+
+Shadows stay in CSS and React Native only, because each is several layers rather than one value. Android `dp` values are left out.
+
 ## Editing tokens
 
 Edit [`tokens.json`](tokens.json) only, then run from the repository root:

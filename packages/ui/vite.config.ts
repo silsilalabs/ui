@@ -60,6 +60,8 @@ export default defineConfig({
         'components/Switch': r('src/components/Switch.tsx'),
         'components/Slider': r('src/components/Slider.tsx'),
         'components/ColorSwatchPicker': r('src/components/ColorSwatchPicker.tsx'),
+        'components/ColorInput': r('src/components/ColorInput.tsx'),
+        'components/ChoiceCard': r('src/components/ChoiceCard.tsx'),
         'components/FileDrop': r('src/components/FileDrop.tsx'),
         'components/Hero': r('src/components/Hero.tsx'),
         'components/Section': r('src/components/Section.tsx'),

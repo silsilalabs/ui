@@ -459,6 +459,14 @@
     "./toggle-group": {
       "types": "./dist/components/ToggleGroup.d.ts",
       "import": "./dist/components/ToggleGroup.js"
+    },
+    "./color-input": {
+      "types": "./dist/components/ColorInput.d.ts",
+      "import": "./dist/components/ColorInput.js"
+    },
+    "./choice-card": {
+      "types": "./dist/components/ChoiceCard.d.ts",
+      "import": "./dist/components/ChoiceCard.js"
     }
   },
   "files": [

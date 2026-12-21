@@ -121,6 +121,7 @@ export const en = {
   'input.increment': 'Increase',
   'input.decrement': 'Decrease',
   'input.customColor': 'Custom colour',
+  'input.pickColor': 'Choose a colour',
   'input.fileDropTitle': 'Drop files here or choose from device',
   'input.fileDropButton': 'Choose file',
   'input.fileTooLarge': 'File exceeds the maximum allowed size.',

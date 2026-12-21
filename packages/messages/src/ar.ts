@@ -134,6 +134,7 @@ export const ar: Readonly<Record<BuiltinMessageKey, MessageValue>> = {
   'input.increment': 'زيادة',
   'input.decrement': 'إنقاص',
   'input.customColor': 'لون مخصص',
+  'input.pickColor': 'اختيار لون',
   'input.fileDropTitle': 'أسقط الملفات هنا أو اختر من جهازك',
   'input.fileDropButton': 'اختيار ملف',
   'input.fileTooLarge': 'يتجاوز الملف الحد الأقصى المسموح به للحجم.',

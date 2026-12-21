@@ -473,6 +473,43 @@
     background-color: color-mix(in srgb, var(--sl-secondary) 32%, transparent);
   }
 
+  /* Grouped rows: each group is its own <tbody> led by a rowgroup header. */
+  .sl-table__group-cell {
+    padding: var(--sl-space-2) var(--sl-space-4);
+    text-align: start;
+    font-weight: var(--sl-font-weight-semibold);
+    color: var(--sl-text);
+    background-color: var(--sl-sunken);
+    border-block: 1px solid var(--sl-line);
+  }
+
+  .sl-table thead + .sl-table__group .sl-table__group-cell {
+    border-block-start: 0;
+  }
+
+  .sl-table-group-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sl-space-3);
+  }
+
+  .sl-table-group-header__summary {
+    color: var(--sl-muted);
+    font-weight: var(--sl-font-weight-medium);
+  }
+
+  .sl-table-cards__group,
+  .sl-table-cards__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sl-space-3);
+  }
+
+  .sl-table-cards__group > .sl-table-group-header {
+    padding-inline: var(--sl-space-1);
+  }
+
   .sl-table__row--selected td {
     background-color: color-mix(in srgb, var(--sl-secondary) 55%, transparent);
   }

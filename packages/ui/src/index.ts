@@ -223,6 +223,7 @@ export {
   Table,
   type SortDirection,
   type TableColumn,
+  type TableGroup,
   type TableProps,
   type TableSortState,
 } from './components/Table.js';

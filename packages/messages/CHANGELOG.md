@@ -1,5 +1,23 @@
 # @silsilalabs/messages
 
+## 1.0.0-beta.4
+
+### Minor Changes
+
+- 9c8daff: New `ChoiceCardGroup` and `ChoiceCard` (`@silsilalabs/ui/choice-card`): whole-card options with a title, description, icon and an end slot for a price or badge, as a radio group (default) or a checkbox group (`selectionMode="multiple"`). New `ColorInput` (`./color-input`): free colour choice with a hex field and a swatch button that opens a saturation/brightness area and a hue slider; `onChange` gets uppercase `#RRGGBB`. Message `input.pickColor` in English and Arabic.
+- a5b4d38: New `AvatarGroup` (overlapping avatars with a "+N"), `NotificationDot` (dot or count on an icon, with a screen-reader label), `Image` (aspect ratio, lazy loading and a fallback when it fails), `ScrollArea` (focusable, named scrolling region with edge shadows) and `ToggleGroup` (toggle buttons in single or multiple mode), each with its own subpath. Messages `a11y.moreAvatars` and `a11y.newNotifications`, with Arabic plural forms.
+- 98b6124: Locale-aware formatters for English and Arabic: `formatNumber`, `formatPercent`, `formatCurrency` (minor units, the currency's own decimals), `formatDate`, `formatTime`, `formatDateTime`, `formatDateRange`, `formatRelativeTime` ("yesterday", "قبل يومين"), `formatList`, `createFormatter` and `toIntlLocale`, with optional region, Eastern Arabic digits and time zone. They live in `@silsilalabs/messages` so React Native apps can use them. `@silsilalabs/ui` re-exports them from a new `./format` subpath (and the root) with a `useFormatter()` hook bound to the current locale.
+- be34ef0: Add token-driven marketing pieces for public sites: `Hero` (eyebrow, display title, description, actions, media, note), `Section` (eyebrow, title, description over any content, as a labelled region), `FeatureGrid` (icon, title and description list in 2 to 4 columns) and `Footer` (brand, link groups in a labelled nav, legal row). Each has its own subpath (`/hero`, `/section`, `/feature-grid`, `/footer`). Adds the `nav.footer` message in English and Arabic.
+- 4fcee60: New `CodeInput` (`./code-input`): one-time code or PIN in separate boxes over a single input, so paste, SMS autofill and screen readers work; `kind`, `secret`, `onComplete`. New `Stepper` (`./stepper`) for multi-step forms and onboarding, with `aria-current="step"`, a spoken "Step 2 of 4" and optional going back to completed steps. New `Timeline` (`./timeline`) for event history. Messages `input.codeLabel`, `input.codeHint`, `step.progress`, `step.completed` and `step.current` in English and Arabic.
+- ceeb13a: Field additions, all backwards compatible:
+  
+  - `PasswordField`: `renderToggle` lets an app supply its own show/hide control; `visible`, `defaultVisible`, `onVisibleChange` and `hideToggle` control the state.
+  - `Slider`: new `marks` prop (`true` for one tick per `step`, or an array of values with optional labels).
+  - New `RangeSlider` (two thumbs, `[start, end]` value) in the `./slider` subpath.
+  - New `FileInput` in the `./file-drop` subpath: a compact single-file field that sits in a form row.
+  - messages: new `input.noFileChosen` key (English and Arabic).
+- 027a897: New `NavLink` (`@silsilalabs/ui/nav-link`): header navigation link with an active state that sets `aria-current`. New `CodeBlock` (`./code-block`): monospace block with a copy button that always reads left to right. New `CopyButton` (`./copy-button`) that copies text and announces "Copied". New `Kbd` (`./kbd`) for keys and shortcuts. Messages: `action.copy`, `action.copied` and `a11y.code` in English and Arabic.
+
 ## 1.0.0-beta.3
 
 No changes in this release.

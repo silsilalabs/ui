@@ -5,9 +5,9 @@
   "description": "Interactive Storybook 11 showcase for @silsilalabs/ui (not published)",
   "type": "module",
   "dependencies": {
-    "@silsilalabs/messages": "1.0.0-beta.3",
-    "@silsilalabs/tokens": "1.0.0-beta.3",
-    "@silsilalabs/ui": "1.0.0-beta.3",
+    "@silsilalabs/messages": "1.0.0-beta.4",
+    "@silsilalabs/tokens": "1.0.0-beta.4",
+    "@silsilalabs/ui": "1.0.0-beta.4",
     "lucide-react": "^1.93.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

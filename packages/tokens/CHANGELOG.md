@@ -1,5 +1,13 @@
 # @silsilalabs/tokens
 
+## 1.0.0-beta.4
+
+### Minor Changes
+
+- 98af0ca: tokens.css now follows `prefers-color-scheme` without JavaScript. A page with no `data-theme` on `<html>` (for example before the app's script runs) or with `data-theme="system"` gets the dark neutrals, dark chart series and the brand's dark roles when the OS is dark. Explicit `light`, `dark` and `black` themes are unchanged.
+- 0487c24: Density, contrast, forced colours and print. `data-density="compact"` (or `ThemeProvider density="compact"`) tightens spacing and shrinks controls to 36px on fine pointers only, so touch targets stay 44px. `data-contrast="more"` (or `ThemeProvider contrast="more"`, or the OS `prefers-contrast: more`) strengthens muted text, dividers and borders in every theme. Token roles map to system colours in forced-colours mode, and printing uses light colours with no shadows; `sl-no-print` and `sl-print-only` classes control what prints. React Native: `getNativeTheme(brand, mode, density?)` and `nativeDensities`. Existing defaults are unchanged.
+- 42afb85: Add two larger display sizes for marketing pages: `type-display-lg` (48/56) and `type-display-xl` (64/72) tokens (also `type.displayLg` / `type.displayXl` in the JS and native tokens), and `Heading size="display-lg" | "display-xl"`. On phones each steps down one size, and Arabic headings keep normal letter spacing.
+
 ## 1.0.0-beta.3
 
 ### Patch Changes

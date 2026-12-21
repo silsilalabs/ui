@@ -102,6 +102,15 @@ export {
   type ColorSwatch,
   type ColorSwatchPickerProps,
 } from './components/ColorSwatchPicker.js';
+export { ColorInput, type ColorInputProps } from './components/ColorInput.js';
+export {
+  ChoiceCard,
+  ChoiceCardGroup,
+  type ChoiceCardGroupProps,
+  type ChoiceCardMultipleProps,
+  type ChoiceCardProps,
+  type ChoiceCardSingleProps,
+} from './components/ChoiceCard.js';
 export { Combobox, type ComboboxProps } from './components/Combobox.js';
 export { InlineCombobox, type InlineComboboxProps } from './components/InlineCombobox.js';
 export {

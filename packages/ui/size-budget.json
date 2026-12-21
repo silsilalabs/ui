@@ -5,7 +5,7 @@
     "css": 20480
   },
   "budgets": {
-    ".": 201216,
+    ".": 229376,
     "./accordion": 18944,
     "./action-menu": 69120,
     "./activity-feed": 1536,
@@ -25,7 +25,9 @@
     "./chart": 13056,
     "./checkbox": 19456,
     "./chip": 8192,
+    "./choice-card": 30464,
     "./code-block": 9216,
+    "./color-input": 83968,
     "./color-swatch-picker": 8960,
     "./combobox": 78080,
     "./confirm-dialog": 31744,

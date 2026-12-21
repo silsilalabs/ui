@@ -526,6 +526,55 @@ function buildNativePalette(brandColors, modeColors, isDark) {
   };
 }
 
+function parseBezier(value) {
+  const match = /^cubic-bezier\(([^)]+)\)$/.exec(String(value).trim());
+  if (!match) throw new Error(`Expected cubic-bezier(), got ${value}`);
+  const points = match[1].split(',').map((n) => Number.parseFloat(n));
+  if (points.length !== 4 || points.some(Number.isNaN)) {
+    throw new Error(`Invalid cubic-bezier(): ${value}`);
+  }
+  return points;
+}
+
+function toHex(n) {
+  return Math.round(n).toString(16).padStart(2, '0').toUpperCase();
+}
+
+/** Android elevation that roughly matches each web shadow step. */
+const NATIVE_ELEVATION = { sm: 1, md: 3, lg: 6, xl: 12 };
+
+/**
+ * Convert the first layer of a CSS box-shadow ("0 4px 12px -2px rgba(...)") into
+ * React Native shadow props. Spread is dropped (RN has none); blur becomes
+ * shadowRadius at half its size, which is how RN renders a CSS blur radius.
+ */
+function parseNativeShadow(value, step) {
+  const firstLayer = String(value)
+    .split(/,(?![^(]*\))/)[0]
+    .trim();
+  const match =
+    /^(-?[\d.]+)(?:px)?\s+(-?[\d.]+)(?:px)?\s+([\d.]+)(?:px)?(?:\s+-?[\d.]+(?:px)?)?\s+rgba\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*\)$/.exec(
+      firstLayer,
+    );
+  if (!match) throw new Error(`Unsupported shadow for React Native: ${value}`);
+  const [, x, y, blur, r, g, b, a] = match.map(Number);
+  return {
+    shadowColor: `#${toHex(r)}${toHex(g)}${toHex(b)}`,
+    shadowOffset: { width: x, height: y },
+    shadowOpacity: a,
+    shadowRadius: blur / 2,
+    elevation: NATIVE_ELEVATION[step],
+  };
+}
+
+function buildNativeShadows(modeColors) {
+  const out = {};
+  for (const step of ['sm', 'md', 'lg', 'xl']) {
+    out[step] = parseNativeShadow(modeColors[`shadow-${step}`], step);
+  }
+  return out;
+}
+
 function buildNativeObject() {
   const neutralLight = {
     'icon-bg': resolvedModes.light.text,
@@ -625,16 +674,138 @@ function buildNativeObject() {
       modal: Number(shared['z-modal']),
       toast: Number(shared['z-toast']),
     },
+    easing: {
+      standard: parseBezier(shared['ease-standard']),
+      enter: parseBezier(shared['ease-enter']),
+      exit: parseBezier(shared['ease-exit']),
+      emphasized: parseBezier(shared['ease-emphasized']),
+    },
+    shadows: {
+      light: buildNativeShadows(resolvedModes.light),
+      dark: buildNativeShadows(resolvedModes.dark),
+      black: buildNativeShadows(resolvedModes.black),
+    },
     charts,
   };
 }
 
+const NATIVE_THEME_MODES = ['light', 'dark', 'black'];
+
+function nativeBrandKeys() {
+  return ['neutral', ...Object.keys(resolvedBrands)];
+}
+
+function nativeBrandUnion() {
+  return nativeBrandKeys()
+    .map((b) => `'${b}'`)
+    .join(' | ');
+}
+
+/**
+ * Runtime helpers shared by tokens.native.js and tokens.native.ts. `ts` adds the
+ * TypeScript annotations; the JavaScript output is the same code without them.
+ */
+function nativeRuntime(ts) {
+  const t = (annotation) => (ts ? annotation : '');
+  const brands = JSON.stringify(nativeBrandKeys());
+  const modes = JSON.stringify(NATIVE_THEME_MODES);
+  return `export const nativeBrands${t(': readonly NativeBrandName[]')} = ${brands};
+
+export const nativeThemeModes${t(': readonly NativeThemeMode[]')} = ${modes};
+
+export const space = nativeTokens.space;
+
+export const radius = nativeTokens.radius;
+
+export const type = nativeTokens.type;
+
+export const fontWeight = nativeTokens.fontWeight;
+
+export const duration = nativeTokens.duration;
+
+export const easing = nativeTokens.easing;
+
+export const zIndex = nativeTokens.zIndex;
+
+export const shadows = nativeTokens.shadows;
+
+export const TOUCH_TARGET${t(': number')} = nativeTokens.touchTarget;
+
+/** Spread into a Text style for aligned figures (money, doses, times). */
+export const TABULAR${t(": { readonly fontVariant: ['tabular-nums'] }")} = { fontVariant: ['tabular-nums'] };
+
+export function isNativeBrandName(value${t(': unknown')})${t(': value is NativeBrandName')} {
+  return typeof value === 'string' && nativeBrands.includes(value${t(' as NativeBrandName')});
+}
+
+export function isNativeThemeMode(value${t(': unknown')})${t(': value is NativeThemeMode')} {
+  return typeof value === 'string' && nativeThemeModes.includes(value${t(' as NativeThemeMode')});
+}
+
+function assertBrandAndMode(brand${t(': unknown')}, mode${t(': unknown')})${t(': void')} {
+  if (!isNativeBrandName(brand)) {
+    throw new Error(\`Unknown brand "\${String(brand)}". Expected one of: \${nativeBrands.join(', ')}.\`);
+  }
+  if (!isNativeThemeMode(mode)) {
+    throw new Error(\`Unknown theme mode "\${String(mode)}". Expected one of: \${nativeThemeModes.join(', ')}.\`);
+  }
+}
+
+export function getNativePalette(brand${t(': NativeBrandName')}, mode${t(': NativeThemeMode')} = 'light') {
+  assertBrandAndMode(brand, mode);
+  return nativeTokens.palettes[brand][mode];
+}
+
+/** Chart series colours for a theme mode (black uses the dark series). */
+export function getNativeChartColors(mode${t(': NativeThemeMode')} = 'light') {
+  assertBrandAndMode('neutral', mode);
+  return mode === 'light' ? nativeTokens.charts.light : nativeTokens.charts.dark;
+}
+
+const themeCache = new Map${t('<string, ReturnType<typeof buildNativeTheme>>')}();
+
+function buildNativeTheme(brand${t(': NativeBrandName')}, mode${t(': NativeThemeMode')}) {
+  const colors = nativeTokens.palettes[brand][mode];
+  return {
+    brand,
+    mode,
+    dark: colors.dark,
+    colors,
+    space: nativeTokens.space,
+    radius: nativeTokens.radius,
+    type: nativeTokens.type,
+    fontWeight: nativeTokens.fontWeight,
+    touchTarget: nativeTokens.touchTarget,
+    duration: nativeTokens.duration,
+    easing: nativeTokens.easing,
+    zIndex: nativeTokens.zIndex,
+    shadows: nativeTokens.shadows[mode],
+    charts: mode === 'light' ? nativeTokens.charts.light : nativeTokens.charts.dark,
+  };
+}
+
+/**
+ * Everything one brand needs in one theme mode, as a plain object. The same
+ * object is returned for the same brand and mode, so it is safe as a React
+ * context value or a memo key.
+ */
+export function getNativeTheme(brand${t(': NativeBrandName')}, mode${t(': NativeThemeMode')} = 'light') {
+  assertBrandAndMode(brand, mode);
+  const key = \`\${brand}:\${mode}\`;
+  let theme = themeCache.get(key);
+  if (!theme) {
+    theme = buildNativeTheme(brand, mode);
+    themeCache.set(key, theme);
+  }
+  return theme;
+}
+`;
+}
+
 function generateNativeDts() {
-  const brandKeys = ['neutral', ...Object.keys(resolvedBrands)];
-  const brandUnion = brandKeys.map((b) => `'${b}'`).join(' | ');
   return `${HEADER_JS}
 
-export type NativeBrandName = ${brandUnion};
+export type NativeBrandName = ${nativeBrandUnion()};
 export type NativeThemeMode = 'light' | 'dark' | 'black';
 
 export interface NativePalette {
@@ -697,6 +868,25 @@ export interface NativeTypeStyle {
   readonly lineHeight: number;
 }
 
+/** A React Native shadow style: iOS shadow props plus Android elevation. */
+export interface NativeShadow {
+  readonly shadowColor: string;
+  readonly shadowOffset: { readonly width: number; readonly height: number };
+  readonly shadowOpacity: number;
+  readonly shadowRadius: number;
+  readonly elevation: number;
+}
+
+export interface NativeShadows {
+  readonly sm: NativeShadow;
+  readonly md: NativeShadow;
+  readonly lg: NativeShadow;
+  readonly xl: NativeShadow;
+}
+
+/** Cubic bezier control points, e.g. for Easing.bezier(...easing.standard). */
+export type NativeBezier = readonly [number, number, number, number];
+
 export interface NativeTokens {
   readonly palettes: Record<NativeBrandName, Record<NativeThemeMode, NativePalette>>;
   readonly space: {
@@ -728,16 +918,22 @@ export interface NativeTokens {
     readonly caption: NativeTypeStyle;
   };
   readonly fontWeight: {
-    readonly regular: string;
-    readonly medium: string;
-    readonly semibold: string;
-    readonly bold: string;
+    readonly regular: '400';
+    readonly medium: '500';
+    readonly semibold: '600';
+    readonly bold: '700';
   };
   readonly touchTarget: number;
   readonly duration: {
     readonly fast: number;
     readonly base: number;
     readonly slow: number;
+  };
+  readonly easing: {
+    readonly standard: NativeBezier;
+    readonly enter: NativeBezier;
+    readonly exit: NativeBezier;
+    readonly emphasized: NativeBezier;
   };
   readonly zIndex: {
     readonly base: number;
@@ -747,18 +943,49 @@ export interface NativeTokens {
     readonly modal: number;
     readonly toast: number;
   };
+  readonly shadows: Record<NativeThemeMode, NativeShadows>;
   readonly charts: {
     readonly light: readonly string[];
     readonly dark: readonly string[];
   };
 }
 
+/** Everything one brand needs in one theme mode. */
+export interface NativeTheme {
+  readonly brand: NativeBrandName;
+  readonly mode: NativeThemeMode;
+  readonly dark: boolean;
+  readonly colors: NativePalette;
+  readonly space: NativeTokens['space'];
+  readonly radius: NativeTokens['radius'];
+  readonly type: NativeTokens['type'];
+  readonly fontWeight: NativeTokens['fontWeight'];
+  readonly touchTarget: number;
+  readonly duration: NativeTokens['duration'];
+  readonly easing: NativeTokens['easing'];
+  readonly zIndex: NativeTokens['zIndex'];
+  readonly shadows: NativeShadows;
+  readonly charts: readonly string[];
+}
+
 export declare const nativeTokens: NativeTokens;
+export declare const nativeBrands: readonly NativeBrandName[];
+export declare const nativeThemeModes: readonly NativeThemeMode[];
 export declare const space: NativeTokens['space'];
 export declare const radius: NativeTokens['radius'];
 export declare const type: NativeTokens['type'];
+export declare const fontWeight: NativeTokens['fontWeight'];
+export declare const duration: NativeTokens['duration'];
+export declare const easing: NativeTokens['easing'];
+export declare const zIndex: NativeTokens['zIndex'];
+export declare const shadows: NativeTokens['shadows'];
 export declare const TOUCH_TARGET: number;
+export declare const TABULAR: { readonly fontVariant: ['tabular-nums'] };
+export declare function isNativeBrandName(value: unknown): value is NativeBrandName;
+export declare function isNativeThemeMode(value: unknown): value is NativeThemeMode;
 export declare function getNativePalette(brand: NativeBrandName, mode?: NativeThemeMode): NativePalette;
+export declare function getNativeChartColors(mode?: NativeThemeMode): readonly string[];
+export declare function getNativeTheme(brand: NativeBrandName, mode?: NativeThemeMode): NativeTheme;
 `;
 }
 
@@ -768,43 +995,19 @@ function generateNativeJs(nativeObj) {
 
 export const nativeTokens = ${json};
 
-export const space = nativeTokens.space;
-
-export const radius = nativeTokens.radius;
-
-export const type = nativeTokens.type;
-
-export const TOUCH_TARGET = nativeTokens.touchTarget;
-
-export function getNativePalette(brand, mode = 'light') {
-  return nativeTokens.palettes[brand][mode];
-}
-`;
+${nativeRuntime(false)}`;
 }
 
 function generateNativeTs(nativeObj) {
   const json = JSON.stringify(nativeObj, null, 2);
-  const brandKeys = ['neutral', ...Object.keys(resolvedBrands)];
-  const brandUnion = brandKeys.map((b) => `'${b}'`).join(' | ');
   return `${HEADER_JS}
 
-export type NativeBrandName = ${brandUnion};
+export type NativeBrandName = ${nativeBrandUnion()};
 export type NativeThemeMode = 'light' | 'dark' | 'black';
 
 export const nativeTokens = ${json} as const;
 
-export const space = nativeTokens.space;
-
-export const radius = nativeTokens.radius;
-
-export const type = nativeTokens.type;
-
-export const TOUCH_TARGET: number = nativeTokens.touchTarget;
-
-export function getNativePalette(brand: NativeBrandName, mode: NativeThemeMode = 'light') {
-  return nativeTokens.palettes[brand][mode];
-}
-`;
+${nativeRuntime(true)}`;
 }
 
 /* -------------------------------------------------------------------------- */

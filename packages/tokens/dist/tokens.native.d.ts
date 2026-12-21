@@ -63,6 +63,25 @@ export interface NativeTypeStyle {
   readonly lineHeight: number;
 }
 
+/** A React Native shadow style: iOS shadow props plus Android elevation. */
+export interface NativeShadow {
+  readonly shadowColor: string;
+  readonly shadowOffset: { readonly width: number; readonly height: number };
+  readonly shadowOpacity: number;
+  readonly shadowRadius: number;
+  readonly elevation: number;
+}
+
+export interface NativeShadows {
+  readonly sm: NativeShadow;
+  readonly md: NativeShadow;
+  readonly lg: NativeShadow;
+  readonly xl: NativeShadow;
+}
+
+/** Cubic bezier control points, e.g. for Easing.bezier(...easing.standard). */
+export type NativeBezier = readonly [number, number, number, number];
+
 export interface NativeTokens {
   readonly palettes: Record<NativeBrandName, Record<NativeThemeMode, NativePalette>>;
   readonly space: {
@@ -94,16 +113,22 @@ export interface NativeTokens {
     readonly caption: NativeTypeStyle;
   };
   readonly fontWeight: {
-    readonly regular: string;
-    readonly medium: string;
-    readonly semibold: string;
-    readonly bold: string;
+    readonly regular: '400';
+    readonly medium: '500';
+    readonly semibold: '600';
+    readonly bold: '700';
   };
   readonly touchTarget: number;
   readonly duration: {
     readonly fast: number;
     readonly base: number;
     readonly slow: number;
+  };
+  readonly easing: {
+    readonly standard: NativeBezier;
+    readonly enter: NativeBezier;
+    readonly exit: NativeBezier;
+    readonly emphasized: NativeBezier;
   };
   readonly zIndex: {
     readonly base: number;
@@ -113,15 +138,46 @@ export interface NativeTokens {
     readonly modal: number;
     readonly toast: number;
   };
+  readonly shadows: Record<NativeThemeMode, NativeShadows>;
   readonly charts: {
     readonly light: readonly string[];
     readonly dark: readonly string[];
   };
 }
 
+/** Everything one brand needs in one theme mode. */
+export interface NativeTheme {
+  readonly brand: NativeBrandName;
+  readonly mode: NativeThemeMode;
+  readonly dark: boolean;
+  readonly colors: NativePalette;
+  readonly space: NativeTokens['space'];
+  readonly radius: NativeTokens['radius'];
+  readonly type: NativeTokens['type'];
+  readonly fontWeight: NativeTokens['fontWeight'];
+  readonly touchTarget: number;
+  readonly duration: NativeTokens['duration'];
+  readonly easing: NativeTokens['easing'];
+  readonly zIndex: NativeTokens['zIndex'];
+  readonly shadows: NativeShadows;
+  readonly charts: readonly string[];
+}
+
 export declare const nativeTokens: NativeTokens;
+export declare const nativeBrands: readonly NativeBrandName[];
+export declare const nativeThemeModes: readonly NativeThemeMode[];
 export declare const space: NativeTokens['space'];
 export declare const radius: NativeTokens['radius'];
 export declare const type: NativeTokens['type'];
+export declare const fontWeight: NativeTokens['fontWeight'];
+export declare const duration: NativeTokens['duration'];
+export declare const easing: NativeTokens['easing'];
+export declare const zIndex: NativeTokens['zIndex'];
+export declare const shadows: NativeTokens['shadows'];
 export declare const TOUCH_TARGET: number;
+export declare const TABULAR: { readonly fontVariant: ['tabular-nums'] };
+export declare function isNativeBrandName(value: unknown): value is NativeBrandName;
+export declare function isNativeThemeMode(value: unknown): value is NativeThemeMode;
 export declare function getNativePalette(brand: NativeBrandName, mode?: NativeThemeMode): NativePalette;
+export declare function getNativeChartColors(mode?: NativeThemeMode): readonly string[];
+export declare function getNativeTheme(brand: NativeBrandName, mode?: NativeThemeMode): NativeTheme;

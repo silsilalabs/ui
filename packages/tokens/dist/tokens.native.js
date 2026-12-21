@@ -1333,6 +1333,160 @@ export const nativeTokens = {
     "modal": 400,
     "toast": 500
   },
+  "easing": {
+    "standard": [
+      0.2,
+      0,
+      0,
+      1
+    ],
+    "enter": [
+      0.22,
+      1,
+      0.36,
+      1
+    ],
+    "exit": [
+      0.4,
+      0,
+      1,
+      1
+    ],
+    "emphasized": [
+      0.32,
+      0.72,
+      0,
+      1
+    ]
+  },
+  "shadows": {
+    "light": {
+      "sm": {
+        "shadowColor": "#251C28",
+        "shadowOffset": {
+          "width": 0,
+          "height": 1
+        },
+        "shadowOpacity": 0.06,
+        "shadowRadius": 1,
+        "elevation": 1
+      },
+      "md": {
+        "shadowColor": "#251C28",
+        "shadowOffset": {
+          "width": 0,
+          "height": 4
+        },
+        "shadowOpacity": 0.1,
+        "shadowRadius": 6,
+        "elevation": 3
+      },
+      "lg": {
+        "shadowColor": "#251C28",
+        "shadowOffset": {
+          "width": 0,
+          "height": 12
+        },
+        "shadowOpacity": 0.14,
+        "shadowRadius": 14,
+        "elevation": 6
+      },
+      "xl": {
+        "shadowColor": "#251C28",
+        "shadowOffset": {
+          "width": 0,
+          "height": 24
+        },
+        "shadowOpacity": 0.22,
+        "shadowRadius": 24,
+        "elevation": 12
+      }
+    },
+    "dark": {
+      "sm": {
+        "shadowColor": "#000000",
+        "shadowOffset": {
+          "width": 0,
+          "height": 1
+        },
+        "shadowOpacity": 0.45,
+        "shadowRadius": 1,
+        "elevation": 1
+      },
+      "md": {
+        "shadowColor": "#000000",
+        "shadowOffset": {
+          "width": 0,
+          "height": 6
+        },
+        "shadowOpacity": 0.55,
+        "shadowRadius": 8,
+        "elevation": 3
+      },
+      "lg": {
+        "shadowColor": "#000000",
+        "shadowOffset": {
+          "width": 0,
+          "height": 14
+        },
+        "shadowOpacity": 0.65,
+        "shadowRadius": 16,
+        "elevation": 6
+      },
+      "xl": {
+        "shadowColor": "#000000",
+        "shadowOffset": {
+          "width": 0,
+          "height": 24
+        },
+        "shadowOpacity": 0.78,
+        "shadowRadius": 26,
+        "elevation": 12
+      }
+    },
+    "black": {
+      "sm": {
+        "shadowColor": "#000000",
+        "shadowOffset": {
+          "width": 0,
+          "height": 1
+        },
+        "shadowOpacity": 0.45,
+        "shadowRadius": 1,
+        "elevation": 1
+      },
+      "md": {
+        "shadowColor": "#000000",
+        "shadowOffset": {
+          "width": 0,
+          "height": 6
+        },
+        "shadowOpacity": 0.55,
+        "shadowRadius": 8,
+        "elevation": 3
+      },
+      "lg": {
+        "shadowColor": "#000000",
+        "shadowOffset": {
+          "width": 0,
+          "height": 14
+        },
+        "shadowOpacity": 0.65,
+        "shadowRadius": 16,
+        "elevation": 6
+      },
+      "xl": {
+        "shadowColor": "#000000",
+        "shadowOffset": {
+          "width": 0,
+          "height": 24
+        },
+        "shadowOpacity": 0.78,
+        "shadowRadius": 26,
+        "elevation": 12
+      }
+    }
+  },
   "charts": {
     "light": [
       "#54245F",
@@ -1357,14 +1511,93 @@ export const nativeTokens = {
   }
 };
 
+export const nativeBrands = ["neutral","sifr","qadr","zewar","khabar","sabr","future-cobalt","future-terracotta"];
+
+export const nativeThemeModes = ["light","dark","black"];
+
 export const space = nativeTokens.space;
 
 export const radius = nativeTokens.radius;
 
 export const type = nativeTokens.type;
 
+export const fontWeight = nativeTokens.fontWeight;
+
+export const duration = nativeTokens.duration;
+
+export const easing = nativeTokens.easing;
+
+export const zIndex = nativeTokens.zIndex;
+
+export const shadows = nativeTokens.shadows;
+
 export const TOUCH_TARGET = nativeTokens.touchTarget;
 
+/** Spread into a Text style for aligned figures (money, doses, times). */
+export const TABULAR = { fontVariant: ['tabular-nums'] };
+
+export function isNativeBrandName(value) {
+  return typeof value === 'string' && nativeBrands.includes(value);
+}
+
+export function isNativeThemeMode(value) {
+  return typeof value === 'string' && nativeThemeModes.includes(value);
+}
+
+function assertBrandAndMode(brand, mode) {
+  if (!isNativeBrandName(brand)) {
+    throw new Error(`Unknown brand "${String(brand)}". Expected one of: ${nativeBrands.join(', ')}.`);
+  }
+  if (!isNativeThemeMode(mode)) {
+    throw new Error(`Unknown theme mode "${String(mode)}". Expected one of: ${nativeThemeModes.join(', ')}.`);
+  }
+}
+
 export function getNativePalette(brand, mode = 'light') {
+  assertBrandAndMode(brand, mode);
   return nativeTokens.palettes[brand][mode];
+}
+
+/** Chart series colours for a theme mode (black uses the dark series). */
+export function getNativeChartColors(mode = 'light') {
+  assertBrandAndMode('neutral', mode);
+  return mode === 'light' ? nativeTokens.charts.light : nativeTokens.charts.dark;
+}
+
+const themeCache = new Map();
+
+function buildNativeTheme(brand, mode) {
+  const colors = nativeTokens.palettes[brand][mode];
+  return {
+    brand,
+    mode,
+    dark: colors.dark,
+    colors,
+    space: nativeTokens.space,
+    radius: nativeTokens.radius,
+    type: nativeTokens.type,
+    fontWeight: nativeTokens.fontWeight,
+    touchTarget: nativeTokens.touchTarget,
+    duration: nativeTokens.duration,
+    easing: nativeTokens.easing,
+    zIndex: nativeTokens.zIndex,
+    shadows: nativeTokens.shadows[mode],
+    charts: mode === 'light' ? nativeTokens.charts.light : nativeTokens.charts.dark,
+  };
+}
+
+/**
+ * Everything one brand needs in one theme mode, as a plain object. The same
+ * object is returned for the same brand and mode, so it is safe as a React
+ * context value or a memo key.
+ */
+export function getNativeTheme(brand, mode = 'light') {
+  assertBrandAndMode(brand, mode);
+  const key = `${brand}:${mode}`;
+  let theme = themeCache.get(key);
+  if (!theme) {
+    theme = buildNativeTheme(brand, mode);
+    themeCache.set(key, theme);
+  }
+  return theme;
 }

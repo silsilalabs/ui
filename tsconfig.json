@@ -2,6 +2,7 @@
   "extends": "./tsconfig.base.json",
   "include": [
     "packages/tokens/dist/*.ts",
+    "packages/tokens/test/**/*.ts",
     "packages/messages/src/**/*.ts",
     "packages/messages/test/**/*.ts",
     "packages/ui/src/**/*.ts",

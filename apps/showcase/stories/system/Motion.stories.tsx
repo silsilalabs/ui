@@ -382,6 +382,7 @@ function MotionPlaygroundInner() {
                 ]}
               />
               <Accordion
+                headingLevel={2}
                 items={[
                   {
                     id: 'm1',

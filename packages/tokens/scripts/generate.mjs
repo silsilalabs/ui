@@ -94,6 +94,17 @@ function generateCss() {
       },
       ['color-scheme: light;'],
     ),
+    // Explicit light mode so a scoped ThemeProvider (theme="light") inside a
+    // dark or black document resets neutrals instead of inheriting them.
+    formatCssRule(
+      '[data-theme="light"]',
+      {
+        ...resolvedModes.light,
+        ...chartVars(charts.light),
+        ...neutral,
+      },
+      ['color-scheme: light;'],
+    ),
     formatCssRule('[data-theme="dark"]', { ...resolvedModes.dark, ...chartVars(charts.dark) }, [
       'color-scheme: dark;',
     ]),

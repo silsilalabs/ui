@@ -206,6 +206,7 @@ function LoginScreenView() {
       }}
     >
       <LoginForm
+        headingLevel={1}
         logo={<Logo brand={logoBrand} variant={logoVariant} size="md" />}
         googleSlot={
           <Button variant="secondary" fullWidth>
@@ -817,11 +818,12 @@ function EmptyAndErrorView() {
           <Card>
             <EmptyState
               variant="default"
+              headingLevel={2}
               action={<Button variant="primary">Create first entry</Button>}
             />
           </Card>
           <Card>
-            <ErrorState variant="server" onRetry={() => {}} />
+            <ErrorState variant="server" headingLevel={2} onRetry={() => {}} />
           </Card>
         </Grid>
       </Stack>

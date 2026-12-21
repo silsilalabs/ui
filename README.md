@@ -27,7 +27,9 @@ npm run build             # Build @silsilalabs/messages and @silsilalabs/ui
 npm run check             # Verify generated outputs, builds, TypeScript, Prettier, and all unit/axe/contrast tests
 npm run dev:showcase      # Start Storybook 11 locally on port 6006
 npm run build:showcase    # Build static Storybook showcase
-npm run test:visual       # Run Playwright visual regression and axe accessibility suite (390×844 & 1440×900, light/dark, LTR/RTL)
+npm run test:a11y         # axe on every story x brand x light/dark/black x English/Arabic (needs build:showcase)
+npm run test:visual       # Screenshot regression for the same matrix (needs build:showcase)
+npm run size              # Gzip size of every subpath export vs packages/ui/size-budget.json (needs build)
 ```
 
 ## Documentation
@@ -35,4 +37,5 @@ npm run test:visual       # Run Playwright visual regression and axe accessibili
 - [`packages/tokens/README.md`](packages/tokens/README.md): install, web & React Native theming, app-specific tokens.
 - [`packages/messages/README.md`](packages/messages/README.md): install, interpolation, Arabic plurals, app overrides & extensions.
 - [`packages/ui/README.md`](packages/ui/README.md): install, theming, extending components (Theme, Wrap, Slots), and how to add a new component.
+- [`apps/showcase/README.md`](apps/showcase/README.md): the accessibility and screenshot test matrix, and how CI baselines work.
 - [AGENTS.md](AGENTS.md): contributor and agent guidelines.

@@ -303,3 +303,15 @@ test('tokens.css exposes chart colours as --sl-chart-1..8 per theme', () => {
     assert.ok(black.includes(`--sl-chart-${i + 1}: ${hex};`), `black chart-${i + 1}`);
   });
 });
+
+test('tokens.css defines an explicit light mode so a light scope inside a dark page resets neutrals', () => {
+  const lightRule = css.match(/\[data-theme="light"\]\s*\{([^}]*)\}/);
+  assert.ok(lightRule, 'expected a [data-theme="light"] rule');
+  const body = lightRule[1];
+  assert.match(body, /color-scheme: light;/);
+  for (const name of ['canvas', 'surface', 'text', 'line', 'primary']) {
+    assert.match(body, new RegExp(`--sl-${name}:`), `light rule must set --sl-${name}`);
+  }
+  // Brand rules must come after it so a branded light scope keeps its brand primary.
+  assert.ok(css.indexOf('[data-theme="light"]') < css.indexOf('[data-brand="sabr"]'));
+});

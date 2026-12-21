@@ -2,6 +2,10 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Film, Gem, Wallet } from 'lucide-react';
 import {
   AppIcon,
+  Badge,
+  brandContrast,
+  Button,
+  defineBrand,
   Divider,
   Heading,
   Inline,
@@ -111,6 +115,48 @@ export const LogosAndAppIcons: StoryObj = {
           </ThemeProvider>
         ))}
       </Inline>
+    </Stack>
+  ),
+};
+
+const tawfir = defineBrand('tawfir', {
+  light: { primary: '#1F5C4A', onPrimary: '#FDF8F0', secondary: '#DCEFE8', onSecondary: '#173F33' },
+  dark: { primary: '#8FD6BF', onPrimary: '#0B2A22', secondary: '#1D3B33', onSecondary: '#D6F3EA' },
+});
+
+export const YourOwnBrand: StoryObj = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'An app can add a brand of its own with `defineBrand` and `ThemeProvider customBrand`, without a library release. Only the accent roles change; everything else stays shared. `brandContrast` lists the contrast of each text-on-accent pair.',
+      },
+    },
+  },
+  render: () => (
+    <Stack gap="4">
+      {(['light', 'dark'] as const).map((mode) => (
+        <ThemeProvider key={mode} customBrand={tawfir} theme={mode} target="scoped">
+          <div
+            style={{
+              padding: 'var(--sl-space-4)',
+              background: 'var(--sl-canvas)',
+              borderRadius: 'var(--sl-radius-card)',
+            }}
+          >
+            <Inline gap="2">
+              <Button>Save</Button>
+              <Button variant="secondary">Cancel</Button>
+              <Badge>New</Badge>
+            </Inline>
+          </div>
+        </ThemeProvider>
+      ))}
+      <Text tone="muted">
+        {brandContrast(tawfir)
+          .map((result) => `${result.mode} ${result.pair}: ${result.ratio}:1`)
+          .join(' · ')}
+      </Text>
     </Stack>
   ),
 };

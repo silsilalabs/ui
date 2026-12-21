@@ -467,6 +467,18 @@
     "./choice-card": {
       "types": "./dist/components/ChoiceCard.d.ts",
       "import": "./dist/components/ChoiceCard.js"
+    },
+    "./code-input": {
+      "types": "./dist/components/CodeInput.d.ts",
+      "import": "./dist/components/CodeInput.js"
+    },
+    "./stepper": {
+      "types": "./dist/components/Stepper.d.ts",
+      "import": "./dist/components/Stepper.js"
+    },
+    "./timeline": {
+      "types": "./dist/components/Timeline.d.ts",
+      "import": "./dist/components/Timeline.js"
     }
   },
   "files": [

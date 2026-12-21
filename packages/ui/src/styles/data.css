@@ -857,5 +857,89 @@
   .sl-inline-combobox[data-disabled] {
     opacity: 0.55;
     pointer-events: none;
+  /* Timeline                                                                 */
+  /* ------------------------------------------------------------------------ */
+
+  .sl-timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sl-timeline__item {
+    position: relative;
+    display: flex;
+    gap: var(--sl-space-3);
+    padding-block-end: var(--sl-space-4);
+  }
+
+  .sl-timeline__item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    inset-block: 1.75rem 0;
+    inset-inline-start: calc(0.75rem - 1px);
+    inline-size: 2px;
+    background-color: var(--sl-line);
+  }
+
+  .sl-timeline__marker {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    border-radius: var(--sl-radius-pill);
+    border: 2px solid var(--sl-control-border);
+    background-color: var(--sl-surface);
+    color: var(--sl-muted);
+  }
+
+  .sl-timeline__item--primary .sl-timeline__marker {
+    border-color: var(--sl-primary);
+    background-color: var(--sl-primary);
+    color: var(--sl-on-primary);
+  }
+
+  .sl-timeline__item--success .sl-timeline__marker {
+    border-color: var(--sl-success-solid);
+    background-color: var(--sl-success-solid);
+    color: var(--sl-on-success);
+  }
+
+  .sl-timeline__item--warning .sl-timeline__marker {
+    border-color: var(--sl-warning-solid);
+    background-color: var(--sl-warning-solid);
+    color: var(--sl-on-warning);
+  }
+
+  .sl-timeline__item--danger .sl-timeline__marker {
+    border-color: var(--sl-danger-solid);
+    background-color: var(--sl-danger-solid);
+    color: var(--sl-on-danger);
+  }
+
+  .sl-timeline__content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-inline-size: 0;
+    padding-block-start: 1px;
+  }
+
+  .sl-timeline__title {
+    font-weight: var(--sl-font-weight-medium);
+    color: var(--sl-text);
+  }
+
+  .sl-timeline__desc {
+    color: var(--sl-muted);
+  }
+
+  .sl-timeline__time {
+    font-size: var(--sl-type-caption-size);
+    line-height: var(--sl-type-caption-line);
+    color: var(--sl-muted);
   }
 }

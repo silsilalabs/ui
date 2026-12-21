@@ -1,0 +1,140 @@
+import {
+  forwardRef,
+  useId,
+  useState,
+  type CSSProperties,
+  type InputHTMLAttributes,
+  type ReactNode,
+} from 'react';
+import { useMessages } from '../foundations/MessagesContext.js';
+import { cx } from '../lib/variants.js';
+import { FormField } from './Form.js';
+
+export interface CodeInputProps extends Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  'value' | 'defaultValue' | 'onChange' | 'size' | 'maxLength' | 'type'
+> {
+  /** Number of characters. Defaults to 6. */
+  readonly length?: number;
+  /** `numeric` (default) for one-time codes and PINs; `alphanumeric` for letters too. */
+  readonly kind?: 'numeric' | 'alphanumeric';
+  /** Hide what is typed, for a PIN. */
+  readonly secret?: boolean;
+  readonly value?: string;
+  readonly defaultValue?: string;
+  readonly onChange?: (value: string) => void;
+  /** Called once every box is filled. */
+  readonly onComplete?: (value: string) => void;
+  /** Visible label. Defaults to "Verification code". */
+  readonly label?: ReactNode;
+  readonly hint?: ReactNode;
+  readonly error?: ReactNode;
+}
+
+/**
+ * One-time code or PIN entry shown as separate boxes. It is a single input under
+ * the boxes, so paste, autofill from SMS (`autocomplete="one-time-code"`), screen
+ * readers and password managers behave as they do in any text field.
+ */
+export const CodeInput = forwardRef<HTMLInputElement, CodeInputProps>(function CodeInput(
+  {
+    length = 6,
+    kind = 'numeric',
+    secret = false,
+    value,
+    defaultValue = '',
+    onChange,
+    onComplete,
+    label,
+    hint,
+    error,
+    disabled = false,
+    required,
+    id: idProp,
+    className,
+    autoComplete = 'one-time-code',
+    ...rest
+  },
+  ref,
+) {
+  const { t } = useMessages();
+  const generated = useId();
+  const id = idProp ?? generated;
+  const [inner, setInner] = useState(defaultValue);
+  const current = (value ?? inner).slice(0, length);
+  const [focused, setFocused] = useState(false);
+  const pattern = kind === 'numeric' ? /[^0-9]/g : /[^0-9a-z]/gi;
+  const hintText = hint ?? t('input.codeHint', { length });
+
+  const update = (raw: string) => {
+    const next = raw.replace(pattern, '').slice(0, length).toUpperCase();
+    if (value === undefined) setInner(next);
+    onChange?.(next);
+    if (next.length === length && next !== current) onComplete?.(next);
+  };
+
+  return (
+    <FormField
+      label={label ?? t('input.codeLabel')}
+      htmlFor={id}
+      hint={hintText}
+      hintId={`${id}-hint`}
+      error={error}
+      errorId={`${id}-error`}
+      {...(required !== undefined ? { required } : {})}
+      className={className}
+    >
+      <div
+        className={cx(
+          'sl-code-input',
+          focused && 'sl-code-input--focused',
+          Boolean(error) && 'sl-code-input--invalid',
+          disabled && 'sl-code-input--disabled',
+        )}
+        style={{ '--sl-code-length': length } as CSSProperties}
+        dir="ltr"
+      >
+        <input
+          ref={ref}
+          id={id}
+          className="sl-code-input__field"
+          type={secret ? 'password' : 'text'}
+          inputMode={kind === 'numeric' ? 'numeric' : 'text'}
+          autoComplete={autoComplete}
+          autoCapitalize={kind === 'alphanumeric' ? 'characters' : 'off'}
+          spellCheck={false}
+          maxLength={length}
+          value={current}
+          disabled={disabled}
+          required={required}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${id}-error` : `${id}-hint`}
+          onChange={(event) => update(event.target.value)}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          {...rest}
+        />
+        <div className="sl-code-input__boxes" aria-hidden="true">
+          {Array.from({ length }, (_, index) => {
+            const char = current[index];
+            const active = focused && index === Math.min(current.length, length - 1);
+            return (
+              <span
+                key={index}
+                className={cx(
+                  'sl-code-input__box',
+                  char !== undefined && 'sl-code-input__box--filled',
+                  active && 'sl-code-input__box--active',
+                )}
+              >
+                {char !== undefined ? (secret ? '•' : char) : ''}
+              </span>
+            );
+          })}
+        </div>
+      </div>
+    </FormField>
+  );
+});
+
+CodeInput.displayName = 'CodeInput';

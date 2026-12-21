@@ -33,6 +33,36 @@ Supported brands: `sifr` (alias `qadr`), `zewar`, `khabar`, `sabr`, and neutral 
 
 Supported themes: `light` (default), `dark`, and `black` (OLED).
 
+### Dark mode without JavaScript
+
+`tokens.css` follows the operating system's `prefers-color-scheme` on its own, so a page is dark from the first paint, before any script runs:
+
+- Leave `data-theme` off `<html>` (or set `data-theme="system"`) and the page uses light or dark to match the OS. `ThemeProvider` then sets the resolved theme once it runs.
+- `data-theme="light"`, `"dark"` and `"black"` still force that theme. An element inside one of them does not follow the OS unless it sets `data-theme="system"` itself.
+- `data-brand` works the same way: `<html data-brand="sabr">` with no `data-theme` gets Sabr's dark colours on a dark OS.
+
+```html
+<html lang="en" data-brand="sabr">
+  <head>
+    <meta name="color-scheme" content="light dark" />
+  </head>
+</html>
+```
+
+If an app defines its own tokens for dark mode (see [App-specific tokens](#app-specific-tokens)), give them the same treatment:
+
+```css
+[data-theme="dark"] {
+  --sifr-income: #9fcf9a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]),
+  [data-theme="system"] {
+    --sifr-income: #9fcf9a;
+  }
+}
+```
+
 ## React Native usage
 
 The native export is generated from the same `tokens.json`, so a React Native app imports its colours and scales instead of copying them. Every value is a plain object with numbers in dp, ready for `StyleSheet.create`.

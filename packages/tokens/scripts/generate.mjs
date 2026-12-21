@@ -64,6 +64,40 @@ function formatCssRule(selector, values, extraLines = [], indent = '  ') {
   return `${indent}${selector} {\n${lines.join('\n')}\n${indent}}`;
 }
 
+/**
+ * Dark mode without JavaScript. A document whose <html> has no data-theme
+ * (for example before the app's script runs) or has data-theme="system"
+ * follows prefers-color-scheme. An element counts as following the OS when it
+ * has no data-theme of its own and no ancestor sets an explicit theme other
+ * than "system". :where() keeps these selectors as weak as the explicit ones.
+ * Neutral roles (primary = text, ...) are not repeated here: they are var()
+ * references declared on the same element, so they pick up the dark values,
+ * and repeating them would override a brand's light-only roles (icon-bg).
+ */
+function generateSystemDarkCss(chartVars) {
+  const followsSystem = ':where(:not([data-theme]):not([data-theme]:not([data-theme="system"]) *))';
+  const indent = '    ';
+  const rules = [
+    formatCssRule(
+      `:root${followsSystem},\n${indent}[data-theme="system"]`,
+      { ...resolvedModes.dark, ...chartVars(charts.dark) },
+      ['color-scheme: dark;'],
+      indent,
+    ),
+  ];
+  for (const [name, entry] of Object.entries(brands)) {
+    const names = [name, ...(entry.aliases ?? [])];
+    const selector = names
+      .flatMap((n) => [
+        `[data-brand="${n}"]${followsSystem}`,
+        `[data-brand="${n}"][data-theme="system"]`,
+      ])
+      .join(`,\n${indent}`);
+    rules.push(formatCssRule(selector, entry.dark, [], indent));
+  }
+  return ['  @media (prefers-color-scheme: dark) {', rules.join('\n\n'), '  }'].join('\n');
+}
+
 function generateCss() {
   const neutral = {
     primary: 'var(--sl-text)',
@@ -105,6 +139,17 @@ function generateCss() {
       },
       ['color-scheme: light;'],
     ),
+    // data-theme="system" follows the OS. Light values here; the dark ones
+    // come from the prefers-color-scheme block below, so it works without JS.
+    formatCssRule(
+      '[data-theme="system"]',
+      {
+        ...resolvedModes.light,
+        ...chartVars(charts.light),
+        ...neutral,
+      },
+      ['color-scheme: light;'],
+    ),
     formatCssRule('[data-theme="dark"]', { ...resolvedModes.dark, ...chartVars(charts.dark) }, [
       'color-scheme: dark;',
     ]),
@@ -131,6 +176,8 @@ function generateCss() {
     blocks.push(formatCssRule(lightSel, entry.light));
     blocks.push(formatCssRule(darkSel, entry.dark));
   }
+
+  blocks.push(generateSystemDarkCss(chartVars));
 
   blocks.push(
     [

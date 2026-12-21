@@ -315,3 +315,33 @@ test('tokens.css defines an explicit light mode so a light scope inside a dark p
   // Brand rules must come after it so a branded light scope keeps its brand primary.
   assert.ok(css.indexOf('[data-theme="light"]') < css.indexOf('[data-brand="sabr"]'));
 });
+
+test('dark mode follows prefers-color-scheme without JavaScript', () => {
+  const start = css.indexOf('@media (prefers-color-scheme: dark)');
+  assert.ok(start > 0, 'Missing prefers-color-scheme block');
+  const block = css.slice(start, css.indexOf('@media (prefers-reduced-motion', start));
+  const follows = ':where(:not([data-theme]):not([data-theme]:not([data-theme="system"]) *))';
+
+  // <html> with no data-theme (before JS runs) or data-theme="system" gets dark neutrals.
+  assert.ok(block.includes(`:root${follows},\n    [data-theme="system"] {`));
+  assert.ok(block.includes(`--sl-canvas: ${rawJson.modes.dark.canvas};`));
+  assert.ok(block.includes(`--sl-chart-1: ${rawJson.charts.dark[0]};`));
+  assert.match(block, /color-scheme: dark;/);
+
+  // Every brand (and alias) gets its dark roles in the same situations.
+  for (const [name, entry] of Object.entries(rawJson.brands)) {
+    for (const n of [name, ...(entry.aliases ?? [])]) {
+      assert.ok(block.includes(`[data-brand="${n}"]${follows}`), `${n} missing system dark`);
+      assert.ok(block.includes(`[data-brand="${n}"][data-theme="system"]`));
+    }
+    assert.ok(block.includes(`--sl-primary: ${entry.dark.primary};`));
+  }
+
+  // Neutral var() roles must not be redeclared there, or they would override
+  // a brand's light-only roles such as icon-bg.
+  assert.doesNotMatch(block, /--sl-icon-bg:/);
+
+  // Explicit data-theme="system" also has a light rule outside the media query,
+  // so it resets inherited dark values inside a dark page.
+  assert.match(css.slice(0, start), /\[data-theme="system"\] \{\n {4}color-scheme: light;/);
+});

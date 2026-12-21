@@ -19,6 +19,7 @@ export interface NativePalette {
   readonly secondary: string;
   readonly onSecondary: string;
   readonly iconBg: string;
+  readonly onIcon: string;
   readonly highlight: string;
   /** @deprecated Use highlight instead. */
   readonly amber: string;
@@ -136,6 +137,7 @@ export interface NativeTokens {
     readonly dropdown: number;
     readonly overlay: number;
     readonly modal: number;
+    readonly popover: number;
     readonly toast: number;
   };
   readonly shadows: Record<NativeThemeMode, NativeShadows>;

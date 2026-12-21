@@ -6,6 +6,8 @@ export type WebThemeMode = 'light' | 'dark';
 
 export interface BrandColors {
   readonly 'icon-bg': string;
+  /** Foreground for icons/glyphs drawn on icon-bg; stays legible in every theme. */
+  readonly 'on-icon': string;
   readonly primary: string;
   readonly 'on-primary': string;
   readonly secondary: string;
@@ -103,6 +105,7 @@ export interface Tokens {
       readonly dropdown: number;
       readonly overlay: number;
       readonly modal: number;
+      readonly popover: number;
       readonly toast: number;
     };
     readonly breakpoints: {

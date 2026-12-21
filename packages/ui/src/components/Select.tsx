@@ -5,7 +5,6 @@ import {
   Label as AriaLabel,
   ListBox as AriaListBox,
   ListBoxItem as AriaListBoxItem,
-  Popover as AriaPopover,
   Select as AriaSelect,
   SelectValue as AriaSelectValue,
 } from 'react-aria-components';
@@ -13,6 +12,7 @@ import { Icon } from '../foundations/Icon.js';
 import { useMessages } from '../foundations/MessagesContext.js';
 import { VisuallyHidden } from '../foundations/VisuallyHidden.js';
 import { cx } from '../lib/variants.js';
+import { TopLayerPopover } from '../lib/TopLayerPopover.js';
 
 export interface SelectOption {
   readonly value: string;
@@ -93,7 +93,7 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
         <AriaSelectValue className="sl-select-value" />
         <Icon icon={ChevronDown} size="sm" tone="muted" />
       </AriaButton>
-      <AriaPopover className="sl-listbox-popover" offset={6}>
+      <TopLayerPopover className="sl-listbox-popover" offset={6}>
         <AriaListBox
           items={options.map((opt) => ({ ...opt, id: opt.value }))}
           className="sl-listbox"
@@ -119,7 +119,7 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
             </AriaListBoxItem>
           )}
         </AriaListBox>
-      </AriaPopover>
+      </TopLayerPopover>
       {error ? (
         <p role="alert" className="sl-field__error">
           <Icon icon={AlertCircle} size="xs" />

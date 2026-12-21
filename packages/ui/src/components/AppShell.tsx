@@ -2,8 +2,8 @@ import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { useMessages } from '../foundations/MessagesContext.js';
 import { VisuallyHidden } from '../foundations/VisuallyHidden.js';
 import { cx } from '../lib/variants.js';
-import { BottomNav } from './BottomNav.js';
-import { Sidebar, type NavItem, type SidebarGroup } from './Sidebar.js';
+import { BottomNav, type BottomNavItem } from './BottomNav.js';
+import { Sidebar, type SidebarGroup } from './Sidebar.js';
 import { TopBar, type TopBarProps } from './TopBar.js';
 
 export interface AppShellProps extends HTMLAttributes<HTMLDivElement> {
@@ -13,7 +13,7 @@ export interface AppShellProps extends HTMLAttributes<HTMLDivElement> {
   readonly sidebarCollapsed?: boolean;
   readonly onToggleSidebar?: () => void;
   /** Bottom navigation destinations for phone/tablet (<1024px). Defaults to first 5 items from sidebarGroups. */
-  readonly bottomNavItems?: readonly NavItem[];
+  readonly bottomNavItems?: readonly BottomNavItem[];
   readonly topBar?: TopBarProps;
   readonly banner?: ReactNode;
   readonly mainId?: string;

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+<title id="title">Zewar one-ink logo</title>
+<rect width="128" height="128" rx="27" fill="#FDF8F0"/>
+  <g fill="none" stroke="#251C28" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M80 29H47L27 49v30l20 20h34l20-20V49"/>
+    <path d="M47 48h35L46 80h36" stroke-width="7"/>
+  </g>
+  <circle cx="91" cy="39" r="5.5" fill="#251C28"/>
+</svg>

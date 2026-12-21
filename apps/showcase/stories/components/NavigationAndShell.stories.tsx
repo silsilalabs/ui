@@ -14,6 +14,7 @@ import {
   LoginForm,
   Pagination,
   SegmentedControl,
+  Sheet,
   Stack,
   Tabs,
   Text,
@@ -221,4 +222,50 @@ export const SignInPassword: StoryObj = {
       }}
     />
   ),
+};
+
+function BottomNavMoreShowcase() {
+  const [moreOpen, setMoreOpen] = useState(false);
+  return (
+    <Stack gap="3" style={{ padding: 'var(--sl-space-4)' }}>
+      <Text variant="caption" tone="muted">
+        The More item is a disclosure: it renders a button with aria-expanded, aria-haspopup and
+        (while open) aria-controls pointing at the sheet.
+      </Text>
+      <BottomNav
+        fixed={false}
+        items={[
+          { id: 'home', label: 'Home', icon: Home, href: '#home', active: !moreOpen },
+          { id: 'activity', label: 'Activity', icon: List, href: '#activity' },
+          { id: 'accounts', label: 'Accounts', icon: Wallet, href: '#accounts' },
+          { id: 'insights', label: 'Insights', icon: BarChart3, href: '#insights' },
+          {
+            id: 'more',
+            label: 'More',
+            icon: MoreHorizontal,
+            expanded: moreOpen,
+            controls: 'bottom-nav-more-sheet',
+            onClick: () => setMoreOpen((open) => !open),
+          },
+        ]}
+      />
+      <Sheet
+        id="bottom-nav-more-sheet"
+        open={moreOpen}
+        onOpenChange={setMoreOpen}
+        title="More"
+        size="sm"
+      >
+        <Stack gap="2">
+          <Link href="#settings">Settings</Link>
+          <Link href="#help">Help</Link>
+        </Stack>
+      </Sheet>
+    </Stack>
+  );
+}
+
+export const BottomNavWithMoreSheet: StoryObj = {
+  name: 'BottomNav with More sheet',
+  render: () => <BottomNavMoreShowcase />,
 };

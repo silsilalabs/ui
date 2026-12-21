@@ -19,6 +19,12 @@ export {
   type LogoVariant,
 } from './foundations/Logo.js';
 export {
+  getLoadedLogoAssets,
+  loadLogoAssets,
+  registerLogoAssets,
+  type LogoAssetSet,
+} from './lib/logos.js';
+export {
   MessagesProvider,
   createMessages,
   useMessages,
@@ -39,7 +45,8 @@ export {
 export { VisuallyHidden, type VisuallyHiddenProps } from './foundations/VisuallyHidden.js';
 
 // Actions
-export { Button, type ButtonProps } from './components/Button.js';
+export { Button, buttonVariants, type ButtonProps } from './components/Button.js';
+export { ButtonLink, type ButtonLinkProps } from './components/ButtonLink.js';
 export { ButtonGroup, type ButtonGroupProps } from './components/ButtonGroup.js';
 export { Fab, type FabProps } from './components/Fab.js';
 export { IconButton, type IconButtonProps } from './components/IconButton.js';
@@ -140,7 +147,7 @@ export { Tooltip, type TooltipProps } from './components/Tooltip.js';
 
 // Navigation, Shell & Sign-in
 export { AppShell, type AppShellProps } from './components/AppShell.js';
-export { BottomNav, type BottomNavProps } from './components/BottomNav.js';
+export { BottomNav, type BottomNavItem, type BottomNavProps } from './components/BottomNav.js';
 export {
   Breadcrumbs,
   type BreadcrumbItem,
@@ -232,6 +239,7 @@ export {
   Table,
   type SortDirection,
   type TableColumn,
+  type TableGroup,
   type TableProps,
   type TableSortState,
 } from './components/Table.js';

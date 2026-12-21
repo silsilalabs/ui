@@ -65,6 +65,7 @@ export const tokens = {
       "dropdown": 200,
       "overlay": 300,
       "modal": 400,
+      "popover": 450,
       "toast": 500
     },
     "breakpoints": {
@@ -208,6 +209,7 @@ export const tokens = {
       "status": "active",
       "light": {
         "icon-bg": "#251C28",
+        "on-icon": "#FBF7F1",
         "primary": "#251C28",
         "on-primary": "#FBF7F1",
         "secondary": "#FFFFFF",
@@ -215,6 +217,7 @@ export const tokens = {
       },
       "dark": {
         "icon-bg": "#F7EFF8",
+        "on-icon": "#17131A",
         "primary": "#F7EFF8",
         "on-primary": "#17131A",
         "secondary": "#211B24",
@@ -225,6 +228,7 @@ export const tokens = {
       "status": "active",
       "light": {
         "icon-bg": "#381442",
+        "on-icon": "#FDF8F0",
         "primary": "#54245F",
         "on-primary": "#FDF8F0",
         "secondary": "#EADBED",
@@ -232,6 +236,7 @@ export const tokens = {
       },
       "dark": {
         "icon-bg": "#381442",
+        "on-icon": "#FDF8F0",
         "primary": "#E3B4EF",
         "on-primary": "#2C1232",
         "secondary": "#3C2743",
@@ -242,6 +247,7 @@ export const tokens = {
       "status": "active",
       "light": {
         "icon-bg": "#381442",
+        "on-icon": "#FDF8F0",
         "primary": "#54245F",
         "on-primary": "#FDF8F0",
         "secondary": "#EADBED",
@@ -249,6 +255,7 @@ export const tokens = {
       },
       "dark": {
         "icon-bg": "#381442",
+        "on-icon": "#FDF8F0",
         "primary": "#E3B4EF",
         "on-primary": "#2C1232",
         "secondary": "#3C2743",
@@ -259,6 +266,7 @@ export const tokens = {
       "status": "active",
       "light": {
         "icon-bg": "#172D50",
+        "on-icon": "#FDF8F0",
         "primary": "#294C80",
         "on-primary": "#FDF8F0",
         "secondary": "#E5ECF7",
@@ -266,6 +274,7 @@ export const tokens = {
       },
       "dark": {
         "icon-bg": "#172D50",
+        "on-icon": "#FDF8F0",
         "primary": "#AEC9F3",
         "on-primary": "#142540",
         "secondary": "#223957",
@@ -276,6 +285,7 @@ export const tokens = {
       "status": "active",
       "light": {
         "icon-bg": "#4C142B",
+        "on-icon": "#FDF8F0",
         "primary": "#7C2345",
         "on-primary": "#FDF8F0",
         "secondary": "#F4DCE5",
@@ -283,6 +293,7 @@ export const tokens = {
       },
       "dark": {
         "icon-bg": "#4C142B",
+        "on-icon": "#FDF8F0",
         "primary": "#F2AFC7",
         "on-primary": "#3B0E20",
         "secondary": "#472030",
@@ -293,6 +304,7 @@ export const tokens = {
       "status": "active",
       "light": {
         "icon-bg": "#073D36",
+        "on-icon": "#FDF8F0",
         "primary": "#07564D",
         "on-primary": "#FDF8F0",
         "secondary": "#CBECE3",
@@ -300,6 +312,7 @@ export const tokens = {
       },
       "dark": {
         "icon-bg": "#073D36",
+        "on-icon": "#FDF8F0",
         "primary": "#80D9C5",
         "on-primary": "#062D27",
         "secondary": "#193C36",
@@ -310,6 +323,7 @@ export const tokens = {
       "status": "reserved",
       "light": {
         "icon-bg": "#1C3868",
+        "on-icon": "#FDF8F0",
         "primary": "#284A87",
         "on-primary": "#FDF8F0",
         "secondary": "#DCE7FF",
@@ -317,6 +331,7 @@ export const tokens = {
       },
       "dark": {
         "icon-bg": "#1C3868",
+        "on-icon": "#FDF8F0",
         "primary": "#ADC6FF",
         "on-primary": "#132545",
         "secondary": "#22385B",
@@ -327,6 +342,7 @@ export const tokens = {
       "status": "reserved",
       "light": {
         "icon-bg": "#682B21",
+        "on-icon": "#FDF8F0",
         "primary": "#963E2D",
         "on-primary": "#FDF8F0",
         "secondary": "#F8DDD1",
@@ -334,6 +350,7 @@ export const tokens = {
       },
       "dark": {
         "icon-bg": "#682B21",
+        "on-icon": "#FDF8F0",
         "primary": "#F5AA92",
         "on-primary": "#431B14",
         "secondary": "#512B23",

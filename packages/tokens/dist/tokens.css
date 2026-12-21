@@ -43,6 +43,7 @@
     --sl-z-dropdown: 200;
     --sl-z-overlay: 300;
     --sl-z-modal: 400;
+    --sl-z-popover: 450;
     --sl-z-toast: 500;
     --sl-bp-phone-max: 639px;
     --sl-bp-tablet: 640px;
@@ -104,6 +105,7 @@
     --sl-secondary: var(--sl-surface);
     --sl-on-secondary: var(--sl-text);
     --sl-icon-bg: var(--sl-text);
+    --sl-on-icon: var(--sl-canvas);
     --sl-focus-ring: var(--sl-primary);
   }
 
@@ -198,6 +200,7 @@
   [data-brand="sifr"],
   [data-brand="qadr"] {
     --sl-icon-bg: #381442;
+    --sl-on-icon: #FDF8F0;
     --sl-primary: #54245F;
     --sl-on-primary: #FDF8F0;
     --sl-secondary: #EADBED;
@@ -216,6 +219,7 @@
 
   [data-brand="zewar"] {
     --sl-icon-bg: #172D50;
+    --sl-on-icon: #FDF8F0;
     --sl-primary: #294C80;
     --sl-on-primary: #FDF8F0;
     --sl-secondary: #E5ECF7;
@@ -232,6 +236,7 @@
 
   [data-brand="khabar"] {
     --sl-icon-bg: #4C142B;
+    --sl-on-icon: #FDF8F0;
     --sl-primary: #7C2345;
     --sl-on-primary: #FDF8F0;
     --sl-secondary: #F4DCE5;
@@ -248,6 +253,7 @@
 
   [data-brand="sabr"] {
     --sl-icon-bg: #073D36;
+    --sl-on-icon: #FDF8F0;
     --sl-primary: #07564D;
     --sl-on-primary: #FDF8F0;
     --sl-secondary: #CBECE3;
@@ -264,6 +270,7 @@
 
   [data-brand="future-cobalt"] {
     --sl-icon-bg: #1C3868;
+    --sl-on-icon: #FDF8F0;
     --sl-primary: #284A87;
     --sl-on-primary: #FDF8F0;
     --sl-secondary: #DCE7FF;
@@ -280,6 +287,7 @@
 
   [data-brand="future-terracotta"] {
     --sl-icon-bg: #682B21;
+    --sl-on-icon: #FDF8F0;
     --sl-primary: #963E2D;
     --sl-on-primary: #FDF8F0;
     --sl-secondary: #F8DDD1;

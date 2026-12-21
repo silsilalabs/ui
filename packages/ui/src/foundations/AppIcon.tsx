@@ -1,6 +1,6 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import type { BrandName } from '@silsilalabs/tokens';
-import { LOGO_ASSETS, LOGO_DEFAULT_ALT, type BuiltinLogoBrand } from '../lib/logos.js';
+import { LOGO_DEFAULT_ALT, isBuiltinLogoBrand, useLogoAssets } from '../lib/logos.js';
 import { variants, type VariantProps } from '../lib/variants.js';
 
 const appIconVariants = variants({
@@ -18,15 +18,11 @@ const appIconVariants = variants({
   },
 });
 
-function isBuiltinLogoBrand(brand: BrandName | 'silsila' | undefined): brand is BuiltinLogoBrand {
-  return brand === 'silsila' || brand === 'sifr' || brand === 'qadr' || brand === 'sabr';
-}
-
 export interface AppIconProps
   extends HTMLAttributes<HTMLSpanElement>, VariantProps<typeof appIconVariants> {
   /** Applies the brand's --sl-icon-bg and selects its built-in mark when available. */
   readonly brand?: BrandName | 'silsila';
-  /** Custom app icon SVG/image URL (e.g. Zewar or Khabar icon). */
+  /** Custom app icon SVG/image URL, overriding the built-in mark. */
   readonly src?: string;
   readonly label?: string;
   readonly decorative?: boolean;
@@ -37,9 +33,12 @@ export const AppIcon = forwardRef<HTMLSpanElement, AppIconProps>(function AppIco
   { brand, src, size = 'md', label, decorative = false, children, className, ...rest },
   ref,
 ) {
-  const builtinSrc =
-    !src && !children && isBuiltinLogoBrand(brand) ? LOGO_ASSETS[brand].mark : undefined;
+  const wantsBuiltin = !src && !children && isBuiltinLogoBrand(brand);
+  // Each brand's logo loads on demand, so apps only ship the mark they render.
+  const builtinSrc = useLogoAssets(wantsBuiltin ? brand : undefined)?.mark;
   const imgSrc = src ?? builtinSrc;
+  // While a built-in mark loads, the tile itself carries the accessible name.
+  const showsImage = Boolean(imgSrc);
   const alt = decorative
     ? ''
     : (label ?? (isBuiltinLogoBrand(brand) ? LOGO_DEFAULT_ALT[brand] : (brand ?? '')));
@@ -48,8 +47,8 @@ export const AppIcon = forwardRef<HTMLSpanElement, AppIconProps>(function AppIco
     <span
       ref={ref}
       data-brand={brand && brand !== 'silsila' && brand !== 'neutral' ? brand : undefined}
-      role={!imgSrc && !decorative && alt ? 'img' : undefined}
-      aria-label={!imgSrc && !decorative && alt ? alt : undefined}
+      role={!showsImage && !decorative && alt ? 'img' : undefined}
+      aria-label={!showsImage && !decorative && alt ? alt : undefined}
       aria-hidden={decorative ? true : undefined}
       className={appIconVariants({
         size,

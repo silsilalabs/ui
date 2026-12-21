@@ -4,7 +4,8 @@ import { Icon } from '../foundations/Icon.js';
 import { variants, type VariantProps } from '../lib/variants.js';
 import { Spinner } from './Spinner.js';
 
-const buttonVariants = variants({
+/** Class builder shared by Button and ButtonLink. */
+export const buttonVariants = variants({
   base: 'sl-button',
   variants: {
     variant: {

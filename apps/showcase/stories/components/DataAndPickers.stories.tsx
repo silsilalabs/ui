@@ -288,6 +288,50 @@ function InteractiveTableAndFilters() {
   );
 }
 
+function GroupedTableShowcase() {
+  const byCategory = new Map<string, SampleRecord[]>();
+  for (const record of SAMPLE_RECORDS) {
+    byCategory.set(record.category, [...(byCategory.get(record.category) ?? []), record]);
+  }
+  const groups = [...byCategory].map(([category, rows]) => ({
+    id: category,
+    label: category,
+    summary: `${rows.length} ${rows.length === 1 ? 'item' : 'items'}`,
+    rows,
+  }));
+  const columns = [
+    { id: 'title', header: 'Merchant', cell: (r: SampleRecord) => r.title, primary: true },
+    { id: 'date', header: 'Date', cell: (r: SampleRecord) => r.date },
+    {
+      id: 'amount',
+      header: 'Amount',
+      align: 'end' as const,
+      cell: (r: SampleRecord) => <Amount value={r.amountMinor} tone={r.tone} size="sm" />,
+    },
+  ];
+  return (
+    <Panel>
+      <PanelHeading
+        title="Grouped by category"
+        subtitle="Each group is a rowgroup with a header row (cards under 640px)."
+      />
+      <PanelBleed>
+        <Table
+          ariaLabel="Transactions by category"
+          columns={columns}
+          groups={groups}
+          getRowId={(r) => r.id}
+        />
+      </PanelBleed>
+    </Panel>
+  );
+}
+
+export const TableGroupedRows: StoryObj = {
+  name: 'Table with grouped rows',
+  render: () => <GroupedTableShowcase />,
+};
+
 export const TableAndFilterBar: StoryObj = {
   render: () => <InteractiveTableAndFilters />,
 };

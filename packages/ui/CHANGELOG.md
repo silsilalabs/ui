@@ -1,5 +1,26 @@
 # @silsilalabs/ui
 
+## 1.0.0-beta.2
+
+### Minor Changes
+
+- de396f1: Logo files for Sifr, Zewar and Khabar (mark, one-ink mark, light and dark lockups, editable source) join Silsila, Qadr and Sabr in `logos/` and the brand map, so `Logo` and `AppIcon` show the Zewar mark for `brand="zewar"`, and `brand="sifr"` now shows a Sifr wordmark instead of Qadr's. Khabar's mark is a proposal pending approval, so it is not picked automatically: opt in with `registerLogoAssets('khabar', khabarLogos)` from `@silsilalabs/ui/logo-assets/khabar`.
+- de396f1: BottomNav items can expose a sheet's open state: set `expanded` (and `controls`, optional `hasPopup` and `triggerRef`) on an item such as "More" to render a button with `aria-expanded`, `aria-haspopup` and, while open, `aria-controls`. Sheet and Dialog accept an `id` to point `aria-controls` at.
+- de396f1: New `ButtonLink` (`@silsilalabs/ui/button-link`): a real `<a>` with Button's variants, sizes and icons. `external` opens a new tab safely and announces it with the new `a11y.opensInNewTab` message; `disabled` removes `href`, sets `aria-disabled` and leaves the tab order. `buttonVariants` is now exported.
+- de396f1: Table supports grouped rows through a new `groups` prop (`{ id, label, summary?, rows }`): each group renders a header row (`<th scope="rowgroup">` in its own `<tbody>`, or a labelled card group on phone) followed by its rows. Selection and the empty state count rows across groups. `rows` is now optional. The row-actions column header now has visually hidden text instead of an empty cell with an aria-label.
+
+### Patch Changes
+
+- de396f1: New `on-icon` token (`--sl-on-icon`, `on-icon` in `getPalette`, `onIcon` in native palettes) pairs with `icon-bg` and stays legible in light, dark and black themes. AppIcon now colours icon children with it instead of `--sl-on-primary`, which turned dark in dark themes and made icons nearly disappear. Apps that worked around this (for example Khabar's `--khabar-icon-fg`) can drop the override.
+- de396f1: Select, Combobox, DatePicker, ActionMenu and Popover now work inside an app's own native `<dialog>` opened with `showModal()`: their option lists and panels render inside the dialog instead of behind it, unclipped and clickable. Popovers also use a new `z-popover` layer (450), above modal dialogs and sheets and below toasts.
+- de396f1: AppIcon and Logo load each brand's logo files on demand, so an app only ships its own logo (other brands' SVGs are split into separate chunks that are never requested). While a logo loads, the element keeps its accessible name and reserves its space. New helpers `loadLogoAssets`, `registerLogoAssets` and `getLoadedLogoAssets`, plus `@silsilalabs/ui/logo-loader` and `@silsilalabs/ui/logo-assets/<brand>` subpaths for preloading or synchronous (SSR) use.
+- Updated dependencies [de396f1]
+- Updated dependencies [f472db5]
+- Updated dependencies [de396f1]
+- Updated dependencies [de396f1]
+  - @silsilalabs/messages@1.0.0-beta.2
+  - @silsilalabs/tokens@1.0.0-beta.2
+
 ## 1.0.0-beta.1
 
 ### Patch Changes

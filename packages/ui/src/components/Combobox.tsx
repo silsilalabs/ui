@@ -7,13 +7,13 @@ import {
   Label as AriaLabel,
   ListBox as AriaListBox,
   ListBoxItem as AriaListBoxItem,
-  Popover as AriaPopover,
 } from 'react-aria-components';
 import { Icon } from '../foundations/Icon.js';
 import { useMessages } from '../foundations/MessagesContext.js';
 import { VisuallyHidden } from '../foundations/VisuallyHidden.js';
 import { cx } from '../lib/variants.js';
 import type { SelectOption } from './Select.js';
+import { TopLayerPopover } from '../lib/TopLayerPopover.js';
 
 export interface ComboboxProps {
   readonly label?: ReactNode;
@@ -100,7 +100,7 @@ export const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combo
           <Icon icon={ChevronDown} size="sm" />
         </AriaButton>
       </div>
-      <AriaPopover className="sl-listbox-popover" offset={6}>
+      <TopLayerPopover className="sl-listbox-popover" offset={6}>
         <AriaListBox
           className="sl-listbox"
           renderEmptyState={() => (
@@ -128,7 +128,7 @@ export const Combobox = forwardRef<HTMLDivElement, ComboboxProps>(function Combo
             </AriaListBoxItem>
           )}
         </AriaListBox>
-      </AriaPopover>
+      </TopLayerPopover>
       {error ? (
         <p role="alert" className="sl-field__error">
           <Icon icon={AlertCircle} size="xs" />

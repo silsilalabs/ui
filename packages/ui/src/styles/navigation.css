@@ -509,12 +509,14 @@
     transform: scale(0.92);
   }
 
-  .sl-bottom-nav__item[aria-current='page'] {
+  .sl-bottom-nav__item[aria-current='page'],
+  .sl-bottom-nav__item[aria-expanded='true'] {
     color: var(--sl-primary);
     font-weight: var(--sl-font-weight-bold);
   }
 
-  .sl-bottom-nav__item[aria-current='page'] .sl-bottom-nav__pill {
+  .sl-bottom-nav__item[aria-current='page'] .sl-bottom-nav__pill,
+  .sl-bottom-nav__item[aria-expanded='true'] .sl-bottom-nav__pill {
     background-color: var(--sl-secondary);
     color: var(--sl-on-secondary);
   }

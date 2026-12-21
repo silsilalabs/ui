@@ -273,6 +273,19 @@ test('chart colours pass >= 3:1 non-text contrast against light, dark, and black
   }
 });
 
+test('on-icon stays legible on icon-bg in every brand and theme', () => {
+  for (const brand of Object.keys(tokens.brands)) {
+    for (const mode of ['light', 'dark', 'black']) {
+      const palette = getPalette(brand, mode);
+      const ratio = contrast(palette['on-icon'], palette['icon-bg']);
+      assert.ok(ratio >= 4.5, `${brand}/${mode} on-icon contrast ${ratio.toFixed(2)} < 4.5`);
+      const native = getNativePalette(brand, mode);
+      assert.equal(native.onIcon, palette['on-icon'], `${brand}/${mode} native onIcon`);
+    }
+  }
+  assert.match(css, /--sl-on-icon: var\(--sl-canvas\);/);
+});
+
 test('tokens.css exposes chart colours as --sl-chart-1..8 per theme', () => {
   const block = (selector) => {
     const start = css.indexOf(`${selector} {`);

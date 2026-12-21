@@ -1,7 +1,7 @@
 import { forwardRef, type HTMLAttributes } from 'react';
 import {
-  LOGO_ASSETS,
   LOGO_DEFAULT_ALT,
+  useLogoAssets,
   type BuiltinLogoBrand,
   type LogoVariant,
 } from '../lib/logos.js';
@@ -38,9 +38,9 @@ export interface LogoProps
   extends
     Omit<HTMLAttributes<HTMLSpanElement>, 'children'>,
     Omit<VariantProps<typeof logoVariants>, 'kind'> {
-  /** Built-in approved mark from logos/ (silsila, sifr/qadr, sabr). */
+  /** Built-in mark from logos/ (silsila, sifr, qadr, sabr, zewar, khabar). */
   readonly brand?: BuiltinLogoBrand;
-  /** Custom logo SVG URL for apps with their own mark (e.g. Zewar, Khabar). */
+  /** Custom logo SVG URL for apps with their own mark (e.g. an app outside the family). */
   readonly src?: string;
   readonly variant?: LogoVariant;
   /** When true and variant="lockup", automatically selects lockup-on-dark in dark/black themes. */
@@ -69,7 +69,9 @@ export const Logo = forwardRef<HTMLSpanElement, LogoProps>(function Logo(
   const effectiveVariant: LogoVariant =
     adaptive && variant === 'lockup' && resolvedTheme !== 'light' ? 'lockup-on-dark' : variant;
 
-  const assetSrc = src ?? LOGO_ASSETS[brand][effectiveVariant];
+  // Each brand's logo files load on demand, so apps only ship their own.
+  const brandAssets = useLogoAssets(src ? undefined : brand);
+  const assetSrc = src ?? brandAssets?.[effectiveVariant];
   const kind = effectiveVariant === 'mark' || effectiveVariant === 'mark-ink' ? 'mark' : 'lockup';
   const alt = decorative ? '' : (label ?? LOGO_DEFAULT_ALT[brand]);
 
@@ -82,15 +84,21 @@ export const Logo = forwardRef<HTMLSpanElement, LogoProps>(function Logo(
         clearSpace,
         ...(className !== undefined ? { className } : {}),
       })}
+      role={!assetSrc && !decorative ? 'img' : undefined}
+      aria-label={!assetSrc && !decorative ? alt : undefined}
+      aria-hidden={!assetSrc && decorative ? true : undefined}
+      data-loading={assetSrc ? undefined : true}
       {...rest}
     >
-      <img
-        src={assetSrc}
-        alt={alt}
-        aria-hidden={decorative ? true : undefined}
-        className="sl-logo__img"
-        decoding="async"
-      />
+      {assetSrc && (
+        <img
+          src={assetSrc}
+          alt={alt}
+          aria-hidden={decorative ? true : undefined}
+          className="sl-logo__img"
+          decoding="async"
+        />
+      )}
     </span>
   );
 });

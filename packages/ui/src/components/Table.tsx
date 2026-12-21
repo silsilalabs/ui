@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
 import { Icon } from '../foundations/Icon.js';
 import { useMessages } from '../foundations/MessagesContext.js';
@@ -27,9 +27,24 @@ export interface TableColumn<T> {
   readonly hideOnPhone?: boolean;
 }
 
+export interface TableGroup<T> {
+  readonly id: string;
+  /** Group header content, e.g. a date or category name. */
+  readonly label: ReactNode;
+  /** Optional trailing content in the group header, e.g. a subtotal. */
+  readonly summary?: ReactNode;
+  readonly rows: readonly T[];
+}
+
 export interface TableProps<T> {
   readonly columns: readonly TableColumn<T>[];
-  readonly rows: readonly T[];
+  /** Flat rows. Ignored when `groups` is given. */
+  readonly rows?: readonly T[];
+  /**
+   * Grouped rows: each group renders a header row (a <th scope="rowgroup"> in its own
+   * <tbody>, or a labelled group of cards on phone) followed by its child rows.
+   */
+  readonly groups?: readonly TableGroup<T>[];
   readonly getRowId: (row: T) => string;
   readonly ariaLabel: string;
   readonly stickyHeader?: boolean;
@@ -70,7 +85,8 @@ function useIsPhone(): boolean {
 
 export function Table<T>({
   columns,
-  rows,
+  rows: flatRows = [],
+  groups,
   getRowId,
   ariaLabel,
   stickyHeader = true,
@@ -91,6 +107,8 @@ export function Table<T>({
   const { t } = useMessages();
   const isPhone = useIsPhone();
   const showCards = layout === 'cards' || (layout === 'responsive' && isPhone);
+  const groupIdPrefix = useId();
+  const rows: readonly T[] = groups ? groups.flatMap((g) => g.rows) : flatRows;
 
   const selectedSet = new Set(selectedIds);
   const allRowIds = rows.map(getRowId);
@@ -131,6 +149,84 @@ export function Table<T>({
   const primaryCol = columns.find((c) => c.primary) ?? columns[0];
   const detailCols = columns.filter((c) => c !== primaryCol && !c.hideOnPhone);
 
+  const columnCount = columns.length + (selectable ? 1 : 0) + (rowActions ? 1 : 0);
+
+  function renderCard(row: T) {
+    const id = getRowId(row);
+    const selected = selectedSet.has(id);
+    return (
+      <div
+        key={id}
+        role="listitem"
+        className={cx('sl-table-card', selected && 'sl-table-card--selected')}
+        onClick={onRowClick ? () => onRowClick(row) : undefined}
+      >
+        <div className="sl-table-card__header">
+          <div className="sl-table-card__title">
+            {selectable && (
+              <div onClick={(e) => e.stopPropagation()}>
+                <Checkbox
+                  aria-label={t('table.selectRow')}
+                  isSelected={selected}
+                  onChange={(checked) => toggleRow(id, checked)}
+                />
+              </div>
+            )}
+            {primaryCol && (
+              <Text as="span" variant="body" weight="semibold">
+                {primaryCol.cell(row)}
+              </Text>
+            )}
+          </div>
+          {rowActions && <div onClick={(e) => e.stopPropagation()}>{rowActions(row)}</div>}
+        </div>
+        {detailCols.map((col) => (
+          <div key={col.id} className="sl-table-card__pair">
+            <Text as="span" variant="caption" tone="muted">
+              {col.header}
+            </Text>
+            <Text as="span" variant="label">
+              {col.cell(row)}
+            </Text>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  function renderRow(row: T) {
+    const id = getRowId(row);
+    const selected = selectedSet.has(id);
+    return (
+      <tr
+        key={id}
+        className={cx(selected && 'sl-table__row--selected')}
+        onClick={onRowClick ? () => onRowClick(row) : undefined}
+        style={onRowClick ? { cursor: 'pointer' } : undefined}
+      >
+        {selectable && (
+          <td onClick={(e) => e.stopPropagation()}>
+            <Checkbox
+              aria-label={t('table.selectRow')}
+              isSelected={selected}
+              onChange={(checked) => toggleRow(id, checked)}
+            />
+          </td>
+        )}
+        {columns.map((col) => (
+          <td key={col.id} className={cx(col.align === 'end' && 'sl-table__cell--end')}>
+            {col.cell(row)}
+          </td>
+        ))}
+        {rowActions && (
+          <td className="sl-table__cell--end" onClick={(e) => e.stopPropagation()}>
+            {rowActions(row)}
+          </td>
+        )}
+      </tr>
+    );
+  }
+
   return (
     <div className={cx('sl-table-wrap', className)}>
       {selectable && selectedCount > 0 && (
@@ -148,7 +244,7 @@ export function Table<T>({
         <div
           className="sl-table-cards"
           style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sl-space-3)' }}
-          role="list"
+          role={groups ? 'region' : 'list'}
           aria-label={ariaLabel}
         >
           {loading
@@ -159,50 +255,33 @@ export function Table<T>({
                   <Skeleton width="80%" height="0.875rem" />
                 </div>
               ))
-            : rows.map((row) => {
-                const id = getRowId(row);
-                const selected = selectedSet.has(id);
-                return (
-                  <div
-                    key={id}
-                    role="listitem"
-                    className={cx('sl-table-card', selected && 'sl-table-card--selected')}
-                    onClick={onRowClick ? () => onRowClick(row) : undefined}
-                  >
-                    <div className="sl-table-card__header">
-                      <div className="sl-table-card__title">
-                        {selectable && (
-                          <div onClick={(e) => e.stopPropagation()}>
-                            <Checkbox
-                              aria-label={t('table.selectRow')}
-                              isSelected={selected}
-                              onChange={(checked) => toggleRow(id, checked)}
-                            />
-                          </div>
-                        )}
-                        {primaryCol && (
-                          <Text as="span" variant="body" weight="semibold">
-                            {primaryCol.cell(row)}
+            : groups
+              ? groups.map((group) => {
+                  const headerId = `${groupIdPrefix}-${group.id}`;
+                  return (
+                    <div
+                      key={group.id}
+                      role="group"
+                      aria-labelledby={headerId}
+                      className="sl-table-cards__group"
+                    >
+                      <div id={headerId} className="sl-table-group-header">
+                        <Text as="span" variant="label" weight="semibold">
+                          {group.label}
+                        </Text>
+                        {group.summary !== undefined && (
+                          <Text as="span" variant="label" tone="muted" tabular>
+                            {group.summary}
                           </Text>
                         )}
                       </div>
-                      {rowActions && (
-                        <div onClick={(e) => e.stopPropagation()}>{rowActions(row)}</div>
-                      )}
-                    </div>
-                    {detailCols.map((col) => (
-                      <div key={col.id} className="sl-table-card__pair">
-                        <Text as="span" variant="caption" tone="muted">
-                          {col.header}
-                        </Text>
-                        <Text as="span" variant="label">
-                          {col.cell(row)}
-                        </Text>
+                      <div role="list" className="sl-table-cards__list">
+                        {group.rows.map(renderCard)}
                       </div>
-                    ))}
-                  </div>
-                );
-              })}
+                    </div>
+                  );
+                })
+              : rows.map(renderCard)}
         </div>
       ) : (
         <div className="sl-table-scroll">
@@ -262,66 +341,56 @@ export function Table<T>({
                     </th>
                   );
                 })}
-                {rowActions && <th scope="col" aria-label={t('action.more')} />}
+                {rowActions && (
+                  <th scope="col">
+                    <span className="sl-visually-hidden">{t('action.more')}</span>
+                  </th>
+                )}
               </tr>
             </thead>
-            <tbody>
-              {loading
-                ? Array.from({ length: skeletonRows }, (_, rowIdx) => (
-                    <tr key={`sk-${rowIdx}`}>
-                      {selectable && (
-                        <td>
-                          <Skeleton variant="rect" width="1.25rem" height="1.25rem" />
-                        </td>
-                      )}
-                      {columns.map((col) => (
-                        <td key={col.id}>
-                          <Skeleton width="75%" height="1rem" />
-                        </td>
-                      ))}
-                      {rowActions && (
-                        <td>
-                          <Skeleton variant="circle" width="1.5rem" height="1.5rem" />
-                        </td>
-                      )}
-                    </tr>
-                  ))
-                : rows.map((row) => {
-                    const id = getRowId(row);
-                    const selected = selectedSet.has(id);
-                    return (
-                      <tr
-                        key={id}
-                        className={cx(selected && 'sl-table__row--selected')}
-                        onClick={onRowClick ? () => onRowClick(row) : undefined}
-                        style={onRowClick ? { cursor: 'pointer' } : undefined}
-                      >
+            {(loading || !groups) && (
+              <tbody>
+                {loading
+                  ? Array.from({ length: skeletonRows }, (_, rowIdx) => (
+                      <tr key={`sk-${rowIdx}`}>
                         {selectable && (
-                          <td onClick={(e) => e.stopPropagation()}>
-                            <Checkbox
-                              aria-label={t('table.selectRow')}
-                              isSelected={selected}
-                              onChange={(checked) => toggleRow(id, checked)}
-                            />
+                          <td>
+                            <Skeleton variant="rect" width="1.25rem" height="1.25rem" />
                           </td>
                         )}
                         {columns.map((col) => (
-                          <td
-                            key={col.id}
-                            className={cx(col.align === 'end' && 'sl-table__cell--end')}
-                          >
-                            {col.cell(row)}
+                          <td key={col.id}>
+                            <Skeleton width="75%" height="1rem" />
                           </td>
                         ))}
                         {rowActions && (
-                          <td className="sl-table__cell--end" onClick={(e) => e.stopPropagation()}>
-                            {rowActions(row)}
+                          <td>
+                            <Skeleton variant="circle" width="1.5rem" height="1.5rem" />
                           </td>
                         )}
                       </tr>
-                    );
-                  })}
-            </tbody>
+                    ))
+                  : rows.map(renderRow)}
+              </tbody>
+            )}
+            {!loading &&
+              groups?.map((group) => (
+                <tbody key={group.id} className="sl-table__group">
+                  <tr className="sl-table__group-header">
+                    <th scope="rowgroup" colSpan={columnCount} className="sl-table__group-cell">
+                      <span className="sl-table-group-header">
+                        <span>{group.label}</span>
+                        {group.summary !== undefined && (
+                          <span className="sl-table-group-header__summary sl-tabular">
+                            {group.summary}
+                          </span>
+                        )}
+                      </span>
+                    </th>
+                  </tr>
+                  {group.rows.map(renderRow)}
+                </tbody>
+              ))}
           </table>
         </div>
       )}

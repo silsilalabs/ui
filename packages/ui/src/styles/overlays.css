@@ -361,7 +361,7 @@
   /* ------------------------------------------------------------------------ */
 
   .sl-popover {
-    z-index: var(--sl-z-dropdown);
+    z-index: var(--sl-z-popover);
     background-color: var(--sl-surface-raised);
     color: var(--sl-text);
     border: 1px solid var(--sl-line);
@@ -381,7 +381,7 @@
   }
 
   .sl-menu-popover {
-    z-index: var(--sl-z-dropdown);
+    z-index: var(--sl-z-popover);
     background-color: var(--sl-surface-raised);
     color: var(--sl-text);
     border: 1px solid var(--sl-line);
@@ -671,5 +671,22 @@
 
   .sl-tooltip[data-exiting] {
     animation: sl-popover-out var(--sl-duration-fast) var(--sl-ease-exit);
+  }
+
+  /*
+   * Portal root that TopLayerPopover adds inside an app's native modal <dialog>.
+   * Fixed to the viewport, it escapes the dialog's overflow clipping and gives
+   * react-aria a positioned container whose coordinates match the viewport.
+   */
+  .sl-portal-root {
+    position: fixed;
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+    z-index: var(--sl-z-popover);
+  }
+
+  .sl-portal-root > * {
+    pointer-events: auto;
   }
 }

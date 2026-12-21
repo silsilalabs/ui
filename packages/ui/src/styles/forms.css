@@ -294,7 +294,7 @@
     border: 1px solid var(--sl-line);
     border-radius: var(--sl-radius-control);
     box-shadow: var(--sl-shadow-lg);
-    z-index: var(--sl-z-dropdown);
+    z-index: var(--sl-z-popover);
   }
 
   .sl-listbox-popover[data-entering] {
@@ -426,7 +426,7 @@
     border: 1px solid var(--sl-line);
     border-radius: var(--sl-radius-control);
     box-shadow: var(--sl-shadow-lg);
-    z-index: var(--sl-z-dropdown);
+    z-index: var(--sl-z-popover);
     animation: sl-popover-in var(--sl-duration-fast) var(--sl-ease-emphasized);
   }
 

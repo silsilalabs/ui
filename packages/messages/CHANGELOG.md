@@ -1,5 +1,11 @@
 # @silsilalabs/messages
 
+## 1.0.0-beta.2
+
+### Minor Changes
+
+- de396f1: New `ButtonLink` (`@silsilalabs/ui/button-link`): a real `<a>` with Button's variants, sizes and icons. `external` opens a new tab safely and announces it with the new `a11y.opensInNewTab` message; `disabled` removes `href`, sets `aria-disabled` and leaves the tab order. `buttonVariants` is now exported.
+
 ## 1.0.0-beta.1
 
 ### Patch Changes

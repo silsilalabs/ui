@@ -103,6 +103,7 @@ export {
   type ColorSwatchPickerProps,
 } from './components/ColorSwatchPicker.js';
 export { Combobox, type ComboboxProps } from './components/Combobox.js';
+export { InlineCombobox, type InlineComboboxProps } from './components/InlineCombobox.js';
 export {
   FileDrop,
   FileInput,

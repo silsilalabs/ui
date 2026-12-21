@@ -51,6 +51,7 @@
     "./icon": 1024,
     "./icon-button": 6912,
     "./inline": 768,
+    "./inline-combobox": 77824,
     "./inline-message": 3328,
     "./kbd": 512,
     "./link": 3072,

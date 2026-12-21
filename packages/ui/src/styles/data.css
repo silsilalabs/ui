@@ -767,3 +767,95 @@
     gap: var(--sl-space-2);
   }
 }
+
+@layer sl.components {
+  /* ------------------------------------------------------------------------ */
+  /* InlineCombobox (edit a value in place, e.g. inside a Table cell)          */
+  /* ------------------------------------------------------------------------ */
+
+  .sl-inline-combobox {
+    display: inline-flex;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .sl-inline-combobox__control {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sl-space-1);
+    min-inline-size: 0;
+    min-block-size: var(--sl-touch-target-web);
+    padding-inline: var(--sl-space-2) 0;
+    border: 1px solid transparent;
+    border-radius: var(--sl-radius-control);
+    transition: var(--sl-transition-colors);
+  }
+
+  .sl-inline-combobox:hover .sl-inline-combobox__control,
+  .sl-inline-combobox:focus-within .sl-inline-combobox__control,
+  .sl-inline-combobox[data-open] .sl-inline-combobox__control {
+    background-color: var(--sl-surface);
+    border-color: var(--sl-control-border);
+  }
+
+  .sl-inline-combobox:has(:focus-visible) .sl-inline-combobox__control,
+  .sl-inline-combobox[data-open] .sl-inline-combobox__control {
+    border-color: var(--sl-primary);
+  }
+
+  .sl-inline-combobox__leading {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .sl-inline-combobox__input {
+    inline-size: 9rem;
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--sl-text);
+    text-overflow: ellipsis;
+  }
+
+  .sl-inline-combobox__input:focus {
+    outline: none;
+  }
+
+  .sl-inline-combobox__input::placeholder {
+    color: var(--sl-muted);
+  }
+
+  .sl-inline-combobox__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 1.75rem;
+    align-self: stretch;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--sl-muted);
+    cursor: pointer;
+    opacity: 0;
+    transition: var(--sl-transition-opacity);
+  }
+
+  .sl-inline-combobox:hover .sl-inline-combobox__button,
+  .sl-inline-combobox:focus-within .sl-inline-combobox__button,
+  .sl-inline-combobox[data-open] .sl-inline-combobox__button {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    .sl-inline-combobox__button {
+      opacity: 1;
+    }
+  }
+
+  .sl-inline-combobox[data-disabled] {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+}

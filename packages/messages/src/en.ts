@@ -159,6 +159,11 @@ export const en = {
     one: '{count} new notification',
     other: '{count} new notifications',
   },
+  'input.codeLabel': 'Verification code',
+  'input.codeHint': 'Enter the {length}-digit code',
+  'step.progress': 'Step {current} of {total}',
+  'step.completed': 'Completed',
+  'step.current': 'Current step',
 } as const satisfies MessageCatalog;
 
 export type BuiltinMessageKey = keyof typeof en;

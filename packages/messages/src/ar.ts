@@ -178,4 +178,9 @@ export const ar: Readonly<Record<BuiltinMessageKey, MessageValue>> = {
     many: '{count} إشعارًا جديدًا',
     other: '{count} إشعار جديد',
   },
+  'input.codeLabel': 'رمز التحقق',
+  'input.codeHint': 'أدخل الرمز المكون من {length} أرقام',
+  'step.progress': 'الخطوة {current} من {total}',
+  'step.completed': 'مكتملة',
+  'step.current': 'الخطوة الحالية',
 } as const;

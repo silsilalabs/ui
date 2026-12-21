@@ -260,6 +260,9 @@ export { NavLink, type NavLinkProps } from './components/NavLink.js';
 export { CodeBlock, type CodeBlockProps } from './components/CodeBlock.js';
 export { CopyButton, type CopyButtonProps } from './components/CopyButton.js';
 export { Kbd, type KbdProps } from './components/Kbd.js';
+export { CodeInput, type CodeInputProps } from './components/CodeInput.js';
+export { Stepper, type StepperProps, type StepperStep } from './components/Stepper.js';
+export { Timeline, type TimelineItem, type TimelineProps } from './components/Timeline.js';
 export { LoginForm, type LoginFormProps, type LoginSubmission } from './components/LoginForm.js';
 export { Pagination, type PaginationProps } from './components/Pagination.js';
 export {

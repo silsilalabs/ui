@@ -1122,3 +1122,79 @@
     outline-offset: 2px;
   }
 }
+
+@layer sl.components {
+  /* ------------------------------------------------------------------------ */
+  /* CodeInput (one-time code / PIN)                                          */
+  /* ------------------------------------------------------------------------ */
+
+  .sl-code-input {
+    position: relative;
+    display: inline-block;
+    --sl-code-box: 2.75rem;
+    --sl-code-gap: var(--sl-space-2);
+  }
+
+  .sl-code-input__field {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: transparent;
+    caret-color: transparent;
+    font-size: 1px;
+    opacity: 0;
+    z-index: 1;
+    cursor: text;
+  }
+
+  .sl-code-input__boxes {
+    display: grid;
+    grid-template-columns: repeat(var(--sl-code-length), var(--sl-code-box));
+    gap: var(--sl-code-gap);
+  }
+
+  .sl-code-input__box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--sl-code-box);
+    block-size: calc(var(--sl-code-box) + 0.5rem);
+    border: 1px solid var(--sl-control-border);
+    border-radius: var(--sl-radius-control);
+    background-color: var(--sl-surface);
+    color: var(--sl-text);
+    font-family: var(--sl-font-mono);
+    font-size: var(--sl-type-section-size);
+    font-weight: var(--sl-font-weight-semibold);
+    transition: var(--sl-transition-colors);
+  }
+
+  .sl-code-input__box--active {
+    border-color: var(--sl-primary);
+    box-shadow: 0 0 0 1px var(--sl-primary);
+  }
+
+  .sl-code-input--focused .sl-code-input__box--active {
+    outline: 2px solid var(--sl-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .sl-code-input--invalid .sl-code-input__box {
+    border-color: var(--sl-danger-solid);
+  }
+
+  .sl-code-input--disabled .sl-code-input__box {
+    opacity: 0.55;
+  }
+
+  @media (max-width: 400px) {
+    .sl-code-input {
+      --sl-code-box: 2.5rem;
+      --sl-code-gap: var(--sl-space-1);
+    }
+  }
+}

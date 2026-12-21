@@ -355,6 +355,10 @@
       "types": "./dist/lib/validation.d.ts",
       "import": "./dist/lib/validation.js"
     },
+    "./format": {
+      "types": "./dist/lib/format.d.ts",
+      "import": "./dist/lib/format.js"
+    },
     "./logos/qadr.svg": "./logos/qadr.svg",
     "./logos/sabr.svg": "./logos/sabr.svg",
     "./logos/silsila.svg": "./logos/silsila.svg",

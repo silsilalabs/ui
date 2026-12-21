@@ -1,6 +1,6 @@
 # `@silsilalabs/messages`
 
-Zero-dependency English (`en`) and Arabic (`ar`) system message catalogue for Silsila Labs apps, with `{app}` / `{appFull}` brand placeholders, named parameters, and `Intl.PluralRules` support (including all 6 Arabic CLDR plural forms).
+Zero-dependency English (`en`) and Arabic (`ar`) system message catalogue and locale-aware formatters for Silsila Labs apps, with `{app}` / `{appFull}` brand placeholders, named parameters, and `Intl.PluralRules` support (including all 6 Arabic CLDR plural forms).
 
 ## Install
 
@@ -44,6 +44,25 @@ const sifrMessages = messages.extend({
 
 sifrMessages.t('budget.overLimit', { amount: 'AED 120.00' });
 ```
+
+## Formatting numbers, money, dates and relative time
+
+Locale-aware helpers on `Intl`, with no dependencies, so web and React Native apps print the same thing. App locales map to `en-AE` / `ar-AE` by default; pass `region` to change it, and `numberingSystem: 'arab'` for Eastern Arabic digits (٠١٢٣).
+
+```ts
+import { createFormatter, formatCurrency, formatRelativeTime } from '@silsilalabs/messages';
+
+formatCurrency(1250, 'en', { minorUnits: true });         // "AED 12.50"
+formatCurrency(1250, 'en', { currency: 'KWD', minorUnits: true }); // "KWD 1.250" (currency's own decimals)
+formatRelativeTime(Date.now() - 3 * 3_600_000, 'ar');      // "قبل 3 ساعات"
+
+const f = createFormatter('ar', { numberingSystem: 'arab', timeZone: 'Asia/Dubai' });
+f.number(1234.5);        // "١٬٢٣٤٫٥"
+f.date(new Date());      // "٢١‏/١٢‏/٢٠٢٦"
+f.relativeTime(lastSync); // "أمس"
+```
+
+Also: `formatNumber` (incl. `notation: 'compact'`), `formatPercent`, `formatDate` (preset or full `Intl.DateTimeFormat` options), `formatTime`, `formatDateTime`, `formatDateRange`, `formatList`, `currencyDecimals`, `toIntlLocale`. Arabic plural forms in relative time come from CLDR (`قبل يومين`, `قبل 11 ساعة`). In React, `useFormatter()` from `@silsilalabs/ui/format` binds these to the current app locale.
 
 ## Adding a new shared key
 

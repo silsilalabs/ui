@@ -177,7 +177,11 @@ export const PhoneField = forwardRef<HTMLInputElement, PhoneFieldProps>(function
           isDisabled={disabled}
           className="sl-phone-field__country"
         >
-          <AriaButton className="sl-phone-field__country-button">
+          <AriaButton
+            className="sl-phone-field__country-button"
+            // Name it "Country code +971" so it contains the code people see.
+            aria-label={`${t('input.countryCode')} +${dialCode}`}
+          >
             <span aria-hidden="true">{flagFor(country)}</span>
             <span dir="ltr" className="sl-tabular">
               +{dialCode}

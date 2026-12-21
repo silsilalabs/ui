@@ -208,3 +208,16 @@ describe('CommandPalette', () => {
     expect(within(dialog).getByText('No results')).toBeInTheDocument();
   });
 });
+
+describe('PhoneField country button name', () => {
+  it('includes the visible calling code', async () => {
+    const { container } = render(<PhoneField label="Mobile" />);
+    expect(screen.getByRole('button', { name: /Country code/ })).toHaveAccessibleName(
+      expect.stringContaining('+971'),
+    );
+    const results = await axe.run(container, {
+      runOnly: ['label-content-name-mismatch'],
+    });
+    expect(results.violations).toEqual([]);
+  });
+});

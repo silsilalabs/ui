@@ -14,6 +14,7 @@ import {
   Text,
   ThemeProvider,
 } from '@silsilalabs/ui';
+import { OG_BRANDS, ogImageSvg } from '@silsilalabs/ui/og';
 
 const meta: Meta = {
   title: 'Foundations/Brand',
@@ -205,5 +206,49 @@ export const FaviconsAndAppIcons: StoryObj = {
         </Stack>
       ))}
     </Inline>
+  ),
+};
+
+const ogDataUri = (svg: string) => `data:image/svg+xml,${encodeURIComponent(svg)}`;
+
+export const LinkPreviewImages: StoryObj = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Open Graph images for link previews, from `@silsilalabs/ui/og`. `ogImageSvg({ brand, title, description, eyebrow, theme, dir })` returns a 1200x630 SVG to turn into a PNG on the server; `OgImage` gives the same layout for `ImageResponse` in `next/og`. Each brand also has a ready-made `og-default.png` in `@silsilalabs/ui/icons/<brand>/` for pages without their own.',
+      },
+    },
+  },
+  render: () => (
+    <Stack gap="5">
+      {OG_BRANDS.map((brand, i) => (
+        <img
+          key={brand}
+          src={ogDataUri(
+            ogImageSvg(
+              i % 2 === 0
+                ? {
+                    brand,
+                    title: 'Plan the month together',
+                    description: 'Shared budgets and goals, in English and Arabic.',
+                    eyebrow: 'Guide',
+                  }
+                : {
+                    brand,
+                    theme: 'dark',
+                    dir: 'rtl',
+                    title: 'خطط للشهر معا',
+                    description: 'ميزانيات وأهداف مشتركة',
+                  },
+            ),
+          )}
+          width={600}
+          height={315}
+          alt={`${brand} link preview image`}
+          style={{ maxInlineSize: '100%', blockSize: 'auto' }}
+        />
+      ))}
+    </Stack>
   ),
 };

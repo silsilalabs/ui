@@ -521,6 +521,10 @@
       "types": "./dist/foundations/customBrand.d.ts",
       "import": "./dist/foundations/customBrand.js"
     },
+    "./og": {
+      "types": "./dist/lib/og.d.ts",
+      "import": "./dist/lib/og.js"
+    },
     "./rating": {
       "types": "./dist/components/Rating.d.ts",
       "import": "./dist/components/Rating.js"

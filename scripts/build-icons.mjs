@@ -11,9 +11,12 @@
  *   icon-192.png, icon-512.png            rounded tile, for the web manifest ("any")
  *   icon-maskable-512.png  square, glyph inside the safe zone, for "maskable"
  *   manifest.json          the icons entries and theme colour for site.webmanifest
+ *   og-default.png         1200x630 link preview with the lockup, for pages without
+ *                          their own (build per-page ones with @silsilalabs/ui/og)
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { Resvg } from '@resvg/resvg-js';
+import { getNativePalette } from '../packages/tokens/dist/tokens.native.js';
 
 const root = new URL('../', import.meta.url);
 const logos = new URL('logos/', root);
@@ -55,6 +58,30 @@ const NAMES = {
   sabr: 'Sabr',
 };
 
+/** Default link preview: brand canvas, accent bar and the lockup, centred. No live text. */
+const ogDefault = (brand) => {
+  const palette = getNativePalette(brand === 'silsila' ? 'neutral' : brand, 'light');
+  const lockup = readFileSync(new URL(`${brand}-lockup.svg`, logos), 'utf8')
+    .replace(/<\?xml[^>]*>/, '')
+    .replace(/<title[^>]*>[\s\S]*?<\/title>/g, '');
+  const [, , w, h] = (/viewBox="([^"]+)"/.exec(lockup)?.[1] ?? '0 0 128 128')
+    .split(/\s+/)
+    .map(Number);
+  const height = 160;
+  const width = Math.round((height * w) / h);
+  const nested = lockup.replace(
+    /<svg\b([^>]*)>/,
+    (_m, attrs) =>
+      `<svg${attrs.replace(/\s(role|aria-labelledby)="[^"]*"/g, '')} x="${(1200 - width) / 2}" y="${(630 - height) / 2}" width="${width}" height="${height}">`,
+  );
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="${palette.canvas}"/>
+  <rect width="16" height="630" fill="${palette.iconBg}"/>
+  ${nested}
+</svg>
+`;
+};
+
 let stale = false;
 function emit(path, content) {
   const target = new URL(path, outDir);
@@ -83,6 +110,7 @@ for (const brand of BRANDS) {
   emit(`${brand}/icon-192.png`, png(svg, 192));
   emit(`${brand}/icon-512.png`, png(svg, 512));
   emit(`${brand}/icon-maskable-512.png`, png(maskable(svg), 512));
+  emit(`${brand}/og-default.png`, png(ogDefault(brand), 1200));
   emit(
     `${brand}/manifest.json`,
     `${JSON.stringify(

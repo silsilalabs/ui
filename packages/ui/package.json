@@ -228,6 +228,22 @@
       "types": "./dist/components/ErrorState.d.ts",
       "import": "./dist/components/ErrorState.js"
     },
+    "./hero": {
+      "types": "./dist/components/Hero.d.ts",
+      "import": "./dist/components/Hero.js"
+    },
+    "./section": {
+      "types": "./dist/components/Section.d.ts",
+      "import": "./dist/components/Section.js"
+    },
+    "./feature-grid": {
+      "types": "./dist/components/FeatureGrid.d.ts",
+      "import": "./dist/components/FeatureGrid.js"
+    },
+    "./footer": {
+      "types": "./dist/components/Footer.d.ts",
+      "import": "./dist/components/Footer.js"
+    },
     "./dialog": {
       "types": "./dist/components/Dialog.d.ts",
       "import": "./dist/components/Dialog.js"

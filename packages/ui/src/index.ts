@@ -318,6 +318,27 @@ export {
   type TableSortState,
 } from './components/Table.js';
 
+// Marketing
+export {
+  FeatureGrid,
+  type FeatureGridItem,
+  type FeatureGridProps,
+} from './components/FeatureGrid.js';
+export {
+  Footer,
+  type FooterLink,
+  type FooterLinkGroup,
+  type FooterProps,
+} from './components/Footer.js';
+export { Hero, type HeroProps } from './components/Hero.js';
+export {
+  Section,
+  type MarketingAlign,
+  type MarketingTone,
+  type SectionProps,
+  type SectionTitleSize,
+} from './components/Section.js';
+
 // Helpers
 export {
   rules,

@@ -99,6 +99,7 @@ export const ar: Readonly<Record<BuiltinMessageKey, MessageValue>> = {
   'nav.breadcrumb': 'مسار التنقل',
   'nav.skipToContent': 'انتقل إلى المحتوى',
   'nav.more': 'المزيد',
+  'nav.footer': 'روابط التذييل',
   'theme.switchToLight': 'التبديل إلى الوضع الفاتح',
   'theme.switchToDark': 'التبديل إلى الوضع الداكن',
 

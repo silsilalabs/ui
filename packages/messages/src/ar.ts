@@ -162,4 +162,19 @@ export const ar: Readonly<Record<BuiltinMessageKey, MessageValue>> = {
   'a11y.notifications': 'الإشعارات',
   'a11y.opensInNewTab': '(يفتح في علامة تبويب جديدة)',
   'a11y.code': 'رمز برمجي',
+  'a11y.moreAvatars': {
+    one: 'شخص آخر',
+    two: 'شخصان آخران',
+    few: '{count} أشخاص آخرين',
+    many: '{count} شخصًا آخر',
+    other: '{count} شخص آخر',
+  },
+  'a11y.newNotifications': {
+    zero: 'لا توجد إشعارات جديدة',
+    one: 'إشعار جديد واحد',
+    two: 'إشعاران جديدان',
+    few: '{count} إشعارات جديدة',
+    many: '{count} إشعارًا جديدًا',
+    other: '{count} إشعار جديد',
+  },
 } as const;

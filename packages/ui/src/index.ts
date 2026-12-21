@@ -124,7 +124,7 @@ export {
   type ConfirmDialogProps,
   type ConfirmPreset,
 } from './components/ConfirmDialog.js';
-export { Dialog, type DialogProps } from './components/Dialog.js';
+export { Dialog, preloadDialog, type DialogProps } from './components/Dialog.js';
 export {
   InlineMessage,
   type InlineMessageProps,
@@ -132,7 +132,7 @@ export {
 } from './components/InlineMessage.js';
 export { OfflineBanner, type OfflineBannerProps } from './components/OfflineBanner.js';
 export { Popover, type PopoverProps } from './components/Popover.js';
-export { Sheet, type SheetProps } from './components/Sheet.js';
+export { Sheet, preloadSheet, type SheetProps } from './components/Sheet.js';
 export {
   ToastProvider,
   useToast,
@@ -183,6 +183,7 @@ export {
   DatePicker,
   DateRangePicker,
   type DatePickerProps,
+  preloadDatePickerCalendar,
   type DateRangePickerProps,
   type DateRangeValue,
 } from './components/DatePicker.js';

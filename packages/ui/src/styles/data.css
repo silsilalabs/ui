@@ -683,6 +683,11 @@
     min-inline-size: 17.5rem;
   }
 
+  /* Placeholder while the calendar grid loads on first open. */
+  .sl-calendar--loading {
+    min-block-size: 18rem;
+  }
+
   .sl-calendar__header {
     display: flex;
     align-items: center;

@@ -1,15 +1,5 @@
-import { forwardRef, type ReactNode } from 'react';
-import { X } from 'lucide-react';
-import {
-  Dialog as AriaDialog,
-  Heading as AriaHeading,
-  Modal as AriaModal,
-  ModalOverlay as AriaModalOverlay,
-} from 'react-aria-components';
-import { useMessages } from '../foundations/MessagesContext.js';
-import { Text } from '../foundations/Text.js';
-import { cx } from '../lib/variants.js';
-import { IconButton } from './IconButton.js';
+import { forwardRef, lazy, Suspense, type ReactNode } from 'react';
+import { useHasOpened } from '../lib/useHasOpened.js';
 
 export interface DialogProps {
   readonly open: boolean;
@@ -28,78 +18,27 @@ export interface DialogProps {
   readonly children: ReactNode;
 }
 
-export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
-  {
-    open,
-    onOpenChange,
-    title,
-    description,
-    size = 'md',
-    role = 'dialog',
-    dismissable = true,
-    compactOnPhone = false,
-    footer,
-    className,
-    id,
-    children,
-  },
-  ref,
-) {
-  const { t } = useMessages();
+const DialogImpl = lazy(() => import('./DialogImpl.js'));
 
+/**
+ * Loads the dialog's overlay code ahead of the first open, for example when the
+ * pointer rests on the button that opens it. Optional: the dialog loads it itself.
+ */
+export function preloadDialog(): Promise<unknown> {
+  return import('./DialogImpl.js');
+}
+
+/**
+ * Modal dialog. The overlay code (focus trap, scroll lock, positioning) loads the first time
+ * `open` turns true, so screens that never open it don't pay for it.
+ */
+export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(props, ref) {
+  const mounted = useHasOpened(props.open);
+  if (!mounted) return null;
   return (
-    <AriaModalOverlay
-      isOpen={open}
-      onOpenChange={onOpenChange}
-      isDismissable={dismissable}
-      isKeyboardDismissDisabled={!dismissable}
-      className={cx('sl-modal-overlay', compactOnPhone && 'sl-modal-overlay--compact')}
-    >
-      <AriaModal
-        ref={ref}
-        className={cx(
-          'sl-modal',
-          size === 'sm' && 'sl-modal--sm',
-          size === 'lg' && 'sl-modal--lg',
-          compactOnPhone && 'sl-modal--compact',
-          className,
-        )}
-      >
-        <AriaDialog {...(id !== undefined ? { id } : {})} role={role} className="sl-dialog">
-          {({ close }) => (
-            <>
-              {(title !== undefined || dismissable) && (
-                <div className="sl-dialog__header">
-                  <div className="sl-dialog__titles">
-                    {title !== undefined && (
-                      <AriaHeading slot="title" className="sl-heading sl-heading--section">
-                        {title}
-                      </AriaHeading>
-                    )}
-                    {description !== undefined && (
-                      <Text variant="label" tone="muted">
-                        {description}
-                      </Text>
-                    )}
-                  </div>
-                  {dismissable && (
-                    <IconButton
-                      icon={X}
-                      label={t('action.close')}
-                      variant="text"
-                      size="sm"
-                      onClick={close}
-                    />
-                  )}
-                </div>
-              )}
-              <div className="sl-dialog__body">{children}</div>
-              {footer !== undefined && <div className="sl-dialog__footer">{footer}</div>}
-            </>
-          )}
-        </AriaDialog>
-      </AriaModal>
-    </AriaModalOverlay>
+    <Suspense fallback={null}>
+      <DialogImpl ref={ref} {...props} />
+    </Suspense>
   );
 });
 

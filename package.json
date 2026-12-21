@@ -15,12 +15,13 @@
     "typecheck": "tsc --noEmit",
     "lint": "prettier --check .",
     "format": "prettier --write .",
-    "test": "npm run generate:check && npm run test --workspaces --if-present",
+    "test": "npm run generate:check && node --test scripts/*.test.mjs && npm run test --workspaces --if-present",
     "test:visual": "npm run test:visual --workspace=@silsilalabs/showcase",
     "check": "npm run generate:check && npm run build && npm run typecheck && npm run lint && npm test",
     "changeset": "changeset",
     "version-packages": "changeset version && npm install --package-lock-only",
-    "release": "npm run generate && npm run build && changeset publish"
+    "release": "npm run generate && npm run build && node scripts/publish-packages.mjs",
+    "release:dry-run": "node scripts/publish-packages.mjs --dry-run"
   },
   "devDependencies": {
     "@changesets/cli": "^3.2.0",

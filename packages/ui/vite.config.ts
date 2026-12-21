@@ -78,6 +78,8 @@ export default defineConfig({
         'components/InlineMessage': r('src/components/InlineMessage.tsx'),
         'components/OfflineBanner': r('src/components/OfflineBanner.tsx'),
         'components/Tooltip': r('src/components/Tooltip.tsx'),
+        'components/HoverCard': r('src/components/HoverCard.tsx'),
+        'components/ContextMenu': r('src/components/ContextMenu.tsx'),
         'components/AppShell': r('src/components/AppShell.tsx'),
         'components/BottomNav': r('src/components/BottomNav.tsx'),
         'components/Breadcrumbs': r('src/components/Breadcrumbs.tsx'),

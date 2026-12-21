@@ -1,0 +1,26 @@
+@layer sl.components {
+  /* ------------------------------------------------------------------------ */
+  /* ContextMenu                                                              */
+  /* ------------------------------------------------------------------------ */
+
+  .sl-context-menu-area {
+    -webkit-touch-callout: none;
+  }
+
+  .sl-context-menu__anchor {
+    position: fixed;
+    inline-size: 0;
+    block-size: 0;
+    pointer-events: none;
+  }
+
+  /* ------------------------------------------------------------------------ */
+  /* HoverCard                                                                */
+  /* ------------------------------------------------------------------------ */
+
+  .sl-hover-card {
+    padding: var(--sl-space-4);
+    inline-size: max-content;
+    max-inline-size: min(20rem, calc(100vw - 2rem));
+  }
+}

@@ -188,6 +188,12 @@ export {
 export { OfflineBanner, type OfflineBannerProps } from './components/OfflineBanner.js';
 export { Popover, type PopoverProps } from './components/Popover.js';
 export { Sheet, type SheetProps } from './components/Sheet.js';
+export { HoverCard, type HoverCardProps } from './components/HoverCard.js';
+export {
+  ContextMenu,
+  type ContextMenuItem,
+  type ContextMenuProps,
+} from './components/ContextMenu.js';
 export {
   ToastProvider,
   useToast,

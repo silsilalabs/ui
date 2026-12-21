@@ -22,7 +22,9 @@
     },
     "./native": {
       "types": "./dist/tokens.native.d.ts",
-      "import": "./dist/tokens.native.js"
+      "react-native": "./dist/tokens.native.js",
+      "import": "./dist/tokens.native.js",
+      "default": "./dist/tokens.native.js"
     },
     "./tokens.css": "./dist/tokens.css",
     "./tokens.json": "./tokens.json",

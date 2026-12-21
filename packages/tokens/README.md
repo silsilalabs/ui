@@ -14,7 +14,7 @@ Generated from [`tokens.json`](tokens.json) via `npm run generate`:
 
 - `@silsilalabs/tokens/tokens.css` — CSS custom properties (`--sl-*`) wrapped in `@layer sl.tokens` (with `@layer sl.reset, sl.tokens, sl.components;`), reduced-motion duration overrides, and `.sl-tabular`.
 - `@silsilalabs/tokens` — Typed JS/TS module (`tokens`, `chartColors`, `breakpoints`, `getPalette(brand, mode)`).
-- `@silsilalabs/tokens/native` — React Native tokens (`nativeTokens`, `space`, `radius`, `type`, `TOUCH_TARGET`, `getNativePalette(brand, mode)`) supporting `light`, `dark`, and `black` (OLED) modes.
+- `@silsilalabs/tokens/native` — React Native tokens as plain, typed JS objects per brand and theme (`light`, `dark`, `black` OLED). See [React Native usage](#react-native-usage).
 - `@silsilalabs/tokens/tokens.json` — Raw JSON schema.
 
 ## Web usage
@@ -35,11 +35,38 @@ Supported themes: `light` (default), `dark`, and `black` (OLED).
 
 ## React Native usage
 
-```ts
-import { getNativePalette, radius, space, TOUCH_TARGET, type } from '@silsilalabs/tokens/native';
+The native export is generated from the same `tokens.json`, so a React Native app imports its colours and scales instead of copying them. Every value is a plain object with numbers in dp, ready for `StyleSheet.create`.
 
-const palette = getNativePalette('sabr', 'black'); // 'light' | 'dark' | 'black'
+```ts
+import { getNativeTheme } from '@silsilalabs/tokens/native';
+
+const theme = getNativeTheme('sabr', 'black'); // brand x 'light' | 'dark' | 'black'
+
+theme.colors.primary; // brand palette for that mode (NativePalette)
+theme.space[4]; // 16
+theme.type.body; // { fontSize: 16, lineHeight: 24 }
+theme.shadows.md; // { shadowColor, shadowOffset, shadowOpacity, shadowRadius, elevation }
+theme.charts; // chart series for the mode
 ```
+
+`getNativeTheme` returns the same object for the same brand and mode, so it is safe as a React context value or a `useMemo` key. If you only need pieces, import them directly:
+
+| Export | What it is |
+| --- | --- |
+| `getNativePalette(brand, mode)` | Colour roles for one brand and mode, including Sabr-compatible aliases (`bg`, `card`, `good`, `goodSoft`, ...) |
+| `nativeTokens.palettes[brand][mode]` | The same palettes as one nested object |
+| `nativeBrands`, `nativeThemeModes` | Every brand (with the `qadr` alias and `neutral`) and every mode, for pickers or loops |
+| `isNativeBrandName(v)`, `isNativeThemeMode(v)` | Type guards for values read from storage |
+| `space`, `radius`, `type`, `fontWeight`, `TOUCH_TARGET` | Layout and type scales (48dp touch target) |
+| `duration`, `easing` | Motion in ms, and bezier points for `Easing.bezier(...easing.standard)` |
+| `shadows[mode].sm/md/lg/xl` | iOS shadow props plus Android `elevation`, converted from the web shadow scale |
+| `zIndex` | Layer order |
+| `getNativeChartColors(mode)` | Chart series (`black` uses the dark series) |
+| `TABULAR` | `{ fontVariant: ['tabular-nums'] }` for money, doses and times |
+
+Types: `NativeBrandName`, `NativeThemeMode`, `NativePalette`, `NativeTheme`, `NativeShadow`, `NativeTokens`. Unknown brands or modes fail to compile, and throw a clear error at runtime.
+
+Font families are not included: React Native needs the loaded font's name (for example `Inter_600SemiBold` from Expo Google Fonts), which depends on how each app loads Inter.
 
 ## App-specific tokens
 

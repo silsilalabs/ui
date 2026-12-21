@@ -44,6 +44,37 @@ export {
 } from './foundations/ThemeProvider.js';
 export { VisuallyHidden, type VisuallyHiddenProps } from './foundations/VisuallyHidden.js';
 
+// Formatting
+export {
+  createFormatter,
+  currencyDecimals,
+  formatCurrency,
+  formatDate,
+  formatDateRange,
+  formatDateTime,
+  formatList,
+  formatNumber,
+  formatPercent,
+  formatRelativeTime,
+  formatTime,
+  toIntlLocale,
+  useFormatter,
+  type CurrencyOptions,
+  type DateInput,
+  type DateOptions,
+  type DateRangeOptions,
+  type DateStyle,
+  type DateTimeOptions,
+  type FormatLocaleOptions,
+  type Formatter,
+  type ListOptions,
+  type NumberingSystem,
+  type NumberOptions,
+  type PercentOptions,
+  type RelativeTimeOptions,
+  type TimeOptions,
+} from './lib/format.js';
+
 // Actions
 export { Button, buttonVariants, type ButtonProps } from './components/Button.js';
 export { ButtonLink, type ButtonLinkProps } from './components/ButtonLink.js';

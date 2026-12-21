@@ -50,6 +50,15 @@ Every component can be imported from the root barrel (`@silsilalabs/ui`) or indi
 
 Backward-compatible v0.3.0 exports (`@silsilalabs/ui/tokens.css`, `@silsilalabs/ui/tokens.json`, and `@silsilalabs/ui/logos/*.svg`) continue to work unchanged.
 
+## Formatting
+
+`useFormatter()` (from `@silsilalabs/ui/format` or the root) returns number, percent, currency, date, time, date range, relative time and list formatters bound to the current `ThemeProvider` locale. The plain functions (`formatCurrency`, `formatRelativeTime`, …) are re-exported too. See [`@silsilalabs/messages`](../messages/README.md#formatting-numbers-money-dates-and-relative-time).
+
+```tsx
+const format = useFormatter({ timeZone: 'Asia/Dubai' });
+<Text>{format.relativeTime(transaction.updatedAt)}</Text>;
+```
+
 ## Charts
 
 `@silsilalabs/ui/chart` exports `LineChart`, `BarChart`, `DonutChart` and `Sparkline`: dependency-free SVG charts driven by `--sl-*` tokens.

@@ -4,6 +4,7 @@ import { Archive, Pencil, Receipt, Sparkles, Trash2, TrendingUp, Wallet } from '
 import {
   Accordion,
   ActionMenu,
+  ActiveFilters,
   ActivityFeed,
   Amount,
   Badge,
@@ -460,4 +461,37 @@ function PickersDemo() {
 
 export const DateAndPeriodPickers: StoryObj = {
   render: () => <PickersDemo />,
+};
+
+function ActiveFiltersShowcase() {
+  const [filters, setFilters] = useState(['Groceries', 'This month', 'Card ending 4421']);
+  return (
+    <Stack gap="3">
+      <Text variant="caption" tone="muted">
+        Removable chips for applied filters with a Clear all action; renders nothing once empty.
+      </Text>
+      <ActiveFilters
+        items={filters.map((label) => ({
+          id: label,
+          label,
+          onRemove: () => setFilters((all) => all.filter((f) => f !== label)),
+        }))}
+        onClearAll={() => setFilters([])}
+      />
+      {filters.length === 0 && (
+        <Button
+          variant="secondary"
+          size="sm"
+          onClick={() => setFilters(['Groceries', 'This month', 'Card ending 4421'])}
+        >
+          Reset filters
+        </Button>
+      )}
+    </Stack>
+  );
+}
+
+export const ActiveFilterChips: StoryObj = {
+  name: 'ActiveFilters',
+  render: () => <ActiveFiltersShowcase />,
 };

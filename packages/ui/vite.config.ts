@@ -34,6 +34,7 @@ export default defineConfig({
         'foundations/Logo': r('src/foundations/Logo.tsx'),
         'foundations/AppIcon': r('src/foundations/AppIcon.tsx'),
         'components/Button': r('src/components/Button.tsx'),
+        'components/ButtonLink': r('src/components/ButtonLink.tsx'),
         'components/IconButton': r('src/components/IconButton.tsx'),
         'components/ButtonGroup': r('src/components/ButtonGroup.tsx'),
         'components/Fab': r('src/components/Fab.tsx'),

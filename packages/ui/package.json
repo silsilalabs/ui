@@ -91,6 +91,10 @@
       "types": "./dist/components/Button.d.ts",
       "import": "./dist/components/Button.js"
     },
+    "./button-link": {
+      "types": "./dist/components/ButtonLink.d.ts",
+      "import": "./dist/components/ButtonLink.js"
+    },
     "./icon-button": {
       "types": "./dist/components/IconButton.d.ts",
       "import": "./dist/components/IconButton.js"

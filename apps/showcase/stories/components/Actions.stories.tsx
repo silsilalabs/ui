@@ -3,6 +3,7 @@ import { ArrowRight, Download, Plus, Settings, Trash2 } from 'lucide-react';
 import {
   Button,
   ButtonGroup,
+  ButtonLink,
   Divider,
   Fab,
   Heading,
@@ -121,6 +122,57 @@ export const AllVariantsAndStates: StoryObj = {
           Fixed FABs automatically respect env(safe-area-inset-bottom) for Capacitor Android builds.
         </Text>
       </Stack>
+    </Stack>
+  ),
+};
+
+export const ButtonLinks: StoryObj = {
+  name: 'ButtonLink (link styled as a button)',
+  render: () => (
+    <Stack gap="4">
+      <Text variant="caption" tone="muted">
+        Renders a real &lt;a&gt; for navigation, so it is announced as a link and supports
+        open-in-new-tab. Use Button for actions.
+      </Text>
+      <Inline gap="3" align="center">
+        <ButtonLink
+          href="#accounts"
+          variant="primary"
+          trailingIcon={ArrowRight}
+          flipTrailingIconInRtl
+        >
+          View accounts
+        </ButtonLink>
+        <ButtonLink href="#settings" variant="secondary" leadingIcon={Settings}>
+          Settings
+        </ButtonLink>
+        <ButtonLink href="#help" variant="ghost">
+          Help
+        </ButtonLink>
+        <ButtonLink href="#learn" variant="text">
+          Learn more
+        </ButtonLink>
+        <ButtonLink href="https://silsilalabs.com" external variant="secondary">
+          silsilalabs.com
+        </ButtonLink>
+        <ButtonLink href="#export" disabled>
+          Export (disabled)
+        </ButtonLink>
+      </Inline>
+      <Inline gap="3" align="center">
+        <ButtonLink href="#sm" size="sm" variant="primary">
+          Small
+        </ButtonLink>
+        <ButtonLink href="#md" size="md" variant="primary">
+          Medium
+        </ButtonLink>
+        <ButtonLink href="#lg" size="lg" variant="primary">
+          Large
+        </ButtonLink>
+        <ButtonLink href="#new" variant="primary" fullWidth leadingIcon={Plus}>
+          Full width
+        </ButtonLink>
+      </Inline>
     </Stack>
   ),
 };

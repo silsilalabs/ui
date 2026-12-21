@@ -45,7 +45,8 @@ export {
 export { VisuallyHidden, type VisuallyHiddenProps } from './foundations/VisuallyHidden.js';
 
 // Actions
-export { Button, type ButtonProps } from './components/Button.js';
+export { Button, buttonVariants, type ButtonProps } from './components/Button.js';
+export { ButtonLink, type ButtonLinkProps } from './components/ButtonLink.js';
 export { ButtonGroup, type ButtonGroupProps } from './components/ButtonGroup.js';
 export { Fab, type FabProps } from './components/Fab.js';
 export { IconButton, type IconButtonProps } from './components/IconButton.js';

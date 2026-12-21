@@ -142,6 +142,7 @@ export const en = {
   'a11y.required': 'Required',
   'a11y.optional': 'Optional',
   'a11y.notifications': 'Notifications',
+  'a11y.opensInNewTab': '(opens in a new tab)',
 } as const satisfies MessageCatalog;
 
 export type BuiltinMessageKey = keyof typeof en;

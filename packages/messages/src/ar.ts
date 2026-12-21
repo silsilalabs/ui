@@ -155,4 +155,5 @@ export const ar: Readonly<Record<BuiltinMessageKey, MessageValue>> = {
   'a11y.required': 'مطلوب',
   'a11y.optional': 'اختياري',
   'a11y.notifications': 'الإشعارات',
+  'a11y.opensInNewTab': '(يفتح في علامة تبويب جديدة)',
 } as const;

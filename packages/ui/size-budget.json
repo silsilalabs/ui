@@ -50,6 +50,7 @@
     "./filter-bar": 75520,
     "./footer": 9216,
     "./form": 8704,
+    "./form-adapter": 9728,
     "./format": 7424,
     "./grid": 768,
     "./heading": 768,

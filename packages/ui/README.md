@@ -75,6 +75,41 @@ const filters = useDisclosure();
 <Sheet open={filters.isOpen} onOpenChange={filters.setOpen} title="Filters">…</Sheet>;
 ```
 
+## Forms with react-hook-form and zod
+
+`@silsilalabs/ui/form-adapter` connects [react-hook-form](https://react-hook-form.com) to the fields. Install `react-hook-form` (an optional peer dependency) and, for schemas, `zod` with `@hookform/resolvers`.
+
+```tsx
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import { Button, Select, TextField } from '@silsilalabs/ui';
+import { useFormField, useRegisterField } from '@silsilalabs/ui/form-adapter';
+
+const schema = z.object({
+  email: z.string().min(1, 'validation.required').email('validation.invalidEmail'),
+  account: z.string().min(1, 'validation.required'),
+});
+
+function AddAccount() {
+  const form = useForm({ resolver: zodResolver(schema), defaultValues: { email: '', account: '' } });
+  const field = useRegisterField(form);
+  const account = useFormField({ control: form.control, name: 'account' });
+  return (
+    <form onSubmit={form.handleSubmit(save)} noValidate>
+      <TextField label="Email" {...field('email')} />
+      <Select label="Account" options={accounts} {...account} />
+      <Button type="submit">Save</Button>
+    </form>
+  );
+}
+```
+
+- `useRegisterField(form)(name)` (or `registerField(form, name)`) is for fields built on a native input: `TextField`, `TextArea`, `PasswordField`, `MoneyField`, `SearchField`.
+- `useFormField({ control, name })` is for fields that hand back a value: `Select`, `Combobox`, `DatePicker`, `TimePicker`, `DateTimeField`, `PhoneField`, `Rating`, `ColorInput`, `Slider`.
+- `useCheckboxField({ control, name })` is for `Checkbox` and `Switch`.
+- Write schema messages as message keys (`'validation.required'`, `'validation.invalidEmail'`, or your own keys added with `messages.extend`) and they show in the current language. Any other text shows as written.
+
 ## Charts
 
 `@silsilalabs/ui/chart` exports `LineChart`, `BarChart`, `DonutChart` and `Sparkline`: dependency-free SVG charts driven by `--sl-*` tokens.

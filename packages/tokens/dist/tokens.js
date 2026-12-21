@@ -34,6 +34,14 @@ export const tokens = {
         "size": 32,
         "lineHeight": 36
       },
+      "displayLg": {
+        "size": 48,
+        "lineHeight": 56
+      },
+      "displayXl": {
+        "size": 64,
+        "lineHeight": 72
+      },
       "title": {
         "size": 24,
         "lineHeight": 30

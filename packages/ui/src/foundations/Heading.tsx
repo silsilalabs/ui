@@ -5,6 +5,8 @@ const headingVariants = variants({
   base: 'sl-heading',
   variants: {
     size: {
+      'display-xl': 'sl-heading--display-xl',
+      'display-lg': 'sl-heading--display-lg',
       display: 'sl-heading--display',
       title: 'sl-heading--title',
       section: 'sl-heading--section',
@@ -33,7 +35,11 @@ const headingVariants = variants({
 });
 
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
-export type HeadingSize = 'display' | 'title' | 'section' | 'body';
+/**
+ * `display-lg` (48/56) and `display-xl` (64/72) are for marketing pages and
+ * hero sections. On phones they step down one size so long words still fit.
+ */
+export type HeadingSize = 'display-xl' | 'display-lg' | 'display' | 'title' | 'section' | 'body';
 
 const defaultSizeForLevel: Readonly<Record<HeadingLevel, HeadingSize>> = {
   1: 'display',

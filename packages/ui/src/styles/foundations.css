@@ -173,6 +173,43 @@
     letter-spacing: -0.02em;
   }
 
+  /* Marketing display sizes. Balanced wrapping keeps short headlines even, and
+     on phones each steps down one size so long words don't overflow. */
+  .sl-heading--display-xl {
+    font-size: var(--sl-type-display-xl-size);
+    line-height: var(--sl-type-display-xl-line);
+    font-weight: var(--sl-font-weight-bold);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .sl-heading--display-lg {
+    font-size: var(--sl-type-display-lg-size);
+    line-height: var(--sl-type-display-lg-line);
+    font-weight: var(--sl-font-weight-bold);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  /* Arabic letters join, so negative tracking would break the script. */
+  :lang(ar) .sl-heading--display-xl,
+  :lang(ar) .sl-heading--display-lg {
+    letter-spacing: 0;
+  }
+
+  @media (max-width: 639px) {
+    .sl-heading--display-xl {
+      font-size: var(--sl-type-display-lg-size);
+      line-height: var(--sl-type-display-lg-line);
+    }
+
+    .sl-heading--display-lg {
+      font-size: var(--sl-type-display-size);
+      line-height: var(--sl-type-display-line);
+      letter-spacing: -0.02em;
+    }
+  }
+
   .sl-heading--title {
     font-size: var(--sl-type-title-size);
     line-height: var(--sl-type-title-line);

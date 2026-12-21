@@ -7,6 +7,7 @@ import {
   Divider,
   Heading,
   Inline,
+  MessagesProvider,
   Panel,
   PanelBleed,
   PanelHeading,
@@ -15,6 +16,7 @@ import {
   Stack,
   Table,
   Text,
+  useMessages,
   useTheme,
 } from '@silsilalabs/ui';
 
@@ -190,4 +192,46 @@ function MessagesBrowser() {
 
 export const CatalogueBrowser: StoryObj = {
   render: () => <MessagesBrowser />,
+};
+
+function MessageSample() {
+  const { t, locale, dir } = useMessages();
+  return (
+    <Stack gap="1" dir={dir}>
+      <Text variant="label" weight="semibold">
+        {locale === 'ar' ? 'العربية' : 'English'}
+      </Text>
+      <Text>{t('auth.signInTitle')}</Text>
+      <Text tone="muted">{t('error.network.offline')}</Text>
+    </Stack>
+  );
+}
+
+export const ScopedMessagesProvider: StoryObj = {
+  name: 'MessagesProvider (scoped locale and overrides)',
+  render: () => (
+    <Stack gap="4">
+      <Text variant="caption" tone="muted">
+        MessagesProvider scopes copy without changing the theme: a different locale, app names, or
+        per-key overrides for one subtree.
+      </Text>
+      <Inline gap="6" align="start">
+        <MessagesProvider locale="en" app="Zewar">
+          <MessageSample />
+        </MessagesProvider>
+        <MessagesProvider locale="ar" app="زيور">
+          <MessageSample />
+        </MessagesProvider>
+        <MessagesProvider
+          locale="en"
+          app="Sabr"
+          overrides={{
+            en: { 'error.network.offline': 'No signal. Your doses are saved on this phone.' },
+          }}
+        >
+          <MessageSample />
+        </MessagesProvider>
+      </Inline>
+    </Stack>
+  ),
 };

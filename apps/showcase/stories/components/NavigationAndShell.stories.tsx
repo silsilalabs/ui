@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { BarChart3, Home, List, MoreHorizontal, Settings, Wallet } from 'lucide-react';
+import { BarChart3, Bell, Home, List, MoreHorizontal, Plus, Settings, Wallet } from 'lucide-react';
 import {
   AppShell,
   BottomNav,
@@ -15,9 +15,11 @@ import {
   Pagination,
   SegmentedControl,
   Sheet,
+  Sidebar,
   Stack,
   Tabs,
   Text,
+  TopBar,
   useTheme,
 } from '@silsilalabs/ui';
 
@@ -268,4 +270,111 @@ function BottomNavMoreShowcase() {
 export const BottomNavWithMoreSheet: StoryObj = {
   name: 'BottomNav with More sheet',
   render: () => <BottomNavMoreShowcase />,
+};
+
+const SIDEBAR_GROUPS = [
+  {
+    id: 'main',
+    label: 'Workspace',
+    items: [
+      { id: 'home', label: 'Home', icon: Home, href: '#home', active: true },
+      { id: 'activity', label: 'Activity', icon: List, href: '#activity', badge: 3 },
+      { id: 'accounts', label: 'Accounts', icon: Wallet, href: '#accounts' },
+      { id: 'insights', label: 'Insights', icon: BarChart3, href: '#insights' },
+    ],
+  },
+  {
+    id: 'more',
+    label: 'More',
+    items: [{ id: 'settings', label: 'Settings', icon: Settings, href: '#settings' }],
+  },
+];
+
+function SidebarShowcase() {
+  const [collapsed, setCollapsed] = useState(false);
+  return (
+    <Stack gap="4" style={{ padding: 'var(--sl-space-4)' }}>
+      <Text variant="caption" tone="muted">
+        Sidebar on its own: grouped items, badges, active page, footer, and the collapse toggle
+        (icons only when collapsed). AppShell uses it on desktop.
+      </Text>
+      <div style={{ display: 'flex', gap: 'var(--sl-space-5)', alignItems: 'stretch' }}>
+        <section aria-label="Expandable sidebar example">
+          <Sidebar
+            aria-label="Expanded sidebar"
+            brand={<Text weight="bold">Silsila</Text>}
+            groups={SIDEBAR_GROUPS}
+            collapsed={collapsed}
+            onToggleCollapse={() => setCollapsed((v) => !v)}
+            footer={
+              <Button variant="secondary" size="sm" fullWidth>
+                Sign out
+              </Button>
+            }
+            style={{ position: 'static', blockSize: '32rem' }}
+          />
+        </section>
+        <section aria-label="Collapsed sidebar example">
+          <Sidebar
+            aria-label="Collapsed sidebar"
+            groups={SIDEBAR_GROUPS}
+            collapsed
+            style={{ position: 'static', blockSize: '32rem' }}
+          />
+        </section>
+      </div>
+    </Stack>
+  );
+}
+
+export const SidebarVariants: StoryObj = {
+  name: 'Sidebar',
+  render: () => <SidebarShowcase />,
+};
+
+export const TopBarVariants: StoryObj = {
+  name: 'TopBar',
+  render: () => (
+    <Stack gap="4" style={{ padding: 'var(--sl-space-4)' }}>
+      <Text variant="caption" tone="muted">
+        Title only, with subtitle, with back button and actions, with a leading element, and the
+        compact (scrolled) state. The back arrow mirrors in RTL.
+      </Text>
+      <section aria-label="TopBar: Title only">
+        <TopBar title="Home" compactOnScroll={false} style={{ position: 'static' }} />
+      </section>
+      <section aria-label="TopBar: With subtitle">
+        <TopBar
+          title="Accounts"
+          subtitle="4 accounts · AED"
+          compactOnScroll={false}
+          style={{ position: 'static' }}
+        />
+      </section>
+      <section aria-label="TopBar: With back and actions">
+        <TopBar
+          title="Edit transaction"
+          onBack={() => {}}
+          actions={
+            <Button variant="primary" size="sm" leadingIcon={Plus}>
+              Add
+            </Button>
+          }
+          compactOnScroll={false}
+          style={{ position: 'static' }}
+        />
+      </section>
+      <section aria-label="TopBar: With leading element">
+        <TopBar
+          title="Notifications"
+          leading={<Bell size={20} aria-hidden />}
+          compactOnScroll={false}
+          style={{ position: 'static' }}
+        />
+      </section>
+      <section aria-label="TopBar: Compact">
+        <TopBar title="Compact" compact onBack={() => {}} style={{ position: 'static' }} />
+      </section>
+    </Stack>
+  ),
 };

@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Button,
   Form,
+  FormField,
   MoneyField,
   NumberField,
   Panel,
@@ -140,4 +141,61 @@ function ValidatedFormDemo() {
 
 export const InteractiveValidatedForm: StoryObj = {
   render: () => <ValidatedFormDemo />,
+};
+
+export const FormFieldWrapper: StoryObj = {
+  name: 'FormField (custom controls)',
+  render: () => (
+    <Panel>
+      <PanelHeading
+        title="FormField"
+        subtitle="Label, hint, error, required/optional markers and footer for any control."
+      />
+      <PanelBody>
+        <Stack gap="5">
+          <FormField
+            label="Notes"
+            htmlFor="ff-notes"
+            hint="Shown on the receipt."
+            hintId="ff-notes-hint"
+            optional
+          >
+            <div className="sl-control">
+              <input id="ff-notes" className="sl-control__input" aria-describedby="ff-notes-hint" />
+            </div>
+          </FormField>
+          <FormField
+            label="Reference"
+            htmlFor="ff-ref"
+            required
+            error="Enter a reference."
+            errorId="ff-ref-error"
+          >
+            <div className="sl-control sl-control--invalid">
+              <input
+                id="ff-ref"
+                className="sl-control__input"
+                aria-invalid="true"
+                aria-required="true"
+                aria-describedby="ff-ref-error"
+              />
+            </div>
+          </FormField>
+          <FormField
+            label="Bio"
+            htmlFor="ff-bio"
+            footerEnd={
+              <Text variant="caption" tone="muted">
+                0 / 160
+              </Text>
+            }
+          >
+            <div className="sl-control">
+              <input id="ff-bio" className="sl-control__input" />
+            </div>
+          </FormField>
+        </Stack>
+      </PanelBody>
+    </Panel>
+  ),
 };

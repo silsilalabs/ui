@@ -592,6 +592,11 @@
   .sl-kbd-group__plus {
     color: var(--sl-muted);
     font-size: 0.85em;
+  }
+}
+
+@layer sl.components {
+  /* ------------------------------------------------------------------------ */
   /* AvatarGroup, NotificationDot, Image, ScrollArea                          */
   /* ------------------------------------------------------------------------ */
 

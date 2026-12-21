@@ -27,10 +27,6 @@
       "types": "./dist/foundations/ThemeProvider.d.ts",
       "import": "./dist/foundations/ThemeProvider.js"
     },
-    "./form-adapter": {
-      "types": "./dist/lib/formAdapter.d.ts",
-      "import": "./dist/lib/formAdapter.js"
-    },
     "./messages": {
       "types": "./dist/foundations/MessagesContext.d.ts",
       "import": "./dist/foundations/MessagesContext.js"
@@ -476,18 +472,6 @@
       "types": "./dist/components/CodeInput.d.ts",
       "import": "./dist/components/CodeInput.js"
     },
-    "./tour": {
-      "types": "./dist/components/Tour.d.ts",
-      "import": "./dist/components/Tour.js"
-    },
-    "./stepper": {
-      "types": "./dist/components/Stepper.d.ts",
-      "import": "./dist/components/Stepper.js"
-    },
-    "./timeline": {
-      "types": "./dist/components/Timeline.d.ts",
-      "import": "./dist/components/Timeline.js"
-    },
     "./calendar": {
       "types": "./dist/components/Calendar.d.ts",
       "import": "./dist/components/Calendar.js"
@@ -499,6 +483,23 @@
     "./date-time-field": {
       "types": "./dist/components/DateTimeField.d.ts",
       "import": "./dist/components/DateTimeField.js"
+    },
+    "./stepper": {
+      "types": "./dist/components/Stepper.d.ts",
+      "import": "./dist/components/Stepper.js"
+    },
+    "./timeline": {
+      "types": "./dist/components/Timeline.d.ts",
+      "import": "./dist/components/Timeline.js"
+    },
+    "./icons/*": "./icons/*",
+    "./form-adapter": {
+      "types": "./dist/lib/formAdapter.d.ts",
+      "import": "./dist/lib/formAdapter.js"
+    },
+    "./tour": {
+      "types": "./dist/components/Tour.d.ts",
+      "import": "./dist/components/Tour.js"
     },
     "./virtual-list": {
       "types": "./dist/components/VirtualList.d.ts",
@@ -537,6 +538,7 @@
     "README.md",
     "build",
     "dist",
+    "icons",
     "logos"
   ],
   "dependencies": {

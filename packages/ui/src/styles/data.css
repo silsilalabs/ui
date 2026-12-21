@@ -542,6 +542,75 @@
     color: var(--sl-text);
   }
 
+  /* Column resizing: fixed layout so <col> widths hold, and a grab handle on each
+     resizable header's inline-end edge. */
+  .sl-table--resizable {
+    table-layout: fixed;
+  }
+
+  .sl-table--resizable thead th,
+  .sl-table--resizable tbody td {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sl-table__th--resizable {
+    position: relative;
+    padding-inline-end: var(--sl-space-5);
+  }
+
+  .sl-table--sticky .sl-table__th--resizable {
+    position: sticky;
+  }
+
+  .sl-table__resizer {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: var(--sl-space-3);
+    cursor: col-resize;
+    touch-action: none;
+    outline: none;
+  }
+
+  .sl-table__resizer::before {
+    content: '';
+    position: absolute;
+    inset-block: var(--sl-space-2);
+    inset-inline-end: 0;
+    inline-size: 2px;
+    border-radius: var(--sl-radius-pill);
+    background-color: var(--sl-line);
+    transition: var(--sl-transition-colors);
+  }
+
+  .sl-table__resizer:hover::before,
+  .sl-table__resizer:active::before {
+    background-color: var(--sl-primary);
+  }
+
+  .sl-table__resizer:focus-visible::before {
+    background-color: var(--sl-primary);
+    box-shadow: var(--sl-focus-ring);
+  }
+
+  /* 44px touch target on coarse pointers, centred on the edge. */
+  @media (pointer: coarse) {
+    .sl-table__resizer {
+      inline-size: 44px;
+      inset-inline-end: -22px;
+      z-index: 1;
+    }
+
+    .sl-table__resizer::before {
+      inset-inline-end: 21px;
+    }
+
+    .sl-table__th--resizable {
+      overflow: visible;
+    }
+  }
+
   .sl-table-cards {
     display: none;
   }

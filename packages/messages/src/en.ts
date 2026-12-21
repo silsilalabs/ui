@@ -144,6 +144,7 @@ export const en = {
   'period.current': 'Current',
   'table.selectAll': 'Select all rows',
   'table.selectRow': 'Select row',
+  'table.resizeColumn': 'Resize column',
   'chart.roleDescription': 'chart',
   'sort.label': 'Sort by',
 

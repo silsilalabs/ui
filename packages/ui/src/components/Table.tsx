@@ -1,4 +1,12 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from 'react';
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
 import { Icon } from '../foundations/Icon.js';
 import { useMessages } from '../foundations/MessagesContext.js';
@@ -25,6 +33,17 @@ export interface TableColumn<T> {
   readonly primary?: boolean;
   /** Hide this column from the compact phone card pairs if redundant. */
   readonly hideOnPhone?: boolean;
+  /** Starting width in CSS pixels. Columns without one share the remaining space. */
+  readonly width?: number;
+  /** Narrowest width a resize can reach, in CSS pixels. Defaults to 64. */
+  readonly minWidth?: number;
+  /** Widest width a resize can reach, in CSS pixels. Defaults to 960. */
+  readonly maxWidth?: number;
+  /**
+   * Lets people drag (or use the arrow keys on) the column's edge to change its width.
+   * Defaults to the table's `resizableColumns`.
+   */
+  readonly resizable?: boolean;
 }
 
 export interface TableGroup<T> {
@@ -66,6 +85,15 @@ export interface TableProps<T> {
   readonly skeletonRows?: number;
   readonly emptyState?: ReactNode;
   readonly onRowClick?: (row: T) => void;
+  /**
+   * Turns on column resizing for every column that doesn't set `resizable: false`.
+   * Defaults to `false`; a column can also opt in on its own with `resizable: true`.
+   */
+  readonly resizableColumns?: boolean;
+  /** Controlled column widths in CSS pixels, keyed by column id. */
+  readonly columnWidths?: Readonly<Record<string, number>>;
+  /** Called when a resize finishes (pointer up, or each arrow key press). */
+  readonly onColumnResize?: (columnId: string, width: number) => void;
   /** Force a specific layout or adapt responsively at 640px (default). */
   readonly layout?: 'responsive' | 'table' | 'cards';
   readonly className?: string;
@@ -88,6 +116,11 @@ function useIsPhone(): boolean {
   return phone;
 }
 
+const MIN_COLUMN_WIDTH = 64;
+const MAX_COLUMN_WIDTH = 960;
+const RESIZE_STEP = 16;
+const RESIZE_STEP_LARGE = 64;
+
 export function Table<T>({
   columns,
   rows: flatRows = [],
@@ -108,6 +141,9 @@ export function Table<T>({
   emptyState,
   onRowClick,
   layout = 'responsive',
+  resizableColumns = false,
+  columnWidths,
+  onColumnResize,
   className,
 }: TableProps<T>) {
   const { t } = useMessages();
@@ -115,6 +151,114 @@ export function Table<T>({
   const showCards = layout === 'cards' || (layout === 'responsive' && isPhone);
   const groupIdPrefix = useId();
   const rows: readonly T[] = groups ? groups.flatMap((g) => g.rows) : flatRows;
+
+  // Column resizing. Widths live in state (seeded from each column's `width`) unless the
+  // app controls them with `columnWidths`.
+  const isResizable = (col: TableColumn<T>) => col.resizable ?? resizableColumns;
+  const anyResizable = columns.some(isResizable);
+  const [ownWidths, setOwnWidths] = useState<Record<string, number>>({});
+  // Rendered widths, read after layout, so the resize handle can announce a real value
+  // before anyone has resized.
+  const [measured, setMeasured] = useState<Record<string, number>>({});
+  const headerRefs = useRef(new Map<string, HTMLTableCellElement>());
+  const widthOf = (col: TableColumn<T>): number | undefined =>
+    columnWidths?.[col.id] ?? ownWidths[col.id] ?? col.width;
+  const clampWidth = (col: TableColumn<T>, width: number) =>
+    Math.round(
+      Math.min(col.maxWidth ?? MAX_COLUMN_WIDTH, Math.max(col.minWidth ?? MIN_COLUMN_WIDTH, width)),
+    );
+  const currentWidth = (col: TableColumn<T>) =>
+    widthOf(col) ??
+    headerRefs.current.get(col.id)?.getBoundingClientRect().width ??
+    col.minWidth ??
+    MIN_COLUMN_WIDTH;
+
+  function applyWidth(col: TableColumn<T>, width: number, commit: boolean) {
+    const next = clampWidth(col, width);
+    setOwnWidths((prev) => (prev[col.id] === next ? prev : { ...prev, [col.id]: next }));
+    if (commit) onColumnResize?.(col.id, next);
+    return next;
+  }
+
+  const dragRef = useRef<{ id: string; startX: number; startWidth: number; sign: number } | null>(
+    null,
+  );
+
+  useEffect(() => {
+    if (!anyResizable) return;
+    const next: Record<string, number> = {};
+    headerRefs.current.forEach((el, id) => {
+      const w = Math.round(el.getBoundingClientRect().width);
+      if (w > 0) next[id] = w;
+    });
+    setMeasured((prev) =>
+      Object.keys(next).length === Object.keys(prev).length &&
+      Object.entries(next).every(([k, v]) => prev[k] === v)
+        ? prev
+        : next,
+    );
+  });
+
+  function isRtl(el: Element) {
+    return typeof window !== 'undefined' && window.getComputedStyle(el).direction === 'rtl';
+  }
+
+  function onResizePointerDown(col: TableColumn<T>, e: ReactPointerEvent<HTMLDivElement>) {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    // Freeze every column at its rendered width first, so the others don't jump.
+    for (const other of columns) {
+      if (widthOf(other) === undefined) {
+        const rendered = headerRefs.current.get(other.id)?.getBoundingClientRect().width;
+        if (rendered) setOwnWidths((prev) => ({ ...prev, [other.id]: Math.round(rendered) }));
+      }
+    }
+    dragRef.current = {
+      id: col.id,
+      startX: e.clientX,
+      startWidth: currentWidth(col),
+      sign: isRtl(e.currentTarget) ? -1 : 1,
+    };
+  }
+
+  function onResizePointerMove(col: TableColumn<T>, e: ReactPointerEvent<HTMLDivElement>) {
+    const drag = dragRef.current;
+    if (!drag || drag.id !== col.id) return;
+    applyWidth(col, drag.startWidth + (e.clientX - drag.startX) * drag.sign, false);
+  }
+
+  function onResizePointerUp(col: TableColumn<T>, e: ReactPointerEvent<HTMLDivElement>) {
+    const drag = dragRef.current;
+    if (!drag || drag.id !== col.id) return;
+    dragRef.current = null;
+    e.currentTarget.releasePointerCapture?.(e.pointerId);
+    applyWidth(col, drag.startWidth + (e.clientX - drag.startX) * drag.sign, true);
+  }
+
+  function onResizeKeyDown(col: TableColumn<T>, e: ReactKeyboardEvent<HTMLDivElement>) {
+    const step = e.shiftKey ? RESIZE_STEP_LARGE : RESIZE_STEP;
+    const grow = isRtl(e.currentTarget) ? 'ArrowLeft' : 'ArrowRight';
+    const shrink = grow === 'ArrowRight' ? 'ArrowLeft' : 'ArrowRight';
+    let next: number | null = null;
+    if (e.key === grow || e.key === 'ArrowUp') next = currentWidth(col) + step;
+    else if (e.key === shrink || e.key === 'ArrowDown') next = currentWidth(col) - step;
+    else if (e.key === 'Home') next = col.minWidth ?? MIN_COLUMN_WIDTH;
+    else if (e.key === 'End') next = col.maxWidth ?? MAX_COLUMN_WIDTH;
+    if (next === null) return;
+    e.preventDefault();
+    e.stopPropagation();
+    applyWidth(col, next, true);
+  }
+
+  function resetWidth(col: TableColumn<T>) {
+    setOwnWidths((prev) => {
+      const { [col.id]: _removed, ...rest } = prev;
+      return rest;
+    });
+    if (col.width !== undefined) onColumnResize?.(col.id, clampWidth(col, col.width));
+  }
 
   const selectedSet = new Set(selectedIds);
   const allRowIds = rows.map(getRowId);
@@ -326,8 +470,27 @@ export function Table<T>({
         <div className="sl-table-scroll">
           <table
             aria-label={ariaLabel}
-            className={cx('sl-table', stickyHeader && 'sl-table--sticky')}
+            className={cx(
+              'sl-table',
+              stickyHeader && 'sl-table--sticky',
+              anyResizable && 'sl-table--resizable',
+            )}
           >
+            {anyResizable && (
+              <colgroup>
+                {selectable && <col style={{ inlineSize: '3rem' }} />}
+                {columns.map((col) => {
+                  const width = widthOf(col);
+                  return (
+                    <col
+                      key={col.id}
+                      style={width !== undefined ? { inlineSize: `${width}px` } : undefined}
+                    />
+                  );
+                })}
+                {rowActions && <col style={{ inlineSize: '4rem' }} />}
+              </colgroup>
+            )}
             <thead>
               <tr>
                 {selectable && (
@@ -352,9 +515,16 @@ export function Table<T>({
                   return (
                     <th
                       key={col.id}
+                      ref={(el) => {
+                        if (el) headerRefs.current.set(col.id, el);
+                        else headerRefs.current.delete(col.id);
+                      }}
                       scope="col"
                       aria-sort={ariaSort}
-                      className={cx(col.align === 'end' && 'sl-table__cell--end')}
+                      className={cx(
+                        col.align === 'end' && 'sl-table__cell--end',
+                        isResizable(col) && 'sl-table__th--resizable',
+                      )}
                     >
                       {col.sortable && onSortChange ? (
                         <button
@@ -362,7 +532,7 @@ export function Table<T>({
                           className="sl-table__sort-btn"
                           onClick={() => handleSort(col.id)}
                         >
-                          <span>{col.header}</span>
+                          <span id={`${groupIdPrefix}-h-${col.id}`}>{col.header}</span>
                           <Icon
                             icon={
                               isSorted
@@ -375,7 +545,33 @@ export function Table<T>({
                           />
                         </button>
                       ) : (
-                        col.header
+                        <span id={`${groupIdPrefix}-h-${col.id}`}>{col.header}</span>
+                      )}
+                      {isResizable(col) && (
+                        <div
+                          role="separator"
+                          aria-orientation="vertical"
+                          tabIndex={0}
+                          id={`${groupIdPrefix}-r-${col.id}`}
+                          aria-label={t('table.resizeColumn')}
+                          aria-labelledby={`${groupIdPrefix}-r-${col.id} ${groupIdPrefix}-h-${col.id}`}
+                          aria-valuenow={clampWidth(
+                            col,
+                            widthOf(col) ?? measured[col.id] ?? col.minWidth ?? MIN_COLUMN_WIDTH,
+                          )}
+                          aria-valuemin={col.minWidth ?? MIN_COLUMN_WIDTH}
+                          aria-valuemax={col.maxWidth ?? MAX_COLUMN_WIDTH}
+                          className="sl-table__resizer"
+                          onPointerDown={(e) => onResizePointerDown(col, e)}
+                          onPointerMove={(e) => onResizePointerMove(col, e)}
+                          onPointerUp={(e) => onResizePointerUp(col, e)}
+                          onPointerCancel={() => {
+                            dragRef.current = null;
+                          }}
+                          onKeyDown={(e) => onResizeKeyDown(col, e)}
+                          onDoubleClick={() => resetWidth(col)}
+                          onClick={(e) => e.stopPropagation()}
+                        />
                       )}
                     </th>
                   );

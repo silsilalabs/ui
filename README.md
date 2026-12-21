@@ -29,6 +29,7 @@ npm run dev:showcase      # Start Storybook 11 locally on port 6006
 npm run build:showcase    # Build static Storybook showcase
 npm run test:a11y         # axe on every story x brand x light/dark/black x English/Arabic (needs build:showcase)
 npm run test:visual       # Screenshot regression for the same matrix (needs build:showcase)
+npm run size              # Gzip size of every subpath export vs packages/ui/size-budget.json (needs build)
 ```
 
 ## Documentation

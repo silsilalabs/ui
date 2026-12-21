@@ -11,3 +11,4 @@ packages/ui/dist/*
 !packages/ui/dist/tokens.css
 !packages/ui/dist/tokens.json
 apps/showcase/tests/__snapshots__/
+size-report.json

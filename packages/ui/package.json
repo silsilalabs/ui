@@ -71,6 +71,11 @@
       "types": "./dist/foundations/AppIcon.d.ts",
       "import": "./dist/foundations/AppIcon.js"
     },
+    "./vite-plugin": {
+      "types": "./build/locales-plugin.d.mts",
+      "import": "./build/locales-plugin.mjs",
+      "default": "./build/locales-plugin.mjs"
+    },
     "./logo-loader": {
       "types": "./dist/lib/logos.d.ts",
       "import": "./dist/lib/logos.js"
@@ -381,6 +386,7 @@
     "./logos/khabar-lockup-on-dark.svg": "./logos/khabar-lockup-on-dark.svg"
   },
   "files": [
+    "build",
     "dist",
     "logos",
     "README.md"
@@ -398,7 +404,7 @@
   },
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly && node ../../scripts/sync-ui-assets.mjs",
-    "test": "node --test test/exports.test.mjs && vitest run"
+    "test": "node --test test/exports.test.mjs test/locales-plugin.test.mjs && vitest run"
   },
   "engines": {
     "node": ">=22.12.0"

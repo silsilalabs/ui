@@ -71,6 +71,20 @@ import { DonutChart, LineChart, Sparkline } from '@silsilalabs/ui/chart';
 - Time axes mirror in RTL; numbers format with the active locale unless you pass `formatValue`.
 - Markers and slice gaps use `--sl-chart-surface` (defaults to `--sl-surface`); set it when a chart sits on another surface.
 
+## Smaller app bundles
+
+react-aria ships translated strings for 34 locales, and an app's bundler includes all of them. Silsila apps use English and Arabic, so add the library's build plugin to drop the rest (about 19 kB gzip in a small app using Select, DatePicker, Dialog and Sheet; more in larger apps):
+
+```js
+// vite.config.js
+import react from '@vitejs/plugin-react';
+import { silsilaLocales } from '@silsilalabs/ui/vite-plugin';
+
+export default { plugins: [react(), silsilaLocales()] };
+```
+
+Pass `silsilaLocales({ languages: ['en', 'ar', 'fr'] })` to keep others. en-US always stays, because react-aria falls back to it. The plugin also works with Rollup.
+
 ## Cascade layers
 
 Library CSS lives in `@layer sl.reset, sl.tokens, sl.components;`. Unlayered CSS in your app always wins over library styles cleanly without `!important`.

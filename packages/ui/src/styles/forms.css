@@ -1063,6 +1063,68 @@
   }
 
   .sl-color-input__swatch-button[data-focus-visible] {
+    outline: 2px solid var(--sl-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .sl-color-input__swatch {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px var(--sl-line);
+  }
+
+  .sl-color-input__hex {
+    font-family: var(--sl-font-mono);
+    text-transform: uppercase;
+  }
+
+  .sl-color-input__panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sl-space-3);
+    padding: var(--sl-space-3);
+  }
+
+  .sl-color-area {
+    inline-size: 12rem;
+    block-size: 12rem;
+    border-radius: var(--sl-radius-control);
+  }
+
+  .sl-color-slider {
+    inline-size: 12rem;
+  }
+
+  .sl-color-slider__track {
+    block-size: 1.25rem;
+    border-radius: var(--sl-radius-pill);
+  }
+
+  .sl-color-thumb {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    border: 2px solid var(--sl-surface);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 1px var(--sl-text),
+      inset 0 0 0 1px var(--sl-text);
+  }
+
+  .sl-color-slider__track .sl-color-thumb {
+    inset-block-start: 50%;
+  }
+
+  .sl-color-thumb[data-focus-visible] {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    outline: 2px solid var(--sl-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer sl.components {
+  /* ------------------------------------------------------------------------ */
   /* CodeInput (one-time code / PIN)                                          */
   /* ------------------------------------------------------------------------ */
 
@@ -1121,59 +1183,6 @@
     outline-offset: 2px;
   }
 
-  .sl-color-input__swatch {
-    inline-size: 1.5rem;
-    block-size: 1.5rem;
-    border-radius: 6px;
-    box-shadow: inset 0 0 0 1px var(--sl-line);
-  }
-
-  .sl-color-input__hex {
-    font-family: var(--sl-font-mono);
-    text-transform: uppercase;
-  }
-
-  .sl-color-input__panel {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sl-space-3);
-    padding: var(--sl-space-3);
-  }
-
-  .sl-color-area {
-    inline-size: 12rem;
-    block-size: 12rem;
-    border-radius: var(--sl-radius-control);
-  }
-
-  .sl-color-slider {
-    inline-size: 12rem;
-  }
-
-  .sl-color-slider__track {
-    block-size: 1.25rem;
-    border-radius: var(--sl-radius-pill);
-  }
-
-  .sl-color-thumb {
-    inline-size: 1.25rem;
-    block-size: 1.25rem;
-    border: 2px solid var(--sl-surface);
-    border-radius: 50%;
-    box-shadow:
-      0 0 0 1px var(--sl-text),
-      inset 0 0 0 1px var(--sl-text);
-  }
-
-  .sl-color-slider__track .sl-color-thumb {
-    inset-block-start: 50%;
-  }
-
-  .sl-color-thumb[data-focus-visible] {
-    inline-size: 1.5rem;
-    block-size: 1.5rem;
-    outline: 2px solid var(--sl-focus-ring);
-    outline-offset: 2px;
   .sl-code-input--invalid .sl-code-input__box {
     border-color: var(--sl-danger-solid);
   }

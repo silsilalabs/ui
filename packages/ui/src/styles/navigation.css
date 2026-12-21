@@ -661,6 +661,12 @@
   @media (forced-colors: active) {
     .sl-nav-link--active::after {
       background-color: LinkText;
+    }
+  }
+}
+
+@layer sl.components {
+  /* ------------------------------------------------------------------------ */
   /* Stepper                                                                  */
   /* ------------------------------------------------------------------------ */
 

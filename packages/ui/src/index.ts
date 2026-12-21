@@ -19,6 +19,12 @@ export {
   type LogoVariant,
 } from './foundations/Logo.js';
 export {
+  getLoadedLogoAssets,
+  loadLogoAssets,
+  registerLogoAssets,
+  type LogoAssetSet,
+} from './lib/logos.js';
+export {
   MessagesProvider,
   createMessages,
   useMessages,

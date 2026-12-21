@@ -441,6 +441,14 @@
     block-size: 3rem;
   }
 
+  /* Reserve the logo's footprint while its per-brand file loads. */
+  .sl-logo--mark[data-loading] {
+    aspect-ratio: 1;
+  }
+  .sl-logo--lockup[data-loading] {
+    aspect-ratio: 339 / 128;
+  }
+
   /* Preserves ~1/8 clear-space around the mark per DESIGN.md */
   .sl-logo--clear-space {
     padding: var(--sl-space-1);

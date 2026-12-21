@@ -51,3 +51,16 @@ test('product logo variants preserve the original mark geometry', () => {
     }
   }
 });
+
+test('AppIcon and Logo do not bundle every brand logo into their own modules', () => {
+  const appIcon = read('@silsilalabs/ui/app-icon');
+  const logo = read('@silsilalabs/ui/logo');
+  const loader = read('@silsilalabs/ui/logo-loader');
+  for (const code of [appIcon, logo, loader]) {
+    assert.doesNotMatch(code, /data:image\/svg|<svg/);
+  }
+  for (const brand of ['silsila', 'qadr', 'sabr']) {
+    assert.match(loader, new RegExp(`import\\(\\s*["']\\./logo-assets/${brand}\\.js["']\\s*\\)`));
+    assert.match(read(`@silsilalabs/ui/logo-assets/${brand}`), /data:image\/svg|\.svg/);
+  }
+});

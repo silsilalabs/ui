@@ -71,6 +71,22 @@
       "types": "./dist/foundations/AppIcon.d.ts",
       "import": "./dist/foundations/AppIcon.js"
     },
+    "./logo-loader": {
+      "types": "./dist/lib/logos.d.ts",
+      "import": "./dist/lib/logos.js"
+    },
+    "./logo-assets/silsila": {
+      "types": "./dist/lib/logo-assets/silsila.d.ts",
+      "import": "./dist/lib/logo-assets/silsila.js"
+    },
+    "./logo-assets/qadr": {
+      "types": "./dist/lib/logo-assets/qadr.d.ts",
+      "import": "./dist/lib/logo-assets/qadr.js"
+    },
+    "./logo-assets/sabr": {
+      "types": "./dist/lib/logo-assets/sabr.d.ts",
+      "import": "./dist/lib/logo-assets/sabr.js"
+    },
     "./button": {
       "types": "./dist/components/Button.d.ts",
       "import": "./dist/components/Button.js"

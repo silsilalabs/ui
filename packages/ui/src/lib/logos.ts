@@ -19,16 +19,14 @@ const LOGO_LOADERS: Readonly<Partial<Record<BuiltinLogoBrand, () => Promise<Logo
   qadr: () => import('./logo-assets/qadr.js'),
   sabr: () => import('./logo-assets/sabr.js'),
   zewar: () => import('./logo-assets/zewar.js'),
-  // khabar: its mark is a proposal pending owner approval, so it is never picked
-  // automatically. Opt in with registerLogoAssets('khabar', khabarLogos) from
-  // '@silsilalabs/ui/logo-assets/khabar'.
+  khabar: () => import('./logo-assets/khabar.js'),
 };
 
 /** Brands whose logo files load automatically. */
 export const AUTO_LOGO_BRANDS = Object.keys(LOGO_LOADERS) as readonly BuiltinLogoBrand[];
 
-/** All brands with logo files in the library, including opt-in proposals. */
-const ALL_LOGO_BRANDS: readonly BuiltinLogoBrand[] = [...AUTO_LOGO_BRANDS, 'khabar'];
+/** All brands with logo files in the library. */
+const ALL_LOGO_BRANDS: readonly BuiltinLogoBrand[] = AUTO_LOGO_BRANDS;
 
 export const BUILTIN_LOGO_BRANDS = ALL_LOGO_BRANDS;
 
@@ -63,7 +61,7 @@ export function registerLogoAssets(brand: BuiltinLogoBrand, assets: LogoAssetSet
 
 /**
  * Loads (once) and caches one brand's logo files. Call early to avoid a blank first
- * paint. Rejects for opt-in brands (khabar) that have not been registered.
+ * paint. Rejects for a brand without a loader that has not been registered.
  */
 export function loadLogoAssets(brand: BuiltinLogoBrand): Promise<LogoAssetSet> {
   const cached = cache.get(brand);
@@ -71,7 +69,7 @@ export function loadLogoAssets(brand: BuiltinLogoBrand): Promise<LogoAssetSet> {
   const loader = LOGO_LOADERS[brand];
   if (!loader) {
     return Promise.reject(
-      new Error(`No approved ${brand} logo yet; register one with registerLogoAssets().`),
+      new Error(`No ${brand} logo loader; register one with registerLogoAssets().`),
     );
   }
   let promise = pending.get(brand);

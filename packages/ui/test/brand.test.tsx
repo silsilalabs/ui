@@ -1,15 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import axe from 'axe-core';
 import { describe, expect, it } from 'vitest';
-import {
-  AppIcon,
-  Logo,
-  ThemeProvider,
-  getLoadedLogoAssets,
-  loadLogoAssets,
-  registerLogoAssets,
-} from '../src/index.js';
-import { khabarLogos } from '../src/lib/logo-assets/khabar.js';
+import { AppIcon, Logo, ThemeProvider, getLoadedLogoAssets, loadLogoAssets } from '../src/index.js';
 
 async function expectNoAxeViolations(container: HTMLElement) {
   const results = await axe.run(container, { rules: { 'color-contrast': { enabled: false } } });
@@ -26,7 +18,7 @@ describe('per-brand logo loading', () => {
     }
   });
 
-  it.each(['sifr', 'zewar'] as const)(
+  it.each(['sifr', 'zewar', 'khabar'] as const)(
     'renders the built-in %s mark, not another brand’s',
     async (brand) => {
       const { container } = render(<AppIcon brand={brand} />);
@@ -80,20 +72,5 @@ describe('per-brand logo loading', () => {
   it('uses a custom src synchronously without loading a built-in brand', () => {
     render(<AppIcon brand="zewar" src="/zewar.svg" label="Zewar" />);
     expect(screen.getByRole('img', { name: 'Zewar' })).toHaveAttribute('src', '/zewar.svg');
-  });
-
-  it('never picks the proposed Khabar mark automatically, but allows opting in', async () => {
-    const first = render(<AppIcon brand="khabar" />);
-    expect(screen.getByRole('img', { name: 'Khabar' })).toHaveClass('sl-app-icon');
-    await expect(loadLogoAssets('khabar')).rejects.toThrow(/registerLogoAssets/);
-    expect(first.container.querySelector('img')).toBeNull();
-    first.unmount();
-
-    registerLogoAssets('khabar', khabarLogos);
-    const { container } = render(<AppIcon brand="khabar" />);
-    expect(container.querySelector('img.sl-app-icon__img')).toHaveAttribute(
-      'src',
-      khabarLogos.mark,
-    );
   });
 });

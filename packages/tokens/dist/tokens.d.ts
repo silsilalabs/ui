@@ -3,6 +3,25 @@
 export type BrandName = 'neutral' | 'sifr' | 'qadr' | 'zewar' | 'khabar' | 'sabr' | 'future-cobalt' | 'future-terracotta';
 export type ThemeMode = 'light' | 'dark' | 'black';
 export type WebThemeMode = 'light' | 'dark';
+/** Spacing density, set with data-density on any element. */
+export type Density = 'comfortable' | 'compact';
+/** Contrast preference, set with data-contrast on any element. */
+export type ContrastPreference = 'standard' | 'more';
+
+export interface DensityScale {
+  readonly space: {
+    readonly 1: number;
+    readonly 2: number;
+    readonly 3: number;
+    readonly 4: number;
+    readonly 5: number;
+    readonly 6: number;
+    readonly 7: number;
+    readonly 8: number;
+  };
+  /** Control size in px for touch (coarse) and mouse (fine) pointers. */
+  readonly touchTarget: { readonly coarse: number; readonly fine: number };
+}
 
 export interface BrandColors {
   readonly 'icon-bg': string;
@@ -139,6 +158,7 @@ export interface Tokens {
       readonly android: number;
     };
   };
+  readonly densities: Record<Density, DensityScale>;
   readonly modes: Record<ThemeMode, ModeColors>;
   readonly brands: Record<BrandName, BrandDefinition>;
   readonly charts: {

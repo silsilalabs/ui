@@ -101,6 +101,40 @@ export const tokens = {
       "android": 48
     }
   },
+  "densities": {
+    "comfortable": {
+      "space": {
+        "1": 4,
+        "2": 8,
+        "3": 12,
+        "4": 16,
+        "5": 24,
+        "6": 32,
+        "7": 48,
+        "8": 64
+      },
+      "touchTarget": {
+        "coarse": 44,
+        "fine": 44
+      }
+    },
+    "compact": {
+      "space": {
+        "1": 4,
+        "2": 6,
+        "3": 8,
+        "4": 12,
+        "5": 16,
+        "6": 24,
+        "7": 32,
+        "8": 48
+      },
+      "touchTarget": {
+        "coarse": 44,
+        "fine": 36
+      }
+    }
+  },
   "modes": {
     "light": {
       "canvas": "#FBF7F1",

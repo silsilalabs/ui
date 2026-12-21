@@ -47,5 +47,9 @@ const firstBrand: NativeBrandName | undefined = nativeBrands[0];
 getNativePalette('acme');
 // @ts-expect-error unknown modes are rejected at compile time
 getNativeTheme('sabr', 'sepia');
+// @ts-expect-error unknown densities are rejected at compile time
+getNativeTheme('sabr', 'light', 'tiny');
+const compactTheme: NativeTheme = getNativeTheme('sabr', 'dark', 'compact');
+void compactTheme.space[4];
 
 void [heading, card, theme.colors.primary, palette.bg, firstBrand];

@@ -1352,6 +1352,28 @@ export const nativeTokens = {
     "bold": "700"
   },
   "touchTarget": 48,
+  "density": {
+    "comfortable": {
+      "1": 4,
+      "2": 8,
+      "3": 12,
+      "4": 16,
+      "5": 24,
+      "6": 32,
+      "7": 48,
+      "8": 64
+    },
+    "compact": {
+      "1": 4,
+      "2": 6,
+      "3": 8,
+      "4": 12,
+      "5": 16,
+      "6": 24,
+      "7": 32,
+      "8": 48
+    }
+  },
   "duration": {
     "fast": 120,
     "base": 220,
@@ -1548,6 +1570,8 @@ export const nativeBrands = ["neutral","sifr","qadr","zewar","khabar","sabr","fu
 
 export const nativeThemeModes = ["light","dark","black"];
 
+export const nativeDensities = ["comfortable","compact"];
+
 export const space = nativeTokens.space;
 
 export const radius = nativeTokens.radius;
@@ -1599,14 +1623,15 @@ export function getNativeChartColors(mode = 'light') {
 
 const themeCache = new Map();
 
-function buildNativeTheme(brand, mode) {
+function buildNativeTheme(brand, mode, density) {
   const colors = nativeTokens.palettes[brand][mode];
   return {
     brand,
     mode,
+    density,
     dark: colors.dark,
     colors,
-    space: nativeTokens.space,
+    space: density === 'comfortable' ? nativeTokens.space : nativeTokens.density[density],
     radius: nativeTokens.radius,
     type: nativeTokens.type,
     fontWeight: nativeTokens.fontWeight,
@@ -1621,15 +1646,22 @@ function buildNativeTheme(brand, mode) {
 
 /**
  * Everything one brand needs in one theme mode, as a plain object. The same
- * object is returned for the same brand and mode, so it is safe as a React
- * context value or a memo key.
+ * object is returned for the same brand, mode and density, so it is safe as a
+ * React context value or a memo key. Density only changes the space scale.
  */
-export function getNativeTheme(brand, mode = 'light') {
+export function getNativeTheme(
+  brand,
+  mode = 'light',
+  density = 'comfortable',
+) {
   assertBrandAndMode(brand, mode);
-  const key = `${brand}:${mode}`;
+  if (!nativeDensities.includes(density)) {
+    throw new Error(`Unknown density "${String(density)}". Expected one of: ${nativeDensities.join(', ')}.`);
+  }
+  const key = `${brand}:${mode}:${density}`;
   let theme = themeCache.get(key);
   if (!theme) {
-    theme = buildNativeTheme(brand, mode);
+    theme = buildNativeTheme(brand, mode, density);
     themeCache.set(key, theme);
   }
   return theme;

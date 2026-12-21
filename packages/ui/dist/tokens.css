@@ -550,6 +550,171 @@
     }
   }
 
+  [data-density="comfortable"] {
+    --sl-space-1: 4px;
+    --sl-space-2: 8px;
+    --sl-space-3: 12px;
+    --sl-space-4: 16px;
+    --sl-space-5: 24px;
+    --sl-space-6: 32px;
+    --sl-space-7: 48px;
+    --sl-space-8: 64px;
+    --sl-touch-target-web: 44px;
+  }
+
+  [data-density="compact"] {
+    --sl-space-1: 4px;
+    --sl-space-2: 6px;
+    --sl-space-3: 8px;
+    --sl-space-4: 12px;
+    --sl-space-5: 16px;
+    --sl-space-6: 24px;
+    --sl-space-7: 32px;
+    --sl-space-8: 48px;
+    --sl-touch-target-web: 44px;
+  }
+
+  @media (pointer: fine) {
+    [data-density="compact"] {
+      --sl-touch-target-web: 36px;
+    }
+  }
+
+  @media print {
+    :root,
+    [data-theme] {
+      color-scheme: light;
+      --sl-canvas: #FBF7F1;
+      --sl-surface: #FFFFFF;
+      --sl-surface-raised: #FFFFFF;
+      --sl-sunken: #F2ECE4;
+      --sl-text: #251C28;
+      --sl-muted: #5D5261;
+      --sl-faint: #A69AA9;
+      --sl-line: #DED6DF;
+      --sl-control-border: #88788A;
+      --sl-scrim: rgba(23, 19, 26, 0.52);
+      --sl-overlay: rgba(23, 19, 26, 0.52);
+      --sl-success-bg: #E4F4E8;
+      --sl-success-fg: #1B623D;
+      --sl-success-solid: #1B623D;
+      --sl-on-success: #FDF8F0;
+      --sl-warning-bg: #FFF0CB;
+      --sl-warning-fg: #79500D;
+      --sl-warning-solid: #8A5608;
+      --sl-on-warning: #FDF8F0;
+      --sl-danger-bg: #FBE4DF;
+      --sl-danger-fg: #9D332E;
+      --sl-danger-solid: #9D332E;
+      --sl-on-danger: #FDF8F0;
+      --sl-info-bg: #EAF2FF;
+      --sl-info-fg: #325A91;
+      --sl-info-solid: #2B568F;
+      --sl-on-info: #FDF8F0;
+      --sl-on-status: #FDF8F0;
+      --sl-shadow-sm: none;
+      --sl-shadow-md: none;
+      --sl-shadow-lg: none;
+      --sl-shadow-xl: none;
+      --sl-chart-1: #54245F;
+      --sl-chart-2: #07564D;
+      --sl-chart-3: #294C80;
+      --sl-chart-4: #7C2345;
+      --sl-chart-5: #9A630C;
+      --sl-chart-6: #1B623D;
+      --sl-chart-7: #963E2D;
+      --sl-chart-8: #5D5261;
+    }
+
+    [data-brand="sifr"],
+    [data-brand="sifr"][data-theme],
+    [data-brand="qadr"],
+    [data-brand="qadr"][data-theme] {
+      --sl-icon-bg: #381442;
+      --sl-on-icon: #FDF8F0;
+      --sl-primary: #54245F;
+      --sl-on-primary: #FDF8F0;
+      --sl-secondary: #EADBED;
+      --sl-on-secondary: #302439;
+    }
+
+    [data-brand="zewar"],
+    [data-brand="zewar"][data-theme] {
+      --sl-icon-bg: #172D50;
+      --sl-on-icon: #FDF8F0;
+      --sl-primary: #294C80;
+      --sl-on-primary: #FDF8F0;
+      --sl-secondary: #E5ECF7;
+      --sl-on-secondary: #213756;
+    }
+
+    [data-brand="khabar"],
+    [data-brand="khabar"][data-theme] {
+      --sl-icon-bg: #4C142B;
+      --sl-on-icon: #FDF8F0;
+      --sl-primary: #7C2345;
+      --sl-on-primary: #FDF8F0;
+      --sl-secondary: #F4DCE5;
+      --sl-on-secondary: #431527;
+    }
+
+    [data-brand="sabr"],
+    [data-brand="sabr"][data-theme] {
+      --sl-icon-bg: #073D36;
+      --sl-on-icon: #FDF8F0;
+      --sl-primary: #07564D;
+      --sl-on-primary: #FDF8F0;
+      --sl-secondary: #CBECE3;
+      --sl-on-secondary: #082F2A;
+    }
+
+    [data-brand="future-cobalt"],
+    [data-brand="future-cobalt"][data-theme] {
+      --sl-icon-bg: #1C3868;
+      --sl-on-icon: #FDF8F0;
+      --sl-primary: #284A87;
+      --sl-on-primary: #FDF8F0;
+      --sl-secondary: #DCE7FF;
+      --sl-on-secondary: #192C52;
+    }
+
+    [data-brand="future-terracotta"],
+    [data-brand="future-terracotta"][data-theme] {
+      --sl-icon-bg: #682B21;
+      --sl-on-icon: #FDF8F0;
+      --sl-primary: #963E2D;
+      --sl-on-primary: #FDF8F0;
+      --sl-secondary: #F8DDD1;
+      --sl-on-secondary: #50281F;
+    }
+  }
+
+  [data-contrast="more"],
+  [data-contrast="more"] [data-theme] {
+    --sl-muted: color-mix(in srgb, var(--sl-text) 85%, var(--sl-canvas));
+    --sl-faint: color-mix(in srgb, var(--sl-text) 70%, var(--sl-canvas));
+    --sl-line: color-mix(in srgb, var(--sl-text) 55%, var(--sl-canvas));
+    --sl-control-border: var(--sl-text);
+  }
+
+  @media (prefers-contrast: more) {
+    :is(:root, [data-theme]):where(:not([data-contrast="standard"], [data-contrast="standard"] *)) {
+      --sl-muted: color-mix(in srgb, var(--sl-text) 85%, var(--sl-canvas));
+      --sl-faint: color-mix(in srgb, var(--sl-text) 70%, var(--sl-canvas));
+      --sl-line: color-mix(in srgb, var(--sl-text) 55%, var(--sl-canvas));
+      --sl-control-border: var(--sl-text);
+    }
+  }
+
+  @media (forced-colors: active) {
+    :root,
+    [data-theme] {
+      --sl-focus-ring: Highlight;
+      --sl-control-border: ButtonText;
+      --sl-line: GrayText;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     :root {
       --sl-duration-fast: 0.01ms;

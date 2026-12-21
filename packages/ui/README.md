@@ -42,6 +42,7 @@ export function App() {
 
 - Supported brands: `sifr` (alias `qadr`), `zewar`, `khabar`, `sabr`, `neutral`.
 - Supported themes: `light`, `dark`, `black` (OLED), `system`.
+- Optional `density` (`comfortable`, `compact`) and `contrast` (`more`, `standard`) props set `data-density` and `data-contrast`. Leave `contrast` unset to follow the OS. Print and forced-colours styles come with `styles.css`; mark elements with `sl-no-print` or `sl-print-only`.
 - Passing `locale="ar"` sets `dir="rtl"` and configures React Aria `I18nProvider` (`ar-AE`), `Intl` number/date/currency formatting, and Arabic system messages automatically.
 
 ## Subpath exports & tree-shaking

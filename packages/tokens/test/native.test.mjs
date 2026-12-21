@@ -194,3 +194,20 @@ test('the .d.ts declares every runtime export, and the .ts source exports the sa
     );
   }
 });
+
+test('getNativeTheme takes an optional density that only changes the space scale', () => {
+  assert.deepEqual(native.nativeDensities, Object.keys(raw.densities));
+  const comfortable = getNativeTheme('sabr', 'light');
+  assert.equal(comfortable.density, 'comfortable');
+  assert.deepEqual(comfortable.space, space);
+  assert.equal(getNativeTheme('sabr', 'light', 'comfortable'), comfortable);
+
+  const compact = getNativeTheme('sabr', 'light', 'compact');
+  assert.equal(compact.density, 'compact');
+  assert.equal(compact.space[4], Number.parseFloat(raw.densities.compact['space-4']));
+  assert.ok(compact.space[4] < comfortable.space[4]);
+  assert.equal(compact.touchTarget, TOUCH_TARGET, 'touch targets never shrink on native');
+  assert.equal(compact.colors, comfortable.colors);
+  assert.equal(getNativeTheme('sabr', 'light', 'compact'), compact);
+  assert.throws(() => getNativeTheme('sabr', 'light', 'tiny'), /Unknown density "tiny"/);
+});

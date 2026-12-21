@@ -63,6 +63,15 @@ If an app defines its own tokens for dark mode (see [App-specific tokens](#app-s
 }
 ```
 
+### Density, contrast, forced colours and print
+
+- `data-density="compact"` tightens the space scale for dense desktop screens. Controls shrink to 36px only on fine pointers (`pointer: fine`), so touch targets stay 44px. `comfortable` is the default.
+- `data-contrast="more"` strengthens muted text, dividers and control borders in every theme. Without the attribute the same values follow `prefers-contrast: more`; `data-contrast="standard"` ignores the OS setting.
+- In Windows high contrast (`forced-colors: active`) token roles map to system colours.
+- When printing, every theme prints in light colours with no shadows.
+
+React Native: `getNativeTheme(brand, mode, density)` takes an optional density; `nativeDensities` lists them.
+
 ## React Native usage
 
 The native export is generated from the same `tokens.json`, so a React Native app imports its colours and scales instead of copying them. Every value is a plain object with numbers in dp, ready for `StyleSheet.create`.

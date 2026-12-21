@@ -22,12 +22,26 @@ export function readColorToken(element: Element | null, name: string): string | 
   return raw === '' ? undefined : raw;
 }
 
-/** Sets every ref in the list, for components that need their own ref as well. */
+/**
+ * Sets every ref in the list, for components that need their own ref as well.
+ * Cleanup functions returned by React 19 callback refs are kept and run together.
+ */
 export function mergeRefs<T>(...refs: ReadonlyArray<Ref<T> | undefined>): RefCallback<T> {
   return (value) => {
+    const cleanups: Array<() => void> = [];
     for (const ref of refs) {
-      if (typeof ref === 'function') ref(value);
-      else if (ref) (ref as RefObject<T | null>).current = value;
+      if (typeof ref === 'function') {
+        const cleanup = ref(value);
+        cleanups.push(typeof cleanup === 'function' ? cleanup : () => ref(null));
+      } else if (ref) {
+        (ref as RefObject<T | null>).current = value;
+        cleanups.push(() => {
+          (ref as RefObject<T | null>).current = null;
+        });
+      }
     }
+    return () => {
+      for (const cleanup of cleanups) cleanup();
+    };
   };
 }

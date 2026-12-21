@@ -221,3 +221,23 @@ describe('CodeInput', () => {
     expect(container.querySelector('.sl-code-input--focused')).toBeNull();
   });
 });
+
+describe('ref merging', () => {
+  it('runs a callback ref cleanup when CopyButton unmounts', () => {
+    const cleanup = vi.fn();
+    const seen: Array<HTMLButtonElement | null> = [];
+    const { unmount } = render(
+      <CopyButton
+        value="x"
+        ref={(node) => {
+          seen.push(node);
+          return cleanup;
+        }}
+      />,
+    );
+    expect(seen[0]).toBeInstanceOf(HTMLButtonElement);
+    unmount();
+    expect(cleanup).toHaveBeenCalledOnce();
+    expect(seen).not.toContain(null);
+  });
+});

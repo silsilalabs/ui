@@ -132,6 +132,7 @@ test('shadows convert the web shadow scale into React Native shadow props', () =
       assert.ok(s.elevation > lastElevation, `${mode}.${step} elevation grows`);
       assert.equal(typeof s.shadowOffset.width, 'number');
       assert.equal(typeof s.shadowOffset.height, 'number');
+      assert.equal(s.elevation, Number.parseFloat(raw.shared[`elevation-${step}`]));
       lastRadius = s.shadowRadius;
       lastElevation = s.elevation;
     }

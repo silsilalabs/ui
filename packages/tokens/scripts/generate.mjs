@@ -540,9 +540,6 @@ function toHex(n) {
   return Math.round(n).toString(16).padStart(2, '0').toUpperCase();
 }
 
-/** Android elevation that roughly matches each web shadow step. */
-const NATIVE_ELEVATION = { sm: 1, md: 3, lg: 6, xl: 12 };
-
 /**
  * Convert the first layer of a CSS box-shadow ("0 4px 12px -2px rgba(...)") into
  * React Native shadow props. Spread is dropped (RN has none); blur becomes
@@ -563,7 +560,8 @@ function parseNativeShadow(value, step) {
     shadowOffset: { width: x, height: y },
     shadowOpacity: a,
     shadowRadius: blur / 2,
-    elevation: NATIVE_ELEVATION[step],
+    // Android elevation for each shadow step comes from tokens.json (elevation-*).
+    elevation: parsePx(shared[`elevation-${step}`]),
   };
 }
 

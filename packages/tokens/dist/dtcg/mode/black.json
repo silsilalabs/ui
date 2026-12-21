@@ -1,0 +1,154 @@
+{
+  "color": {
+    "canvas": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "#0E0E11"
+    },
+    "surface-raised": {
+      "$type": "color",
+      "$value": "#16161B"
+    },
+    "sunken": {
+      "$type": "color",
+      "$value": "#18181D"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "#F7EFF8"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "#BFB3C2"
+    },
+    "faint": {
+      "$type": "color",
+      "$value": "#5A4F5F"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "#1F1F25"
+    },
+    "control-border": {
+      "$type": "color",
+      "$value": "#897C8D"
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0.80)"
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0.80)"
+    },
+    "success-bg": {
+      "$type": "color",
+      "$value": "#163625"
+    },
+    "success-fg": {
+      "$type": "color",
+      "$value": "#A9E0B9"
+    },
+    "success-solid": {
+      "$type": "color",
+      "$value": "#227449"
+    },
+    "on-success": {
+      "$type": "color",
+      "$value": "#FDF8F0"
+    },
+    "warning-bg": {
+      "$type": "color",
+      "$value": "#392D16"
+    },
+    "warning-fg": {
+      "$type": "color",
+      "$value": "#F8CD74"
+    },
+    "warning-solid": {
+      "$type": "color",
+      "$value": "#E6A832"
+    },
+    "on-warning": {
+      "$type": "color",
+      "$value": "#251C28"
+    },
+    "danger-bg": {
+      "$type": "color",
+      "$value": "#451D21"
+    },
+    "danger-fg": {
+      "$type": "color",
+      "$value": "#FFB4AC"
+    },
+    "danger-solid": {
+      "$type": "color",
+      "$value": "#B33F39"
+    },
+    "on-danger": {
+      "$type": "color",
+      "$value": "#FDF8F0"
+    },
+    "info-bg": {
+      "$type": "color",
+      "$value": "#192D45"
+    },
+    "info-fg": {
+      "$type": "color",
+      "$value": "#BAD4FC"
+    },
+    "info-solid": {
+      "$type": "color",
+      "$value": "#3A6EB0"
+    },
+    "on-info": {
+      "$type": "color",
+      "$value": "#FDF8F0"
+    },
+    "on-status": {
+      "$type": "color",
+      "$value": "#17131A"
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.primary}"
+    },
+    "chart": {
+      "1": {
+        "$type": "color",
+        "$value": "#E3B4EF"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#80D9C5"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#AEC9F3"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#F2AFC7"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#F2B843"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#8ED4A4"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "#F5AA92"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "#BFB3C2"
+      }
+    }
+  }
+}

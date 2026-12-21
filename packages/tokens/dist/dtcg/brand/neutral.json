@@ -1,0 +1,28 @@
+{
+  "color": {
+    "primary": {
+      "$type": "color",
+      "$value": "{color.text}"
+    },
+    "on-primary": {
+      "$type": "color",
+      "$value": "{color.canvas}"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{color.surface}"
+    },
+    "on-secondary": {
+      "$type": "color",
+      "$value": "{color.text}"
+    },
+    "icon-bg": {
+      "$type": "color",
+      "$value": "{color.text}"
+    },
+    "on-icon": {
+      "$type": "color",
+      "$value": "{color.canvas}"
+    }
+  }
+}

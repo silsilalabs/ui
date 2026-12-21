@@ -1,0 +1,212 @@
+[
+  {
+    "id": "neutral-light",
+    "name": "neutral light",
+    "group": "brand",
+    "selectedTokenSets": {
+      "core": "enabled",
+      "mode/light": "enabled",
+      "brand/neutral": "enabled"
+    }
+  },
+  {
+    "id": "sifr-light",
+    "name": "sifr light",
+    "group": "brand",
+    "selectedTokenSets": {
+      "core": "enabled",
+      "mode/light": "enabled",
+      "brand/sifr/light": "enabled"
+    }
+  },
+  {
+    "id": "zewar-light",
+    "name": "zewar light",
+    "group": "brand",
+    "selectedTokenSets": {
+      "core": "enabled",
+      "mode/light": "enabled",
+      "brand/zewar/light": "enabled"
+    }
+  },
+  {
+    "id": "khabar-light",
+    "name": "khabar light",
+    "group": "brand",
+    "selectedTokenSets": {
+      "core": "enabled",
+      "mode/light": "enabled",
+      "brand/khabar/light": "enabled"
+    }
+  },
+  {
+    "id": "sabr-light",
+    "name": "sabr light",
+    "group": "brand",
+    "selectedTokenSets": {
+      "core": "enabled",
+      "mode/light": "enabled",
+      "brand/sabr/light": "enabled"
+    }
+  },
+  {
+    "id": "future-cobalt-light",
+    "name": "future-cobalt light",
+    "group": "brand",
+    "selectedTokenSets": {
+      "core": "enabled",
+      "mode/light": "enabled",
+      "brand/future-cobalt/light": "enabled"
+    }
+  },
+  {
+    "id": "future-terracotta-light",
+    "name": "future-terracotta light",
+    "group": "brand",
+    "selectedTokenSets": {
+      "core": "enabled",
+      "mode/light": "enabled",
+      "brand/future-terracotta/light": "enabled"
+    }
+  },
+  {
+    "id": "neutral-dark",
+    "name": "neutral dark",
+    "group": "brand",
+    "selectedTokenSets": {
+      "core": "enabled",
+      "mode/dark": "enabled",
+      "brand/neutral": "enabled"
+    }
+  },
+  {
+    "id": "sifr-dark",
+    "name": "sifr dark",
+    "group": "brand",
+    "selectedTokenSets": {
+      "core": "enabled",
+      "mode/dark": "enabled",
+      "brand/sifr/dark": "enabled"
+    }
+  },
+  {
+    "id": "zewar-dark",
+    "name": "zewar dark",
+    "group": "brand",
+    "selectedTokenSets": {
+      "core": "enabled",
+      "mode/dark": "enabled",
+      "brand/zewar/dark": "enabled"
+    }
+  },
+  {
+    "id": "khabar-dark",
+    "name": "khabar dark",
+    "group": "brand",
+    "selectedTokenSets": {
+      "core": "enabled",
+      "mode/dark": "enabled",
+      "brand/khabar/dark": "enabled"
+    }
+  },
+  {
+    "id": "sabr-dark",
+    "name": "sabr dark",
+    "group": "brand",
+    "selectedTokenSets": {
+      "core": "enabled",
+      "mode/dark": "enabled",
+      "brand/sabr/dark": "enabled"
+    }
+  },
+  {
+    "id": "future-cobalt-dark",
+    "name": "future-cobalt dark",
+    "group": "brand",
+    "selectedTokenSets": {
+      "core": "enabled",
+      "mode/dark": "enabled",
+      "brand/future-cobalt/dark": "enabled"
+    }
+  },
+  {
+    "id": "future-terracotta-dark",
+    "name": "future-terracotta dark",
+    "group": "brand",
+    "selectedTokenSets": {
+      "core": "enabled",
+      "mode/dark": "enabled",
+      "brand/future-terracotta/dark": "enabled"
+    }
+  },
+  {
+    "id": "neutral-black",
+    "name": "neutral black",
+    "group": "brand",
+    "selectedTokenSets": {
+      "core": "enabled",
+      "mode/black": "enabled",
+      "brand/neutral": "enabled"
+    }
+  },
+  {
+    "id": "sifr-black",
+    "name": "sifr black",
+    "group": "brand",
+    "selectedTokenSets": {
+      "core": "enabled",
+      "mode/black": "enabled",
+      "brand/sifr/dark": "enabled"
+    }
+  },
+  {
+    "id": "zewar-black",
+    "name": "zewar black",
+    "group": "brand",
+    "selectedTokenSets": {
+      "core": "enabled",
+      "mode/black": "enabled",
+      "brand/zewar/dark": "enabled"
+    }
+  },
+  {
+    "id": "khabar-black",
+    "name": "khabar black",
+    "group": "brand",
+    "selectedTokenSets": {
+      "core": "enabled",
+      "mode/black": "enabled",
+      "brand/khabar/dark": "enabled"
+    }
+  },
+  {
+    "id": "sabr-black",
+    "name": "sabr black",
+    "group": "brand",
+    "selectedTokenSets": {
+      "core": "enabled",
+      "mode/black": "enabled",
+      "brand/sabr/dark": "enabled"
+    }
+  },
+  {
+    "id": "future-cobalt-black",
+    "name": "future-cobalt black",
+    "group": "brand",
+    "selectedTokenSets": {
+      "core": "enabled",
+      "mode/black": "enabled",
+      "brand/future-cobalt/dark": "enabled"
+    }
+  },
+  {
+    "id": "future-terracotta-black",
+    "name": "future-terracotta black",
+    "group": "brand",
+    "selectedTokenSets": {
+      "core": "enabled",
+      "mode/black": "enabled",
+      "brand/future-terracotta/dark": "enabled"
+    }
+  }
+]

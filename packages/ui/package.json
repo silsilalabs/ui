@@ -492,7 +492,47 @@
       "types": "./dist/components/Timeline.d.ts",
       "import": "./dist/components/Timeline.js"
     },
-    "./icons/*": "./icons/*"
+    "./icons/*": "./icons/*",
+    "./form-adapter": {
+      "types": "./dist/lib/formAdapter.d.ts",
+      "import": "./dist/lib/formAdapter.js"
+    },
+    "./tour": {
+      "types": "./dist/components/Tour.d.ts",
+      "import": "./dist/components/Tour.js"
+    },
+    "./virtual-list": {
+      "types": "./dist/components/VirtualList.d.ts",
+      "import": "./dist/components/VirtualList.js"
+    },
+    "./reorderable-list": {
+      "types": "./dist/components/ReorderableList.d.ts",
+      "import": "./dist/components/ReorderableList.js"
+    },
+    "./pull-to-refresh": {
+      "types": "./dist/components/PullToRefresh.d.ts",
+      "import": "./dist/components/PullToRefresh.js"
+    },
+    "./drawer": {
+      "types": "./dist/components/Drawer.d.ts",
+      "import": "./dist/components/Drawer.js"
+    },
+    "./brand": {
+      "types": "./dist/foundations/customBrand.d.ts",
+      "import": "./dist/foundations/customBrand.js"
+    },
+    "./rating": {
+      "types": "./dist/components/Rating.d.ts",
+      "import": "./dist/components/Rating.js"
+    },
+    "./phone-field": {
+      "types": "./dist/components/PhoneField.d.ts",
+      "import": "./dist/components/PhoneField.js"
+    },
+    "./command-palette": {
+      "types": "./dist/components/CommandPalette.d.ts",
+      "import": "./dist/components/CommandPalette.js"
+    }
   },
   "files": [
     "README.md",

@@ -167,6 +167,26 @@ export const en = {
   'step.progress': 'Step {current} of {total}',
   'step.completed': 'Completed',
   'step.current': 'Current step',
+  'tour.next': 'Next',
+  'tour.done': 'Done',
+  'tour.skip': 'Skip tour',
+  'action.reorder': 'Drag to reorder',
+  'action.refresh': 'Refresh',
+  'loading.refreshing': 'Refreshing…',
+  'input.phoneLabel': 'Phone number',
+  'input.countryCode': 'Country code',
+  'command.label': 'Command palette',
+  'command.placeholder': 'Type a command or search',
+  'rating.label': 'Rating',
+  'rating.stars': {
+    one: '{count} star out of {max}',
+    other: '{count} stars out of {max}',
+  },
+  'rating.summary': 'Rated {value} out of {max}',
+  'rating.count': {
+    one: '{count} rating',
+    other: '{count} ratings',
+  },
 } as const satisfies MessageCatalog;
 
 export type BuiltinMessageKey = keyof typeof en;

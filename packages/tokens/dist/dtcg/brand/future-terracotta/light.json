@@ -1,0 +1,28 @@
+{
+  "color": {
+    "icon-bg": {
+      "$type": "color",
+      "$value": "#682B21"
+    },
+    "on-icon": {
+      "$type": "color",
+      "$value": "#FDF8F0"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "#963E2D"
+    },
+    "on-primary": {
+      "$type": "color",
+      "$value": "#FDF8F0"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "#F8DDD1"
+    },
+    "on-secondary": {
+      "$type": "color",
+      "$value": "#50281F"
+    }
+  }
+}

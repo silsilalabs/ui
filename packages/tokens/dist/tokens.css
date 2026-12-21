@@ -499,6 +499,51 @@
       --sl-secondary: #512B23;
       --sl-on-secondary: #FBE0D4;
     }
+
+    @scope ([data-theme="system"]) to ([data-theme]:not([data-theme="system"])) {
+      [data-brand="sifr"]:where(:not([data-theme])),
+      [data-brand="qadr"]:where(:not([data-theme])) {
+        --sl-primary: #E3B4EF;
+        --sl-on-primary: #2C1232;
+        --sl-secondary: #3C2743;
+        --sl-on-secondary: #F5E0F8;
+      }
+
+      [data-brand="zewar"]:where(:not([data-theme])) {
+        --sl-primary: #AEC9F3;
+        --sl-on-primary: #142540;
+        --sl-secondary: #223957;
+        --sl-on-secondary: #E1EDFF;
+      }
+
+      [data-brand="khabar"]:where(:not([data-theme])) {
+        --sl-primary: #F2AFC7;
+        --sl-on-primary: #3B0E20;
+        --sl-secondary: #472030;
+        --sl-on-secondary: #FCE1EB;
+      }
+
+      [data-brand="sabr"]:where(:not([data-theme])) {
+        --sl-primary: #80D9C5;
+        --sl-on-primary: #062D27;
+        --sl-secondary: #193C36;
+        --sl-on-secondary: #CFF4E9;
+      }
+
+      [data-brand="future-cobalt"]:where(:not([data-theme])) {
+        --sl-primary: #ADC6FF;
+        --sl-on-primary: #132545;
+        --sl-secondary: #22385B;
+        --sl-on-secondary: #DFE9FE;
+      }
+
+      [data-brand="future-terracotta"]:where(:not([data-theme])) {
+        --sl-primary: #F5AA92;
+        --sl-on-primary: #431B14;
+        --sl-secondary: #512B23;
+        --sl-on-secondary: #FBE0D4;
+      }
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

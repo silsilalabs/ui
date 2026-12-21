@@ -95,6 +95,24 @@ function generateSystemDarkCss(chartVars) {
       .join(`,\n${indent}`);
     rules.push(formatCssRule(selector, entry.dark, [], indent));
   }
+  // A branded element inside a nested data-theme="system" scope follows the OS
+  // even when an outer ancestor forces a theme: @scope stops at the nearest
+  // element with its own explicit theme, so that boundary still wins. Browsers
+  // without @scope skip this block and keep the brand's light roles.
+  const scoped = Object.entries(brands).map(([name, entry]) => {
+    const names = [name, ...(entry.aliases ?? [])];
+    const selector = names
+      .map((n) => `[data-brand="${n}"]:where(:not([data-theme]))`)
+      .join(`,\n${indent}  `);
+    return formatCssRule(selector, entry.dark, [], `${indent}  `);
+  });
+  rules.push(
+    [
+      `${indent}@scope ([data-theme="system"]) to ([data-theme]:not([data-theme="system"])) {`,
+      scoped.join('\n\n'),
+      `${indent}}`,
+    ].join('\n'),
+  );
   return ['  @media (prefers-color-scheme: dark) {', rules.join('\n\n'), '  }'].join('\n');
 }
 

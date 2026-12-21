@@ -345,3 +345,19 @@ test('dark mode follows prefers-color-scheme without JavaScript', () => {
   // so it resets inherited dark values inside a dark page.
   assert.match(css.slice(0, start), /\[data-theme="system"\] \{\n {4}color-scheme: light;/);
 });
+
+test('a branded element in a nested system scope follows the OS under a forced outer theme', () => {
+  const start = css.indexOf('@media (prefers-color-scheme: dark)');
+  const block = css.slice(start, css.indexOf('@media (prefers-reduced-motion', start));
+  const scopeStart = block.indexOf(
+    '@scope ([data-theme="system"]) to ([data-theme]:not([data-theme="system"])) {',
+  );
+  assert.ok(scopeStart > 0, 'Missing @scope rule for nested system scopes');
+  const scoped = block.slice(scopeStart);
+  for (const [name, entry] of Object.entries(rawJson.brands)) {
+    for (const n of [name, ...(entry.aliases ?? [])]) {
+      assert.ok(scoped.includes(`[data-brand="${n}"]:where(:not([data-theme]))`), `${n} missing`);
+    }
+    assert.ok(scoped.includes(`--sl-primary: ${entry.dark.primary};`));
+  }
+});

@@ -877,3 +877,79 @@
     border-block-start: 1px solid var(--sl-line);
   }
 }
+
+@layer sl.components {
+  /* ------------------------------------------------------------------------ */
+  /* Tour (product tour / coach marks)                                        */
+  /* ------------------------------------------------------------------------ */
+
+  [data-sl-tour-target] {
+    outline: 2px solid var(--sl-primary);
+    outline-offset: 4px;
+    border-radius: var(--sl-radius-control);
+  }
+
+  .sl-tour {
+    max-inline-size: min(20rem, calc(100vw - 2rem));
+  }
+
+  .sl-tour__dialog {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sl-space-2);
+    padding: var(--sl-space-3) var(--sl-space-4) var(--sl-space-4);
+    outline: none;
+  }
+
+  .sl-tour__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-inline-end: calc(var(--sl-space-2) * -1);
+  }
+
+  .sl-tour__progress {
+    color: var(--sl-muted);
+    font-size: var(--sl-type-caption-size);
+  }
+
+  .sl-tour__title {
+    margin: 0;
+    font-size: var(--sl-type-body-size);
+    font-weight: var(--sl-font-weight-semibold);
+  }
+
+  .sl-tour__body {
+    color: var(--sl-muted);
+    font-size: var(--sl-type-label-size);
+  }
+
+  .sl-tour__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--sl-space-2);
+    margin-block-start: var(--sl-space-2);
+  }
+
+  .sl-tour__arrow svg {
+    display: block;
+    fill: var(--sl-surface-raised);
+    stroke: var(--sl-line);
+  }
+
+  .sl-tour__arrow[data-placement='top'] svg {
+    transform: none;
+  }
+
+  .sl-tour__arrow[data-placement='bottom'] svg {
+    transform: rotate(180deg);
+  }
+
+  .sl-tour__arrow[data-placement='left'] svg {
+    transform: rotate(-90deg);
+  }
+
+  .sl-tour__arrow[data-placement='right'] svg {
+    transform: rotate(90deg);
+  }
+}

@@ -104,6 +104,7 @@ export default defineConfig({
         'components/CopyButton': r('src/components/CopyButton.tsx'),
         'components/Kbd': r('src/components/Kbd.tsx'),
         'components/CodeInput': r('src/components/CodeInput.tsx'),
+        'components/Tour': r('src/components/Tour.tsx'),
         'components/VirtualList': r('src/components/VirtualList.tsx'),
         'components/ReorderableList': r('src/components/ReorderableList.tsx'),
         'components/PullToRefresh': r('src/components/PullToRefresh.tsx'),

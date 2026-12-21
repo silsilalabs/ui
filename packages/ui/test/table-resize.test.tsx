@@ -220,3 +220,22 @@ describe('Table column resizing', () => {
     expect(screen.getAllByRole('separator')[0]).toHaveAccessibleName('تغيير عرض العمود Payee');
   });
 });
+
+describe('Table forced layouts', () => {
+  it('marks only responsive tables for the phone fallback that hides the table', () => {
+    const { container, rerender } = render(
+      <Table ariaLabel="Txns" columns={columns} rows={rows} getRowId={(r) => r.id} />,
+    );
+    expect(container.firstElementChild).toHaveClass('sl-table-wrap--responsive');
+    rerender(
+      <Table
+        ariaLabel="Txns"
+        layout="table"
+        columns={columns}
+        rows={rows}
+        getRowId={(r) => r.id}
+      />,
+    );
+    expect(container.firstElementChild).not.toHaveClass('sl-table-wrap--responsive');
+  });
+});

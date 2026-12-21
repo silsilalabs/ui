@@ -655,8 +655,10 @@
     gap: var(--sl-space-3);
   }
 
+  /* Before JavaScript picks a layout, a responsive table shows as cards on phones.
+     A table forced to layout="table" stays a table, scrolling sideways if needed. */
   @media (max-width: 639px) {
-    .sl-table-scroll {
+    .sl-table-wrap--responsive .sl-table-scroll {
       display: none;
     }
 

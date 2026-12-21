@@ -315,7 +315,13 @@ export function Table<T>({
 
   if (!loading && rows.length === 0) {
     return (
-      <div className={cx('sl-table-wrap', className)}>
+      <div
+        className={cx(
+          'sl-table-wrap',
+          layout === 'responsive' && 'sl-table-wrap--responsive',
+          className,
+        )}
+      >
         {emptyState ?? <EmptyState variant="no-results" />}
       </div>
     );
@@ -411,7 +417,13 @@ export function Table<T>({
   }
 
   return (
-    <div className={cx('sl-table-wrap', className)}>
+    <div
+      className={cx(
+        'sl-table-wrap',
+        layout === 'responsive' && 'sl-table-wrap--responsive',
+        className,
+      )}
+    >
       {selectable && selectedCount > 0 && (
         <div className="sl-table-bulk" role="region" aria-live="polite">
           <Text as="span" variant="label" weight="semibold" tone="inherit">

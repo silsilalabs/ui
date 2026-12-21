@@ -1048,6 +1048,7 @@
   }
 
   .sl-color-input__swatch-button {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1060,6 +1061,14 @@
     border-radius: var(--sl-radius-control);
     background: none;
     cursor: pointer;
+  }
+
+  /* The swatch stays 2rem inside the field; this layer makes the hit area 44px. */
+  .sl-color-input__swatch-button::after {
+    content: '';
+    position: absolute;
+    inset-block: calc((var(--sl-touch-target-web) - 2rem) / -2);
+    inset-inline: calc((var(--sl-touch-target-web) - 2rem) / -2);
   }
 
   .sl-color-input__swatch-button[data-focus-visible] {

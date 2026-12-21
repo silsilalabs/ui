@@ -87,6 +87,7 @@ test('tokens.css uses cascade layers, preserves backward compatibility, and omit
     'duration-fast',
     'duration-base',
     'duration-slow',
+    'duration-feedback',
     'ease-standard',
     'ease-enter',
     'ease-exit',

@@ -6,6 +6,7 @@ import {
   Input as AriaInput,
   ListBox as AriaListBox,
   ListBoxItem as AriaListBoxItem,
+  type ComboBoxProps as AriaComboBoxProps,
 } from 'react-aria-components';
 import { Icon } from '../foundations/Icon.js';
 import { useMessages } from '../foundations/MessagesContext.js';
@@ -13,7 +14,26 @@ import { TopLayerPopover } from '../lib/TopLayerPopover.js';
 import { cx } from '../lib/variants.js';
 import type { SelectOption } from './Select.js';
 
-export interface InlineComboboxProps {
+/** Native and react-aria props passed to the combobox element, such as `id`, `data-*` and events. */
+type InlineComboboxPassThrough = Omit<
+  AriaComboBoxProps<SelectOption & { id: string }>,
+  | 'children'
+  | 'items'
+  | 'defaultItems'
+  | 'selectedKey'
+  | 'defaultSelectedKey'
+  | 'onSelectionChange'
+  | 'value'
+  | 'defaultValue'
+  | 'onChange'
+  | 'isDisabled'
+  | 'menuTrigger'
+  | 'aria-label'
+  | 'className'
+  | 'selectionMode'
+> & { readonly [dataAttribute: `data-${string}`]: string | number | boolean | undefined };
+
+export interface InlineComboboxProps extends InlineComboboxPassThrough {
   /** Required: a table cell has no visible label, so name it, e.g. "Category for Carrefour". */
   readonly 'aria-label': string;
   readonly options: readonly SelectOption[];
@@ -45,12 +65,14 @@ export const InlineCombobox = forwardRef<HTMLDivElement, InlineComboboxProps>(
       disabled = false,
       leading,
       className,
+      ...rest
     },
     ref,
   ) {
     const { t } = useMessages();
     return (
       <AriaComboBox
+        {...rest}
         ref={ref}
         aria-label={ariaLabel}
         isDisabled={disabled}

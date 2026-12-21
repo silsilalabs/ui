@@ -1,4 +1,14 @@
-import { forwardRef, useId, useMemo, type ReactNode } from 'react';
+import {
+  forwardRef,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type HTMLAttributes,
+  type ReactNode,
+} from 'react';
 import { AlertCircle } from 'lucide-react';
 import {
   Button as AriaButton,
@@ -20,9 +30,13 @@ import { Icon } from '../foundations/Icon.js';
 import { useMessages } from '../foundations/MessagesContext.js';
 import { VisuallyHidden } from '../foundations/VisuallyHidden.js';
 import { TopLayerPopover } from '../lib/TopLayerPopover.js';
+import { mergeRefs, readColorToken } from '../lib/cssTokens.js';
 import { cx } from '../lib/variants.js';
 
-export interface ColorInputProps {
+export interface ColorInputProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'children' | 'color' | 'defaultValue' | 'onChange' | 'aria-label'
+> {
   readonly label?: ReactNode;
   /** Accessible name when there is no visible label. */
   readonly 'aria-label'?: string;
@@ -33,11 +47,14 @@ export interface ColorInputProps {
   readonly name?: string;
   /** Colour as hex (`#RRGGBB`). */
   readonly value?: string;
+  /** Starting colour when uncontrolled. Defaults to the theme's `--sl-primary`. */
   readonly defaultValue?: string;
   /** Called with the new colour as uppercase `#RRGGBB`. */
   readonly onChange?: (hex: string) => void;
   readonly className?: string;
 }
+
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 const toColor = (hex: string | undefined): Color | undefined => {
   if (!hex) return undefined;
@@ -62,10 +79,11 @@ export const ColorInput = forwardRef<HTMLDivElement, ColorInputProps>(function C
     disabled = false,
     name,
     value,
-    defaultValue = '#54245F',
+    defaultValue,
     onChange,
     className,
     'aria-label': ariaLabel,
+    ...rest
   },
   ref,
 ) {
@@ -74,16 +92,32 @@ export const ColorInput = forwardRef<HTMLDivElement, ColorInputProps>(function C
   const hintId = `${id}-hint`;
   const errorId = `${id}-error`;
   const controlled = useMemo(() => toColor(value), [value]);
-  const initial = useMemo(() => toColor(defaultValue) ?? parseColor('#000000'), [defaultValue]);
+  const own = useRef<HTMLDivElement | null>(null);
+  const setRef = useMemo(() => mergeRefs(ref, own), [ref]);
+  // With no value or defaultValue, start from the theme's primary colour, read from
+  // the rendered tokens so it follows the brand and theme around the field.
+  const [themeColor, setThemeColor] = useState<Color | undefined>(undefined);
+  useIsomorphicLayoutEffect(() => {
+    if (value !== undefined || defaultValue !== undefined) return;
+    const primary = toColor(readColorToken(own.current, '--sl-primary'));
+    if (primary) setThemeColor(primary);
+  }, [value, defaultValue]);
+  const initial = useMemo(() => toColor(defaultValue) ?? themeColor, [defaultValue, themeColor]);
 
   const report = (color: Color | null) => {
     if (color) onChange?.(color.toString('hex').toUpperCase());
   };
 
   return (
-    <div ref={ref} className={cx('sl-field', 'sl-color-input', className)}>
+    <div {...rest} ref={setRef} className={cx('sl-field', 'sl-color-input', className)}>
       <ColorPicker
-        {...(controlled !== undefined ? { value: controlled } : { defaultValue: initial })}
+        // Remount once the theme colour is known, so the uncontrolled picker starts there.
+        key={initial === undefined ? 'unset' : 'initial'}
+        {...(controlled !== undefined
+          ? { value: controlled }
+          : initial !== undefined
+            ? { defaultValue: initial }
+            : {})}
         onChange={report}
       >
         <ColorField

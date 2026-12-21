@@ -803,6 +803,12 @@
     border-color: var(--sl-primary);
   }
 
+  /* The input hides its own outline, so the control carries the focus ring. */
+  .sl-inline-combobox:has(:focus-visible) .sl-inline-combobox__control {
+    outline: 2px solid var(--sl-focus-ring);
+    outline-offset: 1px;
+  }
+
   .sl-inline-combobox__leading {
     display: inline-flex;
     flex-shrink: 0;
@@ -831,7 +837,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: 1.75rem;
+    flex-shrink: 0;
+    inline-size: var(--sl-touch-target-web);
     align-self: stretch;
     padding: 0;
     border: 0;

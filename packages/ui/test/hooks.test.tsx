@@ -1,8 +1,9 @@
-import { act, render, renderHook, screen } from '@testing-library/react';
+import { act, render, renderHook, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useDisclosure, useFocusTrap, useMediaQuery } from '../src/hooks/index.js';
+import { Select } from '../src/index.js';
 
 type Listener = (event: MediaQueryListEvent) => void;
 
@@ -159,5 +160,68 @@ describe('useFocusTrap', () => {
     expect(onEscape).toHaveBeenCalledOnce();
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(opener).toHaveFocus();
+  });
+
+  it('skips controls hidden with CSS when moving focus in and wrapping', async () => {
+    const user = userEvent.setup();
+    function HiddenTrap() {
+      const ref = useFocusTrap<HTMLDivElement>();
+      return (
+        <div ref={ref} role="dialog" aria-label="Hidden trap">
+          <div style={{ display: 'none' }}>
+            <button type="button">Gone</button>
+          </div>
+          <button type="button" style={{ visibility: 'hidden' }}>
+            Invisible
+          </button>
+          <button type="button">Visible</button>
+          <button type="button">Other</button>
+        </div>
+      );
+    }
+    render(<HiddenTrap />);
+    expect(screen.getByRole('button', { name: 'Visible' })).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(screen.getByRole('button', { name: 'Other' })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Visible' })).toHaveFocus();
+  });
+
+  it('lets a Select inside the trap open and be used with the keyboard', async () => {
+    const user = userEvent.setup();
+    function SelectTrap() {
+      const [value, setValue] = useState<string | null>(null);
+      const ref = useFocusTrap<HTMLDivElement>();
+      return (
+        <div ref={ref} role="dialog" aria-modal="true" aria-label="Custom overlay">
+          <Select
+            label="Category"
+            options={[
+              { value: 'groceries', label: 'Groceries' },
+              { value: 'dining', label: 'Dining' },
+            ]}
+            value={value}
+            onChange={setValue}
+          />
+          <p>Picked: {value ?? 'none'}</p>
+          <button type="button">Done</button>
+        </div>
+      );
+    }
+    render(<SelectTrap />);
+    const trigger = screen.getByRole('button', { name: /Category/ });
+    expect(trigger).toHaveFocus();
+    await user.keyboard('{ArrowDown}');
+    const listbox = await screen.findByRole('listbox');
+    await waitFor(() => expect(listbox.contains(document.activeElement)).toBe(true));
+    await user.keyboard('{ArrowDown}');
+    await waitFor(() =>
+      expect(within(listbox).getByRole('option', { name: 'Dining' })).toHaveFocus(),
+    );
+    await user.keyboard('{Enter}');
+    await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
+    expect(screen.getByText('Picked: dining')).toBeInTheDocument();
+    // react-aria returns focus to the trigger after the list closes.
+    await waitFor(() => expect(trigger).toHaveFocus());
   });
 });

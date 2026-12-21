@@ -25,14 +25,39 @@ const FOCUSABLE = [
   '[tabindex]',
 ].join(',');
 
-/** Focusable, tabbable elements inside `container`, in DOM order. */
+/** True when CSS hides `el` (display: none on it or an ancestor, or visibility: hidden). */
+function isHiddenByCss(el: HTMLElement): boolean {
+  const view = el.ownerDocument.defaultView;
+  if (!view) return false;
+  if (view.getComputedStyle(el).visibility === 'hidden') return true;
+  for (let node: HTMLElement | null = el; node; node = node.parentElement) {
+    if (view.getComputedStyle(node).display === 'none') return true;
+  }
+  return false;
+}
+
+/** Focusable, tabbable, visible elements inside `container`, in DOM order. */
 export function getTabbableElements(container: HTMLElement): HTMLElement[] {
   return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => {
     if (el.tabIndex < 0) return false;
     if (el.hasAttribute('inert') || el.closest('[inert]')) return false;
     if (el.closest('[hidden]')) return false;
+    if (isHiddenByCss(el)) return false;
     return true;
   });
+}
+
+/**
+ * Layers that may take focus while a trap is on: react-aria's top layer (toasts) and
+ * anything added to the page after the trap turned on, such as a Select's option list
+ * or a child dialog portalled out of the container.
+ */
+function isInLaterLayer(target: Node, addedRoots: ReadonlySet<Node>): boolean {
+  if (target instanceof Element && target.closest('[data-react-aria-top-layer]')) return true;
+  for (let node: Node | null = target; node; node = node.parentNode) {
+    if (addedRoots.has(node)) return true;
+  }
+  return false;
 }
 
 /**
@@ -94,16 +119,36 @@ export function useFocusTrap<T extends HTMLElement = HTMLElement>(
       }
     };
 
-    const onFocusIn = (event: FocusEvent) => {
-      if (event.target instanceof Node && !container.contains(event.target)) {
-        const [first] = getTabbableElements(container);
-        (first ?? container).focus();
+    // Overlays opened from inside the trap (Select, ComboBox, DatePicker, a nested
+    // Dialog) portal their content outside the container. Remember every node added
+    // after the trap turned on, so focus may move into them.
+    const addedRoots = new Set<Node>();
+    const track = (records: readonly MutationRecord[]) => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (!container.contains(node)) addedRoots.add(node);
+        }
+        for (const node of record.removedNodes) addedRoots.delete(node);
       }
+    };
+    const observer = typeof MutationObserver === 'undefined' ? null : new MutationObserver(track);
+    observer?.observe(document.body, { childList: true, subtree: true });
+
+    const onFocusIn = (event: FocusEvent) => {
+      const target = event.target;
+      if (!(target instanceof Node) || container.contains(target)) return;
+      // An overlay often mounts and takes focus in the same task, before the
+      // observer's callback runs, so read pending records first.
+      if (observer) track(observer.takeRecords());
+      if (isInLaterLayer(target, addedRoots)) return;
+      const [first] = getTabbableElements(container);
+      (first ?? container).focus();
     };
 
     container.addEventListener('keydown', onKeyDown);
     document.addEventListener('focusin', onFocusIn);
     return () => {
+      observer?.disconnect();
       container.removeEventListener('keydown', onKeyDown);
       document.removeEventListener('focusin', onFocusIn);
       if (restoreFocus && previouslyFocused && previouslyFocused.isConnected) {

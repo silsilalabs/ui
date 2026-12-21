@@ -476,6 +476,26 @@
       "types": "./dist/components/CodeInput.d.ts",
       "import": "./dist/components/CodeInput.js"
     },
+    "./rating": {
+      "types": "./dist/components/Rating.d.ts",
+      "import": "./dist/components/Rating.js"
+    },
+    "./phone-field": {
+      "types": "./dist/components/PhoneField.d.ts",
+      "import": "./dist/components/PhoneField.js"
+    },
+    "./command-palette": {
+      "types": "./dist/components/CommandPalette.d.ts",
+      "import": "./dist/components/CommandPalette.js"
+    },
+    "./stepper": {
+      "types": "./dist/components/Stepper.d.ts",
+      "import": "./dist/components/Stepper.js"
+    },
+    "./timeline": {
+      "types": "./dist/components/Timeline.d.ts",
+      "import": "./dist/components/Timeline.js"
+    },
     "./calendar": {
       "types": "./dist/components/Calendar.d.ts",
       "import": "./dist/components/Calendar.js"
@@ -487,14 +507,6 @@
     "./date-time-field": {
       "types": "./dist/components/DateTimeField.d.ts",
       "import": "./dist/components/DateTimeField.js"
-    },
-    "./stepper": {
-      "types": "./dist/components/Stepper.d.ts",
-      "import": "./dist/components/Stepper.js"
-    },
-    "./timeline": {
-      "types": "./dist/components/Timeline.d.ts",
-      "import": "./dist/components/Timeline.js"
     }
   },
   "files": [

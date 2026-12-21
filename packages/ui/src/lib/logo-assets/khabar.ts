@@ -4,7 +4,10 @@ import markInk from '../../../logos/khabar-mark-ink.svg';
 import mark from '../../../logos/khabar.svg';
 import type { LogoAssetSet } from '../logos.js';
 
-/** Khabar logo files (proposed mark, pending owner approval). Import this module directly for synchronous (SSR-safe) use. */
+/**
+ * Khabar logo files: a proposed mark pending owner approval. Not loaded automatically;
+ * opt in with registerLogoAssets('khabar', khabarLogos).
+ */
 export const khabarLogos: LogoAssetSet = {
   mark,
   'mark-ink': markInk,

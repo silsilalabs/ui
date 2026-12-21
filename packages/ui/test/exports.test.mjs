@@ -59,7 +59,10 @@ test('AppIcon and Logo do not bundle every brand logo into their own modules', (
   for (const code of [appIcon, logo, loader]) {
     assert.doesNotMatch(code, /data:image\/svg|<svg/);
   }
-  for (const brand of ['silsila', 'qadr', 'sabr', 'sifr', 'zewar', 'khabar']) {
+  // Khabar's mark is a proposal: shipped as an opt-in module, never auto-loaded.
+  assert.doesNotMatch(loader, /import\(\s*["']\.\/logo-assets\/khabar\.js["']\s*\)/);
+  assert.match(read('@silsilalabs/ui/logo-assets/khabar'), /data:image\/svg|\.svg/);
+  for (const brand of ['silsila', 'qadr', 'sabr', 'sifr', 'zewar']) {
     assert.match(loader, new RegExp(`import\\(\\s*["']\\./logo-assets/${brand}\\.js["']\\s*\\)`));
     assert.match(read(`@silsilalabs/ui/logo-assets/${brand}`), /data:image\/svg|\.svg/);
   }

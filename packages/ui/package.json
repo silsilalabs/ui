@@ -288,6 +288,10 @@
       "types": "./dist/components/Breadcrumbs.d.ts",
       "import": "./dist/components/Breadcrumbs.js"
     },
+    "./error-boundary": {
+      "types": "./dist/components/ErrorBoundary.d.ts",
+      "import": "./dist/components/ErrorBoundary.js"
+    },
     "./link": {
       "types": "./dist/components/Link.d.ts",
       "import": "./dist/components/Link.js"
@@ -416,7 +420,7 @@
   },
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly && node ../../scripts/sync-ui-assets.mjs",
-    "test": "node --test test/exports.test.mjs test/locales-plugin.test.mjs && vitest run"
+    "test": "node --test test/exports.test.mjs test/locales-plugin.test.mjs test/ssr.test.mjs && vitest run"
   },
   "engines": {
     "node": ">=22.12.0"

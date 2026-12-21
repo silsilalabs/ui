@@ -32,6 +32,7 @@
     "./dialog": 31232,
     "./divider": 768,
     "./empty-state": 9472,
+    "./error-boundary": 10240,
     "./error-state": 9984,
     "./fab": 1280,
     "./file-drop": 10496,

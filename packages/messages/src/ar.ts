@@ -183,4 +183,7 @@ export const ar: Readonly<Record<BuiltinMessageKey, MessageValue>> = {
   'step.progress': 'الخطوة {current} من {total}',
   'step.completed': 'مكتملة',
   'step.current': 'الخطوة الحالية',
+  'action.reorder': 'اسحب لإعادة الترتيب',
+  'action.refresh': 'تحديث',
+  'loading.refreshing': 'جارٍ التحديث…',
 } as const;

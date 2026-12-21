@@ -164,6 +164,9 @@ export const en = {
   'step.progress': 'Step {current} of {total}',
   'step.completed': 'Completed',
   'step.current': 'Current step',
+  'action.reorder': 'Drag to reorder',
+  'action.refresh': 'Refresh',
+  'loading.refreshing': 'Refreshing…',
 } as const satisfies MessageCatalog;
 
 export type BuiltinMessageKey = keyof typeof en;

@@ -5,7 +5,7 @@
     "css": 20480
   },
   "budgets": {
-    ".": 229376,
+    ".": 281856,
     "./accordion": 18944,
     "./action-menu": 69120,
     "./activity-feed": 1536,
@@ -114,6 +114,8 @@
     "./top-bar": 9728,
     "./validation": 768,
     "./variants": 512,
-    "./visually-hidden": 768
+    "./visually-hidden": 768,
+    "./reorderable-list": 89344,
+    "./drawer": 31744
   }
 }

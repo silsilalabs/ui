@@ -472,6 +472,22 @@
       "types": "./dist/components/CodeInput.d.ts",
       "import": "./dist/components/CodeInput.js"
     },
+    "./virtual-list": {
+      "types": "./dist/components/VirtualList.d.ts",
+      "import": "./dist/components/VirtualList.js"
+    },
+    "./reorderable-list": {
+      "types": "./dist/components/ReorderableList.d.ts",
+      "import": "./dist/components/ReorderableList.js"
+    },
+    "./pull-to-refresh": {
+      "types": "./dist/components/PullToRefresh.d.ts",
+      "import": "./dist/components/PullToRefresh.js"
+    },
+    "./drawer": {
+      "types": "./dist/components/Drawer.d.ts",
+      "import": "./dist/components/Drawer.js"
+    },
     "./stepper": {
       "types": "./dist/components/Stepper.d.ts",
       "import": "./dist/components/Stepper.js"

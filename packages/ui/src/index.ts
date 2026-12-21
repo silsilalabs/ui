@@ -390,3 +390,11 @@ export {
   type VariantProps,
   type VariantsConfig,
 } from './lib/variants.js';
+export {
+  Calendar,
+  RangeCalendar,
+  type CalendarProps,
+  type RangeCalendarProps,
+} from './components/Calendar.js';
+export { TimePicker, type TimePickerProps } from './components/TimePicker.js';
+export { DateTimeField, type DateTimeFieldProps } from './components/DateTimeField.js';

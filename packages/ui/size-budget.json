@@ -114,6 +114,9 @@
     "./top-bar": 9728,
     "./validation": 768,
     "./variants": 512,
-    "./visually-hidden": 768
+    "./visually-hidden": 768,
+    "./calendar": 52224,
+    "./time-picker": 62464,
+    "./date-time-field": 95232
   }
 }

@@ -435,6 +435,10 @@
     "./kbd": {
       "types": "./dist/components/Kbd.d.ts",
       "import": "./dist/components/Kbd.js"
+    },
+    "./inline-combobox": {
+      "types": "./dist/components/InlineCombobox.d.ts",
+      "import": "./dist/components/InlineCombobox.js"
     }
   },
   "files": [

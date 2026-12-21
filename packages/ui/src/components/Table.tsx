@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
 import { Icon } from '../foundations/Icon.js';
 import { useMessages } from '../foundations/MessagesContext.js';
@@ -53,6 +53,11 @@ export interface TableProps<T> {
   readonly selectable?: boolean;
   readonly selectedIds?: readonly string[];
   readonly onSelectionChange?: (ids: string[]) => void;
+  /**
+   * Shift+click or Shift+Space on a row's checkbox selects (or clears) every row
+   * between it and the last row toggled. Defaults to `true`.
+   */
+  readonly rangeSelection?: boolean;
   /** Actions shown inside the bulk-selection bar when 1+ rows are selected. */
   readonly bulkActions?: ReactNode;
   /** Row-level trailing actions (e.g. ActionMenu). */
@@ -95,6 +100,7 @@ export function Table<T>({
   selectable = false,
   selectedIds = [],
   onSelectionChange,
+  rangeSelection = true,
   bulkActions,
   rowActions,
   loading = false,
@@ -121,12 +127,37 @@ export function Table<T>({
     onSelectionChange(checked ? [...allRowIds] : []);
   }
 
+  // Shift+click (or Shift+Space) on a row's checkbox applies the same state to every
+  // row between it and the last row toggled, like a file list.
+  const anchorRef = useRef<string | null>(null);
+  const shiftRef = useRef(false);
+  const rememberShift = (event: { shiftKey: boolean }) => {
+    shiftRef.current = event.shiftKey;
+  };
+
   function toggleRow(id: string, checked: boolean) {
     if (!onSelectionChange) return;
     const next = new Set(selectedIds);
-    if (checked) next.add(id);
-    else next.delete(id);
-    onSelectionChange(Array.from(next));
+    const anchor = anchorRef.current;
+    let range = [id];
+    if (rangeSelection && shiftRef.current && anchor !== null && anchor !== id) {
+      const from = allRowIds.indexOf(anchor);
+      const to = allRowIds.indexOf(id);
+      if (from !== -1 && to !== -1) {
+        range = allRowIds.slice(Math.min(from, to), Math.max(from, to) + 1);
+      }
+    }
+    for (const rowId of range) {
+      if (checked) next.add(rowId);
+      else next.delete(rowId);
+    }
+    anchorRef.current = id;
+    shiftRef.current = false;
+    onSelectionChange(
+      allRowIds
+        .filter((rowId) => next.has(rowId))
+        .concat(Array.from(next).filter((rowId) => !allRowIds.includes(rowId))),
+    );
   }
 
   function handleSort(columnId: string) {
@@ -164,7 +195,11 @@ export function Table<T>({
         <div className="sl-table-card__header">
           <div className="sl-table-card__title">
             {selectable && (
-              <div onClick={(e) => e.stopPropagation()}>
+              <div
+                onClick={(e) => e.stopPropagation()}
+                onPointerDownCapture={rememberShift}
+                onKeyDownCapture={rememberShift}
+              >
                 <Checkbox
                   aria-label={t('table.selectRow')}
                   isSelected={selected}
@@ -205,7 +240,11 @@ export function Table<T>({
         style={onRowClick ? { cursor: 'pointer' } : undefined}
       >
         {selectable && (
-          <td onClick={(e) => e.stopPropagation()}>
+          <td
+            onClick={(e) => e.stopPropagation()}
+            onPointerDownCapture={rememberShift}
+            onKeyDownCapture={rememberShift}
+          >
             <Checkbox
               aria-label={t('table.selectRow')}
               isSelected={selected}

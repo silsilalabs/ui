@@ -1,0 +1,110 @@
+import { forwardRef, type ReactNode } from 'react';
+import { Check, ChevronDown } from 'lucide-react';
+import {
+  Button as AriaButton,
+  ComboBox as AriaComboBox,
+  Input as AriaInput,
+  ListBox as AriaListBox,
+  ListBoxItem as AriaListBoxItem,
+} from 'react-aria-components';
+import { Icon } from '../foundations/Icon.js';
+import { useMessages } from '../foundations/MessagesContext.js';
+import { TopLayerPopover } from '../lib/TopLayerPopover.js';
+import { cx } from '../lib/variants.js';
+import type { SelectOption } from './Select.js';
+
+export interface InlineComboboxProps {
+  /** Required: a table cell has no visible label, so name it, e.g. "Category for Carrefour". */
+  readonly 'aria-label': string;
+  readonly options: readonly SelectOption[];
+  readonly value?: string | null;
+  readonly defaultValue?: string;
+  /** Called when a different option is picked. Typing alone never commits. */
+  readonly onChange?: (value: string) => void;
+  readonly placeholder?: string;
+  readonly disabled?: boolean;
+  /** Optional content before the text, such as a colour dot or an icon. */
+  readonly leading?: ReactNode;
+  readonly className?: string;
+}
+
+/**
+ * Compact combobox that edits one value in place, for example a transaction's
+ * category inside a Table cell. It reads as plain text until hovered or focused,
+ * filters as you type, and commits only when an option is picked.
+ */
+export const InlineCombobox = forwardRef<HTMLDivElement, InlineComboboxProps>(
+  function InlineCombobox(
+    {
+      'aria-label': ariaLabel,
+      options,
+      value,
+      defaultValue,
+      onChange,
+      placeholder,
+      disabled = false,
+      leading,
+      className,
+    },
+    ref,
+  ) {
+    const { t } = useMessages();
+    return (
+      <AriaComboBox
+        ref={ref}
+        aria-label={ariaLabel}
+        isDisabled={disabled}
+        menuTrigger="focus"
+        defaultItems={options.map((opt) => ({ ...opt, id: opt.value }))}
+        onSelectionChange={(key) => {
+          if (key !== null && String(key) !== value) onChange?.(String(key));
+        }}
+        className={cx('sl-inline-combobox', className)}
+        {...(value !== undefined ? { selectedKey: value } : {})}
+        {...(defaultValue !== undefined ? { defaultSelectedKey: defaultValue } : {})}
+      >
+        <div className="sl-inline-combobox__control">
+          {leading !== undefined && <span className="sl-inline-combobox__leading">{leading}</span>}
+          <AriaInput
+            className="sl-inline-combobox__input"
+            placeholder={placeholder ?? t('input.selectPlaceholder')}
+          />
+          <AriaButton className="sl-inline-combobox__button" aria-label={ariaLabel}>
+            <Icon icon={ChevronDown} size="xs" />
+          </AriaButton>
+        </div>
+        <TopLayerPopover className="sl-listbox-popover" offset={4} placement="bottom start">
+          <AriaListBox
+            className="sl-listbox"
+            renderEmptyState={() => (
+              <div className="sl-listbox-empty">{t('empty.noResults.title')}</div>
+            )}
+          >
+            {(item: SelectOption & { id: string }) => (
+              <AriaListBoxItem
+                id={item.id}
+                textValue={item.label}
+                isDisabled={item.disabled ?? false}
+                className="sl-listbox-option"
+              >
+                {({ isSelected }) => (
+                  <>
+                    <span className="sl-listbox-option__text">
+                      <span>{item.label}</span>
+                      {item.description && (
+                        <span className="sl-listbox-option__desc">{item.description}</span>
+                      )}
+                    </span>
+                    {isSelected && <Icon icon={Check} size="sm" tone="primary" />}
+                  </>
+                )}
+              </AriaListBoxItem>
+            )}
+          </AriaListBox>
+        </TopLayerPopover>
+      </AriaComboBox>
+    );
+  },
+);
+
+InlineCombobox.displayName = 'InlineCombobox';

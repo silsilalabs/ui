@@ -52,6 +52,7 @@ export default defineConfig({
         'components/SearchField': r('src/components/SearchField.tsx'),
         'components/Select': r('src/components/Select.tsx'),
         'components/Combobox': r('src/components/Combobox.tsx'),
+        'components/InlineCombobox': r('src/components/InlineCombobox.tsx'),
         'components/MultiSelect': r('src/components/MultiSelect.tsx'),
         'components/TagInput': r('src/components/TagInput.tsx'),
         'components/Checkbox': r('src/components/Checkbox.tsx'),

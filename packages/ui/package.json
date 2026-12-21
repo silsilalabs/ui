@@ -472,6 +472,18 @@
       "types": "./dist/components/CodeInput.d.ts",
       "import": "./dist/components/CodeInput.js"
     },
+    "./calendar": {
+      "types": "./dist/components/Calendar.d.ts",
+      "import": "./dist/components/Calendar.js"
+    },
+    "./time-picker": {
+      "types": "./dist/components/TimePicker.d.ts",
+      "import": "./dist/components/TimePicker.js"
+    },
+    "./date-time-field": {
+      "types": "./dist/components/DateTimeField.d.ts",
+      "import": "./dist/components/DateTimeField.js"
+    },
     "./stepper": {
       "types": "./dist/components/Stepper.d.ts",
       "import": "./dist/components/Stepper.js"

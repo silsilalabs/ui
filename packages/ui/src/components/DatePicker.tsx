@@ -1,38 +1,23 @@
 import { forwardRef, type ReactNode } from 'react';
-import { parseDate, type CalendarDate } from '@internationalized/date';
-import { AlertCircle, Calendar as CalendarIcon, ChevronLeft, ChevronRight } from 'lucide-react';
+import type { CalendarDate } from '@internationalized/date';
+import { AlertCircle, Calendar as CalendarIcon } from 'lucide-react';
 import {
   Button as AriaButton,
   Calendar as AriaCalendar,
-  CalendarCell as AriaCalendarCell,
-  CalendarGrid as AriaCalendarGrid,
-  CalendarGridBody as AriaCalendarGridBody,
-  CalendarGridHeader as AriaCalendarGridHeader,
-  CalendarHeaderCell as AriaCalendarHeaderCell,
   DateInput as AriaDateInput,
   DatePicker as AriaDatePicker,
   DateRangePicker as AriaDateRangePicker,
   DateSegment as AriaDateSegment,
   Dialog as AriaDialog,
   Group as AriaGroup,
-  Heading as AriaHeading,
   Label as AriaLabel,
   RangeCalendar as AriaRangeCalendar,
 } from 'react-aria-components';
 import { Icon } from '../foundations/Icon.js';
 import { useMessages } from '../foundations/MessagesContext.js';
-import { useTheme } from '../foundations/ThemeProvider.js';
 import { cx } from '../lib/variants.js';
 import { TopLayerPopover } from '../lib/TopLayerPopover.js';
-
-function safeParseDate(iso?: string | null): CalendarDate | null {
-  if (!iso) return null;
-  try {
-    return parseDate(iso);
-  } catch {
-    return null;
-  }
-}
+import { CalendarBody, safeParseDate, type DateRangeValue } from './Calendar.js';
 
 export interface DatePickerProps {
   readonly label?: ReactNode;
@@ -66,14 +51,10 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function D
   ref,
 ) {
   const { t } = useMessages();
-  const { direction } = useTheme();
   const parsedValue = value !== undefined ? safeParseDate(value) : undefined;
   const parsedDefault = defaultValue !== undefined ? safeParseDate(defaultValue) : undefined;
   const parsedMin = safeParseDate(minValue);
   const parsedMax = safeParseDate(maxValue);
-
-  const PrevIcon = direction === 'rtl' ? ChevronRight : ChevronLeft;
-  const NextIcon = direction === 'rtl' ? ChevronLeft : ChevronRight;
 
   return (
     <AriaDatePicker
@@ -127,31 +108,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function D
       <TopLayerPopover placement="bottom start" offset={6} className="sl-popover">
         <AriaDialog className="sl-dialog">
           <AriaCalendar className="sl-calendar">
-            <header className="sl-calendar__header">
-              <AriaButton
-                slot="previous"
-                aria-label={t('date.previousPeriod')}
-                className="sl-button sl-button--ghost sl-button--icon-only sl-button--sm"
-              >
-                <Icon icon={PrevIcon} size="sm" />
-              </AriaButton>
-              <AriaHeading className="sl-calendar__title" />
-              <AriaButton
-                slot="next"
-                aria-label={t('date.nextPeriod')}
-                className="sl-button sl-button--ghost sl-button--icon-only sl-button--sm"
-              >
-                <Icon icon={NextIcon} size="sm" />
-              </AriaButton>
-            </header>
-            <AriaCalendarGrid className="sl-calendar__grid">
-              <AriaCalendarGridHeader>
-                {(day) => <AriaCalendarHeaderCell>{day}</AriaCalendarHeaderCell>}
-              </AriaCalendarGridHeader>
-              <AriaCalendarGridBody>
-                {(date) => <AriaCalendarCell date={date} className="sl-calendar__cell" />}
-              </AriaCalendarGridBody>
-            </AriaCalendarGrid>
+            <CalendarBody />
           </AriaCalendar>
         </AriaDialog>
       </TopLayerPopover>
@@ -161,10 +118,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function D
 
 DatePicker.displayName = 'DatePicker';
 
-export interface DateRangeValue {
-  readonly start: string;
-  readonly end: string;
-}
+export type { DateRangeValue };
 
 export interface DateRangePickerProps {
   readonly label?: ReactNode;
@@ -208,14 +162,10 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
     ref,
   ) {
     const { t } = useMessages();
-    const { direction } = useTheme();
     const parsedValue = value !== undefined ? parseRange(value) : undefined;
     const parsedDefault = defaultValue !== undefined ? parseRange(defaultValue) : undefined;
     const parsedMin = safeParseDate(minValue);
     const parsedMax = safeParseDate(maxValue);
-
-    const PrevIcon = direction === 'rtl' ? ChevronRight : ChevronLeft;
-    const NextIcon = direction === 'rtl' ? ChevronLeft : ChevronRight;
 
     return (
       <AriaDateRangePicker
@@ -281,32 +231,8 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
         )}
         <TopLayerPopover placement="bottom start" offset={6} className="sl-popover">
           <AriaDialog className="sl-dialog">
-            <AriaRangeCalendar className="sl-calendar">
-              <header className="sl-calendar__header">
-                <AriaButton
-                  slot="previous"
-                  aria-label={t('date.previousPeriod')}
-                  className="sl-button sl-button--ghost sl-button--icon-only sl-button--sm"
-                >
-                  <Icon icon={PrevIcon} size="sm" />
-                </AriaButton>
-                <AriaHeading className="sl-calendar__title" />
-                <AriaButton
-                  slot="next"
-                  aria-label={t('date.nextPeriod')}
-                  className="sl-button sl-button--ghost sl-button--icon-only sl-button--sm"
-                >
-                  <Icon icon={NextIcon} size="sm" />
-                </AriaButton>
-              </header>
-              <AriaCalendarGrid className="sl-calendar__grid">
-                <AriaCalendarGridHeader>
-                  {(day) => <AriaCalendarHeaderCell>{day}</AriaCalendarHeaderCell>}
-                </AriaCalendarGridHeader>
-                <AriaCalendarGridBody>
-                  {(date) => <AriaCalendarCell date={date} className="sl-calendar__cell" />}
-                </AriaCalendarGridBody>
-              </AriaCalendarGrid>
+            <AriaRangeCalendar className="sl-calendar sl-calendar--range">
+              <CalendarBody />
             </AriaRangeCalendar>
           </AriaDialog>
         </TopLayerPopover>

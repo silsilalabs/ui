@@ -363,5 +363,72 @@ test('a branded element in a nested system scope follows the OS under a forced o
       assert.ok(scoped.includes(`[data-brand="${n}"]:where(:not([data-theme]))`), `${n} missing`);
     }
     assert.ok(scoped.includes(`--sl-primary: ${entry.dark.primary};`));
+
+const mixHex = (a, b, amount) =>
+  `#${[1, 3, 5]
+    .map((i) =>
+      Math.round(
+        parseInt(a.slice(i, i + 2), 16) * amount + parseInt(b.slice(i, i + 2), 16) * (1 - amount),
+      )
+        .toString(16)
+        .padStart(2, '0'),
+    )
+    .join('')}`;
+
+const resolveRawMode = (name) => {
+  const { extends: parent, ...own } = rawJson.modes[name];
+  return parent ? { ...resolveRawMode(parent), ...own } : own;
+};
+
+test('density modes tighten spacing, and shrink controls on fine pointers only', () => {
+  assert.match(
+    css,
+    /\[data-density="comfortable"\] \{[^}]*--sl-space-4: 16px;[^}]*--sl-touch-target-web: 44px;/,
+  );
+  const compact = css.slice(css.indexOf('[data-density="compact"] {'));
+  assert.match(compact, /^[^}]*--sl-space-4: 12px;[^}]*--sl-touch-target-web: 44px;/);
+  assert.match(
+    css,
+    /@media \(pointer: fine\) \{\s*\[data-density="compact"\] \{\s*--sl-touch-target-web: 36px;/,
+  );
+  assert.deepEqual(tokens.densities.comfortable.space[4], 16);
+  assert.deepEqual(tokens.densities.compact.touchTarget, { coarse: 44, fine: 36 });
+  // Compact spacing never goes below the smallest step.
+  for (const [key, value] of Object.entries(rawJson.densities.compact)) {
+    if (key.startsWith('space-')) assert.ok(Number.parseFloat(value) >= 4, key);
+  }
+});
+
+test('higher contrast roles meet AAA text and 3:1 non-text contrast in every theme', () => {
+  assert.match(css, /\[data-contrast="more"\],\n {2}\[data-contrast="more"\] \[data-theme\] \{/);
+  assert.match(css, /@media \(prefers-contrast: more\) \{\n {4}:is\(:root, \[data-theme\]\)/);
+  assert.match(css, /--sl-muted: color-mix\(in srgb, var\(--sl-text\) 85%, var\(--sl-canvas\)\);/);
+
+  const more = rawJson.contrast.more;
+  for (const mode of ['light', 'dark', 'black']) {
+    const colors = resolveRawMode(mode);
+    const role = (key) => mixHex(colors[more[key].mix], colors[more[key].with], more[key].amount);
+    for (const bg of ['canvas', 'surface', 'surface-raised', 'sunken']) {
+      assert.ok(contrast(role('muted'), colors[bg]) >= 7, `${mode} muted on ${bg}`);
+      assert.ok(contrast(role('faint'), colors[bg]) >= 4.5, `${mode} faint on ${bg}`);
+      assert.ok(contrast(role('line'), colors[bg]) >= 3, `${mode} line on ${bg}`);
+      assert.ok(contrast(role('control-border'), colors[bg]) >= 7, `${mode} border on ${bg}`);
+    }
+  }
+});
+
+test('forced colours use system colours and print always uses light colours', () => {
+  assert.match(
+    css,
+    /@media \(forced-colors: active\) \{\s*:root,\s*\[data-theme\] \{\s*--sl-focus-ring: Highlight;/,
+  );
+  const print = css.slice(css.indexOf('@media print {'));
+  assert.ok(print.length > 20, 'Missing print block');
+  assert.match(print, /^@media print \{\s*:root,\s*\[data-theme\] \{\s*color-scheme: light;/);
+  assert.ok(print.includes(`--sl-canvas: ${rawJson.modes.light.canvas};`));
+  assert.ok(print.includes('--sl-shadow-md: none;'));
+  for (const [name, entry] of Object.entries(rawJson.brands)) {
+    assert.ok(print.includes(`[data-brand="${name}"][data-theme]`), name);
+    assert.ok(print.includes(`--sl-primary: ${entry.light.primary};`), name);
   }
 });

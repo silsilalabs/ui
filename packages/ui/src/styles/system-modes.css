@@ -1,0 +1,132 @@
+/*
+ * Forced colours (Windows High Contrast and similar) and print.
+ * Kept in one file so component files stay about appearance; colours here are
+ * CSS system colours, which is what forced-colours mode expects.
+ */
+@layer sl.components {
+  @media (forced-colors: active) {
+    /* Focus drawn with box-shadow vanishes in forced colours: use an outline. */
+    .sl-control:focus-within,
+    .sl-textarea:focus,
+    .sl-chip-input:focus-within {
+      outline: 2px solid Highlight;
+      outline-offset: 1px;
+    }
+
+    .sl-control--invalid {
+      border-style: dashed;
+    }
+
+    /* Selected and current states that are shown only by a fill. */
+    .sl-choice[data-selected] .sl-choice__box,
+    .sl-choice[data-indeterminate] .sl-choice__box,
+    .sl-choice[data-selected] .sl-switch__track,
+    .sl-segmented__btn[aria-checked='true'],
+    .sl-tabs__tab[data-selected],
+    .sl-chip--selected,
+    .sl-listbox-option--selected,
+    .sl-listbox-option[data-selected],
+    .sl-calendar__cell[data-selected],
+    .sl-sidebar__item[aria-current='page'],
+    .sl-bottom-nav__item[aria-current='page'] .sl-bottom-nav__pill,
+    .sl-table-card--selected {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      border-color: Highlight;
+      color: HighlightText;
+    }
+
+    .sl-choice[data-selected] .sl-choice__box .sl-icon,
+    .sl-choice[data-indeterminate] .sl-choice__box .sl-icon {
+      color: HighlightText;
+    }
+
+    .sl-choice__radio,
+    .sl-choice__box,
+    .sl-switch__track {
+      border: 1px solid ButtonText;
+    }
+
+    .sl-choice[data-selected] .sl-choice__radio::after,
+    .sl-choice[data-selected] .sl-switch__thumb {
+      forced-color-adjust: none;
+      background-color: Highlight;
+    }
+
+    .sl-switch__thumb {
+      forced-color-adjust: none;
+      background-color: ButtonText;
+    }
+
+    .sl-choice[data-disabled] {
+      color: GrayText;
+    }
+
+    /* Bars, meters and sliders: keep the filled part visible. */
+    .sl-progress__track,
+    .sl-chart__track {
+      border: 1px solid CanvasText;
+    }
+
+    .sl-progress__bar,
+    .sl-slider__fill {
+      forced-color-adjust: none;
+      background-color: Highlight;
+    }
+
+    .sl-slider__thumb {
+      forced-color-adjust: none;
+      background-color: ButtonText;
+      border-color: ButtonFace;
+    }
+
+    .sl-ring__track {
+      stroke: GrayText;
+    }
+
+    .sl-ring__fill {
+      stroke: Highlight;
+    }
+  }
+
+  @media print {
+    /* App chrome and transient UI have no place on paper. */
+    .sl-shell__sidebar-slot,
+    .sl-shell__bottom-slot,
+    .sl-sidebar,
+    .sl-bottom-nav,
+    .sl-toast-viewport,
+    .sl-fab,
+    .sl-no-print {
+      display: none !important;
+    }
+
+    .sl-print-only {
+      display: revert !important;
+    }
+
+    .sl-card,
+    .sl-table tr,
+    .sl-table-card,
+    .sl-stat,
+    .sl-chart {
+      break-inside: avoid;
+    }
+
+    .sl-table thead {
+      display: table-header-group;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
+  /* Shown only on paper. */
+  .sl-print-only {
+    display: none;
+  }
+}

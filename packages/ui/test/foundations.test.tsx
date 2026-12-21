@@ -109,6 +109,40 @@ describe('ThemeProvider & Messages integration', () => {
     expect(document.documentElement.dataset.brand).toBe('sifr');
     expect(document.documentElement.dataset.theme).toBe('light');
   });
+
+  it('sets data-density and data-contrast only when asked', () => {
+    function DensityProbe() {
+      const { density, contrast } = useTheme();
+      return <span data-testid="dc">{`${String(density)}|${String(contrast)}`}</span>;
+    }
+
+    const { rerender } = render(
+      <ThemeProvider density="compact" contrast="more">
+        <DensityProbe />
+      </ThemeProvider>,
+    );
+    expect(document.documentElement.dataset.density).toBe('compact');
+    expect(document.documentElement.dataset.contrast).toBe('more');
+    expect(screen.getByTestId('dc')).toHaveTextContent('compact|more');
+
+    rerender(
+      <ThemeProvider>
+        <DensityProbe />
+      </ThemeProvider>,
+    );
+    expect(document.documentElement.dataset.density).toBeUndefined();
+    expect(document.documentElement.dataset.contrast).toBeUndefined();
+    expect(screen.getByTestId('dc')).toHaveTextContent('undefined|undefined');
+
+    const { container } = render(
+      <ThemeProvider target="scoped" density="comfortable" contrast="standard">
+        <span>scoped</span>
+      </ThemeProvider>,
+    );
+    const scope = container.querySelector('.sl-theme-scope');
+    expect(scope).toHaveAttribute('data-density', 'comfortable');
+    expect(scope).toHaveAttribute('data-contrast', 'standard');
+  });
 });
 
 describe('Layout, Typography, Icon, Brand, and Utility foundations', () => {

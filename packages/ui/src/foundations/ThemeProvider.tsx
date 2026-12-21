@@ -14,7 +14,7 @@ import {
   type Locale,
   type Messages,
 } from '@silsilalabs/messages';
-import type { BrandName, ThemeMode } from '@silsilalabs/tokens';
+import type { BrandName, ContrastPreference, Density, ThemeMode } from '@silsilalabs/tokens';
 import { I18nProvider } from 'react-aria-components';
 import { cx } from '../lib/variants.js';
 import { MessagesProvider } from './MessagesContext.js';
@@ -28,6 +28,10 @@ export interface ThemeContextValue {
   readonly locale: Locale;
   readonly direction: Direction;
   readonly reducedMotion: boolean;
+  /** Undefined when the provider leaves density to the page (comfortable by default). */
+  readonly density?: Density | undefined;
+  /** Undefined when the provider follows the OS (prefers-contrast). */
+  readonly contrast?: ContrastPreference | undefined;
 }
 
 const defaultThemeContext: ThemeContextValue = {
@@ -55,6 +59,16 @@ export interface ThemeProviderProps extends Omit<HTMLAttributes<HTMLDivElement>,
   readonly direction?: Direction;
   readonly reducedMotion?: boolean;
   /**
+   * Sets data-density. 'compact' tightens spacing, and shrinks controls to 36px
+   * for mouse and trackpad users only. Leave unset to inherit (comfortable).
+   */
+  readonly density?: Density;
+  /**
+   * Sets data-contrast. 'more' forces stronger text, dividers and borders;
+   * 'standard' ignores the OS setting. Leave unset to follow prefers-contrast.
+   */
+  readonly contrast?: ContrastPreference;
+  /**
    * 'document' applies data-brand, data-theme, lang, and dir to document.documentElement.
    * 'scoped' applies them to a wrapper div — ideal for embedded previews and side-by-side comparisons.
    */
@@ -75,6 +89,8 @@ export function ThemeProvider({
   locale = 'en',
   direction,
   reducedMotion = false,
+  density,
+  contrast,
   target = 'document',
   messages,
   className,
@@ -117,7 +133,17 @@ export function ThemeProvider({
     } else {
       delete root.dataset.reducedMotion;
     }
-  }, [target, brand, resolvedTheme, locale, resolvedDirection, reducedMotion]);
+    if (density) {
+      root.dataset.density = density;
+    } else {
+      delete root.dataset.density;
+    }
+    if (contrast) {
+      root.dataset.contrast = contrast;
+    } else {
+      delete root.dataset.contrast;
+    }
+  }, [target, brand, resolvedTheme, locale, resolvedDirection, reducedMotion, density, contrast]);
 
   const contextValue = useMemo<ThemeContextValue>(
     () => ({
@@ -127,8 +153,10 @@ export function ThemeProvider({
       locale,
       direction: resolvedDirection,
       reducedMotion,
+      density,
+      contrast,
     }),
-    [brand, theme, resolvedTheme, locale, resolvedDirection, reducedMotion],
+    [brand, theme, resolvedTheme, locale, resolvedDirection, reducedMotion, density, contrast],
   );
 
   const ariaLocale = locale === 'ar' ? 'ar-AE' : 'en-AE';
@@ -154,6 +182,8 @@ export function ThemeProvider({
         data-brand={brand === 'neutral' ? undefined : brand}
         data-theme={resolvedTheme}
         data-reduced-motion={reducedMotion ? 'true' : undefined}
+        data-density={density}
+        data-contrast={contrast}
         lang={locale}
         dir={resolvedDirection}
         {...rest}

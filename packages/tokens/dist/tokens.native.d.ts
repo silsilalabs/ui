@@ -2,6 +2,7 @@
 
 export type NativeBrandName = 'neutral' | 'sifr' | 'qadr' | 'zewar' | 'khabar' | 'sabr' | 'future-cobalt' | 'future-terracotta';
 export type NativeThemeMode = 'light' | 'dark' | 'black';
+export type NativeDensity = 'comfortable' | 'compact';
 
 export interface NativePalette {
   readonly dark: boolean;
@@ -122,6 +123,8 @@ export interface NativeTokens {
     readonly bold: '700';
   };
   readonly touchTarget: number;
+  /** Space scale per density (touch targets stay the same). */
+  readonly density: Record<NativeDensity, NativeTokens['space']>;
   readonly duration: {
     readonly fast: number;
     readonly base: number;
@@ -153,6 +156,7 @@ export interface NativeTokens {
 export interface NativeTheme {
   readonly brand: NativeBrandName;
   readonly mode: NativeThemeMode;
+  readonly density: NativeDensity;
   readonly dark: boolean;
   readonly colors: NativePalette;
   readonly space: NativeTokens['space'];
@@ -170,6 +174,7 @@ export interface NativeTheme {
 export declare const nativeTokens: NativeTokens;
 export declare const nativeBrands: readonly NativeBrandName[];
 export declare const nativeThemeModes: readonly NativeThemeMode[];
+export declare const nativeDensities: readonly NativeDensity[];
 export declare const space: NativeTokens['space'];
 export declare const radius: NativeTokens['radius'];
 export declare const type: NativeTokens['type'];
@@ -184,4 +189,8 @@ export declare function isNativeBrandName(value: unknown): value is NativeBrandN
 export declare function isNativeThemeMode(value: unknown): value is NativeThemeMode;
 export declare function getNativePalette(brand: NativeBrandName, mode?: NativeThemeMode): NativePalette;
 export declare function getNativeChartColors(mode?: NativeThemeMode): readonly string[];
-export declare function getNativeTheme(brand: NativeBrandName, mode?: NativeThemeMode): NativeTheme;
+export declare function getNativeTheme(
+  brand: NativeBrandName,
+  mode?: NativeThemeMode,
+  density?: NativeDensity,
+): NativeTheme;

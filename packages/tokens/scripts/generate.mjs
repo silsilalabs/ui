@@ -6,7 +6,16 @@ const sourceUrl = new URL('../tokens.json', import.meta.url);
 const distDir = fileURLToPath(new URL('../dist/', import.meta.url));
 
 const raw = JSON.parse(readFileSync(sourceUrl, 'utf8'));
-const { shared, transitions, modes, charts, brands, deprecated = {} } = raw;
+const {
+  shared,
+  transitions,
+  densities = {},
+  contrast = {},
+  modes,
+  charts,
+  brands,
+  deprecated = {},
+} = raw;
 
 const HEADER_CSS = '/* Generated from tokens.json. Run npm run generate after changes. */';
 const HEADER_JS = '// Generated from tokens.json. Run npm run generate after changes.';
@@ -116,6 +125,126 @@ function generateSystemDarkCss(chartVars) {
   return ['  @media (prefers-color-scheme: dark) {', rules.join('\n\n'), '  }'].join('\n');
 }
 
+const DENSITY_META_KEYS = new Set(['description', 'pointer-fine']);
+
+/** Density values for one mode, without its description or pointer-only part. */
+function densityValues(name) {
+  const entry = densities[name] ?? {};
+  return Object.fromEntries(Object.entries(entry).filter(([key]) => !DENSITY_META_KEYS.has(key)));
+}
+
+/**
+ * data-density="compact" tightens the space scale for everything inside it, and
+ * shrinks controls on fine pointers only. data-density="comfortable" is the
+ * default scale, so it resets a comfortable area inside a compact one.
+ */
+function generateDensityCss() {
+  const spaceKeys = Object.keys(shared).filter((key) => key.startsWith('space-'));
+  const blocks = [];
+  for (const name of Object.keys(densities)) {
+    const base = Object.fromEntries(spaceKeys.map((key) => [key, shared[key]]));
+    blocks.push(
+      formatCssRule(`[data-density="${name}"]`, {
+        ...base,
+        'touch-target-web': shared['touch-target-web'],
+        ...densityValues(name),
+      }),
+    );
+  }
+  const fine = Object.entries(densities).filter(([, entry]) => entry['pointer-fine']);
+  if (fine.length > 0) {
+    blocks.push(
+      [
+        '  @media (pointer: fine) {',
+        fine
+          .map(([name, entry]) =>
+            formatCssRule(`[data-density="${name}"]`, entry['pointer-fine'], [], '    '),
+          )
+          .join('\n\n'),
+        '  }',
+      ].join('\n'),
+    );
+  }
+  return blocks;
+}
+
+/** CSS value for a contrast role: a mix of two mode roles, or one of them. */
+function contrastValue({ mix, with: other, amount }) {
+  if (amount >= 1) return `var(--sl-${mix})`;
+  const percent = Math.round(amount * 100);
+  return `color-mix(in srgb, var(--sl-${mix}) ${percent}%, var(--sl-${other}))`;
+}
+
+/**
+ * Higher contrast, forced by data-contrast="more" or taken from the OS with
+ * prefers-contrast: more (data-contrast="standard" opts an area out). Values
+ * are mixes of the current theme's roles, so they work in every theme; they
+ * are declared again on each themed element so nested themes recompute them.
+ */
+function generateContrastCss() {
+  const more = contrast.more;
+  if (!more) return [];
+  const values = Object.fromEntries(
+    Object.entries(more)
+      .filter(([key]) => key !== 'description')
+      .map(([key, def]) => [key, contrastValue(def)]),
+  );
+  const optOut = ':where(:not([data-contrast="standard"], [data-contrast="standard"] *))';
+  return [
+    formatCssRule('[data-contrast="more"],\n  [data-contrast="more"] [data-theme]', values),
+    [
+      '  @media (prefers-contrast: more) {',
+      formatCssRule(`:is(:root, [data-theme])${optOut}`, values, [], '    '),
+      '  }',
+    ].join('\n'),
+  ];
+}
+
+/**
+ * Windows High Contrast and other forced-colours modes. The browser already
+ * swaps colours, borders and outlines for system colours; these roles make
+ * focus, borders and dividers use them too where components read the tokens
+ * directly (for example in color-mix or SVG strokes).
+ */
+function generateForcedColorsCss() {
+  return [
+    '  @media (forced-colors: active) {',
+    formatCssRule(
+      ':root,\n    [data-theme]',
+      {
+        'focus-ring': 'Highlight',
+        'control-border': 'ButtonText',
+        line: 'GrayText',
+      },
+      [],
+      '    ',
+    ),
+    '  }',
+  ].join('\n');
+}
+
+/** Print on white: every theme prints with light colours and no shadows. */
+function generatePrintCss(chartVars) {
+  const noShadows = Object.fromEntries(
+    ['sm', 'md', 'lg', 'xl'].map((step) => [`shadow-${step}`, 'none']),
+  );
+  const rules = [
+    formatCssRule(
+      ':root,\n    [data-theme]',
+      { ...resolvedModes.light, ...chartVars(charts.light), ...noShadows },
+      ['color-scheme: light;'],
+      '    ',
+    ),
+  ];
+  for (const [name, entry] of Object.entries(brands)) {
+    const selector = [name, ...(entry.aliases ?? [])]
+      .flatMap((n) => [`[data-brand="${n}"]`, `[data-brand="${n}"][data-theme]`])
+      .join(',\n    ');
+    rules.push(formatCssRule(selector, entry.light, [], '    '));
+  }
+  return ['  @media print {', rules.join('\n\n'), '  }'].join('\n');
+}
+
 function generateCss() {
   const neutral = {
     primary: 'var(--sl-text)',
@@ -197,6 +326,11 @@ function generateCss() {
 
   blocks.push(generateSystemDarkCss(chartVars));
 
+  blocks.push(...generateDensityCss());
+  blocks.push(generatePrintCss(chartVars));
+  blocks.push(...generateContrastCss());
+  blocks.push(generateForcedColorsCss());
+
   blocks.push(
     [
       '  @media (prefers-reduced-motion: reduce) {',
@@ -226,6 +360,26 @@ function generateCss() {
 /* -------------------------------------------------------------------------- */
 /* 2. Generate tokens.ts / tokens.js / tokens.d.ts (Web & JS/Charts/Canvas)   */
 /* -------------------------------------------------------------------------- */
+
+/** Space scale (and web control size) per density, as numbers in px. */
+function buildWebDensities() {
+  const out = {};
+  for (const name of Object.keys(densities)) {
+    const values = { ...shared, ...densityValues(name) };
+    out[name] = {
+      space: Object.fromEntries(
+        [1, 2, 3, 4, 5, 6, 7, 8].map((step) => [step, parsePx(values[`space-${step}`])]),
+      ),
+      touchTarget: {
+        coarse: parsePx(values['touch-target-web']),
+        fine: parsePx(
+          densities[name]['pointer-fine']?.['touch-target-web'] ?? values['touch-target-web'],
+        ),
+      },
+    };
+  }
+  return out;
+}
 
 function buildWebTokensObject() {
   const neutralLight = {
@@ -346,6 +500,7 @@ function buildWebTokensObject() {
         android: parsePx(shared['touch-target-android']),
       },
     },
+    densities: buildWebDensities(),
     modes: resolvedModes,
     brands: brandPalettes,
     charts,
@@ -360,6 +515,27 @@ function generateWebTypes() {
 export type BrandName = ${brandUnion};
 export type ThemeMode = 'light' | 'dark' | 'black';
 export type WebThemeMode = 'light' | 'dark';
+/** Spacing density, set with data-density on any element. */
+export type Density = ${Object.keys(densities)
+    .map((d) => `'${d}'`)
+    .join(' | ')};
+/** Contrast preference, set with data-contrast on any element. */
+export type ContrastPreference = 'standard' | 'more';
+
+export interface DensityScale {
+  readonly space: {
+    readonly 1: number;
+    readonly 2: number;
+    readonly 3: number;
+    readonly 4: number;
+    readonly 5: number;
+    readonly 6: number;
+    readonly 7: number;
+    readonly 8: number;
+  };
+  /** Control size in px for touch (coarse) and mouse (fine) pointers. */
+  readonly touchTarget: { readonly coarse: number; readonly fine: number };
+}
 
 export interface BrandColors {
   readonly 'icon-bg': string;
@@ -496,6 +672,7 @@ export interface Tokens {
       readonly android: number;
     };
   };
+  readonly densities: Record<Density, DensityScale>;
   readonly modes: Record<ThemeMode, ModeColors>;
   readonly brands: Record<BrandName, BrandDefinition>;
   readonly charts: {
@@ -544,6 +721,10 @@ function generateWebTs(webTokens) {
 export type BrandName = ${brandUnion};
 export type ThemeMode = 'light' | 'dark' | 'black';
 export type WebThemeMode = 'light' | 'dark';
+export type Density = ${Object.keys(densities)
+    .map((d) => `'${d}'`)
+    .join(' | ')};
+export type ContrastPreference = 'standard' | 'more';
 
 export const tokens = ${json} as const;
 
@@ -770,6 +951,18 @@ function buildNativeObject() {
       bold: shared['font-weight-bold'],
     },
     touchTarget: parsePx(shared['touch-target-android']),
+    // Space scale per density. Touch targets stay 48dp in every density.
+    density: Object.fromEntries(
+      Object.keys(densities).map((name) => {
+        const values = { ...shared, ...densityValues(name) };
+        return [
+          name,
+          Object.fromEntries(
+            [1, 2, 3, 4, 5, 6, 7, 8].map((step) => [step, parsePx(values[`space-${step}`])]),
+          ),
+        ];
+      }),
+    ),
     duration: {
       fast: parsePx(shared['duration-fast']),
       base: parsePx(shared['duration-base']),
@@ -823,6 +1016,8 @@ function nativeRuntime(ts) {
 
 export const nativeThemeModes${t(': readonly NativeThemeMode[]')} = ${modes};
 
+export const nativeDensities${t(': readonly NativeDensity[]')} = ${JSON.stringify(Object.keys(densities))};
+
 export const space = nativeTokens.space;
 
 export const radius = nativeTokens.radius;
@@ -874,14 +1069,15 @@ export function getNativeChartColors(mode${t(': NativeThemeMode')} = 'light') {
 
 const themeCache = new Map${t('<string, ReturnType<typeof buildNativeTheme>>')}();
 
-function buildNativeTheme(brand${t(': NativeBrandName')}, mode${t(': NativeThemeMode')}) {
+function buildNativeTheme(brand${t(': NativeBrandName')}, mode${t(': NativeThemeMode')}, density${t(': NativeDensity')}) {
   const colors = nativeTokens.palettes[brand][mode];
   return {
     brand,
     mode,
+    density,
     dark: colors.dark,
     colors,
-    space: nativeTokens.space,
+    space: nativeTokens.density[density],
     radius: nativeTokens.radius,
     type: nativeTokens.type,
     fontWeight: nativeTokens.fontWeight,
@@ -896,15 +1092,22 @@ function buildNativeTheme(brand${t(': NativeBrandName')}, mode${t(': NativeTheme
 
 /**
  * Everything one brand needs in one theme mode, as a plain object. The same
- * object is returned for the same brand and mode, so it is safe as a React
- * context value or a memo key.
+ * object is returned for the same brand, mode and density, so it is safe as a
+ * React context value or a memo key. Density only changes the space scale.
  */
-export function getNativeTheme(brand${t(': NativeBrandName')}, mode${t(': NativeThemeMode')} = 'light') {
+export function getNativeTheme(
+  brand${t(': NativeBrandName')},
+  mode${t(': NativeThemeMode')} = 'light',
+  density${t(': NativeDensity')} = 'comfortable',
+) {
   assertBrandAndMode(brand, mode);
-  const key = \`\${brand}:\${mode}\`;
+  if (!nativeDensities.includes(density)) {
+    throw new Error(\`Unknown density "\${String(density)}". Expected one of: \${nativeDensities.join(', ')}.\`);
+  }
+  const key = \`\${brand}:\${mode}:\${density}\`;
   let theme = themeCache.get(key);
   if (!theme) {
-    theme = buildNativeTheme(brand, mode);
+    theme = buildNativeTheme(brand, mode, density);
     themeCache.set(key, theme);
   }
   return theme;
@@ -917,6 +1120,9 @@ function generateNativeDts() {
 
 export type NativeBrandName = ${nativeBrandUnion()};
 export type NativeThemeMode = 'light' | 'dark' | 'black';
+export type NativeDensity = ${Object.keys(densities)
+    .map((d) => `'${d}'`)
+    .join(' | ')};
 
 export interface NativePalette {
   readonly dark: boolean;
@@ -1037,6 +1243,8 @@ export interface NativeTokens {
     readonly bold: '700';
   };
   readonly touchTarget: number;
+  /** Space scale per density (touch targets stay the same). */
+  readonly density: Record<NativeDensity, NativeTokens['space']>;
   readonly duration: {
     readonly fast: number;
     readonly base: number;
@@ -1068,6 +1276,7 @@ export interface NativeTokens {
 export interface NativeTheme {
   readonly brand: NativeBrandName;
   readonly mode: NativeThemeMode;
+  readonly density: NativeDensity;
   readonly dark: boolean;
   readonly colors: NativePalette;
   readonly space: NativeTokens['space'];
@@ -1085,6 +1294,7 @@ export interface NativeTheme {
 export declare const nativeTokens: NativeTokens;
 export declare const nativeBrands: readonly NativeBrandName[];
 export declare const nativeThemeModes: readonly NativeThemeMode[];
+export declare const nativeDensities: readonly NativeDensity[];
 export declare const space: NativeTokens['space'];
 export declare const radius: NativeTokens['radius'];
 export declare const type: NativeTokens['type'];
@@ -1099,7 +1309,11 @@ export declare function isNativeBrandName(value: unknown): value is NativeBrandN
 export declare function isNativeThemeMode(value: unknown): value is NativeThemeMode;
 export declare function getNativePalette(brand: NativeBrandName, mode?: NativeThemeMode): NativePalette;
 export declare function getNativeChartColors(mode?: NativeThemeMode): readonly string[];
-export declare function getNativeTheme(brand: NativeBrandName, mode?: NativeThemeMode): NativeTheme;
+export declare function getNativeTheme(
+  brand: NativeBrandName,
+  mode?: NativeThemeMode,
+  density?: NativeDensity,
+): NativeTheme;
 `;
 }
 
@@ -1118,6 +1332,9 @@ function generateNativeTs(nativeObj) {
 
 export type NativeBrandName = ${nativeBrandUnion()};
 export type NativeThemeMode = 'light' | 'dark' | 'black';
+export type NativeDensity = ${Object.keys(densities)
+    .map((d) => `'${d}'`)
+    .join(' | ')};
 
 export const nativeTokens = ${json} as const;
 

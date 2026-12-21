@@ -103,6 +103,7 @@ export default defineConfig({
         'components/CopyButton': r('src/components/CopyButton.tsx'),
         'components/Kbd': r('src/components/Kbd.tsx'),
         'components/CodeInput': r('src/components/CodeInput.tsx'),
+        'components/Tour': r('src/components/Tour.tsx'),
         'components/Stepper': r('src/components/Stepper.tsx'),
         'components/Timeline': r('src/components/Timeline.tsx'),
         'components/LoginForm': r('src/components/LoginForm.tsx'),

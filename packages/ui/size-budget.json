@@ -114,6 +114,7 @@
     "./top-bar": 9728,
     "./validation": 768,
     "./variants": 512,
-    "./visually-hidden": 768
+    "./visually-hidden": 768,
+    "./tour": 35584
   }
 }

@@ -390,3 +390,4 @@ export {
   type VariantProps,
   type VariantsConfig,
 } from './lib/variants.js';
+export { Tour, type TourProps, type TourStep } from './components/Tour.js';

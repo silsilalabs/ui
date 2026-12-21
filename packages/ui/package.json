@@ -472,6 +472,10 @@
       "types": "./dist/components/CodeInput.d.ts",
       "import": "./dist/components/CodeInput.js"
     },
+    "./tour": {
+      "types": "./dist/components/Tour.d.ts",
+      "import": "./dist/components/Tour.js"
+    },
     "./stepper": {
       "types": "./dist/components/Stepper.d.ts",
       "import": "./dist/components/Stepper.js"

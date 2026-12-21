@@ -307,6 +307,10 @@
       "types": "./dist/components/Stat.d.ts",
       "import": "./dist/components/Stat.js"
     },
+    "./chart": {
+      "types": "./dist/components/Chart.d.ts",
+      "import": "./dist/components/Chart.js"
+    },
     "./table": {
       "types": "./dist/components/Table.d.ts",
       "import": "./dist/components/Table.js"

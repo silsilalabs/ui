@@ -89,6 +89,7 @@ export default defineConfig({
         'components/Progress': r('src/components/Progress.tsx'),
         'components/Stat': r('src/components/Stat.tsx'),
         'components/Table': r('src/components/Table.tsx'),
+        'components/Chart': r('src/components/Chart.tsx'),
       },
       cssFileName: 'styles',
     },

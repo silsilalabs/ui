@@ -213,6 +213,22 @@ export {
 } from './components/Progress.js';
 export { Stat, type StatProps } from './components/Stat.js';
 export {
+  BarChart,
+  CHART_SERIES_LIMIT,
+  DonutChart,
+  LineChart,
+  Sparkline,
+  chartColor,
+  niceTicks,
+  type BarChartProps,
+  type ChartDatum,
+  type ChartReferenceLine,
+  type ChartSeries,
+  type DonutChartProps,
+  type LineChartProps,
+  type SparklineProps,
+} from './components/Chart.js';
+export {
   Table,
   type SortDirection,
   type TableColumn,

@@ -17,12 +17,15 @@ import {
 import type { BrandName, ContrastPreference, Density, ThemeMode } from '@silsilalabs/tokens';
 import { I18nProvider } from 'react-aria-components';
 import { cx } from '../lib/variants.js';
+import type { CustomBrand } from './customBrand.js';
 import { MessagesProvider } from './MessagesContext.js';
 
 export type ThemePreference = ThemeMode | 'system';
 
 export interface ThemeContextValue {
   readonly brand: BrandName;
+  /** Name of the app's own brand, when `ThemeProvider` was given `customBrand`. */
+  readonly customBrand?: string;
   readonly theme: ThemePreference;
   readonly resolvedTheme: ThemeMode;
   readonly locale: Locale;
@@ -54,6 +57,11 @@ function readSystemDark(): boolean {
 
 export interface ThemeProviderProps extends Omit<HTMLAttributes<HTMLDivElement>, 'dir'> {
   readonly brand?: BrandName;
+  /**
+   * The app's own brand from `defineBrand`. Takes the place of `brand` for
+   * `data-brand`, and its CSS is added to the page.
+   */
+  readonly customBrand?: CustomBrand;
   readonly theme?: ThemePreference;
   readonly locale?: Locale;
   readonly direction?: Direction;
@@ -85,6 +93,7 @@ function isMessagesInstance(value: unknown): value is Messages {
 
 export function ThemeProvider({
   brand = 'neutral',
+  customBrand,
   theme = 'light',
   locale = 'en',
   direction,
@@ -120,7 +129,9 @@ export function ThemeProvider({
   useEffect(() => {
     if (target !== 'document' || typeof document === 'undefined') return;
     const root = document.documentElement;
-    if (brand === 'neutral') {
+    if (customBrand) {
+      root.dataset.brand = customBrand.name;
+    } else if (brand === 'neutral') {
       delete root.dataset.brand;
     } else {
       root.dataset.brand = brand;
@@ -143,11 +154,22 @@ export function ThemeProvider({
     } else {
       delete root.dataset.contrast;
     }
-  }, [target, brand, resolvedTheme, locale, resolvedDirection, reducedMotion, density, contrast]);
+  }, [
+    target,
+    brand,
+    customBrand,
+    resolvedTheme,
+    locale,
+    resolvedDirection,
+    reducedMotion,
+    density,
+    contrast,
+  ]);
 
   const contextValue = useMemo<ThemeContextValue>(
     () => ({
       brand,
+      ...(customBrand ? { customBrand: customBrand.name } : {}),
       theme,
       resolvedTheme,
       locale,
@@ -156,8 +178,19 @@ export function ThemeProvider({
       density,
       contrast,
     }),
-    [brand, theme, resolvedTheme, locale, resolvedDirection, reducedMotion, density, contrast],
+    [
+      brand,
+      customBrand,
+      theme,
+      resolvedTheme,
+      locale,
+      resolvedDirection,
+      reducedMotion,
+      density,
+      contrast,
+    ],
   );
+  const customCss = customBrand ? customBrand.css : null;
 
   const ariaLocale = locale === 'ar' ? 'ar-AE' : 'en-AE';
 
@@ -171,6 +204,15 @@ export function ThemeProvider({
 
   const wrapped = (
     <ThemeContext.Provider value={contextValue}>
+      {customCss !== null && (
+        <style
+          data-sl-brand={customBrand?.name}
+          href={`sl-brand-${customBrand?.name}`}
+          precedence="sl-brand"
+        >
+          {customCss}
+        </style>
+      )}
       <I18nProvider locale={ariaLocale}>{messageContent}</I18nProvider>
     </ThemeContext.Provider>
   );
@@ -179,7 +221,7 @@ export function ThemeProvider({
     return (
       <div
         className={cx('sl-theme-scope', className)}
-        data-brand={brand === 'neutral' ? undefined : brand}
+        data-brand={customBrand ? customBrand.name : brand === 'neutral' ? undefined : brand}
         data-theme={resolvedTheme}
         data-reduced-motion={reducedMotion ? 'true' : undefined}
         data-density={density}

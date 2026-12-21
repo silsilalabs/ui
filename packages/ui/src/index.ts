@@ -391,6 +391,30 @@ export {
   type VariantsConfig,
 } from './lib/variants.js';
 export { Tour, type TourProps, type TourStep } from './components/Tour.js';
+export { VirtualList, type VirtualListProps } from './components/VirtualList.js';
+export {
+  ReorderableList,
+  moveKeys,
+  type ReorderableListProps,
+} from './components/ReorderableList.js';
+export { PullToRefresh, type PullToRefreshProps } from './components/PullToRefresh.js';
+export { Drawer, type DrawerProps } from './components/Drawer.js';
+export {
+  Rating,
+  RatingDisplay,
+  type RatingDisplayProps,
+  type RatingProps,
+} from './components/Rating.js';
+export {
+  PhoneField,
+  type PhoneFieldProps,
+  type PhoneValueDetails,
+} from './components/PhoneField.js';
+export {
+  CommandPalette,
+  type CommandItem,
+  type CommandPaletteProps,
+} from './components/CommandPalette.js';
 export {
   Calendar,
   RangeCalendar,
@@ -399,3 +423,12 @@ export {
 } from './components/Calendar.js';
 export { TimePicker, type TimePickerProps } from './components/TimePicker.js';
 export { DateTimeField, type DateTimeFieldProps } from './components/DateTimeField.js';
+export {
+  brandContrast,
+  brandCss,
+  contrastRatio,
+  defineBrand,
+  type BrandContrastResult,
+  type BrandRoles,
+  type CustomBrand,
+} from './foundations/customBrand.js';

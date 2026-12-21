@@ -391,3 +391,11 @@ export {
   type VariantsConfig,
 } from './lib/variants.js';
 export { Tour, type TourProps, type TourStep } from './components/Tour.js';
+export {
+  Calendar,
+  RangeCalendar,
+  type CalendarProps,
+  type RangeCalendarProps,
+} from './components/Calendar.js';
+export { TimePicker, type TimePickerProps } from './components/TimePicker.js';
+export { DateTimeField, type DateTimeFieldProps } from './components/DateTimeField.js';

@@ -233,6 +233,10 @@ export {
   type BreadcrumbsProps,
 } from './components/Breadcrumbs.js';
 export { Link, type LinkProps } from './components/Link.js';
+export { NavLink, type NavLinkProps } from './components/NavLink.js';
+export { CodeBlock, type CodeBlockProps } from './components/CodeBlock.js';
+export { CopyButton, type CopyButtonProps } from './components/CopyButton.js';
+export { Kbd, type KbdProps } from './components/Kbd.js';
 export { LoginForm, type LoginFormProps, type LoginSubmission } from './components/LoginForm.js';
 export { Pagination, type PaginationProps } from './components/Pagination.js';
 export {

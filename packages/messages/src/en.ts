@@ -61,6 +61,8 @@ export const en = {
   'action.moreFilters': 'More filters',
   'action.showPassword': 'Show password',
   'action.hidePassword': 'Hide password',
+  'action.copy': 'Copy',
+  'action.copied': 'Copied',
 
   // Confirm dialogs
   'confirm.delete.title': 'Delete this item?',
@@ -146,6 +148,7 @@ export const en = {
   'a11y.optional': 'Optional',
   'a11y.notifications': 'Notifications',
   'a11y.opensInNewTab': '(opens in a new tab)',
+  'a11y.code': 'Code',
 } as const satisfies MessageCatalog;
 
 export type BuiltinMessageKey = keyof typeof en;

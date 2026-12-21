@@ -68,6 +68,8 @@ export const ar: Readonly<Record<BuiltinMessageKey, MessageValue>> = {
   'action.moreFilters': 'مزيد من الفلاتر',
   'action.showPassword': 'إظهار كلمة المرور',
   'action.hidePassword': 'إخفاء كلمة المرور',
+  'action.copy': 'نسخ',
+  'action.copied': 'تم النسخ',
 
   // Confirm dialogs
   'confirm.delete.title': 'هل تريد حذف هذا العنصر؟',
@@ -159,4 +161,5 @@ export const ar: Readonly<Record<BuiltinMessageKey, MessageValue>> = {
   'a11y.optional': 'اختياري',
   'a11y.notifications': 'الإشعارات',
   'a11y.opensInNewTab': '(يفتح في علامة تبويب جديدة)',
+  'a11y.code': 'رمز برمجي',
 } as const;

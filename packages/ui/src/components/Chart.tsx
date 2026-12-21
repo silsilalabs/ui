@@ -13,6 +13,7 @@ import {
   type ReactNode,
   type SVGAttributes,
 } from 'react';
+import { useMessages } from '../foundations/MessagesContext.js';
 import { useTheme } from '../foundations/ThemeProvider.js';
 import { cx } from '../lib/variants.js';
 
@@ -91,7 +92,8 @@ function useFormatters(formatValue: FormatValue | undefined) {
       maximumFractionDigits: 0,
     });
     const value: FormatValue = formatValue ?? ((v) => full.format(v));
-    const axis: FormatValue = (v) => (Math.abs(v) >= 10_000 ? compact.format(v) : full.format(v));
+    const axis: FormatValue =
+      formatValue ?? ((v) => (Math.abs(v) >= 10_000 ? compact.format(v) : full.format(v)));
     return { value, axis, percent: (v: number) => percent.format(v) };
   }, [formatValue, locale]);
 }
@@ -415,6 +417,7 @@ export const LineChart = forwardRef<HTMLElement, LineChartProps>(function LineCh
   const { direction } = useTheme();
   const isRtl = direction === 'rtl';
   const fmt = useFormatters(formatValue);
+  const { t } = useMessages();
   const [plotRef, width] = useElementWidth<HTMLDivElement>(320);
   const count = categories.length;
   const { active, setActive, onKeyDown } = useActiveIndex(count, isRtl);
@@ -518,7 +521,7 @@ export const LineChart = forwardRef<HTMLElement, LineChartProps>(function LineCh
         ref={plotRef}
         className="sl-chart__plot"
         role="group"
-        aria-roledescription="chart"
+        aria-roledescription={t('chart.roleDescription')}
         aria-label={label}
         tabIndex={count > 0 ? 0 : -1}
         onKeyDown={onKeyDown}
@@ -741,13 +744,17 @@ export const BarChart = forwardRef<HTMLElement, BarChartProps>(function BarChart
   const { direction } = useTheme();
   const isRtl = direction === 'rtl';
   const fmt = useFormatters(formatValue);
+  const { t } = useMessages();
   const [plotRef, width] = useElementWidth<HTMLDivElement>(320);
   const count = data.length;
   const { active, setActive, onKeyDown } = useActiveIndex(count, isRtl);
 
   const values = data.map((d) => d.value);
   if (referenceLine) values.push(referenceLine.value);
-  const ticks = niceTicks(Math.min(0, ...values), Math.max(0, ...values, 1));
+  const lo = Math.min(0, ...values);
+  const hi = Math.max(0, ...values);
+  // Fall back to a 0–1 axis only when there is nothing to scale (empty or all zero).
+  const ticks = niceTicks(lo, hi === lo ? lo + 1 : hi);
   const yMin = ticks[0] ?? 0;
   const yMax = ticks[ticks.length - 1] ?? 1;
   const tickLabels = ticks.map(fmt.axis);
@@ -787,7 +794,7 @@ export const BarChart = forwardRef<HTMLElement, BarChartProps>(function BarChart
         ref={plotRef}
         className="sl-chart__plot"
         role="group"
-        aria-roledescription="chart"
+        aria-roledescription={t('chart.roleDescription')}
         aria-label={label}
         tabIndex={count > 0 ? 0 : -1}
         onKeyDown={onKeyDown}
@@ -1003,6 +1010,7 @@ export const DonutChart = forwardRef<HTMLElement, DonutChartProps>(function Donu
   const { direction } = useTheme();
   const isRtl = direction === 'rtl';
   const fmt = useFormatters(formatValue);
+  const { t } = useMessages();
   const count = data.length;
   const { active, setActive, onKeyDown } = useActiveIndex(count, isRtl);
   const positives = data.map((d) => Math.max(0, d.value));
@@ -1033,7 +1041,7 @@ export const DonutChart = forwardRef<HTMLElement, DonutChartProps>(function Donu
         <div
           className="sl-chart__plot sl-chart__plot--donut"
           role="group"
-          aria-roledescription="chart"
+          aria-roledescription={t('chart.roleDescription')}
           aria-label={label}
           tabIndex={count > 0 ? 0 : -1}
           onKeyDown={onKeyDown}

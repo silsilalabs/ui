@@ -206,6 +206,63 @@ describe('BarChart', () => {
   });
 });
 
+describe('chart review fixes', () => {
+  it('scales the bar axis to fractional data instead of forcing 0–1', () => {
+    const { container } = render(
+      <BarChart
+        label="Tiny"
+        data={[
+          { label: 'A', value: 0.001 },
+          { label: 'B', value: 0.002 },
+        ]}
+      />,
+    );
+    const bars = container.querySelectorAll('.sl-chart__bar');
+    expect(bars).toHaveLength(2);
+    bars.forEach((bar) => expect(bar.getAttribute('d')).not.toBe(''));
+  });
+
+  it('uses a supplied formatValue for axis ticks and bar value labels', () => {
+    const pct = (v: number) => `${Math.round(v * 100)}%`;
+    const { container } = render(
+      <BarChart
+        label="Savings rate"
+        data={[
+          { label: 'Jan', value: 0.5 },
+          { label: 'Feb', value: 0.25 },
+        ]}
+        formatValue={pct}
+        showValues
+      />,
+    );
+    const ticks = [...container.querySelectorAll('.sl-chart__axis-label')].map(
+      (n) => n.textContent,
+    );
+    expect(ticks).toContain('20%');
+    expect(ticks).not.toContain('0.2');
+    const values = [...container.querySelectorAll('.sl-chart__value-label')].map(
+      (n) => n.textContent,
+    );
+    expect(values).toEqual(['50%', '25%']);
+  });
+
+  it('localizes the chart role description', () => {
+    render(
+      <ThemeProvider locale="ar" target="scoped">
+        <LineChart label="أ" categories={['1']} series={[{ id: 'a', label: 'أ', data: [1] }]} />
+        <BarChart label="ب" data={[{ label: '1', value: 1 }]} />
+        <DonutChart label="ج" data={[{ label: '1', value: 1 }]} />
+      </ThemeProvider>,
+    );
+    for (const name of ['أ', 'ب', 'ج']) {
+      expect(screen.getByRole('group', { name })).toHaveAttribute(
+        'aria-roledescription',
+        'مخطط بياني',
+      );
+    }
+  });
+});
+
 describe('DonutChart', () => {
   it('renders slices from chart tokens with a legend of values and shares', async () => {
     const ref = createRef<HTMLElement>();

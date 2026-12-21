@@ -149,6 +149,7 @@ export const ar: Readonly<Record<BuiltinMessageKey, MessageValue>> = {
   'period.current': 'الحالي',
   'table.selectAll': 'تحديد جميع الصفوف',
   'table.selectRow': 'تحديد الصف',
+  'chart.roleDescription': 'مخطط بياني',
   'sort.label': 'ترتيب حسب',
 
   // Accessibility labels

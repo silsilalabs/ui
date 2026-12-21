@@ -390,3 +390,19 @@ export {
   type VariantProps,
   type VariantsConfig,
 } from './lib/variants.js';
+export {
+  Rating,
+  RatingDisplay,
+  type RatingDisplayProps,
+  type RatingProps,
+} from './components/Rating.js';
+export {
+  PhoneField,
+  type PhoneFieldProps,
+  type PhoneValueDetails,
+} from './components/PhoneField.js';
+export {
+  CommandPalette,
+  type CommandItem,
+  type CommandPaletteProps,
+} from './components/CommandPalette.js';

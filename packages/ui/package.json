@@ -472,6 +472,18 @@
       "types": "./dist/components/CodeInput.d.ts",
       "import": "./dist/components/CodeInput.js"
     },
+    "./rating": {
+      "types": "./dist/components/Rating.d.ts",
+      "import": "./dist/components/Rating.js"
+    },
+    "./phone-field": {
+      "types": "./dist/components/PhoneField.d.ts",
+      "import": "./dist/components/PhoneField.js"
+    },
+    "./command-palette": {
+      "types": "./dist/components/CommandPalette.d.ts",
+      "import": "./dist/components/CommandPalette.js"
+    },
     "./stepper": {
       "types": "./dist/components/Stepper.d.ts",
       "import": "./dist/components/Stepper.js"

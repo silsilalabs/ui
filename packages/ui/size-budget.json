@@ -5,7 +5,7 @@
     "css": 20480
   },
   "budgets": {
-    ".": 249344,
+    ".": 281856,
     "./accordion": 18944,
     "./action-menu": 69120,
     "./activity-feed": 1536,
@@ -40,6 +40,7 @@
     "./date-time-field": 95232,
     "./dialog": 31232,
     "./divider": 768,
+    "./drawer": 31744,
     "./empty-state": 9472,
     "./error-boundary": 10240,
     "./error-state": 9984,
@@ -88,6 +89,7 @@
     "./progress": 9728,
     "./radio-group": 28160,
     "./rating": 30208,
+    "./reorderable-list": 89344,
     "./scroll-area": 512,
     "./search-field": 29184,
     "./section": 1536,
@@ -105,7 +107,7 @@
     "./switch": 16384,
     "./table": 28672,
     "./tabs": 37888,
-    "./tag": 8192,
+    "./tag": 8960,
     "./tag-input": 9472,
     "./text": 1024,
     "./text-area": 9216,

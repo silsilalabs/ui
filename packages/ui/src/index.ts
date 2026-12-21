@@ -390,6 +390,14 @@ export {
   type VariantProps,
   type VariantsConfig,
 } from './lib/variants.js';
+export { VirtualList, type VirtualListProps } from './components/VirtualList.js';
+export {
+  ReorderableList,
+  moveKeys,
+  type ReorderableListProps,
+} from './components/ReorderableList.js';
+export { PullToRefresh, type PullToRefreshProps } from './components/PullToRefresh.js';
+export { Drawer, type DrawerProps } from './components/Drawer.js';
 export {
   Rating,
   RatingDisplay,

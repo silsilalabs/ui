@@ -172,6 +172,40 @@ Copy the folder for your brand into the app's `public/` directory, then:
 ```
 
 `npm run generate` rebuilds them when a mark changes, and `npm run check` fails if they are out of date.
+## Link preview (Open Graph) images
+
+Every brand has a ready-made 1200x630 `og-default.png` in `@silsilalabs/ui/icons/<brand>/` for pages without their own preview.
+
+For a preview per page, `@silsilalabs/ui/og` builds one from the brand tokens and lockup:
+
+```ts
+import { ogImageSvg } from '@silsilalabs/ui/og';
+import { Resvg } from '@resvg/resvg-js';
+
+const svg = ogImageSvg({
+  brand: 'sifr',
+  title: 'Plan the month together',
+  description: 'Shared budgets and goals.',
+  eyebrow: 'Guide',
+  theme: 'light', // or 'dark'
+  dir: 'ltr', // 'rtl' for Arabic
+});
+const png = new Resvg(svg, { font: { fontFiles: ['./Inter-Bold.ttf'] } }).render().asPng();
+```
+
+In Next.js, `OgImage` returns the same layout for `ImageResponse`:
+
+```tsx
+import { ImageResponse } from 'next/og';
+import { OG_IMAGE_SIZE, OgImage } from '@silsilalabs/ui/og';
+
+export default function Image() {
+  return new ImageResponse(OgImage({ brand: 'khabar', title: 'New episodes tonight' }), OG_IMAGE_SIZE);
+}
+```
+
+Load the brand font in whichever renderer you use; the SVG asks for the UI font stack.
+
 ## Your own brand
 
 Built-in brands are `sifr` (alias `qadr`), `zewar`, `khabar` and `sabr`. An app or a client project can add its own with `defineBrand`, without a release of this library. A brand sets only the accent roles; surfaces, text, status colours, spacing and motion stay shared, so every component works unchanged.

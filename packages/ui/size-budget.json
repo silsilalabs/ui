@@ -82,6 +82,7 @@
     "./notification-dot": 6144,
     "./number-field": 37376,
     "./offline-banner": 9984,
+    "./og": 12800,
     "./pagination": 10240,
     "./password-field": 9728,
     "./period-picker": 44544,

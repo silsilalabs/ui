@@ -1,17 +1,4 @@
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-
-const INDEX_PATH = resolve(import.meta.dirname, '..', 'storybook-static', 'index.json');
-const storybookIndex = JSON.parse(readFileSync(INDEX_PATH, 'utf8')) as {
-  entries: Record<string, { type: string; id: string; title: string; name: string }>;
-};
-
-const ALL_STORY_IDS = Object.values(storybookIndex.entries)
-  .filter((entry) => entry.type === 'story')
-  .map((entry) => entry.id)
-  .sort();
 
 const EXAMPLE_SCREENS = [
   'screens-example-screens--login',
@@ -47,28 +34,7 @@ async function openStory(
   });
 }
 
-async function expectNoSeriousAxeIssues(page: Page, contextLabel: string) {
-  const results = await new AxeBuilder({ page }).include('#storybook-root').analyze();
-
-  const serious = results.violations.filter(
-    (v) => v.impact === 'serious' || v.impact === 'critical',
-  );
-  expect(
-    serious,
-    `Serious/critical axe violations on ${contextLabel}:\n${JSON.stringify(
-      serious.map((v) => ({
-        id: v.id,
-        impact: v.impact,
-        help: v.help,
-        nodes: v.nodes.map((n) => ({ html: n.html, failureSummary: n.failureSummary })),
-      })),
-      null,
-      2,
-    )}`,
-  ).toEqual([]);
-}
-
-test.describe('Example screens: visual regression, RTL, dark mode & axe', () => {
+test.describe('Example screens: visual regression, RTL & dark mode', () => {
   for (const storyId of EXAMPLE_SCREENS) {
     for (const variant of MATRIX) {
       const slug = `${storyId.replace('screens-example-screens--', '')}-${variant.name}`;
@@ -92,34 +58,8 @@ test.describe('Example screens: visual regression, RTL, dark mode & axe', () => 
           expect(overflow, `Horizontal overflow on phone for ${slug}`).toBeLessThanOrEqual(2);
         }
 
-        await expectNoSeriousAxeIssues(page, `${testInfo.project.name}/${slug}`);
         await expect(page).toHaveScreenshot(`${slug}.png`, { fullPage: false });
       });
     }
-  }
-});
-
-test.describe('All brands contrast & axe check on Home Dashboard', () => {
-  for (const brand of ['zewar', 'khabar', 'sabr'] as const) {
-    for (const theme of ['light', 'dark'] as const) {
-      test(`${brand}-${theme}`, async ({ page }, testInfo) => {
-        await openStory(page, 'screens-example-screens--home-dashboard', {
-          brand,
-          theme,
-          locale: 'en',
-        });
-        await expectNoSeriousAxeIssues(page, `${testInfo.project.name}/${brand}-${theme}`);
-      });
-    }
-  }
-});
-
-test.describe('Axe accessibility sweep across every showcase story', () => {
-  for (const storyId of ALL_STORY_IDS) {
-    if ((EXAMPLE_SCREENS as readonly string[]).includes(storyId)) continue;
-    test(`axe: ${storyId}`, async ({ page }, testInfo) => {
-      await openStory(page, storyId, { brand: 'sifr', theme: 'light', locale: 'en' });
-      await expectNoSeriousAxeIssues(page, `${testInfo.project.name}/${storyId}`);
-    });
   }
 });

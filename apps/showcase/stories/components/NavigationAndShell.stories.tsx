@@ -143,7 +143,7 @@ function ShellShowcase() {
               content: (
                 <Card>
                   <Stack gap="2">
-                    <Heading level={3} size="section">
+                    <Heading level={2} size="section">
                       Active route: {active}
                     </Heading>
                     <Text variant="body" tone="muted">

@@ -242,7 +242,7 @@ function TokensPage() {
       <Grid columns="auto-fit" minItemWidth="18rem" gap="4">
         <Card>
           <Stack gap="3">
-            <Heading level={3} size="section">
+            <Heading level={2} size="section">
               Spacing Scale
             </Heading>
             {(Object.entries(tokens.shared.space) as [string, number][]).map(([step, px]) => (
@@ -274,7 +274,7 @@ function TokensPage() {
 
         <Card>
           <Stack gap="3">
-            <Heading level={3} size="section">
+            <Heading level={2} size="section">
               Radii & Shadows
             </Heading>
             <Inline gap="3" wrap>

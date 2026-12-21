@@ -1,6 +1,5 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { useMessages } from '../foundations/MessagesContext.js';
-import { VisuallyHidden } from '../foundations/VisuallyHidden.js';
 import { cx } from '../lib/variants.js';
 import { BottomNav, type BottomNavItem } from './BottomNav.js';
 import { Sidebar, type SidebarGroup } from './Sidebar.js';
@@ -42,9 +41,11 @@ export const AppShell = forwardRef<HTMLDivElement, AppShellProps>(function AppSh
 
   return (
     <div ref={ref} className={cx('sl-shell', className)} {...rest}>
-      <VisuallyHidden focusable>
-        <a href={`#${mainId}`}>{t('nav.skipToContent')}</a>
-      </VisuallyHidden>
+      {/* The link itself carries the hidden-until-focused classes (no wrapper), so
+          assistive tech and axe recognise it as a skip link outside any landmark. */}
+      <a href={`#${mainId}`} className="sl-visually-hidden sl-visually-hidden--focusable">
+        {t('nav.skipToContent')}
+      </a>
 
       <div className="sl-shell__sidebar-slot">
         <Sidebar

@@ -1,6 +1,6 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { Inbox, SearchX, SlidersHorizontal, FileQuestion, type LucideIcon } from 'lucide-react';
-import { Heading } from '../foundations/Heading.js';
+import { Heading, type HeadingLevel } from '../foundations/Heading.js';
 import { Icon } from '../foundations/Icon.js';
 import { useMessages } from '../foundations/MessagesContext.js';
 import { Text } from '../foundations/Text.js';
@@ -54,10 +54,12 @@ export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, 't
   readonly title?: ReactNode;
   readonly description?: ReactNode;
   readonly action?: ReactNode;
+  /** Heading level for the title, so it fits the page outline. Defaults to 3. */
+  readonly headingLevel?: HeadingLevel;
 }
 
 export const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(function EmptyState(
-  { variant = 'default', icon, title, description, action, className, ...rest },
+  { variant = 'default', icon, title, description, action, headingLevel = 3, className, ...rest },
   ref,
 ) {
   const { t } = useMessages();
@@ -69,7 +71,7 @@ export const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(function E
       <span className="sl-state-box__icon" aria-hidden="true">
         <Icon icon={IconComponent} size="lg" />
       </span>
-      <Heading level={3} size="section">
+      <Heading level={headingLevel} size="section">
         {title ?? t(preset.titleKey)}
       </Heading>
       <Text variant="label" tone="muted" className="sl-state-box__body">

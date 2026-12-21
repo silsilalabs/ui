@@ -1,6 +1,6 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { AlertTriangle, RotateCw, WifiOff, type LucideIcon } from 'lucide-react';
-import { Heading } from '../foundations/Heading.js';
+import { Heading, type HeadingLevel } from '../foundations/Heading.js';
 import { Icon } from '../foundations/Icon.js';
 import { useMessages } from '../foundations/MessagesContext.js';
 import { Text } from '../foundations/Text.js';
@@ -18,6 +18,8 @@ export interface ErrorStateProps extends Omit<HTMLAttributes<HTMLDivElement>, 't
   readonly retryLabel?: string;
   readonly retrying?: boolean;
   readonly action?: ReactNode;
+  /** Heading level for the title, so it fits the page outline. Defaults to 3. */
+  readonly headingLevel?: HeadingLevel;
 }
 
 export const ErrorState = forwardRef<HTMLDivElement, ErrorStateProps>(function ErrorState(
@@ -30,6 +32,7 @@ export const ErrorState = forwardRef<HTMLDivElement, ErrorStateProps>(function E
     retryLabel,
     retrying = false,
     action,
+    headingLevel = 3,
     className,
     ...rest
   },
@@ -57,7 +60,7 @@ export const ErrorState = forwardRef<HTMLDivElement, ErrorStateProps>(function E
       <span className="sl-state-box__icon" aria-hidden="true">
         <Icon icon={IconComponent} size="lg" />
       </span>
-      <Heading level={3} size="section">
+      <Heading level={headingLevel} size="section">
         {title ?? defaultTitle}
       </Heading>
       <Text variant="label" tone="muted" className="sl-state-box__body">

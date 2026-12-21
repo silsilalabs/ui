@@ -1,7 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { MailCheck } from 'lucide-react';
 import { Divider } from '../foundations/Divider.js';
-import { Heading } from '../foundations/Heading.js';
+import { Heading, type HeadingLevel } from '../foundations/Heading.js';
 import { Icon } from '../foundations/Icon.js';
 import { useMessages } from '../foundations/MessagesContext.js';
 import { Stack } from '../foundations/Stack.js';
@@ -35,6 +35,11 @@ export interface LoginFormProps {
   readonly onResetLinkSent?: () => void;
   readonly onSubmit: (payload: LoginSubmission) => void | Promise<void>;
   readonly className?: string;
+  /**
+   * Heading level for the form title. Use 1 when the form is the whole page
+   * (a standalone sign-in screen). Defaults to 2.
+   */
+  readonly headingLevel?: HeadingLevel;
 }
 
 export function LoginForm({
@@ -51,6 +56,7 @@ export function LoginForm({
   onResetLinkSent,
   onSubmit,
   className,
+  headingLevel = 2,
 }: LoginFormProps) {
   const messages = useMessages();
   const { t } = messages;
@@ -108,7 +114,7 @@ export function LoginForm({
           <Stack gap="4" align="center">
             {logo}
             <Icon icon={MailCheck} size="xl" tone="primary" />
-            <Heading level={2} size="title" align="center">
+            <Heading level={headingLevel} size="title" align="center">
               {t('auth.checkEmailTitle')}
             </Heading>
             <Text variant="body" tone="muted" align="center">
@@ -133,7 +139,7 @@ export function LoginForm({
     <Panel className={cx('sl-login', className)}>
       <div className="sl-login__header">
         {logo && <div className="sl-login__logo">{logo}</div>}
-        <Heading level={2} size="section">
+        <Heading level={headingLevel} size="section">
           {title ?? t('auth.signInTitle')}
         </Heading>
         {(subtitle ?? (mode === 'magic-link' ? t('auth.signInHint') : undefined)) && (

@@ -25,6 +25,8 @@ export interface AccordionProps {
   readonly defaultExpandedKeys?: readonly string[];
   readonly onExpandedChange?: (keys: string[]) => void;
   readonly className?: string;
+  /** Heading level wrapping each trigger, so it fits the page outline. Defaults to 3. */
+  readonly headingLevel?: 2 | 3 | 4 | 5 | 6;
 }
 
 export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
@@ -35,6 +37,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Acc
     defaultExpandedKeys,
     onExpandedChange,
     className,
+    headingLevel = 3,
   },
   ref,
 ) {
@@ -58,7 +61,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Acc
           isDisabled={Boolean(item.disabled)}
           className="sl-accordion__item"
         >
-          <AriaHeading level={3} className="sl-accordion__heading">
+          <AriaHeading level={headingLevel} className="sl-accordion__heading">
             <AriaButton slot="trigger" className="sl-accordion__trigger">
               <span>{item.title}</span>
               <Icon icon={ChevronDown} size="sm" className="sl-accordion__chevron" />

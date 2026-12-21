@@ -323,7 +323,8 @@ test('tokens.css defines an explicit light mode so a light scope inside a dark p
 test('dark mode follows prefers-color-scheme without JavaScript', () => {
   const start = css.indexOf('@media (prefers-color-scheme: dark)');
   assert.ok(start > 0, 'Missing prefers-color-scheme block');
-  const block = css.slice(start, css.indexOf('@media (prefers-reduced-motion', start));
+  // The media block ends at the first closing brace indented like a top-level rule.
+  const block = css.slice(start, css.indexOf('\n  }\n', start) + 4);
   const follows = ':where(:not([data-theme]):not([data-theme]:not([data-theme="system"]) *))';
 
   // <html> with no data-theme (before JS runs) or data-theme="system" gets dark neutrals.
@@ -352,7 +353,8 @@ test('dark mode follows prefers-color-scheme without JavaScript', () => {
 
 test('a branded element in a nested system scope follows the OS under a forced outer theme', () => {
   const start = css.indexOf('@media (prefers-color-scheme: dark)');
-  const block = css.slice(start, css.indexOf('@media (prefers-reduced-motion', start));
+  // The media block ends at the first closing brace indented like a top-level rule.
+  const block = css.slice(start, css.indexOf('\n  }\n', start) + 4);
   const scopeStart = block.indexOf(
     '@scope ([data-theme="system"]) to ([data-theme]:not([data-theme="system"])) {',
   );
@@ -363,6 +365,8 @@ test('a branded element in a nested system scope follows the OS under a forced o
       assert.ok(scoped.includes(`[data-brand="${n}"]:where(:not([data-theme]))`), `${n} missing`);
     }
     assert.ok(scoped.includes(`--sl-primary: ${entry.dark.primary};`));
+  }
+});
 
 const mixHex = (a, b, amount) =>
   `#${[1, 3, 5]

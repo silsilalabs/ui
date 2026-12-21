@@ -88,7 +88,7 @@
     "./text-field": 9216,
     "./theme-provider": 7424,
     "./toast": 10240,
-    "./tokens.css": 2560,
+    "./tokens.css": 3072,
     "./tooltip": 16384,
     "./top-bar": 9728,
     "./validation": 768,

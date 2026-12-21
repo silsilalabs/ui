@@ -398,3 +398,12 @@ export {
 } from './components/Calendar.js';
 export { TimePicker, type TimePickerProps } from './components/TimePicker.js';
 export { DateTimeField, type DateTimeFieldProps } from './components/DateTimeField.js';
+export {
+  brandContrast,
+  brandCss,
+  contrastRatio,
+  defineBrand,
+  type BrandContrastResult,
+  type BrandRoles,
+  type CustomBrand,
+} from './foundations/customBrand.js';

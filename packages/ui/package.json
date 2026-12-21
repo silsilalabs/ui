@@ -27,6 +27,10 @@
       "types": "./dist/foundations/ThemeProvider.d.ts",
       "import": "./dist/foundations/ThemeProvider.js"
     },
+    "./brand": {
+      "types": "./dist/foundations/customBrand.d.ts",
+      "import": "./dist/foundations/customBrand.js"
+    },
     "./messages": {
       "types": "./dist/foundations/MessagesContext.d.ts",
       "import": "./dist/foundations/MessagesContext.js"

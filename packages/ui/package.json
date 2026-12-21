@@ -550,7 +550,13 @@
   "peerDependencies": {
     "lucide-react": ">=1.0.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "react-hook-form": "^7.55.0"
+  },
+  "peerDependenciesMeta": {
+    "react-hook-form": {
+      "optional": true
+    }
   },
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly && node ../../scripts/sync-ui-assets.mjs",
@@ -558,5 +564,10 @@
   },
   "engines": {
     "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "@hookform/resolvers": "^5.9.2",
+    "react-hook-form": "^7.94.0",
+    "zod": "^4.6.7"
   }
 }

@@ -23,7 +23,7 @@
   "scripts": {
     "dev": "storybook dev -p 6006",
     "build": "storybook build",
-    "test:a11y": "playwright test tests/a11y.spec.ts",
+    "test:a11y": "playwright test tests/a11y.spec.ts tests/system-theme.spec.ts",
     "test:visual": "playwright test tests/visual.spec.ts",
     "test:visual:update": "playwright test tests/visual.spec.ts --update-snapshots=all"
   },

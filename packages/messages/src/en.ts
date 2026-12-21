@@ -92,6 +92,7 @@ export const en = {
   'nav.breadcrumb': 'Breadcrumb',
   'nav.skipToContent': 'Skip to content',
   'nav.more': 'More',
+  'nav.footer': 'Footer',
   'theme.switchToLight': 'Switch to light theme',
   'theme.switchToDark': 'Switch to dark theme',
 

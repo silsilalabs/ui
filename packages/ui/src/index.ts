@@ -72,7 +72,15 @@ export {
   type RadioProps,
 } from './components/RadioGroup.js';
 export { SearchField, type SearchFieldProps } from './components/SearchField.js';
-export { Select, type SelectOption, type SelectProps } from './components/Select.js';
+export {
+  Select,
+  flattenSelectItems,
+  isSelectOptionGroup,
+  type SelectItem,
+  type SelectOption,
+  type SelectOptionGroup,
+  type SelectProps,
+} from './components/Select.js';
 export { Slider, type SliderProps } from './components/Slider.js';
 export { Switch, type SwitchProps } from './components/Switch.js';
 export { TagInput, type TagInputProps } from './components/TagInput.js';

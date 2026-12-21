@@ -1,11 +1,25 @@
-import { forwardRef, type HTMLAttributes } from 'react';
+import { forwardRef, type HTMLAttributes, type Ref } from 'react';
 import { Icon } from '../foundations/Icon.js';
 import { useMessages } from '../foundations/MessagesContext.js';
 import { cx } from '../lib/variants.js';
 import type { NavItem } from './Sidebar.js';
 
+export interface BottomNavItem extends NavItem {
+  /**
+   * Marks the item as a disclosure for a sheet/menu (e.g. "More"). When set, the item
+   * renders as a <button> with aria-expanded reflecting the open state.
+   */
+  readonly expanded?: boolean;
+  /** id of the sheet/menu the item opens; rendered as aria-controls. */
+  readonly controls?: string;
+  /** What the item opens, rendered as aria-haspopup. Defaults to 'dialog' for disclosures. */
+  readonly hasPopup?: 'dialog' | 'menu' | 'listbox' | true;
+  /** Ref to the rendered button, e.g. to return focus to it when the sheet closes. */
+  readonly triggerRef?: Ref<HTMLButtonElement>;
+}
+
 export interface BottomNavProps extends HTMLAttributes<HTMLElement> {
-  readonly items: readonly NavItem[];
+  readonly items: readonly BottomNavItem[];
   /** Render statically inside containers (e.g. Storybook previews) instead of position: fixed. */
   readonly fixed?: boolean;
   readonly 'aria-label'?: string;
@@ -40,9 +54,24 @@ export const BottomNav = forwardRef<HTMLElement, BottomNavProps>(function Bottom
             </>
           );
 
+          const isDisclosure = item.expanded !== undefined || item.controls !== undefined;
+
           return (
             <li key={item.id}>
-              {item.href ? (
+              {isDisclosure ? (
+                <button
+                  ref={item.triggerRef}
+                  type="button"
+                  aria-expanded={item.expanded ?? false}
+                  aria-controls={item.expanded && item.controls ? item.controls : undefined}
+                  aria-haspopup={item.hasPopup ?? 'dialog'}
+                  className="sl-bottom-nav__item"
+                  data-expanded={item.expanded || undefined}
+                  onClick={item.onClick}
+                >
+                  {inner}
+                </button>
+              ) : item.href ? (
                 <a
                   href={item.href}
                   aria-current={item.active ? 'page' : undefined}

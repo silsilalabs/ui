@@ -23,6 +23,8 @@ export interface DialogProps {
   readonly compactOnPhone?: boolean;
   readonly footer?: ReactNode;
   readonly className?: string;
+  /** id of the dialog element, e.g. for a trigger's aria-controls. */
+  readonly id?: string;
   readonly children: ReactNode;
 }
 
@@ -38,6 +40,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
     compactOnPhone = false,
     footer,
     className,
+    id,
     children,
   },
   ref,
@@ -62,7 +65,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
           className,
         )}
       >
-        <AriaDialog role={role} className="sl-dialog">
+        <AriaDialog {...(id !== undefined ? { id } : {})} role={role} className="sl-dialog">
           {({ close }) => (
             <>
               {(title !== undefined || dismissable) && (

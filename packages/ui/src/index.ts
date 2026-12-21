@@ -147,7 +147,7 @@ export { Tooltip, type TooltipProps } from './components/Tooltip.js';
 
 // Navigation, Shell & Sign-in
 export { AppShell, type AppShellProps } from './components/AppShell.js';
-export { BottomNav, type BottomNavProps } from './components/BottomNav.js';
+export { BottomNav, type BottomNavItem, type BottomNavProps } from './components/BottomNav.js';
 export {
   Breadcrumbs,
   type BreadcrumbItem,

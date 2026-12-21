@@ -20,6 +20,8 @@ export interface SheetProps {
   readonly dismissable?: boolean;
   readonly footer?: ReactNode;
   readonly className?: string;
+  /** id of the dialog element, e.g. for a trigger's aria-controls. */
+  readonly id?: string;
   readonly children: ReactNode;
 }
 
@@ -34,6 +36,7 @@ export const Sheet = forwardRef<HTMLDivElement, SheetProps>(function Sheet(
     dismissable = true,
     footer,
     className,
+    id,
     children,
   },
   ref,
@@ -58,7 +61,7 @@ export const Sheet = forwardRef<HTMLDivElement, SheetProps>(function Sheet(
         )}
       >
         <span className="sl-sheet__handle" aria-hidden="true" />
-        <AriaDialog className="sl-dialog">
+        <AriaDialog {...(id !== undefined ? { id } : {})} className="sl-dialog">
           {({ close }) => (
             <>
               {(title !== undefined || dismissable) && (

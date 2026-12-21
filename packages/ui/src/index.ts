@@ -399,6 +399,22 @@ export {
 export { PullToRefresh, type PullToRefreshProps } from './components/PullToRefresh.js';
 export { Drawer, type DrawerProps } from './components/Drawer.js';
 export {
+  Rating,
+  RatingDisplay,
+  type RatingDisplayProps,
+  type RatingProps,
+} from './components/Rating.js';
+export {
+  PhoneField,
+  type PhoneFieldProps,
+  type PhoneValueDetails,
+} from './components/PhoneField.js';
+export {
+  CommandPalette,
+  type CommandItem,
+  type CommandPaletteProps,
+} from './components/CommandPalette.js';
+export {
   Calendar,
   RangeCalendar,
   type CalendarProps,
@@ -406,3 +422,12 @@ export {
 } from './components/Calendar.js';
 export { TimePicker, type TimePickerProps } from './components/TimePicker.js';
 export { DateTimeField, type DateTimeFieldProps } from './components/DateTimeField.js';
+export {
+  brandContrast,
+  brandCss,
+  contrastRatio,
+  defineBrand,
+  type BrandContrastResult,
+  type BrandRoles,
+  type CustomBrand,
+} from './foundations/customBrand.js';

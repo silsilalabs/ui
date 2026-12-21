@@ -1207,3 +1207,189 @@
     }
   }
 }
+
+@layer sl.components {
+  /* ------------------------------------------------------------------------ */
+  /* Rating & RatingDisplay                                                   */
+  /* ------------------------------------------------------------------------ */
+
+  .sl-rating__stars {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .sl-rating__star {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--sl-touch-target-web);
+    block-size: var(--sl-touch-target-web);
+    border-radius: var(--sl-radius-control);
+    color: var(--sl-muted);
+    cursor: pointer;
+    transition: var(--sl-transition-colors), var(--sl-transition-transform);
+  }
+
+  .sl-rating--sm .sl-rating__star {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+  }
+
+  @media (pointer: coarse) {
+    .sl-rating--sm .sl-rating__star {
+      inline-size: var(--sl-touch-target-web);
+      block-size: var(--sl-touch-target-web);
+    }
+  }
+
+  .sl-rating__star svg {
+    fill: transparent;
+  }
+
+  .sl-rating__star--on {
+    color: var(--sl-primary);
+  }
+
+  .sl-rating__star--on svg {
+    fill: currentColor;
+  }
+
+  /* Hovering previews the rating up to the hovered star. */
+  .sl-rating__stars:hover .sl-rating__star:not([data-disabled]) {
+    color: var(--sl-primary);
+  }
+
+  .sl-rating__stars:hover .sl-rating__star:not([data-disabled]) svg {
+    fill: currentColor;
+  }
+
+  .sl-rating__stars .sl-rating__star:hover ~ .sl-rating__star {
+    color: var(--sl-muted);
+  }
+
+  .sl-rating__stars .sl-rating__star:hover ~ .sl-rating__star svg {
+    fill: transparent;
+  }
+
+  .sl-rating__star[data-pressed] {
+    transform: scale(0.9);
+  }
+
+  .sl-rating__star[data-focus-visible] {
+    outline: 2px solid var(--sl-focus-ring);
+    outline-offset: -2px;
+  }
+
+  .sl-rating__star[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .sl-rating-display {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    color: var(--sl-muted);
+  }
+
+  .sl-rating-display__star {
+    display: inline-flex;
+  }
+
+  .sl-rating-display__star svg {
+    fill: transparent;
+  }
+
+  .sl-rating-display__star--on {
+    color: var(--sl-primary);
+  }
+
+  .sl-rating-display__star--on svg {
+    fill: currentColor;
+  }
+
+  /* Half star: a filled copy clipped to the start half, so it reads right in RTL too. */
+  .sl-rating-display__star--half {
+    position: relative;
+  }
+
+  .sl-rating-display__half {
+    position: absolute;
+    inset: 0;
+    display: inline-flex;
+    color: var(--sl-primary);
+    clip-path: inset(0 50% 0 0);
+  }
+
+  .sl-rating-display__half:dir(rtl) {
+    clip-path: inset(0 0 0 50%);
+  }
+
+  .sl-rating-display__half svg {
+    fill: currentColor;
+  }
+
+  .sl-rating-display__count {
+    margin-inline-start: var(--sl-space-1);
+    font-size: var(--sl-type-caption-size);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer sl.components {
+  /* ------------------------------------------------------------------------ */
+  /* PhoneField                                                               */
+  /* ------------------------------------------------------------------------ */
+
+  .sl-phone-field .sl-control {
+    padding-inline-start: 0;
+  }
+
+  .sl-phone-field__country {
+    display: inline-flex;
+    align-self: stretch;
+  }
+
+  .sl-phone-field__country-button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sl-space-1);
+    min-inline-size: var(--sl-touch-target-web);
+    padding-inline: var(--sl-space-3) var(--sl-space-2);
+    border: 0;
+    border-inline-end: 1px solid var(--sl-control-border);
+    border-start-start-radius: inherit;
+    border-end-start-radius: inherit;
+    background: none;
+    color: var(--sl-text);
+    font: inherit;
+    cursor: pointer;
+    transition: var(--sl-transition-colors);
+  }
+
+  .sl-phone-field__country-button[data-hovered] {
+    background-color: var(--sl-sunken);
+  }
+
+  .sl-phone-field__country-button[data-focus-visible] {
+    outline: 2px solid var(--sl-focus-ring);
+    outline-offset: -2px;
+  }
+
+  .sl-phone-field__country-button[data-disabled] {
+    cursor: not-allowed;
+  }
+
+  .sl-phone-field .sl-control__input {
+    padding-inline-start: var(--sl-space-3);
+  }
+
+  .sl-phone-field__list {
+    max-block-size: 20rem;
+  }
+
+  .sl-phone-field__code {
+    margin-inline-start: auto;
+    color: var(--sl-muted);
+  }
+}

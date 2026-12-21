@@ -53,6 +53,8 @@ export const CodeInput = forwardRef<HTMLInputElement, CodeInputProps>(function C
     id: idProp,
     className,
     autoComplete = 'one-time-code',
+    onFocus,
+    onBlur,
     ...rest
   },
   ref,
@@ -66,6 +68,8 @@ export const CodeInput = forwardRef<HTMLInputElement, CodeInputProps>(function C
   const pattern = kind === 'numeric' ? /[^0-9]/g : /[^0-9a-z]/gi;
   const hintText = hint ?? t('input.codeHint', { length });
 
+  // No maxLength on the input: a pasted code such as "123 456" or "12-34-56" must
+  // reach update() whole, so the separators are removed before the length cut.
   const update = (raw: string) => {
     const next = raw.replace(pattern, '').slice(0, length).toUpperCase();
     if (value === undefined) setInner(next);
@@ -103,16 +107,21 @@ export const CodeInput = forwardRef<HTMLInputElement, CodeInputProps>(function C
           autoComplete={autoComplete}
           autoCapitalize={kind === 'alphanumeric' ? 'characters' : 'off'}
           spellCheck={false}
-          maxLength={length}
           value={current}
           disabled={disabled}
           required={required}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-error` : `${id}-hint`}
           onChange={(event) => update(event.target.value)}
-          onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
           {...rest}
+          onFocus={(event) => {
+            setFocused(true);
+            onFocus?.(event);
+          }}
+          onBlur={(event) => {
+            setFocused(false);
+            onBlur?.(event);
+          }}
         />
         <div className="sl-code-input__boxes" aria-hidden="true">
           {Array.from({ length }, (_, index) => {

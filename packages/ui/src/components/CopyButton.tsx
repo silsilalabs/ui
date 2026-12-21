@@ -1,6 +1,7 @@
-import { forwardRef, useEffect, useRef, useState, type ButtonHTMLAttributes } from 'react';
+import { forwardRef, useEffect, useMemo, useRef, useState, type ButtonHTMLAttributes } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { useMessages } from '../foundations/MessagesContext.js';
+import { mergeRefs, readDurationToken } from '../lib/cssTokens.js';
 import { cx } from '../lib/variants.js';
 import { IconButton } from './IconButton.js';
 import type { ButtonProps } from './Button.js';
@@ -17,11 +18,17 @@ export interface CopyButtonProps extends Omit<
   readonly onCopy?: (text: string) => void;
   /** Called when the clipboard refuses the text (no permission, insecure page). */
   readonly onCopyError?: (error: unknown) => void;
-  /** How long the "Copied" state shows, in milliseconds. */
+  /**
+   * How long the "Copied" state shows, in milliseconds. Defaults to the
+   * `--sl-duration-feedback` token.
+   */
   readonly resetAfter?: number;
   readonly variant?: ButtonProps['variant'];
   readonly size?: ButtonProps['size'];
 }
+
+/** Used only when the library CSS (and so `--sl-duration-feedback`) is not loaded. */
+const FEEDBACK_FALLBACK_MS = 2000;
 
 /**
  * Icon button that copies text to the clipboard, then shows a check and announces
@@ -33,9 +40,9 @@ export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(functio
     label,
     onCopy,
     onCopyError,
-    resetAfter = 2000,
+    resetAfter,
     variant = 'ghost',
-    size = 'sm',
+    size = 'md',
     onClick,
     className,
     ...rest
@@ -44,6 +51,8 @@ export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(functio
 ) {
   const { t } = useMessages();
   const [copied, setCopied] = useState(false);
+  const own = useRef<HTMLButtonElement | null>(null);
+  const setRef = useMemo(() => mergeRefs(ref, own), [ref]);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -53,7 +62,12 @@ export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(functio
       await navigator.clipboard.writeText(text);
       setCopied(true);
       clearTimeout(timer.current);
-      timer.current = setTimeout(() => setCopied(false), resetAfter);
+      timer.current = setTimeout(
+        () => setCopied(false),
+        resetAfter ??
+          readDurationToken(own.current, '--sl-duration-feedback') ??
+          FEEDBACK_FALLBACK_MS,
+      );
       onCopy?.(text);
     } catch (error) {
       onCopyError?.(error);
@@ -63,7 +77,7 @@ export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(functio
   return (
     <>
       <IconButton
-        ref={ref}
+        ref={setRef}
         icon={copied ? Check : Copy}
         label={copied ? t('action.copied') : (label ?? t('action.copy'))}
         variant={variant}

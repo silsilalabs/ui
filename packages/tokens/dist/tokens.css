@@ -55,6 +55,7 @@
     --sl-duration-fast: 120ms;
     --sl-duration-base: 220ms;
     --sl-duration-slow: 320ms;
+    --sl-duration-feedback: 2000ms;
     --sl-ease-standard: cubic-bezier(0.2, 0, 0, 1);
     --sl-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
     --sl-ease-exit: cubic-bezier(0.4, 0, 1, 1);

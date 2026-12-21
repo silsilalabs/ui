@@ -7,6 +7,10 @@ import {
   Label as AriaLabel,
   Radio as AriaRadio,
   RadioGroup as AriaRadioGroup,
+  type CheckboxGroupProps as AriaCheckboxGroupProps,
+  type CheckboxProps as AriaCheckboxProps,
+  type RadioGroupProps as AriaRadioGroupProps,
+  type RadioProps as AriaRadioProps,
 } from 'react-aria-components';
 import { Icon } from '../foundations/Icon.js';
 import { useMessages } from '../foundations/MessagesContext.js';
@@ -15,6 +19,26 @@ import { cx } from '../lib/variants.js';
 
 type Mode = 'single' | 'multiple';
 const ModeContext = createContext<Mode>('single');
+
+/** Props the group manages itself; everything else is passed to the group element. */
+type ManagedGroupKeys =
+  | keyof ChoiceCardGroupBaseProps
+  | 'selectionMode'
+  | 'value'
+  | 'defaultValue'
+  | 'onChange'
+  | 'isRequired'
+  | 'isDisabled'
+  | 'isInvalid'
+  | 'validationBehavior'
+  | 'validate'
+  | 'render';
+
+/** Native and react-aria props shared by both group kinds, such as `id`, `data-*` and events. */
+type ChoiceCardGroupPassThrough = Omit<
+  Pick<AriaRadioGroupProps, Extract<keyof AriaRadioGroupProps, keyof AriaCheckboxGroupProps>>,
+  ManagedGroupKeys
+> & { readonly [dataAttribute: `data-${string}`]: string | number | boolean | undefined };
 
 interface ChoiceCardGroupBaseProps {
   readonly label?: ReactNode;
@@ -32,7 +56,8 @@ interface ChoiceCardGroupBaseProps {
   readonly children: ReactNode;
 }
 
-export interface ChoiceCardSingleProps extends ChoiceCardGroupBaseProps {
+export interface ChoiceCardSingleProps
+  extends ChoiceCardGroupBaseProps, ChoiceCardGroupPassThrough {
   /** One card at a time (radio cards). The default. */
   readonly selectionMode?: 'single';
   readonly value?: string | null;
@@ -40,7 +65,8 @@ export interface ChoiceCardSingleProps extends ChoiceCardGroupBaseProps {
   readonly onChange?: (value: string) => void;
 }
 
-export interface ChoiceCardMultipleProps extends ChoiceCardGroupBaseProps {
+export interface ChoiceCardMultipleProps
+  extends ChoiceCardGroupBaseProps, ChoiceCardGroupPassThrough {
   /** Any number of cards (checkbox cards). */
   readonly selectionMode: 'multiple';
   readonly value?: readonly string[];
@@ -68,10 +94,16 @@ export const ChoiceCardGroup = forwardRef<HTMLDivElement, ChoiceCardGroupProps>(
       className,
       style,
       children,
+      selectionMode: _selectionMode,
+      value: _value,
+      defaultValue: _defaultValue,
+      onChange: _onChange,
+      'aria-label': ariaLabel,
+      ...rest
     } = props;
-    const ariaLabel = props['aria-label'];
 
     const shared = {
+      ...rest,
       ref,
       isRequired: required,
       isInvalid: Boolean(error),
@@ -148,7 +180,13 @@ export const ChoiceCardGroup = forwardRef<HTMLDivElement, ChoiceCardGroupProps>(
 
 ChoiceCardGroup.displayName = 'ChoiceCardGroup';
 
-export interface ChoiceCardProps {
+/** Native and react-aria props shared by radio and checkbox cards, such as `id` and events. */
+type ChoiceCardPassThrough = Omit<
+  Pick<AriaRadioProps, Extract<keyof AriaRadioProps, keyof AriaCheckboxProps>>,
+  'value' | 'children' | 'isDisabled' | 'className' | 'style' | 'render'
+> & { readonly [dataAttribute: `data-${string}`]: string | number | boolean | undefined };
+
+export interface ChoiceCardProps extends ChoiceCardPassThrough {
   readonly value: string;
   readonly title: ReactNode;
   readonly description?: ReactNode;
@@ -157,11 +195,12 @@ export interface ChoiceCardProps {
   readonly meta?: ReactNode;
   readonly disabled?: boolean;
   readonly className?: string;
+  readonly style?: CSSProperties;
 }
 
 /** One card in a `ChoiceCardGroup`. The whole card is the hit area. */
 export const ChoiceCard = forwardRef<HTMLLabelElement, ChoiceCardProps>(function ChoiceCard(
-  { value, title, description, icon, meta, disabled, className },
+  { value, title, description, icon, meta, disabled, className, style, ...rest },
   ref,
 ) {
   const mode = useContext(ModeContext);
@@ -189,9 +228,11 @@ export const ChoiceCard = forwardRef<HTMLLabelElement, ChoiceCardProps>(function
     </>
   );
   const shared = {
+    ...rest,
     ref,
     value,
     className: cx('sl-choice-card', className),
+    ...(style !== undefined ? { style } : {}),
     ...(disabled !== undefined ? { isDisabled: disabled } : {}),
   };
   return mode === 'multiple' ? (

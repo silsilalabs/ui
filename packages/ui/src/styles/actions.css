@@ -283,7 +283,7 @@
     justify-content: center;
     gap: var(--sl-space-2);
     min-inline-size: var(--sl-touch-target-web);
-    min-block-size: calc(var(--sl-touch-target-web) - 6px);
+    min-block-size: var(--sl-touch-target-web);
     padding-inline: var(--sl-space-3);
     border: 0;
     border-radius: calc(var(--sl-radius-control) - 2px);

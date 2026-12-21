@@ -24,6 +24,7 @@ export const Image = forwardRef<HTMLImageElement, ImageProps>(function Image(
   {
     alt,
     src,
+    srcSet,
     ratio,
     fit = 'cover',
     radius = 'card',
@@ -38,7 +39,7 @@ export const Image = forwardRef<HTMLImageElement, ImageProps>(function Image(
   ref,
 ) {
   const [failed, setFailed] = useState(false);
-  useEffect(() => setFailed(false), [src]);
+  useEffect(() => setFailed(false), [src, srcSet]);
   const frameStyle = ratio !== undefined ? { aspectRatio: String(ratio) } : undefined;
   return (
     <span
@@ -50,14 +51,15 @@ export const Image = forwardRef<HTMLImageElement, ImageProps>(function Image(
       )}
       style={{ ...frameStyle, ...style }}
     >
-      {failed || !src ? (
+      {failed || (!src && !srcSet) ? (
         <span className="sl-image__fallback" {...(alt ? { role: 'img', 'aria-label': alt } : {})}>
           {fallback ?? <Icon icon={ImageOff} size="md" />}
         </span>
       ) : (
         <img
           ref={ref}
-          src={src}
+          {...(src ? { src } : {})}
+          {...(srcSet ? { srcSet } : {})}
           alt={alt}
           loading={loading}
           decoding={decoding}

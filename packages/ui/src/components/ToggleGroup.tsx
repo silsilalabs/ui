@@ -4,6 +4,7 @@ import {
   ToggleButton as AriaToggleButton,
   ToggleButtonGroup as AriaToggleButtonGroup,
   type Key,
+  type ToggleButtonGroupProps as AriaToggleButtonGroupProps,
 } from 'react-aria-components';
 import { Icon } from '../foundations/Icon.js';
 import { cx } from '../lib/variants.js';
@@ -17,7 +18,22 @@ export interface ToggleGroupItem {
   readonly disabled?: boolean;
 }
 
-export interface ToggleGroupProps {
+/** Native and react-aria props passed to the group element, such as `id`, `data-*` and events. */
+type ToggleGroupPassThrough = Omit<
+  AriaToggleButtonGroupProps,
+  | 'children'
+  | 'selectionMode'
+  | 'selectedKeys'
+  | 'defaultSelectedKeys'
+  | 'onSelectionChange'
+  | 'disallowEmptySelection'
+  | 'isDisabled'
+  | 'aria-label'
+  | 'className'
+> & { readonly [dataAttribute: `data-${string}`]: string | number | boolean | undefined };
+
+export interface ToggleGroupProps extends ToggleGroupPassThrough {
+  readonly id?: string;
   readonly items: readonly ToggleGroupItem[];
   /** `single` keeps at most one pressed (like text alignment); `multiple` any number (bold, italic). */
   readonly selectionMode?: 'single' | 'multiple';
@@ -48,11 +64,13 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(function
     disabled,
     'aria-label': ariaLabel,
     className,
+    ...rest
   },
   ref,
 ) {
   return (
     <AriaToggleButtonGroup
+      {...rest}
       ref={ref}
       aria-label={ariaLabel}
       selectionMode={selectionMode}

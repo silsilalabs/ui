@@ -136,6 +136,7 @@ export const en = {
   'period.current': 'Current',
   'table.selectAll': 'Select all rows',
   'table.selectRow': 'Select row',
+  'chart.roleDescription': 'chart',
   'sort.label': 'Sort by',
 
   // Accessibility labels

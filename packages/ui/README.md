@@ -50,6 +50,27 @@ Every component can be imported from the root barrel (`@silsilalabs/ui`) or indi
 
 Backward-compatible v0.3.0 exports (`@silsilalabs/ui/tokens.css`, `@silsilalabs/ui/tokens.json`, and `@silsilalabs/ui/logos/*.svg`) continue to work unchanged.
 
+## Charts
+
+`@silsilalabs/ui/chart` exports `LineChart`, `BarChart`, `DonutChart` and `Sparkline`: dependency-free SVG charts driven by `--sl-*` tokens.
+
+```tsx
+import { DonutChart, LineChart, Sparkline } from '@silsilalabs/ui/chart';
+
+<LineChart
+  label="Net worth, last 6 months"
+  title="Net worth"
+  categories={['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']}
+  series={[{ id: 'net', label: 'Net worth', data: [182400, 186900, 185200, 191300, 198750, 204100] }]}
+  formatValue={(v) => aed.format(v)}
+/>;
+```
+
+- One series uses the brand `--sl-primary`. Several series or slices take `--sl-chart-1` … `--sl-chart-8` in fixed order (`chartColor(i)`); pass `color` to pin a colour to an entity so filtering never repaints it. Past eight, fold the rest into an "Other" entry.
+- Every chart has a legend for 2+ series, a hover/touch tooltip, arrow-key exploration with a polite live announcement, and a visually hidden data table captioned by `label`.
+- Time axes mirror in RTL; numbers format with the active locale unless you pass `formatValue`.
+- Markers and slice gaps use `--sl-chart-surface` (defaults to `--sl-surface`); set it when a chart sits on another surface.
+
 ## Cascade layers
 
 Library CSS lives in `@layer sl.reset, sl.tokens, sl.components;`. Unlayered CSS in your app always wins over library styles cleanly without `!important`.

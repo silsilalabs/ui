@@ -1,0 +1,320 @@
+@layer sl.components {
+  /* ------------------------------------------------------------------------ */
+  /* Charts: LineChart, BarChart, DonutChart, Sparkline                       */
+  /* Series colours come from --sl-primary and --sl-chart-1..8.               */
+  /* ------------------------------------------------------------------------ */
+
+  .sl-chart {
+    /* Surface behind the plot; used for marker rings. Override when a chart sits on another surface. */
+    --sl-chart-surface: var(--sl-surface);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sl-space-3);
+    margin: 0;
+    min-inline-size: 0;
+    color: var(--sl-text);
+    font-family: var(--sl-font-ui);
+  }
+
+  .sl-chart__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sl-space-1);
+  }
+
+  .sl-chart__title {
+    font-size: var(--sl-type-section-size);
+    line-height: var(--sl-type-section-line);
+    font-weight: var(--sl-font-weight-semibold);
+  }
+
+  .sl-chart__description {
+    font-size: var(--sl-type-label-size);
+    line-height: var(--sl-type-label-line);
+    color: var(--sl-muted);
+  }
+
+  .sl-chart__plot {
+    position: relative;
+    inline-size: 100%;
+    min-block-size: var(--sl-touch-target-web);
+    border-radius: var(--sl-radius-control);
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .sl-chart__plot:focus-visible {
+    outline: 2px solid var(--sl-focus-ring);
+    outline-offset: 4px;
+  }
+
+  .sl-chart__svg {
+    display: block;
+    overflow: visible;
+  }
+
+  .sl-chart__grid {
+    stroke: var(--sl-line);
+    stroke-width: 1;
+    shape-rendering: crispEdges;
+  }
+
+  .sl-chart__grid--zero {
+    stroke: var(--sl-control-border);
+  }
+
+  .sl-chart__axis-label,
+  .sl-chart__value-label {
+    fill: var(--sl-muted);
+    font-family: var(--sl-font-ui);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sl-chart__value-label {
+    fill: var(--sl-text);
+    font-weight: var(--sl-font-weight-medium);
+  }
+
+  .sl-chart__line {
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sl-chart__area {
+    opacity: 0.12;
+  }
+
+  .sl-chart__dot {
+    stroke: var(--sl-chart-surface);
+    stroke-width: 2;
+    paint-order: stroke;
+  }
+
+  .sl-chart__crosshair {
+    stroke: var(--sl-control-border);
+    stroke-width: 1;
+    shape-rendering: crispEdges;
+  }
+
+  .sl-chart__band {
+    fill: var(--sl-sunken);
+  }
+
+  .sl-chart__reference line {
+    stroke: var(--sl-muted);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 4;
+  }
+
+  .sl-chart__reference text {
+    fill: var(--sl-muted);
+    font-family: var(--sl-font-ui);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sl-chart__bar,
+  .sl-chart__slice {
+    transition: opacity var(--sl-duration-fast) var(--sl-ease-standard);
+  }
+
+  .sl-chart__bar--dimmed,
+  .sl-chart__slice--dimmed {
+    opacity: 0.4;
+  }
+
+  .sl-chart__slice {
+    stroke: var(--sl-chart-surface);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  .sl-chart__track {
+    fill: none;
+    stroke: var(--sl-sunken);
+  }
+
+  /* Tooltip ---------------------------------------------------------------- */
+
+  .sl-chart__tooltip {
+    position: absolute;
+    inset-block-start: 0;
+    z-index: var(--sl-z-dropdown);
+    display: grid;
+    gap: var(--sl-space-1);
+    min-inline-size: 8rem;
+    max-inline-size: 16rem;
+    padding: var(--sl-space-2) var(--sl-space-3);
+    border: 1px solid var(--sl-line);
+    border-radius: var(--sl-radius-control);
+    background-color: var(--sl-surface-raised);
+    box-shadow: var(--sl-shadow-md);
+    color: var(--sl-text);
+    font-size: var(--sl-type-caption-size);
+    line-height: var(--sl-type-caption-line);
+    pointer-events: none;
+  }
+
+  /* Tooltip position is physical: x is computed in px from the left edge, also in RTL. */
+  .sl-chart__tooltip--after {
+    transform: translateX(var(--sl-space-3));
+  }
+
+  .sl-chart__tooltip--before {
+    transform: translateX(calc(-100% - var(--sl-space-3)));
+  }
+
+  .sl-chart__tooltip-heading {
+    font-weight: var(--sl-font-weight-semibold);
+  }
+
+  .sl-chart__tooltip-row {
+    display: flex;
+    align-items: center;
+    gap: var(--sl-space-2);
+  }
+
+  .sl-chart__tooltip-label {
+    flex: 1;
+    white-space: nowrap;
+    color: var(--sl-muted);
+  }
+
+  .sl-chart__tooltip-value {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--sl-font-weight-semibold);
+  }
+
+  /* Legend ----------------------------------------------------------------- */
+
+  .sl-chart__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sl-space-2) var(--sl-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--sl-type-label-size);
+    line-height: var(--sl-type-label-line);
+  }
+
+  .sl-chart__legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sl-space-2);
+    min-inline-size: 0;
+  }
+
+  .sl-chart__legend-value {
+    color: var(--sl-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sl-chart__key {
+    flex: none;
+    display: inline-block;
+  }
+
+  .sl-chart__key--square {
+    inline-size: 10px;
+    block-size: 10px;
+    border-radius: 3px;
+  }
+
+  .sl-chart__key--line {
+    inline-size: 14px;
+    block-size: 3px;
+    border-radius: var(--sl-radius-pill);
+  }
+
+  /* Donut ------------------------------------------------------------------ */
+
+  .sl-chart__donut-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sl-space-5);
+  }
+
+  .sl-chart__plot--donut {
+    flex: none;
+    inline-size: auto;
+    border-radius: var(--sl-radius-pill);
+  }
+
+  .sl-chart--donut .sl-chart__legend {
+    flex: 1 1 12rem;
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  .sl-chart--donut .sl-chart__legend-label {
+    flex: 1;
+  }
+
+  .sl-chart__center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .sl-chart__center-label {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    color: var(--sl-muted);
+    font-size: var(--sl-type-caption-size);
+    line-height: var(--sl-type-caption-line);
+  }
+
+  .sl-chart__center-value {
+    font-size: var(--sl-type-body-size);
+    line-height: var(--sl-type-body-line);
+    font-weight: var(--sl-font-weight-bold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Sparkline -------------------------------------------------------------- */
+
+  .sl-sparkline {
+    --sl-series: var(--sl-primary);
+    display: inline-block;
+    overflow: visible;
+    vertical-align: middle;
+  }
+
+  .sl-sparkline__line {
+    fill: none;
+    stroke: var(--sl-series);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sl-sparkline__area {
+    fill: var(--sl-series);
+    opacity: 0.12;
+  }
+
+  .sl-sparkline__dot {
+    fill: var(--sl-series);
+  }
+
+  @media (forced-colors: active) {
+    .sl-chart__line,
+    .sl-sparkline__line {
+      stroke: CanvasText;
+    }
+    .sl-chart__bar,
+    .sl-chart__slice,
+    .sl-chart__dot,
+    .sl-sparkline__dot {
+      forced-color-adjust: none;
+    }
+  }
+}

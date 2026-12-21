@@ -19,6 +19,7 @@ export interface NativePalette {
   readonly secondary: string;
   readonly onSecondary: string;
   readonly iconBg: string;
+  readonly onIcon: string;
   readonly highlight: string;
   /** @deprecated Use highlight instead. */
   readonly amber: string;

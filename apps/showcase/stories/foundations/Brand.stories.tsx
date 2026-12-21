@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Film, Gem, Wallet } from 'lucide-react';
 import {
   AppIcon,
   Divider,
@@ -53,6 +54,42 @@ export const LogosAndAppIcons: StoryObj = {
           </AppIcon>
         </Inline>
       </Stack>
+
+      <Divider label="Icon-built AppIcons in every theme" />
+
+      <Text variant="caption" tone="muted">
+        Icons on an AppIcon use --sl-on-icon, which pairs with the tile colour and stays legible in
+        light, dark and black themes.
+      </Text>
+      <Inline gap="4">
+        {(['light', 'dark', 'black'] as const).map((theme) => (
+          <ThemeProvider
+            key={theme}
+            theme={theme}
+            target="scoped"
+            style={{
+              padding: 'var(--sl-space-3)',
+              borderRadius: 'var(--sl-radius-card)',
+              background: 'var(--sl-canvas)',
+            }}
+          >
+            <Inline gap="2" align="center">
+              <AppIcon brand="sifr" size="md" label={`Sifr, ${theme}`}>
+                <Wallet size={20} aria-hidden />
+              </AppIcon>
+              <AppIcon brand="zewar" size="md" label={`Zewar, ${theme}`}>
+                <Gem size={20} aria-hidden />
+              </AppIcon>
+              <AppIcon brand="khabar" size="md" label={`Khabar, ${theme}`}>
+                <Film size={20} aria-hidden />
+              </AppIcon>
+              <AppIcon brand="neutral" size="md" label={`Neutral, ${theme}`}>
+                <Film size={20} aria-hidden />
+              </AppIcon>
+            </Inline>
+          </ThemeProvider>
+        ))}
+      </Inline>
 
       <Divider label="Scoped brand comparison" />
 

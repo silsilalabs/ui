@@ -71,6 +71,7 @@ function generateCss() {
     secondary: 'var(--sl-surface)',
     'on-secondary': 'var(--sl-text)',
     'icon-bg': 'var(--sl-text)',
+    'on-icon': 'var(--sl-canvas)',
     'focus-ring': 'var(--sl-primary)',
   };
 
@@ -146,6 +147,7 @@ function generateCss() {
 function buildWebTokensObject() {
   const neutralLight = {
     'icon-bg': resolvedModes.light.text,
+    'on-icon': resolvedModes.light.canvas,
     primary: resolvedModes.light.text,
     'on-primary': resolvedModes.light.canvas,
     secondary: resolvedModes.light.surface,
@@ -153,6 +155,7 @@ function buildWebTokensObject() {
   };
   const neutralDark = {
     'icon-bg': resolvedModes.dark.text,
+    'on-icon': resolvedModes.dark.canvas,
     primary: resolvedModes.dark.text,
     'on-primary': resolvedModes.dark.canvas,
     secondary: resolvedModes.dark.surface,
@@ -268,6 +271,8 @@ export type WebThemeMode = 'light' | 'dark';
 
 export interface BrandColors {
   readonly 'icon-bg': string;
+  /** Foreground for icons/glyphs drawn on icon-bg; stays legible in every theme. */
+  readonly 'on-icon': string;
   readonly primary: string;
   readonly 'on-primary': string;
   readonly secondary: string;
@@ -487,6 +492,7 @@ function buildNativePalette(brandColors, modeColors, isDark) {
     secondary: brandColors.secondary,
     onSecondary: brandColors['on-secondary'],
     iconBg: brandColors['icon-bg'],
+    onIcon: brandColors['on-icon'],
     highlight: shared.highlight,
     amber: shared.amber,
     focusRing: brandColors.primary,
@@ -576,6 +582,7 @@ function buildNativeShadows(modeColors) {
 function buildNativeObject() {
   const neutralLight = {
     'icon-bg': resolvedModes.light.text,
+    'on-icon': resolvedModes.light.canvas,
     primary: resolvedModes.light.text,
     'on-primary': resolvedModes.light.canvas,
     secondary: resolvedModes.light.surface,
@@ -583,6 +590,7 @@ function buildNativeObject() {
   };
   const neutralDark = {
     'icon-bg': resolvedModes.dark.text,
+    'on-icon': resolvedModes.dark.canvas,
     primary: resolvedModes.dark.text,
     'on-primary': resolvedModes.dark.canvas,
     secondary: resolvedModes.dark.surface,
@@ -822,6 +830,7 @@ export interface NativePalette {
   readonly secondary: string;
   readonly onSecondary: string;
   readonly iconBg: string;
+  readonly onIcon: string;
   readonly highlight: string;
   /** @deprecated Use highlight instead. */
   readonly amber: string;

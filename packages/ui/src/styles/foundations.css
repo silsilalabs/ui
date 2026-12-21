@@ -461,7 +461,8 @@
     flex-shrink: 0;
     overflow: hidden;
     background-color: var(--sl-icon-bg);
-    color: var(--sl-on-primary);
+    /* --sl-on-icon pairs with --sl-icon-bg, which (unlike primary) does not flip in dark/black. */
+    color: var(--sl-on-icon);
     box-shadow: var(--sl-shadow-sm);
     user-select: none;
   }

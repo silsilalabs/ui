@@ -64,3 +64,9 @@ test('AppIcon and Logo do not bundle every brand logo into their own modules', (
     assert.match(read(`@silsilalabs/ui/logo-assets/${brand}`), /data:image\/svg|\.svg/);
   }
 });
+
+test('AppIcon colours its icon with --sl-on-icon, not --sl-on-primary', () => {
+  const styles = read('@silsilalabs/ui/styles.css');
+  const block = styles.match(/\.sl-app-icon\s*\{[^}]*\}/)?.[0] ?? '';
+  assert.match(block, /color:\s*var\(--sl-on-icon\)/);
+});

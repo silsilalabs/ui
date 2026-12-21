@@ -21,6 +21,7 @@
     "./button": 6656,
     "./button-group": 768,
     "./button-link": 8960,
+    "./calendar": 52224,
     "./card": 1792,
     "./chart": 13056,
     "./checkbox": 19456,
@@ -35,8 +36,10 @@
     "./context-menu": 64000,
     "./copy-button": 9216,
     "./date-picker": 98304,
+    "./date-time-field": 95232,
     "./dialog": 31232,
     "./divider": 768,
+    "./drawer": 31744,
     "./empty-state": 9472,
     "./error-boundary": 10240,
     "./error-state": 9984,
@@ -83,6 +86,7 @@
     "./popover": 33536,
     "./progress": 8704,
     "./radio-group": 28160,
+    "./reorderable-list": 89344,
     "./scroll-area": 512,
     "./search-field": 29184,
     "./section": 1536,
@@ -106,6 +110,7 @@
     "./text-area": 9216,
     "./text-field": 9216,
     "./theme-provider": 7424,
+    "./time-picker": 62464,
     "./timeline": 1280,
     "./toast": 10240,
     "./toggle-group": 19456,
@@ -114,8 +119,6 @@
     "./top-bar": 9728,
     "./validation": 768,
     "./variants": 512,
-    "./visually-hidden": 768,
-    "./reorderable-list": 89344,
-    "./drawer": 31744
+    "./visually-hidden": 768
   }
 }

@@ -751,6 +751,44 @@
     outline-offset: 1px;
   }
 
+  @media (pointer: coarse) {
+    .sl-calendar__cell {
+      inline-size: var(--sl-touch-target-web);
+      block-size: var(--sl-touch-target-web);
+    }
+  }
+
+  .sl-calendar--standalone {
+    inline-size: fit-content;
+    padding: var(--sl-space-3);
+    border: 1px solid var(--sl-line);
+    border-radius: var(--sl-radius-card);
+    background-color: var(--sl-surface);
+  }
+
+  .sl-calendar__months {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sl-space-5);
+  }
+
+  .sl-calendar__months > .sl-calendar__grid {
+    inline-size: auto;
+  }
+
+  .sl-calendar--range
+    .sl-calendar__cell[data-selected]:not([data-selection-start], [data-selection-end]) {
+    background-color: var(--sl-secondary);
+    color: var(--sl-on-secondary);
+    font-weight: var(--sl-font-weight-medium);
+  }
+
+  .sl-calendar__cell[data-unavailable] {
+    text-decoration: line-through;
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
   .sl-period-picker {
     display: inline-flex;
     align-items: center;

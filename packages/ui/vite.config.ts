@@ -18,6 +18,7 @@ export default defineConfig({
         'lib/variants': r('src/lib/variants.ts'),
         'lib/validation': r('src/lib/validation.ts'),
         'lib/format': r('src/lib/format.ts'),
+        'hooks/index': r('src/hooks/index.ts'),
         'lib/logos': r('src/lib/logos.ts'),
         'lib/logo-assets/silsila': r('src/lib/logo-assets/silsila.ts'),
         'lib/logo-assets/qadr': r('src/lib/logo-assets/qadr.ts'),

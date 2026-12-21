@@ -395,13 +395,17 @@
     "./logos/zewar-lockup-on-dark.svg": "./logos/zewar-lockup-on-dark.svg",
     "./logos/khabar-mark-ink.svg": "./logos/khabar-mark-ink.svg",
     "./logos/khabar-lockup.svg": "./logos/khabar-lockup.svg",
-    "./logos/khabar-lockup-on-dark.svg": "./logos/khabar-lockup-on-dark.svg"
+    "./logos/khabar-lockup-on-dark.svg": "./logos/khabar-lockup-on-dark.svg",
+    "./hooks": {
+      "types": "./dist/hooks/index.d.ts",
+      "import": "./dist/hooks/index.js"
+    }
   },
   "files": [
+    "README.md",
     "build",
     "dist",
-    "logos",
-    "README.md"
+    "logos"
   ],
   "dependencies": {
     "@internationalized/date": "^3.12.4",

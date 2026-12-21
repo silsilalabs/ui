@@ -40,6 +40,7 @@
     "./format": 6656,
     "./grid": 768,
     "./heading": 768,
+    "./hooks": 1536,
     "./hover-card": 35072,
     "./icon": 1024,
     "./icon-button": 6912,

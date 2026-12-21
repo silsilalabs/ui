@@ -57,6 +57,21 @@ Backward-compatible v0.3.0 exports (`@silsilalabs/ui/tokens.css`, `@silsilalabs/
 ```tsx
 const format = useFormatter({ timeZone: 'Asia/Dubai' });
 <Text>{format.relativeTime(transaction.updatedAt)}</Text>;
+## Hooks
+
+`@silsilalabs/ui/hooks` (also exported from the root) holds small hooks that are safe to call during server rendering:
+
+- `useMediaQuery(query, { defaultValue })` follows a CSS media query. `usePrefersReducedMotion()` and `usePrefersDarkScheme()` are shortcuts.
+- `useDisclosure({ defaultOpen, isOpen, onOpenChange })` returns `isOpen`, `open`, `close`, `toggle`, plus `triggerProps` / `contentProps` that wire `aria-expanded` and `aria-controls`.
+- `useFocusTrap({ enabled, onEscape })` returns a ref that keeps Tab inside a custom overlay and gives focus back when it closes. Dialog, Sheet and Popover already trap focus through react-aria; use this only for overlays you build yourself.
+- `useToast()` stays in `@silsilalabs/ui/toast` (it needs `<ToastProvider>`), so this subpath carries no component code.
+
+```tsx
+import { useDisclosure, useMediaQuery } from '@silsilalabs/ui/hooks';
+
+const isPhone = useMediaQuery('(max-width: 639px)');
+const filters = useDisclosure();
+<Sheet open={filters.isOpen} onOpenChange={filters.setOpen} title="Filters">…</Sheet>;
 ```
 
 ## Charts

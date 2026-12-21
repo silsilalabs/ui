@@ -74,6 +74,19 @@ export {
   type RelativeTimeOptions,
   type TimeOptions,
 } from './lib/format.js';
+// Hooks
+export {
+  getTabbableElements,
+  useDisclosure,
+  useFocusTrap,
+  useMediaQuery,
+  usePrefersDarkScheme,
+  usePrefersReducedMotion,
+  type Disclosure,
+  type UseDisclosureOptions,
+  type UseFocusTrapOptions,
+  type UseMediaQueryOptions,
+} from './hooks/index.js';
 
 // Actions
 export { Button, buttonVariants, type ButtonProps } from './components/Button.js';

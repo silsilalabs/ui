@@ -1,6 +1,6 @@
 {
   "name": "@silsilalabs/tokens",
-  "version": "1.0.0-beta.5",
+  "version": "1.0.0-beta.6",
   "description": "Design tokens for Silsila Labs apps (CSS, TypeScript, and React Native)",
   "repository": {
     "type": "git",

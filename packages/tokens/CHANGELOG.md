@@ -1,5 +1,11 @@
 # @silsilalabs/tokens
 
+## 1.0.0-beta.6
+
+### Minor Changes
+
+- 2112979: Publish the tokens in the W3C Design Tokens (DTCG) format under `@silsilalabs/tokens/dtcg/`, generated from the same `tokens.json`: a core set, one set per theme and per brand, and `$themes.json` with `$metadata.json` so Penpot and Style Dictionary can load any brand and theme. Tests build each theme with Style Dictionary and compare it with `tokens.css`.
+
 ## 1.0.0-beta.5
 
 ### Patch Changes

@@ -121,6 +121,7 @@ export const en = {
   'input.fileDropTitle': 'Drop files here or choose from device',
   'input.fileDropButton': 'Choose file',
   'input.fileTooLarge': 'File exceeds the maximum allowed size.',
+  'input.noFileChosen': 'No file chosen',
   'input.tagPlaceholder': 'Add a tag…',
   'error.title': 'Something went wrong',
   'error.offlineTitle': 'You are offline',

@@ -59,12 +59,21 @@ export {
   type ColorSwatchPickerProps,
 } from './components/ColorSwatchPicker.js';
 export { Combobox, type ComboboxProps } from './components/Combobox.js';
-export { FileDrop, type FileDropProps } from './components/FileDrop.js';
+export {
+  FileDrop,
+  FileInput,
+  type FileDropProps,
+  type FileInputProps,
+} from './components/FileDrop.js';
 export { Form, FormField, type FormFieldProps, type FormProps } from './components/Form.js';
 export { MoneyField, parseToMinorUnits, type MoneyFieldProps } from './components/MoneyField.js';
 export { MultiSelect, type MultiSelectProps } from './components/MultiSelect.js';
 export { NumberField, type NumberFieldProps } from './components/NumberField.js';
-export { PasswordField, type PasswordFieldProps } from './components/PasswordField.js';
+export {
+  PasswordField,
+  type PasswordFieldProps,
+  type PasswordToggleRenderProps,
+} from './components/PasswordField.js';
 export {
   Radio,
   RadioGroup,
@@ -81,7 +90,14 @@ export {
   type SelectOptionGroup,
   type SelectProps,
 } from './components/Select.js';
-export { Slider, type SliderProps } from './components/Slider.js';
+export {
+  RangeSlider,
+  Slider,
+  type RangeSliderProps,
+  type SliderMark,
+  type SliderMarks,
+  type SliderProps,
+} from './components/Slider.js';
 export { Switch, type SwitchProps } from './components/Switch.js';
 export { TagInput, type TagInputProps } from './components/TagInput.js';
 export { TextArea, type TextAreaProps } from './components/TextArea.js';

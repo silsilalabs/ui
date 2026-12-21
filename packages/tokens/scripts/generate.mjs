@@ -1077,7 +1077,7 @@ function buildNativeTheme(brand${t(': NativeBrandName')}, mode${t(': NativeTheme
     density,
     dark: colors.dark,
     colors,
-    space: nativeTokens.density[density],
+    space: density === 'comfortable' ? nativeTokens.space : nativeTokens.density[density],
     radius: nativeTokens.radius,
     type: nativeTokens.type,
     fontWeight: nativeTokens.fontWeight,

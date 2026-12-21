@@ -1631,7 +1631,7 @@ function buildNativeTheme(brand, mode, density) {
     density,
     dark: colors.dark,
     colors,
-    space: nativeTokens.density[density],
+    space: density === 'comfortable' ? nativeTokens.space : nativeTokens.density[density],
     radius: nativeTokens.radius,
     type: nativeTokens.type,
     fontWeight: nativeTokens.fontWeight,

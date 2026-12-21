@@ -312,6 +312,29 @@
     outline: none;
   }
 
+  .sl-listbox-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .sl-listbox-section + .sl-listbox-section,
+  .sl-listbox-option + .sl-listbox-section,
+  .sl-listbox-section + .sl-listbox-option {
+    margin-block-start: var(--sl-space-1);
+    padding-block-start: var(--sl-space-1);
+    border-block-start: 1px solid var(--sl-line);
+  }
+
+  .sl-listbox-section__header {
+    padding-block: var(--sl-space-2) var(--sl-space-1);
+    padding-inline: var(--sl-space-3);
+    font-size: var(--sl-type-caption-size);
+    line-height: var(--sl-type-caption-line);
+    font-weight: var(--sl-font-weight-semibold);
+    color: var(--sl-muted);
+  }
+
   .sl-listbox-option {
     display: flex;
     align-items: center;

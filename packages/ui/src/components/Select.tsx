@@ -2,9 +2,11 @@ import { forwardRef, type ReactNode } from 'react';
 import { AlertCircle, Check, ChevronDown } from 'lucide-react';
 import {
   Button as AriaButton,
+  Header as AriaHeader,
   Label as AriaLabel,
   ListBox as AriaListBox,
   ListBoxItem as AriaListBoxItem,
+  ListBoxSection as AriaListBoxSection,
   Select as AriaSelect,
   SelectValue as AriaSelectValue,
 } from 'react-aria-components';
@@ -21,6 +23,26 @@ export interface SelectOption {
   readonly disabled?: boolean;
 }
 
+/** A labelled section of options, e.g. accounts grouped by type. */
+export interface SelectOptionGroup {
+  /** Section heading shown above its options and announced by screen readers. */
+  readonly label: string;
+  /** Stable key for the section. Defaults to the label. */
+  readonly id?: string;
+  readonly options: readonly SelectOption[];
+}
+
+export type SelectItem = SelectOption | SelectOptionGroup;
+
+export function isSelectOptionGroup(item: SelectItem): item is SelectOptionGroup {
+  return 'options' in item && Array.isArray(item.options);
+}
+
+/** Flattens options and grouped sections into one list of options. */
+export function flattenSelectItems(items: readonly SelectItem[]): SelectOption[] {
+  return items.flatMap((item) => (isSelectOptionGroup(item) ? [...item.options] : [item]));
+}
+
 export interface SelectProps {
   readonly label?: ReactNode;
   readonly hint?: ReactNode;
@@ -29,7 +51,11 @@ export interface SelectProps {
   readonly disabled?: boolean;
   readonly placeholder?: string;
   readonly name?: string;
-  readonly options: readonly SelectOption[];
+  /**
+   * Options to choose from. Mix in `{ label, options }` groups to show labelled sections,
+   * e.g. accounts grouped by type. Empty groups are left out.
+   */
+  readonly options: readonly SelectItem[];
   readonly value?: string | null;
   readonly defaultValue?: string;
   readonly onChange?: (value: string) => void;
@@ -94,29 +120,20 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
         <Icon icon={ChevronDown} size="sm" tone="muted" />
       </AriaButton>
       <TopLayerPopover className="sl-listbox-popover" offset={6}>
-        <AriaListBox
-          items={options.map((opt) => ({ ...opt, id: opt.value }))}
-          className="sl-listbox"
-        >
-          {(item) => (
-            <AriaListBoxItem
-              id={item.id}
-              textValue={item.label}
-              isDisabled={item.disabled ?? false}
-              className="sl-listbox-option"
-            >
-              {({ isSelected }) => (
-                <>
-                  <span className="sl-listbox-option__text">
-                    <span>{item.label}</span>
-                    {item.description && (
-                      <span className="sl-listbox-option__desc">{item.description}</span>
-                    )}
-                  </span>
-                  {isSelected && <Icon icon={Check} size="sm" tone="primary" />}
-                </>
-              )}
-            </AriaListBoxItem>
+        <AriaListBox className="sl-listbox">
+          {options.map((item) =>
+            isSelectOptionGroup(item)
+              ? item.options.length > 0 && (
+                  <AriaListBoxSection
+                    key={`group:${item.id ?? item.label}`}
+                    id={`group:${item.id ?? item.label}`}
+                    className="sl-listbox-section"
+                  >
+                    <AriaHeader className="sl-listbox-section__header">{item.label}</AriaHeader>
+                    {item.options.map(renderOption)}
+                  </AriaListBoxSection>
+                )
+              : renderOption(item),
           )}
         </AriaListBox>
       </TopLayerPopover>
@@ -133,3 +150,27 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
 });
 
 Select.displayName = 'Select';
+
+function renderOption(item: SelectOption) {
+  return (
+    <AriaListBoxItem
+      key={item.value}
+      id={item.value}
+      textValue={item.label}
+      isDisabled={item.disabled ?? false}
+      className="sl-listbox-option"
+    >
+      {({ isSelected }) => (
+        <>
+          <span className="sl-listbox-option__text">
+            <span>{item.label}</span>
+            {item.description && (
+              <span className="sl-listbox-option__desc">{item.description}</span>
+            )}
+          </span>
+          {isSelected && <Icon icon={Check} size="sm" tone="primary" />}
+        </>
+      )}
+    </AriaListBoxItem>
+  );
+}

@@ -285,3 +285,21 @@ test('on-icon stays legible on icon-bg in every brand and theme', () => {
   }
   assert.match(css, /--sl-on-icon: var\(--sl-canvas\);/);
 });
+
+test('tokens.css exposes chart colours as --sl-chart-1..8 per theme', () => {
+  const block = (selector) => {
+    const start = css.indexOf(`${selector} {`);
+    assert.ok(start >= 0, `missing ${selector} block`);
+    return css.slice(start, css.indexOf('}', start));
+  };
+  const root = block(':root');
+  const dark = block('[data-theme="dark"]');
+  const black = block('[data-theme="black"]');
+  chartColors.light.forEach((hex, i) => {
+    assert.ok(root.includes(`--sl-chart-${i + 1}: ${hex};`), `light chart-${i + 1}`);
+  });
+  chartColors.dark.forEach((hex, i) => {
+    assert.ok(dark.includes(`--sl-chart-${i + 1}: ${hex};`), `dark chart-${i + 1}`);
+    assert.ok(black.includes(`--sl-chart-${i + 1}: ${hex};`), `black chart-${i + 1}`);
+  });
+});

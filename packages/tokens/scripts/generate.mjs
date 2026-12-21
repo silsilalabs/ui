@@ -75,6 +75,9 @@ function generateCss() {
     'focus-ring': 'var(--sl-primary)',
   };
 
+  // Categorical chart series as --sl-chart-1..8, selected per theme.
+  const chartVars = (list) => Object.fromEntries(list.map((hex, i) => [`chart-${i + 1}`, hex]));
+
   const transitionEntries = Object.fromEntries(
     Object.entries(transitions).map(([k, v]) => [`transition-${k}`, v]),
   );
@@ -86,16 +89,20 @@ function generateCss() {
         ...shared,
         ...transitionEntries,
         ...resolvedModes.light,
+        ...chartVars(charts.light),
         ...neutral,
       },
       ['color-scheme: light;'],
     ),
-    formatCssRule('[data-theme="dark"]', resolvedModes.dark, ['color-scheme: dark;']),
+    formatCssRule('[data-theme="dark"]', { ...resolvedModes.dark, ...chartVars(charts.dark) }, [
+      'color-scheme: dark;',
+    ]),
     formatCssRule(
       '[data-theme="black"]',
       {
         ...resolvedModes.dark,
         ...resolvedModes.black,
+        ...chartVars(charts.dark),
       },
       ['color-scheme: dark;'],
     ),

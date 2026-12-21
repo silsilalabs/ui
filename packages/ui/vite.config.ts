@@ -27,6 +27,7 @@ export default defineConfig({
         'lib/logo-assets/zewar': r('src/lib/logo-assets/zewar.ts'),
         'lib/logo-assets/khabar': r('src/lib/logo-assets/khabar.ts'),
         'foundations/ThemeProvider': r('src/foundations/ThemeProvider.tsx'),
+        'foundations/customBrand': r('src/foundations/customBrand.ts'),
         'foundations/MessagesContext': r('src/foundations/MessagesContext.tsx'),
         'foundations/Stack': r('src/foundations/Stack.tsx'),
         'foundations/Inline': r('src/foundations/Inline.tsx'),

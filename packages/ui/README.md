@@ -114,6 +114,35 @@ Pass `silsilaLocales({ languages: ['en', 'ar', 'fr'] })` to keep others. en-US a
 
 Library CSS lives in `@layer sl.reset, sl.tokens, sl.components;`. Unlayered CSS in your app always wins over library styles cleanly without `!important`.
 
+## Your own brand
+
+Built-in brands are `sifr` (alias `qadr`), `zewar`, `khabar` and `sabr`. An app or a client project can add its own with `defineBrand`, without a release of this library. A brand sets only the accent roles; surfaces, text, status colours, spacing and motion stay shared, so every component works unchanged.
+
+```tsx
+import { ThemeProvider } from '@silsilalabs/ui';
+import { brandContrast, defineBrand } from '@silsilalabs/ui/brand';
+
+export const tawfir = defineBrand('tawfir', {
+  light: { primary: '#1F5C4A', onPrimary: '#FDF8F0', secondary: '#DCEFE8', onSecondary: '#173F33' },
+  dark: { primary: '#8FD6BF', onPrimary: '#0B2A22', secondary: '#1D3B33', onSecondary: '#D6F3EA' },
+});
+
+<ThemeProvider customBrand={tawfir} theme="system">
+  <App />
+</ThemeProvider>;
+```
+
+- `defineBrand(name, { light, dark })` checks the name (lower case letters, digits and hyphens, not a built-in name) and that every colour is hex. `dark` is used for both the dark and black themes. `iconBg` and `onIcon` are optional and default to `primary` and `onPrimary`.
+- `ThemeProvider customBrand={brand}` sets `data-brand` to the brand's name and adds its CSS to the page. `useTheme().customBrand` gives the name.
+- `brandCss(brand)` returns the same CSS as a string, in the `sl.tokens` layer with light, dark, black, follow-the-system and print rules, for apps that build their CSS ahead of time or render on the server.
+- `brandContrast(brand)` returns the contrast of each text-on-accent pair. Check it in a test so a brand that is hard to read fails early:
+
+  ```ts
+  expect(brandContrast(tawfir).every((result) => result.passes)).toBe(true);
+  ```
+
+React Native apps keep using `getNativeTheme('neutral', mode)` from `@silsilalabs/tokens/native` and set the four accent colours on top of it.
+
 ## Extending components
 
 Apps never copy library source. Extend `@silsilalabs/ui` using three supported patterns:

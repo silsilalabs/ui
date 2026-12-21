@@ -137,6 +137,7 @@ export interface NativeTokens {
     readonly dropdown: number;
     readonly overlay: number;
     readonly modal: number;
+    readonly popover: number;
     readonly toast: number;
   };
   readonly shadows: Record<NativeThemeMode, NativeShadows>;

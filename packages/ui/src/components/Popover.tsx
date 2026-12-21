@@ -2,11 +2,11 @@ import { type DOMAttributes, type ReactElement, type ReactNode } from 'react';
 import {
   Dialog as AriaDialog,
   DialogTrigger as AriaDialogTrigger,
-  Popover as AriaPopover,
   Pressable,
   type PopoverProps as AriaPopoverProps,
 } from 'react-aria-components';
 import { cx } from '../lib/variants.js';
+import { TopLayerPopover } from '../lib/TopLayerPopover.js';
 
 export interface PopoverProps {
   readonly trigger: ReactElement;
@@ -36,11 +36,15 @@ export function Popover({
       {...(onOpenChange !== undefined ? { onOpenChange } : {})}
     >
       <Pressable>{trigger as ReactElement<DOMAttributes<Element>, string>}</Pressable>
-      <AriaPopover placement={placement} offset={offset} className={cx('sl-popover', className)}>
+      <TopLayerPopover
+        placement={placement}
+        offset={offset}
+        className={cx('sl-popover', className)}
+      >
         <AriaDialog className="sl-dialog">
           {({ close }) => (typeof children === 'function' ? children({ close }) : children)}
         </AriaDialog>
-      </AriaPopover>
+      </TopLayerPopover>
     </AriaDialogTrigger>
   );
 }

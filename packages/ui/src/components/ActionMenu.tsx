@@ -12,7 +12,6 @@ import {
   Menu as AriaMenu,
   MenuItem as AriaMenuItem,
   MenuTrigger as AriaMenuTrigger,
-  Popover as AriaPopover,
   Pressable,
   Separator as AriaSeparator,
 } from 'react-aria-components';
@@ -20,6 +19,7 @@ import { Icon } from '../foundations/Icon.js';
 import { useMessages } from '../foundations/MessagesContext.js';
 import { cx } from '../lib/variants.js';
 import { Sheet } from './Sheet.js';
+import { TopLayerPopover } from '../lib/TopLayerPopover.js';
 
 export interface ActionMenuItem {
   readonly id: string;
@@ -123,7 +123,11 @@ export function ActionMenu({ title, items, trigger, triggerLabel, className }: A
           <Icon icon={MoreVertical} size="sm" />
         </AriaButton>
       )}
-      <AriaPopover placement="bottom end" offset={6} className={cx('sl-menu-popover', className)}>
+      <TopLayerPopover
+        placement="bottom end"
+        offset={6}
+        className={cx('sl-menu-popover', className)}
+      >
         {title && <div className="sl-menu__title">{title}</div>}
         <AriaMenu
           aria-label={label}
@@ -151,7 +155,7 @@ export function ActionMenu({ title, items, trigger, triggerLabel, className }: A
             </Fragment>
           ))}
         </AriaMenu>
-      </AriaPopover>
+      </TopLayerPopover>
     </AriaMenuTrigger>
   );
 }

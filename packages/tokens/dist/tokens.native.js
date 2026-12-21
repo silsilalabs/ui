@@ -1355,6 +1355,7 @@ export const nativeTokens = {
     "dropdown": 200,
     "overlay": 300,
     "modal": 400,
+    "popover": 450,
     "toast": 500
   },
   "easing": {

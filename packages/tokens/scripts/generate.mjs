@@ -228,6 +228,7 @@ function buildWebTokensObject() {
         dropdown: Number(shared['z-dropdown']),
         overlay: Number(shared['z-overlay']),
         modal: Number(shared['z-modal']),
+        popover: Number(shared['z-popover']),
         toast: Number(shared['z-toast']),
       },
       breakpoints: {
@@ -370,6 +371,7 @@ export interface Tokens {
       readonly dropdown: number;
       readonly overlay: number;
       readonly modal: number;
+      readonly popover: number;
       readonly toast: number;
     };
     readonly breakpoints: {
@@ -678,6 +680,7 @@ function buildNativeObject() {
       dropdown: Number(shared['z-dropdown']),
       overlay: Number(shared['z-overlay']),
       modal: Number(shared['z-modal']),
+      popover: Number(shared['z-popover']),
       toast: Number(shared['z-toast']),
     },
     easing: {
@@ -948,6 +951,7 @@ export interface NativeTokens {
     readonly dropdown: number;
     readonly overlay: number;
     readonly modal: number;
+    readonly popover: number;
     readonly toast: number;
   };
   readonly shadows: Record<NativeThemeMode, NativeShadows>;

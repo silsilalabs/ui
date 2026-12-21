@@ -17,13 +17,13 @@ import {
   Group as AriaGroup,
   Heading as AriaHeading,
   Label as AriaLabel,
-  Popover as AriaPopover,
   RangeCalendar as AriaRangeCalendar,
 } from 'react-aria-components';
 import { Icon } from '../foundations/Icon.js';
 import { useMessages } from '../foundations/MessagesContext.js';
 import { useTheme } from '../foundations/ThemeProvider.js';
 import { cx } from '../lib/variants.js';
+import { TopLayerPopover } from '../lib/TopLayerPopover.js';
 
 function safeParseDate(iso?: string | null): CalendarDate | null {
   if (!iso) return null;
@@ -124,7 +124,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function D
           <span>{error}</span>
         </p>
       )}
-      <AriaPopover placement="bottom start" offset={6} className="sl-popover">
+      <TopLayerPopover placement="bottom start" offset={6} className="sl-popover">
         <AriaDialog className="sl-dialog">
           <AriaCalendar className="sl-calendar">
             <header className="sl-calendar__header">
@@ -154,7 +154,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function D
             </AriaCalendarGrid>
           </AriaCalendar>
         </AriaDialog>
-      </AriaPopover>
+      </TopLayerPopover>
     </AriaDatePicker>
   );
 });
@@ -279,7 +279,7 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
             <span>{error}</span>
           </p>
         )}
-        <AriaPopover placement="bottom start" offset={6} className="sl-popover">
+        <TopLayerPopover placement="bottom start" offset={6} className="sl-popover">
           <AriaDialog className="sl-dialog">
             <AriaRangeCalendar className="sl-calendar">
               <header className="sl-calendar__header">
@@ -309,7 +309,7 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
               </AriaCalendarGrid>
             </AriaRangeCalendar>
           </AriaDialog>
-        </AriaPopover>
+        </TopLayerPopover>
       </AriaDateRangePicker>
     );
   },

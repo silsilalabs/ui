@@ -105,6 +105,7 @@ export interface Tokens {
       readonly dropdown: number;
       readonly overlay: number;
       readonly modal: number;
+      readonly popover: number;
       readonly toast: number;
     };
     readonly breakpoints: {

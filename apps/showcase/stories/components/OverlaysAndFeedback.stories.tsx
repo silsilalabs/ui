@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Copy, Edit, Info, Trash2 } from 'lucide-react';
 import {
@@ -15,6 +15,7 @@ import {
   InlineMessage,
   OfflineBanner,
   Popover,
+  Select,
   Sheet,
   Stack,
   Text,
@@ -231,4 +232,103 @@ export const AllOverlaysAndFeedback: StoryObj = {
       <OverlaysDemo />
     </ToastProvider>
   ),
+};
+
+const CATEGORY_OPTIONS = [
+  { value: 'groceries', label: 'Groceries' },
+  { value: 'dining', label: 'Dining', description: 'Cafes and restaurants' },
+  { value: 'transport', label: 'Transport' },
+  { value: 'bills', label: 'Bills' },
+  { value: 'gold', label: 'Gold & jewellery' },
+];
+
+function SelectInOverlaysShowcase() {
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [category, setCategory] = useState<string | null>(null);
+  return (
+    <Stack gap="3">
+      <Text variant="caption" tone="muted">
+        Option lists open above Dialog and Sheet (they use --sl-z-popover, which sits above
+        --sl-z-modal), stay reachable for screen readers, and Escape closes only the list.
+      </Text>
+      <Inline gap="3">
+        <Button variant="primary" onClick={() => setDialogOpen(true)}>
+          Select in Dialog
+        </Button>
+        <Button variant="secondary" onClick={() => setSheetOpen(true)}>
+          Select in Sheet
+        </Button>
+      </Inline>
+      <Text variant="label">Category: {category ?? 'none'}</Text>
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen} title="Edit transaction">
+        <Select
+          label="Category"
+          options={CATEGORY_OPTIONS}
+          value={category}
+          onChange={setCategory}
+        />
+      </Dialog>
+      <Sheet open={sheetOpen} onOpenChange={setSheetOpen} title="Filter">
+        <Select
+          label="Category"
+          options={CATEGORY_OPTIONS}
+          value={category}
+          onChange={setCategory}
+        />
+      </Sheet>
+    </Stack>
+  );
+}
+
+export const SelectInsideDialogAndSheet: StoryObj = {
+  name: 'Select inside Dialog and Sheet',
+  render: () => <SelectInOverlaysShowcase />,
+};
+
+function SelectInNativeDialogShowcase() {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [category, setCategory] = useState<string | null>(null);
+  return (
+    <Stack gap="3">
+      <Text variant="caption" tone="muted">
+        Apps with their own native &lt;dialog&gt; (opened with showModal(), as in Sifr) put it in
+        the browser top layer. The option list follows the trigger into that dialog so it stays
+        visible and clickable.
+      </Text>
+      <Inline gap="3">
+        <Button variant="primary" onClick={() => dialogRef.current?.showModal()}>
+          Select in native dialog
+        </Button>
+      </Inline>
+      <Text variant="label">Category: {category ?? 'none'}</Text>
+      <dialog
+        ref={dialogRef}
+        aria-label="Native dialog"
+        style={{
+          border: '1px solid var(--sl-line)',
+          borderRadius: 'var(--sl-radius-card)',
+          background: 'var(--sl-surface)',
+          color: 'var(--sl-text)',
+          padding: 'var(--sl-space-5)',
+          minInlineSize: '20rem',
+        }}
+      >
+        <Stack gap="4">
+          <Select
+            label="Category"
+            options={CATEGORY_OPTIONS}
+            value={category}
+            onChange={setCategory}
+          />
+          <Button onClick={() => dialogRef.current?.close()}>Close</Button>
+        </Stack>
+      </dialog>
+    </Stack>
+  );
+}
+
+export const SelectInsideNativeDialog: StoryObj = {
+  name: 'Select inside a native <dialog>',
+  render: () => <SelectInNativeDialogShowcase />,
 };

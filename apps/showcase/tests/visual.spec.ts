@@ -5,16 +5,15 @@ import {
   THEME_LOCALE_PAIRS,
   applyGlobals,
   directionFor,
-  isScreenStory,
   openStory,
 } from './support/storybook.js';
 
 /**
  * Screenshot regression for every story x brand x theme (light/dark/black) x locale
- * (en LTR / ar RTL). Component stories are captured at desktop size; example screens
- * at both phone and desktop, since their layout changes between the two.
+ * (en LTR / ar RTL), at phone and desktop size: many components change layout on
+ * phones (Table becomes cards, AppShell swaps the sidebar for BottomNav).
  *
- * Baselines are not committed (about 1,000 full-page PNGs). CI keeps them as an
+ * Baselines are not committed (about 1,800 full-page PNGs). CI keeps them as an
  * artifact of the latest main run and compares pull requests against it; see
  * .github/workflows/ci.yml and apps/showcase/README.md.
  */
@@ -31,10 +30,6 @@ test.describe('visual: every story x brand x theme x locale', () => {
 
     for (const brand of BRANDS) {
       test(`${story.id} [${brand}]`, async ({ page }, testInfo) => {
-        test.skip(
-          testInfo.project.name === 'phone' && !isScreenStory(story.id),
-          'Component stories are captured at desktop size only',
-        );
         await page.clock.setFixedTime(FIXED_NOW);
 
         let first = true;

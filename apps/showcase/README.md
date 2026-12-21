@@ -33,14 +33,14 @@ findings is attached to it as `axe-findings.json` in the HTML report.
 
 ### Screenshots (`tests/visual.spec.ts`)
 
-Full-page screenshots at desktop size for every story, and also at phone size for the
-example screens. The clock is fixed and motion reduced so runs are repeatable. A
+Full-page screenshots of every story at phone (390x844) and desktop (1440x900) size,
+since many components change layout on phones. The clock is fixed and motion reduced so runs are repeatable. A
 screenshot fails when more than 25 pixels differ. The messages catalogue is skipped
 (text only, very tall); axe still covers it.
 
 ## Baselines live in CI
 
-There are about 1,100 screenshots (about 75 MB), and fonts render differently on every
+There are about 1,800 screenshots (about 120 MB), and fonts render differently on every
 OS, so baselines are not committed:
 
 1. Every push to `main` records fresh screenshots and uploads them as the

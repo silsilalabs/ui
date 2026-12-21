@@ -73,6 +73,7 @@ export default defineConfig({
         'components/Spinner': r('src/components/Spinner.tsx'),
         'components/EmptyState': r('src/components/EmptyState.tsx'),
         'components/ErrorState': r('src/components/ErrorState.tsx'),
+        'components/ErrorBoundary': r('src/components/ErrorBoundary.tsx'),
         'components/Dialog': r('src/components/Dialog.tsx'),
         'components/ConfirmDialog': r('src/components/ConfirmDialog.tsx'),
         'components/Sheet': r('src/components/Sheet.tsx'),

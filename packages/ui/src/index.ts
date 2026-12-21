@@ -174,6 +174,11 @@ export {
   type ErrorStateProps,
   type ErrorStateVariant,
 } from './components/ErrorState.js';
+export {
+  ErrorBoundary,
+  type ErrorBoundaryFallbackProps,
+  type ErrorBoundaryProps,
+} from './components/ErrorBoundary.js';
 export { Skeleton, type SkeletonProps } from './components/Skeleton.js';
 export { Spinner, type SpinnerProps } from './components/Spinner.js';
 export { Tag, type TagProps } from './components/Tag.js';

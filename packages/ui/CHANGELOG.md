@@ -1,5 +1,21 @@
 # @silsilalabs/ui
 
+## 1.0.0-beta.3
+
+### Patch Changes
+
+- 6cab143: Accessibility fixes found by the new axe sweep (every story x brand x light/dark/black x English/Arabic):
+  
+  - tokens: emit an explicit `[data-theme="light"]` rule, so a light `ThemeProvider target="scoped"` inside a dark or black page gets light neutrals instead of inheriting dark ones (text was failing contrast).
+  - `Accordion`, `EmptyState`, `ErrorState`: new optional `headingLevel` prop (default 3, unchanged) so titles fit the page outline.
+  - `LoginForm`: new optional `headingLevel` prop (default 2, unchanged); use 1 on a standalone sign-in page.
+  - `Table`: the row-actions column header now has visually hidden text instead of an empty cell with `aria-label`.
+  - `AppShell`: the skip link is now a bare `<a>` with the hidden-until-focused classes, so it is recognised as a skip link.
+- 4ba4721: Khabar's Screen/Play mark is approved, so `Logo` and `AppIcon` now show it for `brand="khabar"` automatically, like the other brands. Apps no longer need `registerLogoAssets('khabar', khabarLogos)`.
+- Updated dependencies [6cab143]
+  - @silsilalabs/tokens@1.0.0-beta.3
+  - @silsilalabs/messages@1.0.0-beta.3
+
 ## 1.0.0-beta.2
 
 ### Minor Changes

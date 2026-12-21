@@ -472,18 +472,6 @@
       "types": "./dist/components/CodeInput.d.ts",
       "import": "./dist/components/CodeInput.js"
     },
-    "./tour": {
-      "types": "./dist/components/Tour.d.ts",
-      "import": "./dist/components/Tour.js"
-    },
-    "./stepper": {
-      "types": "./dist/components/Stepper.d.ts",
-      "import": "./dist/components/Stepper.js"
-    },
-    "./timeline": {
-      "types": "./dist/components/Timeline.d.ts",
-      "import": "./dist/components/Timeline.js"
-    },
     "./calendar": {
       "types": "./dist/components/Calendar.d.ts",
       "import": "./dist/components/Calendar.js"
@@ -496,9 +484,9 @@
       "types": "./dist/components/DateTimeField.d.ts",
       "import": "./dist/components/DateTimeField.js"
     },
-    "./virtual-list": {
-      "types": "./dist/components/VirtualList.d.ts",
-      "import": "./dist/components/VirtualList.js"
+    "./stepper": {
+      "types": "./dist/components/Stepper.d.ts",
+      "import": "./dist/components/Stepper.js"
     },
     "./timeline": {
       "types": "./dist/components/Timeline.d.ts",

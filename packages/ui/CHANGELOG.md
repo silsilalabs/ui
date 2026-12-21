@@ -1,5 +1,47 @@
 # @silsilalabs/ui
 
+## 1.0.0-beta.4
+
+### Minor Changes
+
+- 9c8daff: New `ChoiceCardGroup` and `ChoiceCard` (`@silsilalabs/ui/choice-card`): whole-card options with a title, description, icon and an end slot for a price or badge, as a radio group (default) or a checkbox group (`selectionMode="multiple"`). New `ColorInput` (`./color-input`): free colour choice with a hex field and a swatch button that opens a saturation/brightness area and a hue slider; `onChange` gets uppercase `#RRGGBB`. Message `input.pickColor` in English and Arabic.
+- dd1c05c: New `ContextMenu` (right-click, touch long-press, Shift+F10 or the Menu key; bottom sheet on phone) and `HoverCard` (non-modal preview on hover, focus or long-press, built on react-aria's `PreviewTrigger`). Subpaths `@silsilalabs/ui/context-menu` and `@silsilalabs/ui/hover-card`.
+- 98af0ca: tokens.css now follows `prefers-color-scheme` without JavaScript. A page with no `data-theme` on `<html>` (for example before the app's script runs) or with `data-theme="system"` gets the dark neutrals, dark chart series and the brand's dark roles when the OS is dark. Explicit `light`, `dark` and `black` themes are unchanged.
+- 0487c24: Density, contrast, forced colours and print. `data-density="compact"` (or `ThemeProvider density="compact"`) tightens spacing and shrinks controls to 36px on fine pointers only, so touch targets stay 44px. `data-contrast="more"` (or `ThemeProvider contrast="more"`, or the OS `prefers-contrast: more`) strengthens muted text, dividers and borders in every theme. Token roles map to system colours in forced-colours mode, and printing uses light colours with no shadows; `sl-no-print` and `sl-print-only` classes control what prints. React Native: `getNativeTheme(brand, mode, density?)` and `nativeDensities`. Existing defaults are unchanged.
+- 42afb85: Add two larger display sizes for marketing pages: `type-display-lg` (48/56) and `type-display-xl` (64/72) tokens (also `type.displayLg` / `type.displayXl` in the JS and native tokens), and `Heading size="display-lg" | "display-xl"`. On phones each steps down one size, and Arabic headings keep normal letter spacing.
+- a5b4d38: New `AvatarGroup` (overlapping avatars with a "+N"), `NotificationDot` (dot or count on an icon, with a screen-reader label), `Image` (aspect ratio, lazy loading and a fallback when it fails), `ScrollArea` (focusable, named scrolling region with edge shadows) and `ToggleGroup` (toggle buttons in single or multiple mode), each with its own subpath. Messages `a11y.moreAvatars` and `a11y.newNotifications`, with Arabic plural forms.
+- 3a29317: New `ErrorBoundary` (`@silsilalabs/ui/error-boundary`): catches render errors below it and shows `ErrorState` with "Try again" (or your `fallback`), with `onError`, `onReset` and `resetKeys`. New server-rendering check in the test suite: every subpath imports in plain Node with no `window` or `document`, and the main components render to a string.
+- 98b6124: Locale-aware formatters for English and Arabic: `formatNumber`, `formatPercent`, `formatCurrency` (minor units, the currency's own decimals), `formatDate`, `formatTime`, `formatDateTime`, `formatDateRange`, `formatRelativeTime` ("yesterday", "قبل يومين"), `formatList`, `createFormatter` and `toIntlLocale`, with optional region, Eastern Arabic digits and time zone. They live in `@silsilalabs/messages` so React Native apps can use them. `@silsilalabs/ui` re-exports them from a new `./format` subpath (and the root) with a `useFormatter()` hook bound to the current locale.
+- be34ef0: Add token-driven marketing pieces for public sites: `Hero` (eyebrow, display title, description, actions, media, note), `Section` (eyebrow, title, description over any content, as a labelled region), `FeatureGrid` (icon, title and description list in 2 to 4 columns) and `Footer` (brand, link groups in a labelled nav, legal row). Each has its own subpath (`/hero`, `/section`, `/feature-grid`, `/footer`). Adds the `nav.footer` message in English and Arabic.
+- 4fcee60: New `CodeInput` (`./code-input`): one-time code or PIN in separate boxes over a single input, so paste, SMS autofill and screen readers work; `kind`, `secret`, `onComplete`. New `Stepper` (`./stepper`) for multi-step forms and onboarding, with `aria-current="step"`, a spoken "Step 2 of 4" and optional going back to completed steps. New `Timeline` (`./timeline`) for event history. Messages `input.codeLabel`, `input.codeHint`, `step.progress`, `step.completed` and `step.current` in English and Arabic.
+- ceeb13a: Field additions, all backwards compatible:
+  
+  - `PasswordField`: `renderToggle` lets an app supply its own show/hide control; `visible`, `defaultVisible`, `onVisibleChange` and `hideToggle` control the state.
+  - `Slider`: new `marks` prop (`true` for one tick per `step`, or an array of values with optional labels).
+  - New `RangeSlider` (two thumbs, `[start, end]` value) in the `./slider` subpath.
+  - New `FileInput` in the `./file-drop` subpath: a compact single-file field that sits in a form row.
+  - messages: new `input.noFileChosen` key (English and Arabic).
+- 4a7ce26: `Select` takes grouped options: put `{ label, options }` groups in `options` to show labelled sections (for example accounts grouped by type). Groups and plain options can be mixed, empty groups are skipped, and screen readers announce each section by its label. New exports: `SelectItem`, `SelectOptionGroup`, `isSelectOptionGroup` and `flattenSelectItems`. Existing flat `options` work as before.
+- 027a897: New `NavLink` (`@silsilalabs/ui/nav-link`): header navigation link with an active state that sets `aria-current`. New `CodeBlock` (`./code-block`): monospace block with a copy button that always reads left to right. New `CopyButton` (`./copy-button`) that copies text and announces "Copied". New `Kbd` (`./kbd`) for keys and shortcuts. Messages: `action.copy`, `action.copied` and `a11y.code` in English and Arabic.
+- 18a756f: Table: Shift+click or Shift+Space on a row's checkbox selects (or clears) every row between it and the last row toggled. On by default; turn it off with `rangeSelection={false}`. New `InlineCombobox` (`@silsilalabs/ui/inline-combobox`): a compact combobox that edits one value in place, such as a category inside a Table cell. It reads as text until hovered or focused, filters as you type, commits only when an option is picked, and Escape puts the old value back.
+- 65983ad: New build plugin `silsilaLocales()` at `@silsilalabs/ui/vite-plugin` (Vite or Rollup) that drops react-aria's translated strings for locales an app doesn't ship, keeping English and Arabic by default. In a small app with Select, DatePicker, Dialog and Sheet the initial JavaScript went from 178.1 kB to 159.5 kB gzip (583.7 to 523.2 kB raw).
+- 7c44476: New `@silsilalabs/ui/hooks` subpath (also exported from the root): `useMediaQuery`, `usePrefersReducedMotion`, `usePrefersDarkScheme`, `useDisclosure`, `useFocusTrap` with `getTabbableElements` (`useToast` stays in `@silsilalabs/ui/toast`). All of them are safe to call during server rendering.
+
+### Patch Changes
+
+- Updated dependencies [9c8daff]
+- Updated dependencies [98af0ca]
+- Updated dependencies [0487c24]
+- Updated dependencies [42afb85]
+- Updated dependencies [a5b4d38]
+- Updated dependencies [98b6124]
+- Updated dependencies [be34ef0]
+- Updated dependencies [4fcee60]
+- Updated dependencies [ceeb13a]
+- Updated dependencies [027a897]
+  - @silsilalabs/messages@1.0.0-beta.4
+  - @silsilalabs/tokens@1.0.0-beta.4
+
 ## 1.0.0-beta.3
 
 ### Patch Changes

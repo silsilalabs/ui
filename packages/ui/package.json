@@ -1,6 +1,6 @@
 {
   "name": "@silsilalabs/ui",
-  "version": "1.0.0-beta.3",
+  "version": "1.0.0-beta.4",
   "description": "Shared Silsila Labs design tokens, brand assets, and React UI components",
   "repository": {
     "type": "git",
@@ -489,8 +489,8 @@
   ],
   "dependencies": {
     "@internationalized/date": "^3.12.4",
-    "@silsilalabs/messages": "1.0.0-beta.3",
-    "@silsilalabs/tokens": "1.0.0-beta.3",
+    "@silsilalabs/messages": "1.0.0-beta.4",
+    "@silsilalabs/tokens": "1.0.0-beta.4",
     "react-aria-components": "^1.23.0"
   },
   "peerDependencies": {

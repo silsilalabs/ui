@@ -1,15 +1,19 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
+  Button,
   Checkbox,
   ColorSwatchPicker,
   Combobox,
   Divider,
   FileDrop,
+  FileInput,
   Grid,
   MultiSelect,
+  PasswordField,
   Radio,
   RadioGroup,
+  RangeSlider,
   Select,
   Slider,
   Stack,
@@ -24,7 +28,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          'Accessible selection controls built on React Aria Components (`Select`, `Combobox`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`) plus `MultiSelect`, `TagInput`, `ColorSwatchPicker`, and `FileDrop`.',
+          'Accessible selection controls built on React Aria Components (`Select`, `Combobox`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `RangeSlider`) plus `MultiSelect`, `TagInput`, `ColorSwatchPicker`, `FileDrop` and the single-file `FileInput`. `Slider` takes `step` and `marks` (`true` for one per step, or values with labels). `PasswordField` accepts `renderToggle` for an app-provided show/hide control.',
       },
     },
   },
@@ -145,4 +149,71 @@ function SelectionShowcase() {
 
 export const AllSelectionControls: StoryObj = {
   render: () => <SelectionShowcase />,
+};
+
+function SliderAndFileShowcase() {
+  const [step, setStep] = useState(3);
+  const [range, setRange] = useState<[number, number]>([200, 800]);
+  const [receipt, setReceipt] = useState<File | null>(null);
+  const [visible, setVisible] = useState(false);
+
+  return (
+    <Stack gap="5" style={{ maxInlineSize: '36rem' }}>
+      <Slider
+        label="Reminder lead time (hours)"
+        minValue={0}
+        maxValue={6}
+        step={1}
+        value={step}
+        onChange={setStep}
+        marks
+      />
+      <Slider
+        label="Savings rate"
+        minValue={0}
+        maxValue={50}
+        step={5}
+        defaultValue={20}
+        marks={[
+          { value: 0, label: '0%' },
+          { value: 25, label: '25%' },
+          { value: 50, label: '50%' },
+        ]}
+        formatValue={(v) => `${v}%`}
+      />
+      <RangeSlider
+        label="Amount between"
+        minValue={0}
+        maxValue={1000}
+        step={50}
+        value={range}
+        onChange={setRange}
+        thumbLabels={['Minimum amount', 'Maximum amount']}
+        formatValue={([lo, hi]) => `AED ${lo} – ${hi}`}
+      />
+      <FileInput
+        label="Receipt"
+        hint="One image or PDF, up to 5 MB"
+        accept="image/*,.pdf"
+        maxSizeBytes={5 * 1024 * 1024}
+        value={receipt}
+        onChange={setReceipt}
+      />
+      <PasswordField
+        label="Password with app toggle"
+        defaultValue="correct horse"
+        visible={visible}
+        onVisibleChange={setVisible}
+        renderToggle={({ visible: shown, toggle, label }) => (
+          <Button variant="ghost" size="sm" aria-pressed={shown} onClick={toggle}>
+            {label}
+          </Button>
+        )}
+      />
+    </Stack>
+  );
+}
+
+export const SlidersAndFileInput: StoryObj = {
+  render: () => <SliderAndFileShowcase />,
 };

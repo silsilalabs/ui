@@ -134,6 +134,7 @@ export const ar: Readonly<Record<BuiltinMessageKey, MessageValue>> = {
   'input.fileDropTitle': 'أسقط الملفات هنا أو اختر من جهازك',
   'input.fileDropButton': 'اختيار ملف',
   'input.fileTooLarge': 'يتجاوز الملف الحد الأقصى المسموح به للحجم.',
+  'input.noFileChosen': 'لم يتم اختيار ملف',
   'input.tagPlaceholder': 'أضف وسمًا…',
   'error.title': 'حدث خطأ ما',
   'error.offlineTitle': 'أنت غير متصل بالإنترنت',

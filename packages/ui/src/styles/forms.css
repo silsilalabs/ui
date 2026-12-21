@@ -701,6 +701,59 @@
     opacity: 0.52;
   }
 
+  .sl-slider--labelled-marks {
+    padding-block-end: var(--sl-space-5);
+  }
+
+  .sl-slider__marks {
+    position: absolute;
+    inset-inline: 0;
+    inset-block: 0;
+    pointer-events: none;
+  }
+
+  .sl-slider__mark {
+    position: absolute;
+    inset-block-start: 50%;
+    inline-size: 4px;
+    block-size: 4px;
+    margin-block-start: -2px;
+    margin-inline-start: -2px;
+    border-radius: var(--sl-radius-pill);
+    background-color: var(--sl-muted);
+  }
+
+  .sl-slider__mark--active {
+    background-color: var(--sl-on-primary);
+  }
+
+  .sl-slider__mark-label {
+    position: absolute;
+    inset-block-start: calc(var(--sl-touch-target-web) / 2 + var(--sl-space-1));
+    left: 50%;
+    translate: -50% 0;
+    white-space: nowrap;
+    color: var(--sl-muted);
+    font-size: var(--sl-type-label-size);
+    line-height: var(--sl-type-label-line);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Keep the labels of end marks inside the track instead of centred past it. */
+  .sl-slider__mark--first .sl-slider__mark-label,
+  .sl-slider__mark--last .sl-slider__mark-label {
+    left: auto;
+    translate: none;
+  }
+
+  .sl-slider__mark--first .sl-slider__mark-label {
+    inset-inline-start: 0;
+  }
+
+  .sl-slider__mark--last .sl-slider__mark-label {
+    inset-inline-end: 0;
+  }
+
   /* ------------------------------------------------------------------------ */
   /* ColorSwatchPicker                                                        */
   /* ------------------------------------------------------------------------ */
@@ -799,6 +852,52 @@
   .sl-file-drop--disabled {
     opacity: 0.56;
     cursor: not-allowed;
+  }
+
+  /* FileInput: compact single file, native input stretched over the control */
+  .sl-file-input {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .sl-file-input__native {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  .sl-file-input__native:disabled {
+    cursor: not-allowed;
+  }
+
+  .sl-file-input__name {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sl-file-input__name--empty {
+    color: var(--sl-muted);
+  }
+
+  .sl-file-input__button {
+    flex-shrink: 0;
+    padding: var(--sl-space-1) var(--sl-space-3);
+    border-radius: var(--sl-space-2);
+    background-color: var(--sl-secondary);
+    color: var(--sl-on-secondary, var(--sl-text));
+    font-size: var(--sl-type-label-size);
+    font-weight: var(--sl-font-weight-semibold);
+  }
+
+  .sl-file-input__clear {
+    position: relative;
+    z-index: 1;
   }
 
   .sl-file-drop__list {

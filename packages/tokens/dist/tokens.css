@@ -28,6 +28,10 @@
     --sl-space-8: 64px;
     --sl-type-display-size: 32px;
     --sl-type-display-line: 36px;
+    --sl-type-display-lg-size: 48px;
+    --sl-type-display-lg-line: 56px;
+    --sl-type-display-xl-size: 64px;
+    --sl-type-display-xl-line: 72px;
     --sl-type-title-size: 24px;
     --sl-type-title-line: 30px;
     --sl-type-section-size: 18px;

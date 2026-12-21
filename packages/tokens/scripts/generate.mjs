@@ -219,6 +219,14 @@ function buildWebTokensObject() {
           size: parsePx(shared['type-display-size']),
           lineHeight: parsePx(shared['type-display-line']),
         },
+        displayLg: {
+          size: parsePx(shared['type-display-lg-size']),
+          lineHeight: parsePx(shared['type-display-lg-line']),
+        },
+        displayXl: {
+          size: parsePx(shared['type-display-xl-size']),
+          lineHeight: parsePx(shared['type-display-xl-line']),
+        },
         title: {
           size: parsePx(shared['type-title-size']),
           lineHeight: parsePx(shared['type-title-line']),
@@ -377,6 +385,8 @@ export interface Tokens {
     };
     readonly type: {
       readonly display: { readonly size: number; readonly lineHeight: number };
+      readonly displayLg: { readonly size: number; readonly lineHeight: number };
+      readonly displayXl: { readonly size: number; readonly lineHeight: number };
       readonly title: { readonly size: number; readonly lineHeight: number };
       readonly section: { readonly size: number; readonly lineHeight: number };
       readonly body: { readonly size: number; readonly lineHeight: number };
@@ -659,6 +669,14 @@ function buildNativeObject() {
         fontSize: parsePx(shared['type-display-size']),
         lineHeight: parsePx(shared['type-display-line']),
       },
+      displayLg: {
+        fontSize: parsePx(shared['type-display-lg-size']),
+        lineHeight: parsePx(shared['type-display-lg-line']),
+      },
+      displayXl: {
+        fontSize: parsePx(shared['type-display-xl-size']),
+        lineHeight: parsePx(shared['type-display-xl-line']),
+      },
       title: {
         fontSize: parsePx(shared['type-title-size']),
         lineHeight: parsePx(shared['type-title-line']),
@@ -939,6 +957,8 @@ export interface NativeTokens {
   };
   readonly type: {
     readonly display: NativeTypeStyle;
+    readonly displayLg: NativeTypeStyle;
+    readonly displayXl: NativeTypeStyle;
     readonly title: NativeTypeStyle;
     readonly section: NativeTypeStyle;
     readonly body: NativeTypeStyle;

@@ -154,6 +154,24 @@ describe('Layout, Typography, Icon, Brand, and Utility foundations', () => {
     expect(gridRef.current?.style.getPropertyValue('--sl-grid-min')).toBe('12rem');
   });
 
+  it('renders marketing display Heading sizes without changing the level', () => {
+    render(
+      <>
+        <Heading level={1} size="display-xl">
+          Budget calmly
+        </Heading>
+        <Heading level={2} size="display-lg">
+          Every account in one place
+        </Heading>
+      </>,
+    );
+
+    const xl = screen.getByRole('heading', { level: 1, name: 'Budget calmly' });
+    const lg = screen.getByRole('heading', { level: 2, name: 'Every account in one place' });
+    expect(xl).toHaveClass('sl-heading', 'sl-heading--display-xl');
+    expect(lg).toHaveClass('sl-heading', 'sl-heading--display-lg');
+  });
+
   it('renders Heading, Text, Icon, VisuallyHidden, Divider, Logo, and AppIcon with zero axe issues', async () => {
     const headingRef = createRef<HTMLHeadingElement>();
     const textRef = createRef<HTMLElement>();

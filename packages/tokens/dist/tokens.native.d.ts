@@ -107,6 +107,8 @@ export interface NativeTokens {
   };
   readonly type: {
     readonly display: NativeTypeStyle;
+    readonly displayLg: NativeTypeStyle;
+    readonly displayXl: NativeTypeStyle;
     readonly title: NativeTypeStyle;
     readonly section: NativeTypeStyle;
     readonly body: NativeTypeStyle;

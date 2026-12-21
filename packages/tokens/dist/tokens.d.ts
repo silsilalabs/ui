@@ -93,6 +93,8 @@ export interface Tokens {
     };
     readonly type: {
       readonly display: { readonly size: number; readonly lineHeight: number };
+      readonly displayLg: { readonly size: number; readonly lineHeight: number };
+      readonly displayXl: { readonly size: number; readonly lineHeight: number };
       readonly title: { readonly size: number; readonly lineHeight: number };
       readonly section: { readonly size: number; readonly lineHeight: number };
       readonly body: { readonly size: number; readonly lineHeight: number };

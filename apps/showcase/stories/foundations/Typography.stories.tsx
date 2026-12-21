@@ -8,6 +8,27 @@ const meta: Meta = {
 
 export default meta;
 
+export const DisplaySizes: StoryObj = {
+  name: 'Display sizes (marketing)',
+  render: () => (
+    <Stack gap="5">
+      <Heading level={1} size="display-xl">
+        Display XL 64 / 72
+      </Heading>
+      <Heading level={2} size="display-lg">
+        Display LG 48 / 56
+      </Heading>
+      <Heading level={2} size="display">
+        Display 32 / 36
+      </Heading>
+      <Text variant="body" tone="muted">
+        Use the two larger sizes only for marketing pages and hero sections, once per page. On
+        phones they step down one size.
+      </Text>
+    </Stack>
+  ),
+};
+
 export const TypeScale: StoryObj = {
   render: () => (
     <Stack gap="4">

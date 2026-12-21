@@ -1316,6 +1316,14 @@ export const nativeTokens = {
       "fontSize": 32,
       "lineHeight": 36
     },
+    "displayLg": {
+      "fontSize": 48,
+      "lineHeight": 56
+    },
+    "displayXl": {
+      "fontSize": 64,
+      "lineHeight": 72
+    },
     "title": {
       "fontSize": 24,
       "lineHeight": 30

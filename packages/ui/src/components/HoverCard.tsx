@@ -1,5 +1,7 @@
 import {
+  cloneElement,
   forwardRef,
+  useId,
   type DOMAttributes,
   type HTMLAttributes,
   type ReactElement,
@@ -31,6 +33,12 @@ export interface HoverCardProps extends Pick<
   readonly placement?: AriaPopoverProps['placement'];
   readonly offset?: number;
   readonly disabled?: boolean;
+  /**
+   * Accessible name for the card. By default the card is named by its trigger
+   * (the trigger gets an id if it has none).
+   */
+  readonly 'aria-label'?: string;
+  readonly 'aria-labelledby'?: string;
   readonly children: ReactNode;
 }
 
@@ -53,9 +61,20 @@ export const HoverCard = forwardRef<HTMLElement, HoverCardProps>(function HoverC
     id,
     style,
     children,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
   },
   ref,
 ) {
+  const generatedId = useId();
+  const triggerProps = trigger.props as { id?: string };
+  const triggerId = triggerProps.id ?? `sl-hover-card-trigger-${generatedId}`;
+  const namedTrigger =
+    triggerProps.id === undefined ? cloneElement(trigger, { id: triggerId } as object) : trigger;
+  const labelProps =
+    ariaLabel !== undefined
+      ? { 'aria-label': ariaLabel }
+      : { 'aria-labelledby': ariaLabelledBy ?? triggerId };
   return (
     <AriaPreviewTrigger
       delay={delay}
@@ -65,7 +84,7 @@ export const HoverCard = forwardRef<HTMLElement, HoverCardProps>(function HoverC
       {...(onOpenChange !== undefined ? { onOpenChange } : {})}
       {...(disabled !== undefined ? { isDisabled: disabled } : {})}
     >
-      <Focusable>{trigger as ReactElement<DOMAttributes<Element>, string>}</Focusable>
+      <Focusable>{namedTrigger as ReactElement<DOMAttributes<Element>, string>}</Focusable>
       <TopLayerPopover
         ref={ref}
         placement={placement}
@@ -73,6 +92,7 @@ export const HoverCard = forwardRef<HTMLElement, HoverCardProps>(function HoverC
         className={cx('sl-popover', 'sl-hover-card', className)}
         {...(id !== undefined ? { id } : {})}
         {...(style !== undefined ? { style } : {})}
+        {...labelProps}
       >
         {children}
       </TopLayerPopover>

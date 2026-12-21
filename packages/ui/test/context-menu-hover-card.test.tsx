@@ -102,6 +102,29 @@ describe('HoverCard', () => {
     await user.tab();
     expect(await screen.findByText('500 mg, twice a day')).toBeInTheDocument();
     await expectNoAxeViolations(container);
+    // The card is portalled out of the container: it must have a name too.
+    expect(screen.getByRole('dialog', { name: 'Metformin' })).toBeInTheDocument();
+    await expectNoAxeViolations(document.body);
+  });
+
+  it('takes its own accessible name and keeps a trigger id', async () => {
+    const user = userEvent.setup();
+    render(
+      <HoverCard
+        delay={0}
+        aria-label="Medicine details"
+        trigger={
+          <Button id="med" variant="ghost">
+            Metformin
+          </Button>
+        }
+      >
+        <p>500 mg</p>
+      </HoverCard>,
+    );
+    await user.tab();
+    expect(await screen.findByRole('dialog', { name: 'Medicine details' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Metformin' })).toHaveAttribute('id', 'med');
   });
 
   it('respects controlled open state', () => {

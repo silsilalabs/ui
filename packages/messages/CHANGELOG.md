@@ -1,5 +1,20 @@
 # @silsilalabs/messages
 
+## 1.0.0-beta.6
+
+### Minor Changes
+
+- 5ad50d0: Add date and time components:
+  
+  - `Calendar` and `RangeCalendar` (`@silsilalabs/ui/calendar`): a month grid shown inline, with min and max dates, unavailable days, an error message and an optional second month.
+  - `TimePicker` (`@silsilalabs/ui/time-picker`): a time of day typed or stepped by parts, in and out as 24-hour `HH:mm`.
+  - `DateTimeField` (`@silsilalabs/ui/date-time-field`): a date and time in one field with a calendar popover, as `YYYY-MM-DDTHH:mm`.
+  - `DateRangePicker`'s calendar now shows the days between the start and end in the secondary colour, and calendar days grow to 44px on touch screens.
+  - New messages `date.calendar`, `date.time` and `date.dateTime` in English and Arabic.
+- 57cbfc1: Add `VirtualList` with infinite scroll (`@silsilalabs/ui/virtual-list`), `ReorderableList` for drag and keyboard reordering (`@silsilalabs/ui/reorderable-list`), `PullToRefresh` (`@silsilalabs/ui/pull-to-refresh`) and `Drawer`, which docks beside the content on wide screens and opens as a sheet on narrow ones (`@silsilalabs/ui/drawer`). New messages `action.reorder`, `action.refresh` and `loading.refreshing` in English and Arabic.
+- 3e7b123: Add `Tour` (`@silsilalabs/ui/tour`), a product tour of tips that point at parts of the page with Back, Next and Skip. New messages `tour.next`, `tour.done` and `tour.skip` in English and Arabic.
+- 26733ec: Add `Rating` and `RatingDisplay` (`@silsilalabs/ui/rating`), `PhoneField` with a country code picker (`@silsilalabs/ui/phone-field`), and `CommandPalette` opened with Cmd+K or Ctrl+K (`@silsilalabs/ui/command-palette`), with English and Arabic messages for each.
+
 ## 1.0.0-beta.5
 
 No changes in this release.

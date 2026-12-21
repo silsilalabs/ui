@@ -1,6 +1,6 @@
 {
   "name": "@silsilalabs/messages",
-  "version": "1.0.0-beta.5",
+  "version": "1.0.0-beta.6",
   "description": "Shared English and Arabic system message catalogue for Silsila Labs apps",
   "repository": {
     "type": "git",

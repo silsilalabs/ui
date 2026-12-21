@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Film, Gem, Wallet } from 'lucide-react';
-import { khabarLogos } from '@silsilalabs/ui/logo-assets/khabar';
 import {
   AppIcon,
   Divider,
@@ -10,12 +9,7 @@ import {
   Stack,
   Text,
   ThemeProvider,
-  registerLogoAssets,
 } from '@silsilalabs/ui';
-
-// Khabar's mark is a proposal pending approval, so it is opt-in: the showcase
-// registers it explicitly to preview it.
-registerLogoAssets('khabar', khabarLogos);
 
 const meta: Meta = {
   title: 'Foundations/Brand',

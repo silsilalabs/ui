@@ -4,6 +4,7 @@
 
 ### Minor Changes
 
+- 1b41e90: Add themed chart components: `LineChart`, `BarChart`, `DonutChart` and `Sparkline` (subpath `@silsilalabs/ui/chart`), driven by `--sl-*` tokens with legends, tooltips, keyboard exploration, screen-reader data tables and RTL mirroring. `tokens.css` now exposes the chart palette as `--sl-chart-1` … `--sl-chart-8` for light, dark and black themes.
 - de396f1: Logo files for Sifr, Zewar and Khabar (mark, one-ink mark, light and dark lockups, editable source) join Silsila, Qadr and Sabr in `logos/` and the brand map, so `Logo` and `AppIcon` show the Zewar mark for `brand="zewar"`, and `brand="sifr"` now shows a Sifr wordmark instead of Qadr's. Khabar's mark is a proposal pending approval, so it is not picked automatically: opt in with `registerLogoAssets('khabar', khabarLogos)` from `@silsilalabs/ui/logo-assets/khabar`.
 - de396f1: BottomNav items can expose a sheet's open state: set `expanded` (and `controls`, optional `hasPopup` and `triggerRef`) on an item such as "More" to render a button with `aria-expanded`, `aria-haspopup` and, while open, `aria-controls`. Sheet and Dialog accept an `id` to point `aria-controls` at.
 - de396f1: New `ButtonLink` (`@silsilalabs/ui/button-link`): a real `<a>` with Button's variants, sizes and icons. `external` opens a new tab safely and announces it with the new `a11y.opensInNewTab` message; `disabled` removes `href`, sets `aria-disabled` and leaves the tab order. `buttonVariants` is now exported.

@@ -10,3 +10,4 @@ packages/messages/dist/
 packages/ui/dist/*
 !packages/ui/dist/tokens.css
 !packages/ui/dist/tokens.json
+apps/showcase/tests/__snapshots__/

@@ -2,6 +2,8 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests',
+  // Matrix tests switch 6 theme x locale combos per test; give them room on slow runners.
+  timeout: 120_000,
   fullyParallel: true,
   forbidOnly: Boolean(process.env['CI']),
   retries: process.env['CI'] ? 1 : 0,
@@ -10,7 +12,11 @@ export default defineConfig({
   expect: {
     toHaveScreenshot: {
       animations: 'disabled',
-      maxDiffPixelRatio: 0.02,
+      caret: 'hide',
+      // Baselines come from the same CI runner image, so rendering is deterministic.
+      // An absolute pixel budget (not a ratio of a full page) keeps small changes,
+      // such as a corner radius on a few buttons, from slipping through.
+      maxDiffPixels: 25,
     },
   },
   use: {
@@ -18,6 +24,8 @@ export default defineConfig({
     browserName: 'chromium',
     headless: true,
     reducedMotion: 'reduce',
+    locale: 'en-US',
+    timezoneId: 'UTC',
   },
   webServer: {
     command: 'node scripts/serve-static.mjs',

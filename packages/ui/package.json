@@ -27,6 +27,10 @@
       "types": "./dist/foundations/ThemeProvider.d.ts",
       "import": "./dist/foundations/ThemeProvider.js"
     },
+    "./form-adapter": {
+      "types": "./dist/lib/formAdapter.d.ts",
+      "import": "./dist/lib/formAdapter.js"
+    },
     "./messages": {
       "types": "./dist/foundations/MessagesContext.d.ts",
       "import": "./dist/foundations/MessagesContext.js"
@@ -472,6 +476,18 @@
       "types": "./dist/components/CodeInput.d.ts",
       "import": "./dist/components/CodeInput.js"
     },
+    "./tour": {
+      "types": "./dist/components/Tour.d.ts",
+      "import": "./dist/components/Tour.js"
+    },
+    "./stepper": {
+      "types": "./dist/components/Stepper.d.ts",
+      "import": "./dist/components/Stepper.js"
+    },
+    "./timeline": {
+      "types": "./dist/components/Timeline.d.ts",
+      "import": "./dist/components/Timeline.js"
+    },
     "./calendar": {
       "types": "./dist/components/Calendar.d.ts",
       "import": "./dist/components/Calendar.js"
@@ -484,13 +500,37 @@
       "types": "./dist/components/DateTimeField.d.ts",
       "import": "./dist/components/DateTimeField.js"
     },
-    "./stepper": {
-      "types": "./dist/components/Stepper.d.ts",
-      "import": "./dist/components/Stepper.js"
+    "./virtual-list": {
+      "types": "./dist/components/VirtualList.d.ts",
+      "import": "./dist/components/VirtualList.js"
     },
-    "./timeline": {
-      "types": "./dist/components/Timeline.d.ts",
-      "import": "./dist/components/Timeline.js"
+    "./reorderable-list": {
+      "types": "./dist/components/ReorderableList.d.ts",
+      "import": "./dist/components/ReorderableList.js"
+    },
+    "./pull-to-refresh": {
+      "types": "./dist/components/PullToRefresh.d.ts",
+      "import": "./dist/components/PullToRefresh.js"
+    },
+    "./drawer": {
+      "types": "./dist/components/Drawer.d.ts",
+      "import": "./dist/components/Drawer.js"
+    },
+    "./brand": {
+      "types": "./dist/foundations/customBrand.d.ts",
+      "import": "./dist/foundations/customBrand.js"
+    },
+    "./rating": {
+      "types": "./dist/components/Rating.d.ts",
+      "import": "./dist/components/Rating.js"
+    },
+    "./phone-field": {
+      "types": "./dist/components/PhoneField.d.ts",
+      "import": "./dist/components/PhoneField.js"
+    },
+    "./command-palette": {
+      "types": "./dist/components/CommandPalette.d.ts",
+      "import": "./dist/components/CommandPalette.js"
     }
   },
   "files": [
@@ -508,7 +548,13 @@
   "peerDependencies": {
     "lucide-react": ">=1.0.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "react-hook-form": "^7.55.0"
+  },
+  "peerDependenciesMeta": {
+    "react-hook-form": {
+      "optional": true
+    }
   },
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly && node ../../scripts/sync-ui-assets.mjs",
@@ -516,5 +562,10 @@
   },
   "engines": {
     "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "@hookform/resolvers": "^5.9.2",
+    "react-hook-form": "^7.94.0",
+    "zod": "^4.6.7"
   }
 }

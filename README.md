@@ -38,4 +38,5 @@ npm run size              # Gzip size of every subpath export vs packages/ui/siz
 - [`packages/messages/README.md`](packages/messages/README.md): install, interpolation, Arabic plurals, app overrides & extensions.
 - [`packages/ui/README.md`](packages/ui/README.md): install, theming, extending components (Theme, Wrap, Slots), and how to add a new component.
 - [`apps/showcase/README.md`](apps/showcase/README.md): the accessibility and screenshot test matrix, and how CI baselines work.
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to make a change, write a component, and the deprecation policy.
 - [AGENTS.md](AGENTS.md): contributor and agent guidelines.

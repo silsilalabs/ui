@@ -114,3 +114,50 @@ export const LogosAndAppIcons: StoryObj = {
     </Stack>
   ),
 };
+
+const ICON_BRANDS = ['silsila', 'sifr', 'zewar', 'khabar', 'sabr'] as const;
+const iconUrls = import.meta.glob(
+  '../../../../packages/ui/icons/*/{icon-192,icon-maskable-512}.png',
+  {
+    eager: true,
+    query: '?url',
+    import: 'default',
+  },
+) as Record<string, string>;
+const iconUrl = (brand: string, file: string) =>
+  iconUrls[`../../../../packages/ui/icons/${brand}/${file}.png`];
+
+export const FaviconsAndAppIcons: StoryObj = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Ready-made favicon and web app manifest icons for each brand, from `@silsilalabs/ui/icons/<brand>/`. The maskable icon keeps the glyph inside the safe zone, so launchers that crop to a circle show all of it.',
+      },
+    },
+  },
+  render: () => (
+    <Inline gap="5">
+      {ICON_BRANDS.map((brand) => (
+        <Stack key={brand} gap="2">
+          <Inline gap="2">
+            <img
+              src={iconUrl(brand, 'icon-192')}
+              width={64}
+              height={64}
+              alt={`${brand} app icon`}
+            />
+            <img
+              src={iconUrl(brand, 'icon-maskable-512')}
+              width={64}
+              height={64}
+              alt={`${brand} maskable icon, cropped to a circle`}
+              style={{ borderRadius: '50%' }}
+            />
+          </Inline>
+          <Text tone="muted">{brand}</Text>
+        </Stack>
+      ))}
+    </Inline>
+  ),
+};

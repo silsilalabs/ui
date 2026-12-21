@@ -114,6 +114,30 @@ Pass `silsilaLocales({ languages: ['en', 'ar', 'fr'] })` to keep others. en-US a
 
 Library CSS lives in `@layer sl.reset, sl.tokens, sl.components;`. Unlayered CSS in your app always wins over library styles cleanly without `!important`.
 
+## Favicons and app icons
+
+`@silsilalabs/ui/icons/<brand>/` holds ready-made icons for each brand (`silsila`, `sifr`, `qadr`, `zewar`, `khabar`, `sabr`), built from the approved marks in `logos/`:
+
+| File | Use |
+| --- | --- |
+| `favicon.svg` | Browser tab icon in modern browsers |
+| `favicon-32.png` | Tab icon for browsers without SVG favicons |
+| `apple-touch-icon.png` | iPhone and iPad home screen (180px, square; iOS rounds the corners) |
+| `icon-192.png`, `icon-512.png` | Web app manifest, `purpose: "any"` |
+| `icon-maskable-512.png` | Web app manifest, `purpose: "maskable"`, glyph inside the safe zone |
+| `manifest.json` | The `icons` entries, `theme_color` and `background_color` to copy into `site.webmanifest` |
+
+Copy the folder for your brand into the app's `public/` directory, then:
+
+```html
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+```
+
+`npm run generate` rebuilds them when a mark changes, and `npm run check` fails if they are out of date.
+
 ## Extending components
 
 Apps never copy library source. Extend `@silsilalabs/ui` using three supported patterns:

@@ -491,12 +491,14 @@
     "./timeline": {
       "types": "./dist/components/Timeline.d.ts",
       "import": "./dist/components/Timeline.js"
-    }
+    },
+    "./icons/*": "./icons/*"
   },
   "files": [
     "README.md",
     "build",
     "dist",
+    "icons",
     "logos"
   ],
   "dependencies": {

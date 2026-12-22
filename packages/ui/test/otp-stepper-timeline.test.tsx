@@ -78,6 +78,11 @@ describe('Stepper', () => {
     await user.click(screen.getByRole('button', { name: /Income, Completed/ }));
     expect(onStepSelect).toHaveBeenCalledWith(0);
     expect(screen.getAllByRole('button')).toHaveLength(1);
+    // One hidden line between each pair of steps, none after the last.
+    const connectors = container.querySelectorAll('.sl-stepper__connector');
+    expect(connectors).toHaveLength(STEPS.length - 1);
+    connectors.forEach((line) => expect(line).toHaveAttribute('aria-hidden', 'true'));
+    expect(items.at(-1)?.querySelector('.sl-stepper__connector')).toBeNull();
     await expectNoAxeViolations(container);
   });
 

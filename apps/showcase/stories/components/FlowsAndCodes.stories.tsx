@@ -65,6 +65,49 @@ export const Steps: StoryObj = {
   render: () => <Wizard />,
 };
 
+const LONG_STEPS = [
+  { id: 'account', label: 'Your account', description: 'Name and email' },
+  { id: 'household', label: 'Household members', description: 'Who shares the budget' },
+  { id: 'accounts', label: 'Bank accounts', description: 'Cards and savings' },
+  { id: 'categories', label: 'Categories' },
+  { id: 'done', label: 'Done' },
+];
+
+/**
+ * Horizontal Stepper at every point of progress, with short and long labels. The line
+ * between steps sits in the space after each step's text, never across a label.
+ */
+export const HorizontalSteps: StoryObj = {
+  render: () => (
+    <Stack gap="5">
+      {[0, 1, 2, STEPS.length].map((current) => (
+        <Stepper
+          key={current}
+          aria-label={`Budget set-up, step ${Math.min(current + 1, STEPS.length)}`}
+          steps={STEPS}
+          current={current}
+          data-testid="horizontal-stepper"
+        />
+      ))}
+      <Stepper
+        aria-label="Household set-up"
+        steps={LONG_STEPS}
+        current={2}
+        data-testid="horizontal-stepper"
+      />
+      <div style={{ maxInlineSize: '40rem' }}>
+        <Stepper
+          aria-label="Narrow set-up"
+          steps={LONG_STEPS}
+          current={1}
+          onStepSelect={() => {}}
+          data-testid="horizontal-stepper"
+        />
+      </div>
+    </Stack>
+  ),
+};
+
 export const History: StoryObj = {
   render: () => (
     <div style={{ maxInlineSize: '28rem' }}>

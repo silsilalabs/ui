@@ -684,21 +684,33 @@
 
   .sl-stepper__step {
     position: relative;
+    display: flex;
+    align-items: flex-start;
     flex: 1;
     min-inline-size: 0;
   }
 
-  .sl-stepper--horizontal .sl-stepper__step:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    inset-block-start: calc(var(--sl-touch-target-web) / 2);
-    inset-inline: calc(var(--sl-space-2) + 2rem + var(--sl-space-2)) calc(var(--sl-space-2) * -1);
-    block-size: 2px;
-    background-color: var(--sl-line);
+  /*
+   * The line to the next step is its own flex item after the step's circle and text,
+   * so it only fills the space the text leaves and never runs under a label. It reaches
+   * into the list gap so it ends one gap short of the next circle.
+   */
+  .sl-stepper__connector {
+    display: none;
   }
 
-  .sl-stepper--horizontal .sl-stepper__step--complete:not(:last-child)::after {
-    background-color: var(--sl-primary);
+  .sl-stepper--horizontal .sl-stepper__connector {
+    display: block;
+    flex: 1 1 0;
+    min-inline-size: var(--sl-space-4);
+    margin-block-start: calc(var(--sl-space-2) + 1rem - 1px);
+    margin-inline-end: calc(var(--sl-space-2) * -1);
+    border-block-start: 2px solid var(--sl-line);
+    border-radius: var(--sl-radius-pill);
+  }
+
+  .sl-stepper--horizontal .sl-stepper__step--complete .sl-stepper__connector {
+    border-color: var(--sl-primary);
   }
 
   .sl-stepper__button {
@@ -708,6 +720,7 @@
     align-items: flex-start;
     gap: var(--sl-space-2);
     inline-size: 100%;
+    min-inline-size: 0;
     min-block-size: var(--sl-touch-target-web);
     padding: var(--sl-space-2);
     border: 0;
@@ -716,6 +729,11 @@
     color: inherit;
     font: inherit;
     text-align: start;
+  }
+
+  .sl-stepper--horizontal .sl-stepper__button {
+    flex: 0 1 auto;
+    inline-size: auto;
   }
 
   button.sl-stepper__button {
@@ -759,6 +777,7 @@
     gap: 2px;
     min-inline-size: 0;
     padding-block-start: 0.3rem;
+    overflow-wrap: break-word;
   }
 
   .sl-stepper__label {
@@ -781,8 +800,13 @@
       flex-direction: column;
     }
 
-    .sl-stepper--horizontal .sl-stepper__step::after {
+    .sl-stepper--horizontal .sl-stepper__connector {
       display: none;
+    }
+
+    .sl-stepper--horizontal .sl-stepper__button {
+      flex: 1 1 auto;
+      inline-size: 100%;
     }
   }
 

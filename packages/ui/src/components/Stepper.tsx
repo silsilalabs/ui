@@ -76,6 +76,9 @@ export const Stepper = forwardRef<HTMLElement, StepperProps>(function Stepper(
                   {text}
                 </span>
               )}
+              {index < steps.length - 1 && (
+                <span className="sl-stepper__connector" aria-hidden="true" />
+              )}
             </li>
           );
         })}

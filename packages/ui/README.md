@@ -212,15 +212,30 @@ Load the brand font in whichever renderer you use; the SVG asks for the UI font 
 
 ```tsx
 import { render } from '@react-email/components';
-import { SignInCodeEmail } from '@silsilalabs/ui/email';
+import { SignInCodeEmail, emailSubject } from '@silsilalabs/ui/email';
 
 const html = await render(<SignInCodeEmail brand="sifr" code="482913" minutes={10} />);
+const subject = emailSubject('signInCode', { brand: 'sifr' });
 const text = await render(<SignInCodeEmail brand="sifr" code="482913" minutes={10} />, {
   plainText: true,
 });
 ```
 
-Ready to use: `SignInCodeEmail`, `SignInLinkEmail`, `WelcomeEmail` and `NotificationEmail`. Build your own with `EmailLayout`, `EmailHeading`, `EmailText`, `EmailButton`, `EmailCode` and `EmailDivider`. Every template takes `brand`, `locale` (`en` or `ar`, which also sets right to left), `appName`, `logoSrc` and `footerNote`. Mail clients don't show SVG, so pass `logoSrc` with a hosted PNG such as the brand's `icon-192.png`; without one the header shows the app name.
+| When | Template |
+| --- | --- |
+| Sign-up | `ConfirmEmailEmail`, `WelcomeEmail`, `InviteEmail` |
+| Sign-in | `SignInCodeEmail`, `SignInLinkEmail`, `VerificationCodeEmail` (second step, or before a sensitive change) |
+| Passwords | `PasswordResetEmail`, `PasswordChangedEmail` |
+| Security notices | `NewSignInEmail`, `EmailChangedEmail` (to the old address), `SecurityChangeEmail` (phone, two-step verification, sign-in methods) |
+| Account changes | `ChangeEmailEmail` (to the new address), `DeletionScheduledEmail`, `AccountDeletedEmail` |
+| Billing | `ReceiptEmail`, `PaymentFailedEmail`, `PlanEmail` (trial ending, renewing, cancelled) |
+| Product | `NotificationEmail`, `SummaryEmail`, `DataExportEmail`, `SupportReceivedEmail`, `NewsEmail` |
+
+Build your own with `EmailLayout`, `EmailHeading`, `EmailText`, `EmailButton`, `EmailCode`, `EmailDetails`, `EmailAmounts`, `EmailCallout` and `EmailDivider`.
+
+Every template takes `brand`, `locale` (`en` or `ar`, which also sets right to left), `appName`, `logoSrc`, `supportEmail`, `unsubscribeUrl` and `footerNote`. Mail clients don't show SVG, so pass `logoSrc` with a hosted PNG such as the brand's `icon-192.png`; without one the header shows only the app name. Dates, amounts, devices and places come in already formatted.
+
+The templates only draw the email. Spotting a new device or location, and sending, are up to your server. Placeholders such as Supabase's `{{ .ConfirmationURL }}` and `{{ .Token }}` pass through `render()` unchanged, so you can render a template once and save it as an auth email template.
 
 ## Your own brand
 

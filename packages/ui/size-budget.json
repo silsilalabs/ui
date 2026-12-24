@@ -41,7 +41,7 @@
     "./dialog": 31232,
     "./divider": 768,
     "./drawer": 31744,
-    "./email": 13568,
+    "./email": 20816,
     "./empty-state": 9472,
     "./error-boundary": 10240,
     "./error-state": 9984,

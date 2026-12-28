@@ -35,9 +35,10 @@ export type RegisteredFieldProps<N extends string> = UseFormRegisterReturn<N> & 
 };
 
 /**
- * Props for a field built on a native input (`TextField`, `TextArea`, `MoneyField`,
- * `PasswordField`, `SearchField`): react-hook-form's `register` plus a translated
- * `error`. Call it in render, as you would `register`.
+ * Props for a field whose `onChange` gives an event from a native input (`TextField`,
+ * `TextArea`, `PasswordField`): react-hook-form's `register` plus a translated `error`.
+ * Call it in render, as you would `register`. `MoneyField` and `SearchField` give a value,
+ * so they use `useFormField`.
  */
 export function registerField<T extends FieldValues, N extends FieldPath<T>>(
   form: Pick<UseFormReturn<T>, 'register' | 'formState'>,
@@ -78,8 +79,9 @@ export interface FormFieldControl<V> {
 
 /**
  * Props for a field whose `onChange` gives a value rather than an event: `Select`,
- * `Combobox`, `DatePicker`, `TimePicker`, `DateTimeField`, `PhoneField`, `Rating`,
- * `ColorInput`, `Slider`, `SegmentedControl` and the like.
+ * `Combobox`, `DatePicker`, `TimePicker`, `DateTimeField`, `MoneyField`, `NumberField`,
+ * `SearchField`, `PhoneField`, `Rating`, `ColorInput`, `Slider`, `SegmentedControl` and
+ * the like.
  */
 export function useFormField<T extends FieldValues, N extends FieldPath<T>>(
   props: UseControllerProps<T, N>,

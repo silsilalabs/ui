@@ -29,8 +29,8 @@ const meta: Meta = {
 export default meta;
 
 const HOUSEHOLD = [
-  { name: 'Danish Ali' },
-  { name: 'Arwa Mahmoud' },
+  { name: 'Maya Farouk' },
+  { name: 'Omar Rashed' },
   { name: 'Sam Rivera' },
   { name: 'Lee Chen' },
   { name: 'Noor Haddad' },

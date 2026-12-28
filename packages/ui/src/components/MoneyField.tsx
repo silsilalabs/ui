@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, useState, type FocusEvent } from 'react';
 import { TextField, type TextFieldProps } from './TextField.js';
+import { toWesternDigits } from '../lib/digits.js';
 
 export interface MoneyFieldProps extends Omit<
   TextFieldProps,
@@ -29,9 +30,7 @@ function formatMinorUnits(minorUnits: number | null, minorUnitsPerMajor: number)
 
 /** Normalize Arabic-Indic digits (٠-٩) and Arabic decimal separator (٫) to ASCII. */
 function normalizeDigits(raw: string): string {
-  return raw
-    .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
-    .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+  return toWesternDigits(raw)
     .replace(/٫/g, '.')
     .replace(/[,٬\s]/g, '');
 }

@@ -77,6 +77,6 @@ An invite code with letters:
 - The default label and hint come from `input.codeLabel` and `input.codeHint` in
   `@silsilalabs/messages`, with Arabic translations. `input.codeHint` gets the length from
   `length`.
-- Both kinds keep only the Western digits 0 to 9 (and, for `alphanumeric`, the letters A to Z).
-  Arabic-Indic digits such as `٣` are removed, so write codes in your texts and emails with
-  Western digits.
+- Both kinds store the Western digits 0 to 9 (and, for `alphanumeric`, the letters A to Z).
+  Arabic-Indic digits such as `٣` and the Persian and Urdu forms such as `۳` are turned into
+  their Western digits, so a code typed on an Arabic keyboard still works.

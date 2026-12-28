@@ -408,6 +408,30 @@
     border-width: 3px;
   }
 
+  /*
+   * With reduced motion the duration tokens drop to near zero, which would make the spin a
+   * flicker. Stop turning and fade gently instead, so the wait is still visible.
+   */
+  @keyframes sl-busy-fade {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.4;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sl-spinner {
+      animation: sl-busy-fade var(--sl-duration-feedback) var(--sl-ease-standard) infinite;
+    }
+  }
+
+  [data-reduced-motion='true'] .sl-spinner {
+    animation: sl-busy-fade var(--sl-duration-feedback) var(--sl-ease-standard) infinite;
+  }
+
   @keyframes sl-shimmer {
     0% {
       background-position: 200% 0;

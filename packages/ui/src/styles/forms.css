@@ -149,6 +149,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    position: relative;
     min-inline-size: 2rem;
     min-block-size: 2rem;
     padding: 0;
@@ -158,6 +159,17 @@
     color: var(--sl-muted);
     cursor: pointer;
     transition: var(--sl-transition-colors);
+  }
+
+  /*
+   * The button stays 2rem inside the field; this layer makes the hit area a full touch target
+   * (44px, or the compact density's size). Percent insets resolve against the button itself.
+   */
+  .sl-control__action::after {
+    content: '';
+    position: absolute;
+    inset-block: min(0px, calc((var(--sl-touch-target-web) - 100%) / 2 * -1));
+    inset-inline: min(0px, calc((var(--sl-touch-target-web) - 100%) / 2 * -1));
   }
 
   .sl-control__action:hover:not(:disabled) {
@@ -175,6 +187,15 @@
     align-items: center;
     gap: 2px;
     flex-shrink: 0;
+  }
+
+  /* Side by side, the step buttons can't grow sideways into each other, so they are wide instead. */
+  .sl-control__stepper .sl-control__action {
+    min-inline-size: var(--sl-touch-target-web);
+  }
+
+  .sl-control__stepper .sl-control__action::after {
+    inset-inline: 0;
   }
 
   .sl-textarea {

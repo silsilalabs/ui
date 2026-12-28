@@ -57,6 +57,33 @@ describe('Toast timer', () => {
     expect(screen.queryByText('Saved')).not.toBeInTheDocument();
   });
 
+  it('resumes the others when the focused toast is dismissed', () => {
+    function Two() {
+      const toast = useToast();
+      useEffect(() => {
+        toast.show({ title: 'First', durationMs: 4000 });
+        toast.show({ title: 'Second', durationMs: 4000 });
+      }, [toast]);
+      return null;
+    }
+    render(
+      <ToastProvider>
+        <Two />
+      </ToastProvider>,
+    );
+    const [firstDismiss] = screen.getAllByRole('button', { name: 'Dismiss' });
+    act(() => firstDismiss!.focus());
+    act(() => vi.advanceTimersByTime(10000));
+    expect(screen.getByText('Second')).toBeInTheDocument();
+    // Removing the focused button fires no blur in Chromium; simulate that by muting blur.
+    firstDismiss!.addEventListener('blur', (event) => event.stopImmediatePropagation(), true);
+    firstDismiss!.addEventListener('focusout', (event) => event.stopImmediatePropagation(), true);
+    fireEvent.click(firstDismiss!);
+    expect(screen.queryByText('First')).not.toBeInTheDocument();
+    act(() => vi.advanceTimersByTime(4000));
+    expect(screen.queryByText('Second')).not.toBeInTheDocument();
+  });
+
   it('does not start a new toast while paused', () => {
     function Later() {
       const toast = useToast();

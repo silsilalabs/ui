@@ -143,6 +143,19 @@ export function ToastProvider({ maxVisible = 4, children }: ToastProviderProps) 
 
   useEffect(() => clear, [clear]);
 
+  // A focused Dismiss or action button that is removed fires no blur in Chromium, and the
+  // pointer can be left over a viewport that has emptied. Settle both whenever the toasts change.
+  const viewportRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    if (focused.current && !viewport.contains(viewport.ownerDocument.activeElement)) {
+      focused.current = false;
+    }
+    if (queue.length === 0) hovered.current = false;
+    syncPaused();
+  }, [queue, syncPaused]);
+
   const show = useCallback(
     (options: ToastOptions): string => {
       counter.current += 1;
@@ -192,6 +205,7 @@ export function ToastProvider({ maxVisible = 4, children }: ToastProviderProps) 
     <ToastContext.Provider value={controller}>
       {children}
       <div
+        ref={viewportRef}
         className="sl-toast-viewport"
         role="region"
         aria-label={t('a11y.notifications')}

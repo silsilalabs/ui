@@ -4,6 +4,7 @@ import { variants, type VariantProps } from '../lib/variants.js';
 const headingVariants = variants({
   base: 'sl-heading',
   variants: {
+    /** Visual size. Defaults by level: 1 is `display`, 2 `title`, 3 `section`, 4 to 6 `body`. */
     size: {
       'display-xl': 'sl-heading--display-xl',
       'display-lg': 'sl-heading--display-lg',
@@ -12,17 +13,20 @@ const headingVariants = variants({
       section: 'sl-heading--section',
       body: 'sl-heading--body',
     },
+    /** Colour role. Defaults to `default`. */
     tone: {
       default: 'sl-tone-default',
       muted: 'sl-tone-muted',
       primary: 'sl-tone-primary',
       inherit: 'sl-tone-inherit',
     },
+    /** Text alignment, with `start` and `end` following the text direction. */
     align: {
       start: 'sl-text-align-start',
       center: 'sl-text-align-center',
       end: 'sl-text-align-end',
     },
+    /** Uses tabular figures, so digits line up. */
     tabular: {
       true: 'sl-tabular',
       false: '',
@@ -52,6 +56,7 @@ const defaultSizeForLevel: Readonly<Record<HeadingLevel, HeadingSize>> = {
 
 export interface HeadingProps
   extends HTMLAttributes<HTMLHeadingElement>, VariantProps<typeof headingVariants> {
+  /** Heading level, 1 to 6, which picks the `h1` to `h6` element. */
   readonly level?: HeadingLevel;
 }
 

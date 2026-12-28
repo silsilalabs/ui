@@ -1,0 +1,77 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as FormStories from '../../components/Forms.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Forms/SearchField" />
+
+# SearchField
+
+SearchField is a text input for searching or filtering a list, with a search icon at the start
+and a clear button once there is text. It is built on React Aria's SearchField.
+
+To pick one value from a known list, use
+[Combobox](?path=/docs/usage-pickers-combobox--docs). For a search across the whole app with
+commands, use [CommandPalette](?path=/docs/usage-pickers-commandpalette--docs). To filter a
+table by several fields, see [FilterBar](?path=/docs/usage-pickers-filterbar--docs).
+
+```tsx
+import { SearchField } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { SearchField } from '@silsilalabs/ui/search-field';
+```
+
+## Props
+
+<PropsTable of="SearchField" />
+
+`onChange` gives the text as a string, not an event. Use `value` and `onChange` to control it,
+or `defaultValue` to leave it to the field. `onSubmit` runs on Enter and `onClear` when the
+text is cleared.
+
+`placeholder` defaults to the "Search…" message. Without a `label`, the placeholder becomes the
+`aria-label`. `loading` shows a spinner in place of the clear button. The `ref` points at the
+outer wrapper.
+
+## Examples
+
+<Canvas of={FormStories.InteractiveValidatedForm} />
+
+Filter a list as people type:
+
+```tsx
+const [query, setQuery] = useState('');
+const visible = entries.filter((entry) => entry.name.toLowerCase().includes(query.toLowerCase()));
+
+<SearchField label="Search entries" value={query} onChange={setQuery} />;
+```
+
+Search on the server when people press Enter, with a spinner while it runs:
+
+```tsx
+<SearchField
+  aria-label="Search transactions"
+  placeholder="Merchant or note"
+  loading={searching}
+  onSubmit={(text) => runSearch(text)}
+  onClear={() => runSearch('')}
+/>
+```
+
+## Accessibility
+
+- Renders an `<input type="search">`. Enter calls `onSubmit`, and Escape clears the text.
+- The clear button is named "Clear". It is skipped by the Tab key and keeps focus in the input
+  when pressed, so the phone keyboard stays open.
+- The search icon is hidden from screen readers. The loading spinner is decorative, so announce
+  the number of results yourself, for example in a `role="status"` line under the field.
+- Give the field a visible `label`, or an `aria-label` that says what is searched.
+- The field frame is at least 44px tall. The clear button is 32px.
+
+## Arabic and right-to-left
+
+- The search icon sits at the start of the field and the clear button at the end, so they swap
+  sides in Arabic. Text follows the page direction.
+- The placeholder and the clear button name come from `input.searchPlaceholder` and
+  `input.clear` in `@silsilalabs/messages`, with Arabic translations.
+- Matching is up to the app. Arabic text may need normalising (for example, alef forms) before
+  you compare it.

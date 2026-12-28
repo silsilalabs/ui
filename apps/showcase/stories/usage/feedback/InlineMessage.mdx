@@ -1,0 +1,72 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as OverlayStories from '../../components/OverlaysAndFeedback.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Feedback/InlineMessage" />
+
+# InlineMessage
+
+An InlineMessage is a single line of coloured text with an icon, placed right next to the thing
+it is about: "Stale rate" beside an amount, "Verified" beside an email, a reason why a button is
+unavailable. It has no box or background.
+
+For a message about the whole screen, with a title or actions, use an
+[Alert](?path=/docs/usage-feedback-alert--docs). For an error on a form field, use the field's
+own `error` prop (see [TextField](?path=/docs/usage-forms-textfield--docs)), which links the
+message to the input. For a short status label on a row, a
+[Badge](?path=/docs/usage-data-display-badge--docs) may fit better.
+
+```tsx
+import { InlineMessage } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { InlineMessage } from '@silsilalabs/ui/inline-message';
+```
+
+## Props
+
+<PropsTable of="InlineMessage" />
+
+`tone` defaults to `info`. Each tone has its own colour and icon; `icon` replaces the icon. It
+renders a `<p>`, so put it where a paragraph is allowed, and other HTML props go on that `<p>`.
+
+## Examples
+
+<Canvas of={OverlayStories.AllOverlaysAndFeedback} />
+
+Explain why an action isn't available, instead of hiding the reason in a disabled button:
+
+```tsx
+<Stack gap="2">
+  <Button variant="primary" onClick={exportReport}>
+    Export report
+  </Button>
+  {!hasTransactions && (
+    <InlineMessage tone="info">Add a transaction first to export a report.</InlineMessage>
+  )}
+</Stack>
+```
+
+Flag an estimate next to a value:
+
+```tsx
+<Inline gap="2" align="center">
+  <Amount value={1250} currency="AED" />
+  <InlineMessage tone="warning">Estimated rate</InlineMessage>
+</Inline>
+```
+
+## Accessibility
+
+- The `danger` tone has `role="alert"` and is announced at once. The other tones have
+  `role="status"` and are announced politely when they appear.
+- The icon is decoration (`aria-hidden`), so the words must carry the meaning, not just the
+  colour.
+- It isn't linked to any field. For field errors, use the field's `error` prop so the message
+  is tied to the input with `aria-describedby`.
+- Render it when the condition becomes true. A message that is there from the first render may
+  not be announced.
+
+## Arabic and right-to-left
+
+- The icon sits at the start of the line: on the right in Arabic. Icons don't flip.
+- There are no built-in strings. Pass Arabic text yourself.

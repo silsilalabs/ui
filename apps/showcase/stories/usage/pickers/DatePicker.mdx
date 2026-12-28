@@ -1,0 +1,98 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as DataStories from '../../components/DataAndPickers.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Pickers/DatePicker" />
+
+# DatePicker
+
+`DatePicker` is a form field for one date, such as a transaction date or a due date. People can
+type the day, month and year, or open a calendar from the button. `DateRangePicker` takes a
+start and end date in one field, such as an export range.
+
+To show the month grid on the page itself, use a
+[Calendar or RangeCalendar](?path=/docs/usage-pickers-calendar--docs). When the time of day
+matters too, use a [DateTimeField](?path=/docs/usage-pickers-datetimefield--docs). For whole
+months, quarters or years, use a [PeriodPicker](?path=/docs/usage-pickers-periodpicker--docs).
+
+```tsx
+import { DatePicker, DateRangePicker } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { DatePicker, DateRangePicker } from '@silsilalabs/ui/date-picker';
+```
+
+## Props
+
+### DatePicker
+
+<PropsTable of="DatePicker" />
+
+### DateRangePicker
+
+<PropsTable of="DateRangePicker" />
+
+Dates go in and out as `YYYY-MM-DD` strings, and a range as `{ start, end }`. `onChange` gets
+`null` when the field is cleared. A string that isn't a valid date is ignored. Pass `value` and
+`onChange` to control the field, or `defaultValue` to let it keep its own state.
+
+Without a `label`, the field is named by the "Choose date" message. These pickers don't take
+`isDateUnavailable`. To block single days, show a
+[Calendar](?path=/docs/usage-pickers-calendar--docs) instead.
+
+## Examples
+
+<Canvas of={DataStories.DateAndPeriodPickers} />
+
+A controlled date field that can't be in the future:
+
+```tsx
+const [date, setDate] = useState<string | null>('2026-04-15');
+
+<DatePicker
+  label="Transaction date"
+  value={date}
+  onChange={setDate}
+  maxValue={todayIso}
+  required
+/>;
+```
+
+An export range with a hint, and an error when the range is too long:
+
+```tsx
+const [range, setRange] = useState<DateRangeValue | null>(null);
+
+<DateRangePicker
+  label="Export range"
+  hint="Up to 12 months"
+  value={range}
+  onChange={setRange}
+  error={tooLong ? 'Choose 12 months or less' : undefined}
+/>;
+```
+
+## Accessibility
+
+- Built on React Aria's DatePicker and DateRangePicker. Each part of the date (day, month,
+  year) is a `spinbutton`. Type digits to fill it, or use Arrow Up and Arrow Down to step it.
+- The calendar button is named with the `date.pickDate` message ("Choose date"). It opens the
+  calendar in a dialog, with the same keyboard support as
+  [Calendar](?path=/docs/usage-pickers-calendar--docs).
+- `error` marks the parts invalid with `aria-invalid` and shows the message in a `role="alert"`
+  paragraph. The `hint` is plain text and is not linked to the field.
+- The asterisk that `required` adds is hidden from screen readers, and these pickers add no
+  hidden "Required" text. If it matters, say it in the label.
+- The popover's animation uses the duration tokens, which drop to almost zero with reduced
+  motion.
+- The app must pass a `label`. The default name "Choose date" doesn't say what the date is for.
+
+## Arabic and right-to-left
+
+- `ThemeProvider` passes the locale to React Aria (`ar-AE` for Arabic). The order of the date
+  parts, the month names and the calendar's text follow it.
+- In Arabic, the calendar button sits at the left end of the field, and the calendar opens
+  aligned to the field's start, on the right. The calendar's chevrons swap so they point the
+  right way.
+- The button's name comes from `date.pickDate` ("اختر تاريخًا"). The calendar's buttons use
+  `date.previousPeriod` and `date.nextPeriod`.
+- Values stay as `YYYY-MM-DD` in every language.

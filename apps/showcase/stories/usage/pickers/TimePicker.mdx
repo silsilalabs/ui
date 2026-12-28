@@ -1,0 +1,85 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as DatesStories from '../../components/DatesAndTimes.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Pickers/TimePicker" />
+
+# TimePicker
+
+A TimePicker takes a time of day, such as a daily reminder or the end of a shift. People type
+the hour and minute, or step each part with the arrow keys. There is no pop-up list.
+
+When the day matters too, use a [DateTimeField](?path=/docs/usage-pickers-datetimefield--docs).
+For a date alone, use a [DatePicker](?path=/docs/usage-pickers-datepicker--docs).
+
+```tsx
+import { TimePicker } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { TimePicker } from '@silsilalabs/ui/time-picker';
+```
+
+## Props
+
+<PropsTable of="TimePicker" />
+
+Values go in and out as 24-hour `HH:mm`, whatever clock the screen shows. With
+`granularity="second"` they are `HH:mm:ss`. `onChange` gets `null` when the field is cleared, and
+a string that isn't a valid time is ignored.
+
+The clock follows the locale unless you set `hourCycle` to `12` or `24`. A 12-hour clock adds an
+AM/PM part. Without a `label`, the field is named by `aria-label`, or by the "Time" message when
+that is missing too.
+
+## Examples
+
+<Canvas of={DatesStories.Times} />
+
+A daily reminder with a hint:
+
+```tsx
+const [time, setTime] = useState<string | null>('08:30');
+
+<TimePicker label="Daily reminder" hint="Your local time" value={time} onChange={setTime} />;
+```
+
+Limit the time to opening hours and explain a time outside them:
+
+```tsx
+<TimePicker
+  label="Pickup"
+  minValue="09:00"
+  maxValue="22:00"
+  value={pickup}
+  onChange={setPickup}
+  error={pickup !== null && pickup > '22:00' ? 'The shop closes at 22:00' : undefined}
+/>
+```
+
+A 24-hour clock with seconds, sent with a native form:
+
+```tsx
+<TimePicker label="Shift ends" name="shiftEnd" hourCycle={24} granularity="second" />
+```
+
+## Accessibility
+
+- Built on React Aria's TimeField. The field is a `group` and each part (hour, minute, second,
+  AM/PM) is a `spinbutton`. Type digits to fill a part, or use Arrow Up and Arrow Down to step
+  it.
+- `hint` and `error` are linked to the field with `aria-describedby`, so they are read with it.
+  `error` also marks the parts invalid with `aria-invalid`.
+- `required` adds an asterisk that screen readers skip, plus a hidden "Required" text in the
+  label.
+- The clock icon is decorative and hidden from screen readers.
+- The app must pass a `label`, or an `aria-label` when the label is elsewhere on screen.
+
+## Arabic and right-to-left
+
+- `ThemeProvider` passes the locale to React Aria (`ar-AE` for Arabic), so the order of the
+  parts, the AM/PM text and the 12 or 24-hour clock follow that locale, unless you set
+  `hourCycle`.
+- In Arabic, the clock icon sits on the right, at the start of the field.
+- Values stay as 24-hour `HH:mm` in every language, so the app can store and compare them the
+  same way.
+- The default name comes from the `date.time` message ("الوقت"), and the hidden required text
+  from `a11y.required` ("مطلوب").

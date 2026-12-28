@@ -1,0 +1,92 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as NavStories from '../../components/NavigationAndShell.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Navigation/BottomNav" />
+
+# BottomNav
+
+BottomNav is the tab bar at the bottom of a phone screen: three to five main destinations, each
+with an icon and a label that is always visible.
+[AppShell](?path=/docs/usage-navigation-appshell--docs) already shows one below 1024px, so use
+BottomNav on its own only when you build your own layout.
+
+On wide screens, use a [Sidebar](?path=/docs/usage-navigation-sidebar--docs). To switch between
+views inside one screen, use [Tabs](?path=/docs/usage-navigation-tabs--docs) or a
+[SegmentedControl](?path=/docs/usage-pickers-segmentedcontrol--docs).
+
+```tsx
+import { BottomNav } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { BottomNav } from '@silsilalabs/ui/bottom-nav';
+```
+
+## Props
+
+<PropsTable of="BottomNav" />
+
+Items use the same shape as Sidebar items (`id`, `label`, `icon`, `href`, `active`, `badge`,
+`onClick`). An item with `href` renders a link; without it, a button.
+
+An item with `expanded` or `controls` becomes a disclosure button for a menu or sheet, such as
+"More". Pass `expanded` as the open state, `controls` as the id of the sheet, and `triggerRef`
+if you need to move focus back to the button yourself. `hasPopup` defaults to `"dialog"`.
+
+`fixed` defaults to `true`, which pins the bar to the bottom of the window. Set it to `false`
+to render it in the page flow, for example in a preview.
+
+## Examples
+
+<Canvas of={NavStories.BottomNavWithMoreSheet} />
+
+Four destinations and a "More" item that opens a [Sheet](?path=/docs/usage-overlays-sheet--docs):
+
+```tsx
+const [moreOpen, setMoreOpen] = useState(false);
+
+<>
+  <BottomNav
+    items={[
+      { id: 'home', label: 'Home', icon: Home, href: '/', active: path === '/' },
+      { id: 'activity', label: 'Activity', icon: List, href: '/activity', badge: 2 },
+      { id: 'accounts', label: 'Accounts', icon: Wallet, href: '/accounts' },
+      { id: 'insights', label: 'Insights', icon: BarChart3, href: '/insights' },
+      {
+        id: 'more',
+        label: 'More',
+        icon: MoreHorizontal,
+        expanded: moreOpen,
+        controls: 'more-sheet',
+        onClick: () => setMoreOpen((open) => !open),
+      },
+    ]}
+  />
+  <Sheet id="more-sheet" open={moreOpen} onOpenChange={setMoreOpen} title="More">
+    <SettingsLinks />
+  </Sheet>
+</>;
+```
+
+## Accessibility
+
+- Renders a `<nav>` named by `aria-label`, or the "Bottom navigation" message by default, with
+  a list of links or buttons.
+- The active item gets `aria-current="page"`. Its label turns bold and its icon sits in a
+  filled pill, so the state doesn't rely on colour alone.
+- Disclosure items render a `<button>` with `aria-expanded`, `aria-haspopup` and, only while
+  open, `aria-controls`. They never get `aria-current`.
+- Icons are hidden from screen readers; the visible label is the name. A badge's text comes
+  before the label in the item's name, so a badge of 2 on Activity reads as "2 Activity".
+- Each item is at least 44px tall, and the bar adds the bottom safe-area inset so it clears the
+  home indicator on phones. Items show the standard focus ring.
+- Your app still sets `active` for the current route, and gives the page enough bottom
+  padding so the fixed bar doesn't cover content. AppShell does this for you.
+
+## Arabic and right-to-left
+
+- The bar uses logical CSS, so in Arabic the first item sits on the right and the badge sits
+  on the icon's left corner.
+- The default landmark name comes from the `nav.bottom` message ("التنقل السفلي" in Arabic).
+- Labels are your own strings: pass Arabic ones when the locale is Arabic. Keep them to one
+  short word; every item shares the width equally.
+- Badges show the value you pass as is, so format numbers for the locale first if needed.

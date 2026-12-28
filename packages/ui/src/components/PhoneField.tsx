@@ -34,11 +34,15 @@ export interface PhoneFieldProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
   'value' | 'defaultValue' | 'onChange' | 'type' | 'size' | 'prefix'
 > {
+  /** Visible label. Defaults to the "Phone number" message. */
   readonly label?: ReactNode;
+  /** Help text under the field, linked with `aria-describedby`. Hidden while `error` is set. */
   readonly hint?: ReactNode;
+  /** Error message. Marks the number input invalid and takes the place of the hint. */
   readonly error?: ReactNode;
   /** Number in international form (`+971501234567`), or `''` for empty. */
   readonly value?: string;
+  /** Starting number in international form when uncontrolled. */
   readonly defaultValue?: string;
   /** Called with the international form (`''` when empty) and its parts. */
   readonly onChange?: (value: string, details: PhoneValueDetails) => void;

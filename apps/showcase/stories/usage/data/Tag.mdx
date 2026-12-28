@@ -1,0 +1,74 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ContainerStories from '../../components/ContainersAndDisplay.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Data display/Tag" />
+
+# Tag
+
+A Tag labels a record with a category or keyword, such as "22k Gold" or "Dubai". It can show a
+remove button so people can take the label off. It is squarer and smaller than a
+[Chip](?path=/docs/usage-data-display-chip--docs) and can't be pressed. For a status, use
+[Badge](?path=/docs/usage-data-display-badge--docs). For a field where people type and add
+tags, use [TagInput](?path=/docs/usage-forms-taginput--docs).
+
+```tsx
+import { Tag } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Tag } from '@silsilalabs/ui/tag';
+```
+
+## Props
+
+<PropsTable of="Tag" />
+
+`tone` defaults to `neutral`; the other tones are `primary`, `success`, `warning`, `danger` and
+`info`. The remove button only appears when you pass `onRemove`. All other props go to the
+outer `<span>`.
+
+## Examples
+
+<Canvas of={ContainerStories.PanelsBadgesAndStates} />
+
+Tags people can remove:
+
+```tsx
+const [tags, setTags] = useState(['22k Gold', 'Verified', 'Dubai']);
+
+<Inline gap="2">
+  {tags.map((tag) => (
+    <Tag key={tag} tone="primary" onRemove={() => setTags((all) => all.filter((t) => t !== tag))}>
+      {tag}
+    </Tag>
+  ))}
+</Inline>;
+```
+
+Read-only tags with an icon:
+
+```tsx
+<Inline gap="2">
+  <Tag leadingIcon={MapPin}>Dubai</Tag>
+  <Tag tone="success">Verified</Tag>
+</Inline>
+```
+
+## Accessibility
+
+- Renders a `<span>` with no role. The remove button is a native `<button type="button">`.
+- The remove button is named from the `input.removeItem` message, such as "Remove Dubai". It
+  uses the tag's text when that is a string, otherwise `removeLabel`. Pass `removeLabel` when
+  the children are not plain text.
+- The remove button is smaller than 44px. On touch screens, leave space around it, or offer
+  another way to remove tags, such as editing them in a
+  [TagInput](?path=/docs/usage-forms-taginput--docs).
+- After a tag is removed, focus is not moved for you. If the removed tag had focus, move focus
+  to a sensible place, such as the next tag.
+- Don't rely on `tone` colour alone to carry meaning.
+
+## Arabic and right-to-left
+
+- The icon sits at the start and the remove button at the end, so they swap sides in Arabic.
+- The remove button's name comes from `input.removeItem`, which has an Arabic translation.
+  Pass an Arabic `removeLabel` when the text isn't a string.
+- Pass Arabic tag text yourself.

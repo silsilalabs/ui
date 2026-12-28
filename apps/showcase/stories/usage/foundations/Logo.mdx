@@ -1,0 +1,85 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as BrandStories from '../../foundations/Brand.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Foundations/Logo" />
+
+# Logo
+
+Logo shows the approved logo of a Silsila Labs app: the mark alone, or the lockup with the name.
+Use it in headers, sign-in screens and footers. For the rounded app tile used in launchers and
+app lists, use [AppIcon](?path=/docs/usage-foundations-appicon--docs). Don't redraw, recolour or
+crop the logos; the files come from the approved set in `logos/`.
+
+```tsx
+import { Logo } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Logo } from '@silsilalabs/ui/logo';
+```
+
+## Props
+
+<PropsTable of="Logo" />
+
+`brand` takes `silsila`, `sifr`, `qadr`, `sabr`, `zewar` or `khabar`. `src` replaces the built-in
+file with your own URL, for an app outside the family. With `adaptive` on (the default), a
+`lockup` switches to `lockup-on-dark` when the theme from
+[ThemeProvider](?path=/docs/usage-foundations-themeprovider--docs) is dark or black; the other
+variants stay as they are. `size` sets the height: a mark is 24, 32 or 48px, a lockup 28, 36 or
+48px, for `sm`, `md` and `lg`.
+
+Each brand's files load on demand, so an app ships only its own logo. Until they load, Logo keeps
+the logo's space so the layout doesn't jump. For server rendering, or to show the logo in the
+first paint, register the files up front:
+
+```tsx
+import { registerLogoAssets } from '@silsilalabs/ui/logo-loader';
+import sabrLogos from '@silsilalabs/ui/logo-assets/sabr';
+
+registerLogoAssets('sabr', sabrLogos);
+```
+
+## Examples
+
+<Canvas of={BrandStories.LogosAndAppIcons} />
+
+The app's lockup in the top bar, linked to home:
+
+```tsx
+<a href="/" aria-label="Sifr home">
+  <Logo brand="sifr" size="sm" decorative />
+</a>
+```
+
+A large lockup with its clear space, on a sign-in screen:
+
+```tsx
+<Logo brand="zewar" size="lg" clearSpace />
+```
+
+Only the mark, where the name is already written next to it:
+
+```tsx
+<Inline gap="2">
+  <Logo brand="khabar" variant="mark" size="sm" decorative />
+  <Text as="span" weight="semibold">
+    Khabar
+  </Text>
+</Inline>
+```
+
+## Accessibility
+
+- Renders an `img` inside a `span`. Its `alt` is `label`, or the brand's name ("Silsila Labs",
+  "Sifr", "Zewar" and so on) when `label` is unset.
+- While the file loads, the `span` itself has `role="img"` and the same name, so the logo is
+  never announced without one.
+- `decorative` sets an empty `alt` and `aria-hidden`. Use it when text or a link label next to the
+  logo already names the app, so the name isn't read twice.
+- Logo isn't interactive. When it links home, wrap it in a link that has its own name.
+
+## Arabic and right-to-left
+
+- The logos don't mirror in Arabic. They are the same artwork in both directions.
+- The default names are in English. On Arabic screens, pass an Arabic `label`, or set
+  `decorative` when Arabic text next to it names the app.

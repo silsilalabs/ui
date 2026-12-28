@@ -1,0 +1,90 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as FormStories from '../../components/Forms.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Forms/MoneyField" />
+
+# MoneyField
+
+MoneyField takes an amount of money and gives it back as whole minor units, such as fils for
+dirhams: typing `125.50` gives `12550`. Storing integers avoids rounding errors in totals. It
+is a [TextField](?path=/docs/usage-forms-textfield--docs) with a currency code in front.
+
+To show an amount that can't be edited, use
+[Amount](?path=/docs/usage-data-display-amount--docs). For quantities that aren't money, use
+[NumberField](?path=/docs/usage-forms-numberfield--docs).
+
+```tsx
+import { MoneyField } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { MoneyField } from '@silsilalabs/ui/money-field';
+```
+
+## Props
+
+<PropsTable of="MoneyField" />
+
+`value` and `onChange` are required, so MoneyField is always controlled. `value` is in minor
+units, or `null` for an empty field. `onChange` runs as people type, with `null` when they
+clear the field. Text that isn't a number yet (such as `12.3.4`) is kept on screen but not
+passed on.
+
+`currency` defaults to `AED` and is shown as the `leading` text unless you pass your own
+`leading`. `minorUnitsPerMajor` defaults to `100`; use `1000` for currencies like KWD and BHD.
+While the field has focus the text stays as typed. On blur it is rewritten with the right
+number of decimals, such as `15.00`. The other TextField props (`label`, `hint`, `error`,
+`required` and so on) work the same.
+
+`parseToMinorUnits(text, minorUnitsPerMajor, allowNegative)` is exported too, from both
+imports above, if you need the same parsing elsewhere.
+
+## Examples
+
+<Canvas of={FormStories.InteractiveValidatedForm} />
+
+A price in dirhams, stored in fils:
+
+```tsx
+const [priceFils, setPriceFils] = useState<number | null>(null);
+
+<MoneyField
+  label="Price paid"
+  currency="AED"
+  required
+  value={priceFils}
+  onChange={setPriceFils}
+  error={errors['price']}
+/>;
+```
+
+A balance correction that can go below zero, in a three-decimal currency:
+
+```tsx
+<MoneyField
+  label="Adjustment"
+  currency="KWD"
+  minorUnitsPerMajor={1000}
+  allowNegative
+  value={adjustment}
+  onChange={setAdjustment}
+/>
+```
+
+## Accessibility
+
+- It is a native `<input type="text" inputmode="decimal">`, so phones show a number keypad with
+  a decimal point and screen readers treat it as a text field.
+- The currency code is visible text before the input but is not part of its name. Put the
+  currency in the label too when it matters, for example "Price (AED)".
+- `error`, `hint` and `required` behave as on TextField: `aria-invalid`, `aria-describedby` and
+  an announced `role="alert"` message.
+- Digits use tabular figures, so amounts in a column line up.
+
+## Arabic and right-to-left
+
+- People can type Arabic-Indic digits (`١٢٥٫٥٠`), Persian digits and the Arabic decimal
+  separator `٫`. They are read as `125.50`. Commas, `٬` and spaces are ignored.
+- After blur the amount is shown with Western digits and a `.` separator. Format amounts for
+  display with [Amount](?path=/docs/usage-data-display-amount--docs).
+- The currency code sits at the start of the field, so it is on the right in Arabic.
+- Pass the label, hint and error in the reader's language.

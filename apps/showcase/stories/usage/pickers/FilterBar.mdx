@@ -1,0 +1,129 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as DataStories from '../../components/DataAndPickers.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Pickers/FilterBar" />
+
+# FilterBar
+
+A FilterBar sits above a list or [Table](?path=/docs/usage-data-display-table--docs) and holds
+its search, filters and sort order in one row. Applied filters show under it as removable
+chips. On phones, the less used filters move into a bottom sheet.
+
+The parts also work on their own: `FilterChip` is an on or off filter, `SortMenu` picks the sort
+order, and `ActiveFilters` lists what is applied. The FilterBar doesn't filter any data itself.
+The app keeps the filter state and filters its own rows.
+
+```tsx
+import { ActiveFilters, FilterBar, FilterChip, SortMenu } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { ActiveFilters, FilterBar, FilterChip, SortMenu } from '@silsilalabs/ui/filter-bar';
+```
+
+## Props
+
+### FilterBar
+
+<PropsTable of="FilterBar" />
+
+### ActiveFilters
+
+<PropsTable of="ActiveFilters" />
+
+### FilterChip
+
+<PropsTable of="FilterChip" />
+
+### SortMenu
+
+<PropsTable of="SortMenu" />
+
+The search field shows only when you pass `onSearchChange`. `quickFilters` stay in the row on
+every screen. `moreFilters` show in the row from 640px wide; below that, a "More filters" button
+opens them in a bottom [Sheet](?path=/docs/usage-overlays-sheet--docs). Changes in the sheet
+apply straight away, and its Confirm button only closes it. With `onClearAll`, the sheet and the
+chips row both get a "Clear all" button.
+
+`ActiveFilters` renders nothing when `items` is empty, and FilterBar only shows it then too.
+`SortMenu`'s button reads like "Sort by: Newest", and on phones its menu opens as a sheet.
+
+## Examples
+
+<Canvas of={DataStories.TableAndFilterBar} />
+
+<Canvas of={DataStories.ActiveFilterChips} />
+
+A transactions list with search, a quick filter, a category filter, sorting and a chips row:
+
+```tsx
+const activeFilters: ActiveFilterItem[] = [
+  ...(expensesOnly
+    ? [{ id: 'exp', label: 'Expenses only', onRemove: () => setExpensesOnly(false) }]
+    : []),
+  ...(category !== 'all'
+    ? [{ id: 'cat', label: `Category: ${category}`, onRemove: () => setCategory('all') }]
+    : []),
+];
+
+<FilterBar
+  searchValue={search}
+  onSearchChange={setSearch}
+  searchPlaceholder="Search transactions"
+  quickFilters={<FilterChip label="Expenses" selected={expensesOnly} onToggle={setExpensesOnly} />}
+  moreFilters={
+    <Select aria-label="Category" value={category} onChange={setCategory} options={categories} />
+  }
+  sort={
+    <SortMenu
+      value={sortBy}
+      onChange={setSortBy}
+      options={[
+        { value: 'date', label: 'Newest' },
+        { value: 'amount', label: 'Highest amount' },
+      ]}
+    />
+  }
+  activeFilters={activeFilters}
+  onClearAll={clearAll}
+/>;
+```
+
+Use `ActiveFilters` on its own, for example under a page heading:
+
+```tsx
+<ActiveFilters
+  items={filters.map((label) => ({
+    id: label,
+    label,
+    onRemove: () => setFilters((all) => all.filter((f) => f !== label)),
+  }))}
+  onClearAll={() => setFilters([])}
+/>
+```
+
+## Accessibility
+
+- A `FilterChip` is a native button with `aria-pressed`, so screen readers hear whether the
+  filter is on. Chips are 36px tall.
+- `SortMenu` is an [ActionMenu](?path=/docs/usage-overlays-actionmenu--docs). Its button names
+  the current order, and the options are `menuitem`s. The current order has a check icon in the
+  menu, which screen readers don't announce, so the button text is what tells them.
+- Each chip in `ActiveFilters` has a remove button named with the `input.removeItem` message,
+  such as "Remove Expenses only". The count before the chips uses plural forms, such as "1
+  active filter".
+- The search field has no visible label and is named by its placeholder. Pass a
+  `searchPlaceholder` that says what is searched, such as "Search transactions".
+- Filters you pass in `moreFilters` need their own names, for example an `aria-label` on a
+  Select.
+- Removing a chip or clearing all doesn't move focus. Tell people the list changed, for example
+  with a result count that is announced.
+
+## Arabic and right-to-left
+
+- The row and the chips run from right to left in Arabic and wrap onto new lines. Spacing uses
+  gap and logical CSS properties, so nothing needs flipping.
+- Built-in text comes from `@silsilalabs/messages` with Arabic translations:
+  `input.searchPlaceholder`, `action.moreFilters` ("مزيد من الفلاتر"), `action.clearAll`
+  ("مسح الكل"), `action.confirm` ("تأكيد"), `sort.label` ("ترتيب حسب"), `input.removeItem` and
+  `filter.activeCount`, which has Arabic plural forms.
+- Pass filter labels, sort options and `searchPlaceholder` in Arabic for Arabic screens.

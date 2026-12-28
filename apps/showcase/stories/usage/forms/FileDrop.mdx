@@ -1,0 +1,98 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as SelectionStories from '../../components/Selection.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Forms/FileDrop" />
+
+# FileDrop
+
+`FileDrop` is a drop zone with a "Choose file" button, and lists the chosen files as chips
+that can be removed. Use it when people attach several files, such as receipts or statements.
+`FileInput` is a compact single-file field that sits in a form row like a text field, for one
+receipt or one photo.
+
+Both only pick files. Uploading them, and showing progress, is up to the app.
+
+```tsx
+import { FileDrop, FileInput } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { FileDrop, FileInput } from '@silsilalabs/ui/file-drop';
+```
+
+## Props
+
+### FileDrop
+
+<PropsTable of="FileDrop" />
+
+The app keeps the list: `onFiles` gives the new files, and you add them to `files`. Without
+`multiple`, only the first file is passed on. If any file is larger than `maxSizeBytes`, none
+are passed on and the "too large" message shows; your own `error` takes its place. Remove
+buttons appear only when you pass `onRemoveFile`.
+
+### FileInput
+
+<PropsTable of="FileInput" />
+
+`onChange` gives the chosen `File`, or `null` when people press the clear button.
+`clearable` defaults to `true`. A file larger than `maxSizeBytes` shows the "too large"
+message and `value` stays as it was. Native input attributes, such as `accept` and `name`, go
+to the file input. With `required`, the native check only applies while no file is chosen.
+
+## Examples
+
+<Canvas of={SelectionStories.AllSelectionControls} />
+
+Attachments that people add to and remove from:
+
+```tsx
+const [files, setFiles] = useState<File[]>([]);
+
+<FileDrop
+  label="Attachments"
+  accept="image/*,.csv,.pdf"
+  multiple
+  maxSizeBytes={5 * 1024 * 1024}
+  files={files}
+  onFiles={(next) => setFiles((prev) => [...prev, ...next])}
+  onRemoveFile={(index) => setFiles((prev) => prev.filter((_, i) => i !== index))}
+/>;
+```
+
+<Canvas of={SelectionStories.SlidersAndFileInput} />
+
+One receipt in a form row:
+
+```tsx
+<FileInput
+  label="Receipt"
+  hint="One image or PDF, up to 5 MB"
+  accept="image/*,.pdf"
+  maxSizeBytes={5 * 1024 * 1024}
+  value={receipt}
+  onChange={setReceipt}
+/>
+```
+
+## Accessibility
+
+- FileDrop's label is tied to a visually hidden native file input. The visible "Choose file"
+  button opens the same picker, so keyboard users can use the button. Dropping files is for
+  mouse and touch only.
+- In FileDrop, the size error and your `error` show as a `role="alert"` message. Each file
+  chip has a remove button named "Remove" plus the file name.
+- FileInput is a native file input stretched over the whole row, so the label, keyboard and
+  screen reader behaviour are the platform's own. The error or hint is linked with
+  `aria-describedby`, and the clear button is named "Remove" plus the file name.
+- Both rows are at least 44px tall. FileInput's clear button is 32px.
+- After an upload finishes or fails, tell people with a message the app shows, such as a
+  [toast](?path=/docs/usage-feedback-toast--docs).
+
+## Arabic and right-to-left
+
+- FileInput's file icon is at the start and the clear button at the end, so they swap sides in
+  Arabic. FileDrop's content is centred.
+- The built-in strings come from `@silsilalabs/messages` with Arabic translations:
+  `input.fileDropTitle`, `input.fileDropButton`, `input.noFileChosen`, `input.fileTooLarge`
+  and `input.removeItem`.
+- File names are shown as they are. Pass your own label and hint in the reader's language.

@@ -15,11 +15,13 @@ const logoVariants = variants({
       mark: 'sl-logo--mark',
       lockup: 'sl-logo--lockup',
     },
+    /** Height: `sm`, `md` or `lg`. */
     size: {
       sm: 'sl-logo--sm',
       md: 'sl-logo--md',
       lg: 'sl-logo--lg',
     },
+    /** Adds padding around the logo for its clear space. */
     clearSpace: {
       true: 'sl-logo--clear-space',
       false: '',
@@ -42,11 +44,13 @@ export interface LogoProps
   readonly brand?: BuiltinLogoBrand;
   /** Custom logo SVG URL for apps with their own mark (e.g. an app outside the family). */
   readonly src?: string;
+  /** `lockup` (mark and name), `lockup-on-dark`, `mark` or `mark-ink`. */
   readonly variant?: LogoVariant;
   /** When true and variant="lockup", automatically selects lockup-on-dark in dark/black themes. */
   readonly adaptive?: boolean;
   /** Accessible name for the logo; omit only if decorative is true. */
   readonly label?: string;
+  /** Hides the logo from screen readers, when text next to it already names the brand. */
   readonly decorative?: boolean;
 }
 

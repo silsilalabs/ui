@@ -1,0 +1,86 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Pickers/SegmentedControl" />
+
+# SegmentedControl
+
+A SegmentedControl is a row of two to five segments where exactly one is picked, such as week,
+month or year for a chart. The change applies straight away. Use it for a short choice that
+should always be visible.
+
+For a longer list, use a [Select](?path=/docs/usage-pickers-select--docs). For a choice inside a
+form that needs a label and help text, use a
+[RadioGroup](?path=/docs/usage-forms-radiogroup--docs). To switch between panels of content, use
+[Tabs](?path=/docs/usage-navigation-tabs--docs). For buttons that can be on or off, use a
+[ToggleGroup](?path=/docs/usage-pickers-togglegroup--docs).
+
+```tsx
+import { SegmentedControl } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { SegmentedControl } from '@silsilalabs/ui/segmented-control';
+```
+
+## Props
+
+<PropsTable of="SegmentedControl" />
+
+SegmentedControl is always controlled: pass `value` and update it in `onChange`. `aria-label` is
+required, since the control has no visible label. The value type follows your options, so
+`onChange` gets your own string union back.
+
+## Examples
+
+Switch a chart between periods:
+
+```tsx
+const [period, setPeriod] = useState<'week' | 'month' | 'year'>('month');
+
+<SegmentedControl
+  aria-label="Period"
+  value={period}
+  onChange={setPeriod}
+  options={[
+    { value: 'week', label: 'Week' },
+    { value: 'month', label: 'Month' },
+    { value: 'year', label: 'Year' },
+  ]}
+/>;
+```
+
+Add icons, stretch to the full width, and turn off a segment that doesn't apply:
+
+```tsx
+<SegmentedControl
+  aria-label="Show"
+  fullWidth
+  value={view}
+  onChange={setView}
+  options={[
+    { value: 'list', label: 'List', icon: List },
+    { value: 'chart', label: 'Chart', icon: ChartPie },
+    { value: 'map', label: 'Map', icon: MapPin, disabled: true },
+  ]}
+/>
+```
+
+## Accessibility
+
+- Renders a `radiogroup` of native buttons with the `radio` role. The picked one has
+  `aria-checked="true"`.
+- Only the picked segment is in the tab order. Arrow Left and Arrow Right pick the previous or
+  next segment, wrap at the ends, and skip disabled ones.
+- Disabled segments use the native `disabled` attribute.
+- The control is at least 44px tall on touch screens, including its inner padding. It shows
+  `--sl-focus-ring` when focused from the keyboard. The press animation uses the duration
+  tokens, which drop to almost zero with reduced motion.
+- Icons are hidden from screen readers, so each segment is read by its `label`. The app must
+  pass an `aria-label` that says what the choice is about, such as "Period".
+
+## Arabic and right-to-left
+
+- In Arabic, the first segment sits on the right.
+- The arrow keys follow the direction from `ThemeProvider`: in Arabic, Arrow Left moves to the
+  next segment and Arrow Right to the previous one.
+- Icons stay as they are. There are no built-in strings, so pass `aria-label` and segment labels
+  in Arabic for Arabic screens.

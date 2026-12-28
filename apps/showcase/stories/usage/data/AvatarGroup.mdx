@@ -1,0 +1,68 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Data display/AvatarGroup" />
+
+# AvatarGroup
+
+An AvatarGroup shows several people as overlapping avatars, with a "+N" counter for the rest.
+Use it for the members of a household, a shared budget or a thread. For one person, use
+[Avatar](?path=/docs/usage-data-display-avatar--docs). If people need to see or pick from the
+full list, show it in a [List](?path=/docs/usage-lists-list--docs) or a
+[Popover](?path=/docs/usage-overlays-popover--docs) instead.
+
+```tsx
+import { AvatarGroup } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { AvatarGroup } from '@silsilalabs/ui/avatar-group';
+```
+
+## Props
+
+<PropsTable of="AvatarGroup" />
+
+Each person is `{ name, src? }`, shown in the order given. The first `max` people get an
+avatar and the rest are counted in the "+N" circle. `max` defaults to 4 and `size` to `sm`.
+
+## Examples
+
+A household with five members, three shown:
+
+```tsx
+<AvatarGroup
+  label="Household members"
+  max={3}
+  people={[
+    { name: 'Alex Morgan', src: '/avatars/alex.jpg' },
+    { name: 'Sam Rivera' },
+    { name: 'Lee Chen' },
+    { name: 'Noor Haddad' },
+    { name: 'Jordan Blake' },
+  ]}
+/>
+```
+
+Larger avatars in a header:
+
+```tsx
+<AvatarGroup label="Shared with" size="md" people={members} />
+```
+
+## Accessibility
+
+- Renders a `<div role="group">`. Pass `label` so the group has a name, such as "Household
+  members".
+- Each avatar is named with the person's name, as in
+  [Avatar](?path=/docs/usage-data-display-avatar--docs).
+- The "+N" circle has `role="img"` and a name from the `a11y.moreAvatars` message, such as
+  "2 more people". The visible "+2" is hidden from screen readers.
+- The group is not interactive. If pressing it should show everyone, wrap it in a button and
+  name that button.
+
+## Arabic and right-to-left
+
+- The overlap uses `margin-inline-start`, so avatars stack from the right in Arabic and the
+  "+N" circle ends up on the left.
+- `a11y.moreAvatars` has Arabic plural forms (one, two, few, many, other), so the count is
+  read correctly in Arabic.
+- Pass names in the language people use.

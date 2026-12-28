@@ -1,0 +1,74 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as UtilityStories from '../../foundations/Utilities.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Foundations/Divider" />
+
+# Divider
+
+Divider draws a thin line to separate groups of content: a horizontal line between sections, a
+vertical line between items in a row, or a line with a short label in the middle, such as "or"
+between sign-in options. Often a gap from [Stack](?path=/docs/usage-foundations-stack--docs) is
+enough; add a line only when the groups need a clearer break.
+
+```tsx
+import { Divider } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Divider } from '@silsilalabs/ui/divider';
+```
+
+## Props
+
+<PropsTable of="Divider" />
+
+`orientation` defaults to `horizontal`. `spacing` adds the same margin on both sides of the line
+(above and below a horizontal line, before and after a vertical one) and defaults to `0`. `label`
+works only on a horizontal divider; a vertical one ignores it. A vertical divider stretches to the
+height of its row and is at least 1rem tall.
+
+## Examples
+
+<Canvas of={UtilityStories.DividersAndVisuallyHidden} />
+
+Between two sign-in options:
+
+```tsx
+<Stack gap="3">
+  <Button variant="secondary" fullWidth>
+    Continue with Google
+  </Button>
+  <Divider label="or" />
+  <TextField label="Email" type="email" />
+</Stack>
+```
+
+Between facts in a row:
+
+```tsx
+<Inline gap="0">
+  <Text as="span" variant="label">
+    12 transactions
+  </Text>
+  <Divider orientation="vertical" spacing="3" />
+  <Text as="span" variant="label" tone="muted">
+    Last one today
+  </Text>
+</Inline>
+```
+
+## Accessibility
+
+- Without a label, Divider renders an `hr`, which screen readers announce as a separator, with
+  `aria-orientation` set.
+- With a label, it renders a `div` with `role="separator"` and the label inside. Screen readers
+  may not read the label of a separator, so keep the label short and make sure the content around
+  it makes sense without it.
+- A divider is not focusable and has no touch target.
+- Use headings, not dividers, to show where sections start; a line alone tells screen reader
+  users nothing about what follows.
+
+## Arabic and right-to-left
+
+- Margins use logical properties, so a vertical divider's spacing sits correctly in Arabic.
+- The label sits in the middle in both directions.
+- `label` is your own text: pass the Arabic word, such as "أو" for "or".

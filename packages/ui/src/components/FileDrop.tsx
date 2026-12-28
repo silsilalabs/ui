@@ -18,17 +18,29 @@ import { Chip } from './Chip.js';
 import { FormField } from './Form.js';
 
 export interface FileDropProps {
+  /** Visible label. */
   readonly label?: ReactNode;
+  /** Help text under the drop zone. Hidden while there is an error. */
   readonly hint?: ReactNode;
+  /** Error message. Shown in place of the built-in "too large" message. */
   readonly error?: ReactNode;
+  /** Shows a required marker after the label. */
   readonly required?: boolean;
+  /** Turns off the button and dropping. */
   readonly disabled?: boolean;
+  /** File types the picker offers, as in the native `accept` attribute. */
   readonly accept?: string;
+  /** Lets people pick or drop more than one file at a time. */
   readonly multiple?: boolean;
+  /** Largest allowed file size. If any file is bigger, none are passed on and a "too large" error shows. */
   readonly maxSizeBytes?: number;
+  /** Files to list under the drop zone. The app keeps this list. */
   readonly files?: readonly File[];
+  /** Called with the picked or dropped files; only the first one unless `multiple` is set. */
   readonly onFiles: (files: File[]) => void;
+  /** Called with the index of the file whose remove button was pressed. Without it, files have no remove button. */
   readonly onRemoveFile?: (index: number) => void;
+  /** Class for the outer field wrapper. */
   readonly className?: string;
 }
 
@@ -147,16 +159,23 @@ export interface FileInputProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
   'type' | 'value' | 'defaultValue' | 'onChange' | 'multiple' | 'size'
 > {
+  /** Visible label. */
   readonly label?: ReactNode;
+  /** Help text under the field, linked with `aria-describedby`. Hidden while there is an error. */
   readonly hint?: ReactNode;
+  /** Error message. Shown in place of the built-in "too large" message. */
   readonly error?: ReactNode;
+  /** Shows "(Optional)" after the label. */
   readonly optional?: boolean;
+  /** Largest allowed file size. A bigger file shows a "too large" error and the value stays as it was. */
   readonly maxSizeBytes?: number;
   /** The chosen file, or `null` for none. */
   readonly value?: File | null;
+  /** Called with the chosen file, or null when it is cleared. */
   readonly onChange?: (file: File | null) => void;
   /** Show a clear button once a file is chosen. Defaults to true. */
   readonly clearable?: boolean;
+  /** Class for the outer field wrapper. `className` goes on the control row. */
   readonly containerClassName?: string;
 }
 

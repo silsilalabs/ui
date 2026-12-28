@@ -1,0 +1,93 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as DisplayPartsStories from '../../components/DisplayParts.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Pickers/ToggleGroup" />
+
+# ToggleGroup
+
+A ToggleGroup is a row of buttons that stay pressed, for view options and formatting: grid or
+list, text alignment, bold and italic. In `single` mode at most one button is pressed. In
+`multiple` mode any number can be.
+
+To pick one of a few values, such as a chart period, a
+[SegmentedControl](?path=/docs/usage-pickers-segmentedcontrol--docs) reads more clearly. To
+switch between panels of content, use [Tabs](?path=/docs/usage-navigation-tabs--docs). For a
+single on or off setting, use a [Switch](?path=/docs/usage-forms-switch--docs).
+
+```tsx
+import { ToggleGroup } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { ToggleGroup } from '@silsilalabs/ui/toggle-group';
+```
+
+## Props
+
+<PropsTable of="ToggleGroup" />
+
+`selectionMode` defaults to `single` and `size` to `md`. Values are arrays of item ids in both
+modes, so a single-mode group gives `['grid']` or `[]`. In `single` mode, pressing the pressed
+button turns it off, unless you set `disallowEmptySelection`.
+
+Pass `value` and `onChange` to control the group, or `defaultValue` to let it keep its own
+state. `aria-label` is required. Set `iconOnly` on an item to hide its text; its `label` must
+then be a string, because it becomes the button's name.
+
+## Examples
+
+<Canvas of={DisplayPartsStories.ToggleButtons} />
+
+A view switch that always keeps one button pressed:
+
+```tsx
+const [view, setView] = useState<string[]>(['grid']);
+
+<ToggleGroup
+  aria-label="View"
+  value={view}
+  onChange={setView}
+  disallowEmptySelection
+  items={[
+    { id: 'grid', label: 'Grid', icon: LayoutGrid },
+    { id: 'list', label: 'List', icon: List },
+  ]}
+/>;
+```
+
+Formatting buttons where several can be on at once, shown as icons only:
+
+```tsx
+<ToggleGroup
+  aria-label="Text style"
+  selectionMode="multiple"
+  size="sm"
+  defaultValue={['bold']}
+  items={[
+    { id: 'bold', label: 'Bold', icon: Bold, iconOnly: true },
+    { id: 'italic', label: 'Italic', icon: Italic, iconOnly: true },
+    { id: 'underline', label: 'Underline', icon: Underline, iconOnly: true },
+  ]}
+/>
+```
+
+## Accessibility
+
+- Built on React Aria's ToggleButtonGroup. In `single` mode the group is a `radiogroup` and
+  each button a `radio` with `aria-checked`. In `multiple` mode the group is a `toolbar` and each
+  button sets `aria-pressed`.
+- Tab moves into the group and out of it in one step. Arrow Left and Arrow Right move focus
+  between buttons (Arrow Up and Arrow Down with `orientation="vertical"`), and Space or Enter
+  presses the focused one. Moving focus doesn't press anything.
+- `iconOnly` items use their `label` as `aria-label`, so give them clear names such as "Align
+  start".
+- Each button is at least 44px wide and tall on touch screens, and shows `--sl-focus-ring` when
+  focused from the keyboard.
+- The app must pass an `aria-label` that names the whole group, such as "View".
+
+## Arabic and right-to-left
+
+- In Arabic, the first button sits on the right. React Aria reads the direction from the locale,
+  so Arrow Left moves focus to the next button and Arrow Right to the previous one.
+- Icons don't flip. Pick icons that read correctly in both directions, or pass different ones
+  for Arabic, for example swap the align-start and align-end icons.
+- There are no built-in strings. Pass `aria-label` and item labels in Arabic for Arabic screens.

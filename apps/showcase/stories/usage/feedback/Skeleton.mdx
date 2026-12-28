@@ -1,0 +1,83 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as DisplayStories from '../../components/ContainersAndDisplay.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Feedback/Skeleton" />
+
+# Skeleton
+
+A skeleton is a grey placeholder in the shape of content that is still loading: lines of text,
+an avatar, a card. It keeps the layout steady, so the page doesn't jump when the data arrives.
+Use it for loads you expect to take under a few seconds, laid out like the real content.
+
+For an action that is running, such as a save, use the
+[Button](?path=/docs/usage-actions-button--docs) `loading` state or a
+[Spinner](?path=/docs/usage-feedback-spinner--docs). For progress you can measure, use a
+[ProgressBar](?path=/docs/usage-feedback-progress--docs).
+
+```tsx
+import { Skeleton } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Skeleton } from '@silsilalabs/ui/skeleton';
+```
+
+## Props
+
+<PropsTable of="Skeleton" />
+
+`variant` defaults to `text`: a 1rem-tall line at full width. `rect` is 5rem tall at full width
+and `circle` is a 2.5rem circle. `width` and `height` override the size; numbers are pixels.
+
+With `lines` above 1 on a `text` skeleton, it draws that many lines and makes the last one 68%
+wide (unless you set `width`), so it reads like a paragraph.
+
+## Examples
+
+<Canvas of={DisplayStories.PanelsBadgesAndStates} />
+
+A list row while loading, shaped like the real row:
+
+```tsx
+<Inline gap="3" align="center">
+  <Skeleton variant="circle" />
+  <Stack gap="1" style={{ flex: 1 }}>
+    <Skeleton width="40%" />
+    <Skeleton width="25%" height={12} />
+  </Stack>
+</Inline>
+```
+
+A paragraph and a chart area:
+
+```tsx
+<Stack gap="3">
+  <Skeleton lines={3} />
+  <Skeleton variant="rect" height={160} />
+</Stack>
+```
+
+Tell screen readers the area is loading, since the skeleton itself is hidden from them:
+
+```tsx
+<section aria-busy={loading} aria-labelledby="spending-title">
+  <Heading level={2} id="spending-title">
+    Spending
+  </Heading>
+  {loading ? <Skeleton lines={3} /> : <SpendingSummary data={data} />}
+</section>
+```
+
+## Accessibility
+
+- Every skeleton has `aria-hidden="true"`, so screen readers skip it. Say that the area is
+  loading another way: `aria-busy` on its container, or a visually hidden "Loading…" status.
+- The shimmer stops and the gradient is removed under `prefers-reduced-motion: reduce` or
+  `data-reduced-motion="true"`, leaving a plain grey shape.
+- Skeletons can't be focused or pressed.
+
+## Arabic and right-to-left
+
+- Sizes use logical properties (`inline-size`, `block-size`), so a shorter last line ends at
+  the start side: the right in Arabic.
+- The shimmer moves in the same direction in both languages.
+- There are no built-in strings.

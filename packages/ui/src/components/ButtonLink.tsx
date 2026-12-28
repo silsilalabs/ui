@@ -18,8 +18,11 @@ export interface ButtonLinkProps
     Omit<VariantProps<typeof buttonVariants>, 'loading'> {
   /** Destination. Required unless the link is disabled. */
   readonly href?: string;
+  /** Icon shown before the label. */
   readonly leadingIcon?: LucideIcon;
+  /** Icon shown after the label. */
   readonly trailingIcon?: LucideIcon;
+  /** Mirrors the trailing icon in right-to-left layouts, for arrows that point forward. */
   readonly flipTrailingIconInRtl?: boolean;
   /** Opens in a new tab with rel="noopener noreferrer", an external-link icon and a hidden hint. */
   readonly external?: boolean;
@@ -28,6 +31,7 @@ export interface ButtonLinkProps
    * from the tab order, and clicks are ignored.
    */
   readonly disabled?: boolean;
+  /** Link text. */
   readonly children?: ReactNode;
 }
 

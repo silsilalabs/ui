@@ -7,17 +7,21 @@ export type AmountTone = 'neutral' | 'income' | 'expense';
 export interface AmountProps extends HTMLAttributes<HTMLSpanElement> {
   /** Amount in minor units (e.g. fils/cents) when `minorUnits` is true (default), or major units otherwise. */
   readonly value: number;
+  /** ISO 4217 currency code. Defaults to `AED`. */
   readonly currency?: string;
   /** Number of decimal places for minor units (default 2). */
   readonly decimals?: number;
   /** Treat `value` as minor units (default true, e.g. 1250 -> 12.50). */
   readonly minorUnits?: boolean;
+  /** Sets the colour and sign: `income` adds `+`, `expense` adds `−`. Defaults to `neutral`. */
   readonly tone?: AmountTone;
+  /** Text size. Defaults to `md`. */
   readonly size?: 'sm' | 'md' | 'lg';
   /** Show explicit `+` / `-` sign (defaults to true for income/expense, false for neutral). */
   readonly showSign?: boolean;
   /** Prefix with `~` for estimated totals (e.g. converted multi-currency amounts). */
   readonly estimated?: boolean;
+  /** How the currency is written, as in `Intl.NumberFormat`. Defaults to `code`. */
   readonly currencyDisplay?: 'code' | 'symbol' | 'narrowSymbol';
 }
 

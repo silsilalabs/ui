@@ -6,6 +6,7 @@ import { variants, type VariantProps } from '../lib/variants.js';
 const appIconVariants = variants({
   base: 'sl-app-icon',
   variants: {
+    /** Tile size: `sm` 32px, `md` 44px, `lg` 56px or `xl` 72px. */
     size: {
       sm: 'sl-app-icon--sm',
       md: 'sl-app-icon--md',
@@ -24,8 +25,11 @@ export interface AppIconProps
   readonly brand?: BrandName | 'silsila';
   /** Custom app icon SVG/image URL, overriding the built-in mark. */
   readonly src?: string;
+  /** Accessible name. Defaults to the brand's name. */
   readonly label?: string;
+  /** Hides the icon from screen readers, when text next to it already names the app. */
   readonly decorative?: boolean;
+  /** Content for the tile, such as an icon. Shown instead of the built-in mark; `src` wins over both. */
   readonly children?: ReactNode;
 }
 

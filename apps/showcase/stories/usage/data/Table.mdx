@@ -1,0 +1,166 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as DataStories from '../../components/DataAndPickers.stories';
+import * as TableStories from '../../components/TableEditing.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Data display/Table" />
+
+# Table
+
+A Table shows rows of records with the same columns: transactions, pieces, invoices. On a
+desktop it is a real `<table>` with a sticky header, sorting, selection, row actions and
+resizable columns. Under 640px wide it turns into a list of cards, one per row, so nothing
+scrolls sideways on a phone.
+
+For a list without columns, use a [List](?path=/docs/usage-lists-list--docs). For a very long
+list without columns, use a [VirtualList](?path=/docs/usage-lists-virtuallist--docs). For a
+long table, turn on `virtualRows` (below).
+
+```tsx
+import { Table, type TableColumn } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Table, type TableColumn } from '@silsilalabs/ui/table';
+```
+
+## Props
+
+<PropsTable of="Table" />
+
+Each column is a `TableColumn<T>`: `id`, `header` and `cell(row)` are required. `align: 'end'`
+right-aligns numbers (left-aligns them in Arabic), `sortable` adds a sort button to the header,
+`primary` marks the column used as the card title on phones (the first column otherwise) and
+`hideOnPhone` leaves a column out of the cards. `width`, `minWidth`, `maxWidth` and `resizable`
+set column sizes.
+
+Sorting and selection are controlled: the Table reports `onSortChange` and
+`onSelectionChange`, and your app sorts the rows and keeps `selectedIds`. Pass `groups`
+instead of `rows` to show group headers, such as one per month, each with an optional
+`summary`.
+
+## Examples
+
+<Canvas of={DataStories.TableAndFilterBar} />
+
+A sortable, selectable table:
+
+```tsx
+const columns: TableColumn<Txn>[] = [
+  { id: 'payee', header: 'Payee', cell: (r) => r.payee, primary: true, sortable: true },
+  { id: 'date', header: 'Date', cell: (r) => format.date(r.date), sortable: true },
+  { id: 'amount', header: 'Amount', cell: (r) => <Amount value={r.amount} />, align: 'end' },
+];
+
+<Table
+  ariaLabel="Transactions"
+  columns={columns}
+  rows={sortedRows}
+  getRowId={(r) => r.id}
+  sort={sort}
+  onSortChange={setSort}
+  selectable
+  selectedIds={selected}
+  onSelectionChange={setSelected}
+  bulkActions={<Button onClick={deleteSelected}>Delete</Button>}
+  rowActions={(r) => <ActionMenu triggerLabel={`Actions for ${r.payee}`} items={menuFor(r)} />}
+/>;
+```
+
+Rows grouped by month, with a total in each group header:
+
+<Canvas of={DataStories.TableGroupedRows} />
+
+```tsx
+<Table
+  ariaLabel="Transactions by month"
+  columns={columns}
+  groups={months.map((m) => ({
+    id: m.key,
+    label: format.date(m.start, { month: 'long', year: 'numeric' }),
+    summary: <Amount value={m.total} />,
+    rows: m.rows,
+  }))}
+  getRowId={(r) => r.id}
+/>
+```
+
+Columns people can resize, with the widths saved between visits:
+
+<Canvas of={TableStories.ResizableColumns} />
+
+```tsx
+<Table
+  ariaLabel="Transactions"
+  columns={columns}
+  rows={rows}
+  getRowId={(r) => r.id}
+  resizableColumns
+  columnWidths={widths}
+  onColumnResize={(id, width) => saveWidths({ ...widths, [id]: width })}
+/>
+```
+
+### Virtual rows
+
+From a few hundred rows up, set `virtualRows`. The table then scrolls inside its own box
+(`height`, `32rem` by default) and only draws the rows in view, plus `overscan` rows above and
+below. Every row is `rowHeight` tall (52px by default) and cell text stays on one line, so keep
+cells short. Sorting, grouping, selection, row actions and resizable columns all work as
+before. On phones the cards are added in batches of 50 as people scroll, because cards vary in
+height.
+
+<Canvas of={TableStories.VirtualRows} />
+
+```tsx
+<Table
+  ariaLabel="All transactions"
+  columns={columns}
+  rows={allTransactions}
+  getRowId={(r) => r.id}
+  virtualRows
+  height="28rem"
+/>
+```
+
+<Canvas of={TableStories.VirtualGroupedRows} />
+
+Below a few hundred rows, plain rows or a [Pagination](?path=/docs/usage-navigation-pagination--docs)
+read better: people can use the browser's find and scroll the whole page.
+
+## Accessibility
+
+- On desktop it renders a native `<table>` named by `ariaLabel`, with `<th scope="col">`
+  headers. Sortable headers are buttons inside the `<th>`, and the `<th>` carries `aria-sort`
+  (`ascending`, `descending` or `none`).
+- Group headers are `<th scope="rowgroup">` cells, each group in its own `<tbody>`. On phones
+  each group is a `role="group"` named by its header, and the cards are list items.
+- Row checkboxes are named "Select row" and the header checkbox "Select all rows"; the header
+  checkbox shows the mixed state when some rows are ticked. When rows are selected, a bar
+  announces the count through `aria-live="polite"`.
+- Shift+click or Shift+Space on a checkbox selects the range since the last row ticked
+  (`rangeSelection`, on by default).
+- Resize handles are `role="separator"` elements in the tab order, named "Resize column" plus
+  the column's header, with `aria-valuenow`, `aria-valuemin` and `aria-valuemax`. Arrow keys
+  change the width (Shift for bigger steps), Home and End jump to the limits.
+- `onRowClick` makes the whole row clickable with a pointer, but a row is not a keyboard stop.
+  Put the main action in a cell as a real link or button too, so keyboard users can reach it.
+- With `virtualRows`, the table sets `aria-rowcount` to the full number of rows and each drawn
+  row has its `aria-rowindex`, so screen readers announce real positions. The spacer rows are
+  hidden from assistive technology. The scroll box is a focusable region named by `ariaLabel`,
+  so keyboard users can scroll it, and focus moves to it when the focused row scrolls out of
+  view.
+- Select-all and Shift ranges cover every row, including ones that aren't drawn.
+- Give every `rowActions` menu a name that includes the row, for example
+  "Actions for Carrefour".
+
+## Arabic and right-to-left
+
+- Columns run right to left and `align: 'end'` puts numbers on the left edge, because the CSS
+  uses logical properties.
+- Dragging a resize handle and its arrow keys follow the reading direction: in Arabic the
+  left arrow widens the column.
+- The built-in strings ("Select row", "Select all rows", "Resize column" and the selected
+  count, keys `table.*`) come from `@silsilalabs/messages`, which has Arabic for each.
+- Format dates and amounts with `useFormatter` or `Amount`, so they follow the locale. The
+  Table itself doesn't format cell values.
+- Arabic headers and payee names can be longer than English ones. With `virtualRows`, text
+  that doesn't fit is cut with an ellipsis, so give columns enough `width`.

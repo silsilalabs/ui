@@ -14,13 +14,17 @@ import { cx } from '../lib/variants.js';
 export interface ReorderableListProps<T> {
   /** Accessible name, such as "Budget categories". */
   readonly 'aria-label': string;
+  /** Rows in their current order. */
   readonly items: readonly T[];
+  /** Stable, unique key for each item. */
   readonly getKey: (item: T) => string;
   /** Text read for an item while dragging and announced after a move. */
   readonly getTextValue: (item: T) => string;
+  /** Draws one row's content, shown after the drag handle. */
   readonly renderItem: (item: T) => ReactNode;
   /** Called with the items in their new order. */
   readonly onReorder: (items: T[]) => void;
+  /** Turns off dragging and keyboard moves. */
   readonly disabled?: boolean;
   readonly className?: string;
 }

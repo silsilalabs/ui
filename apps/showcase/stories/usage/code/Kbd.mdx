@@ -1,0 +1,64 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as SmallPartsStories from '../../components/SmallParts.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Code/Kbd" />
+
+# Kbd
+
+Kbd shows a keyboard key, such as <kbd>Esc</kbd>, or a shortcut, such as Ctrl + K, inside text.
+Use it in help text, tooltips and menus that list shortcuts.
+
+For commands people type in a terminal, use a
+[CodeBlock](?path=/docs/usage-code-codeblock--docs). Kbd only shows a shortcut; to make one
+work, handle the keys in your app or use a
+[CommandPalette](?path=/docs/usage-pickers-commandpalette--docs).
+
+```tsx
+import { Kbd } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Kbd } from '@silsilalabs/ui/kbd';
+```
+
+## Props
+
+<PropsTable of="Kbd" />
+
+Pass a single key as `children`, or a shortcut as `keys`. When `keys` has at least one key,
+`children` is ignored. Each key in `keys` gets its own box, with a "+" between them.
+
+## Examples
+
+<Canvas of={SmallPartsStories.KeysAndCopy} />
+
+A single key and a shortcut in a sentence:
+
+```tsx
+<Text>
+  Open search with <Kbd keys={['Ctrl', 'K']} />, close it with <Kbd>Esc</Kbd>.
+</Text>
+```
+
+The right shortcut for the platform:
+
+```tsx
+const isMac = navigator.platform.startsWith('Mac');
+
+<Kbd keys={isMac ? ['⌘', 'K'] : ['Ctrl', 'K']} />;
+```
+
+## Accessibility
+
+- Renders a native `<kbd>`. A shortcut is a `<kbd>` with one nested `<kbd>` per key, which is
+  the HTML way to mark up a key combination.
+- The "+" between keys is plain text, so screen readers read it, for example "Ctrl + K".
+- Kbd is not interactive and can't be focused.
+- Kbd reads out exactly the key text you pass. Your app still prefers key names like "Shift"
+  over symbols such as ⇧, or explains a symbol in words nearby when it matters.
+
+## Arabic and right-to-left
+
+- Every Kbd has `dir="ltr"`, so a shortcut keeps its order (Ctrl, then K) on Arabic pages too.
+- Key names are your own strings and are shown as given. Keep modifier names such as Ctrl and
+  Shift as they are printed on the keyboard.
+- Kbd has no built-in strings.

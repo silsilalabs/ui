@@ -15,12 +15,19 @@ import { cx } from '../lib/variants.js';
 import { AlertCircle } from 'lucide-react';
 
 export interface NumberFieldProps extends Omit<AriaNumberFieldProps, 'children'> {
+  /** Visible label. */
   readonly label?: ReactNode;
+  /** Help text under the field, linked with `aria-describedby`. Hidden while `error` is set. */
   readonly hint?: ReactNode;
+  /** Error message. Marks the field invalid and takes the place of the hint. */
   readonly error?: ReactNode;
+  /** Marks the field required and shows a marker after the label. */
   readonly required?: boolean;
+  /** Placeholder text for the input. */
   readonly placeholder?: string;
+  /** Shows the decrease and increase buttons. Defaults to true. */
   readonly showSteppers?: boolean;
+  /** Content after the number inside the field, such as a unit. */
   readonly suffix?: ReactNode;
   readonly className?: string;
 }

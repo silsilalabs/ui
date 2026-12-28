@@ -1,0 +1,102 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as OverlayStories from '../../components/OverlaysAndFeedback.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Overlays/Popover" />
+
+# Popover
+
+A popover is a small panel that opens next to the button that opened it. Use it for a few
+controls or a short explanation that belong to that button: a quick filter, a colour choice, a
+"What is this?" note with a link.
+
+For a plain text hint on hover or focus, use a [Tooltip](?path=/docs/usage-overlays-tooltip--docs).
+For a list of actions, use an [ActionMenu](?path=/docs/usage-overlays-actionmenu--docs). For a
+preview of a linked person or item, use a [HoverCard](?path=/docs/usage-overlays-hovercard--docs).
+Anything longer than a few fields belongs in a [Dialog](?path=/docs/usage-overlays-dialog--docs)
+or [Sheet](?path=/docs/usage-overlays-sheet--docs).
+
+```tsx
+import { Popover } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Popover } from '@silsilalabs/ui/popover';
+```
+
+## Props
+
+<PropsTable of="Popover" />
+
+The popover opens when `trigger` is pressed and manages its own state. Pass `open` and
+`onOpenChange` to control it, or `defaultOpen` to start open. `placement` defaults to
+`bottom start` and `offset` to 8px; it moves to the other side when there isn't room.
+
+`children` can be a function that receives `close`, for a button inside the popover that closes
+it. The trigger must be a component that forwards its ref and accepts press props, such as
+[Button](?path=/docs/usage-actions-button--docs) or
+[IconButton](?path=/docs/usage-actions-iconbutton--docs).
+
+## Examples
+
+<Canvas of={OverlayStories.AllOverlaysAndFeedback} />
+
+A short note with a button that closes it:
+
+```tsx
+<Popover trigger={<IconButton icon={Info} label="About this rate" variant="ghost" />}>
+  {({ close }) => (
+    <Stack gap="3">
+      <Text variant="label">The rate updates once your bank posts the payment.</Text>
+      <Button size="sm" variant="secondary" onClick={close}>
+        Got it
+      </Button>
+    </Stack>
+  )}
+</Popover>
+```
+
+A quick filter, opened above the button:
+
+```tsx
+<Popover trigger={<Button leadingIcon={CalendarDays}>This month</Button>} placement="top start">
+  <SegmentedControl aria-label="Period" options={periods} value={period} onChange={setPeriod} />
+</Popover>
+```
+
+Controlled, to close it after a choice is saved:
+
+```tsx
+const [open, setOpen] = useState(false);
+
+<Popover open={open} onOpenChange={setOpen} trigger={<Button>Colour</Button>}>
+  <ColorSwatchPicker
+    label="Colour"
+    colors={swatches}
+    value={colour}
+    onChange={(next) => {
+      setColour(next);
+      setOpen(false);
+    }}
+  />
+</Popover>;
+```
+
+## Accessibility
+
+- Built on React Aria's `DialogTrigger`, `Popover` and `Dialog`. The panel is a `dialog`; the
+  trigger gets `aria-expanded` and opens it with Enter, Space or a click.
+- Focus moves into the popover when it opens and back to the trigger when it closes. Escape and
+  a click outside close it.
+- The popover has no title of its own. If it holds more than a line or two, start it with a
+  heading or a bold label so its purpose is clear.
+- Inside a native `<dialog>` the popover renders into that dialog, so it stays visible and
+  clickable above it.
+- The open and close animations use the motion duration tokens, which drop to near zero under
+  `prefers-reduced-motion`.
+- The app must give an icon-only trigger a `label`, and label any fields inside.
+
+## Arabic and right-to-left
+
+- `start` and `end` in `placement` follow the text direction: `bottom start` lines up with the
+  right edge of the trigger in Arabic.
+- When it doesn't fit, it flips to the other side in both directions.
+- The popover has no built-in text. Pass the content in Arabic yourself.

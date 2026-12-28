@@ -1,0 +1,76 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as MarketingStories from '../../components/Marketing.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Marketing/Section" />
+
+# Section
+
+Section is a full-width band on a marketing page, with an optional eyebrow, title and
+description over any content. Content is held to a readable width and centred. Give each topic
+of a landing page its own Section.
+
+The first band of the page is a [Hero](?path=/docs/usage-marketing-hero--docs). Inside an app
+screen, group content with a [Panel](?path=/docs/usage-data-display-panel--docs) instead.
+
+```tsx
+import { Section } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Section } from '@silsilalabs/ui/section';
+```
+
+## Props
+
+<PropsTable of="Section" />
+
+`headingLevel` defaults to 2, under the hero's `h1`. Set it to 3 for a Section nested inside
+another. `titleSize` sets the look separately from the level: `display-lg`, `display` (the
+default) or `title`.
+
+`tone` sets the background: `plain`, `sunken` or `brand`. Alternate `plain` and `sunken` down
+the page, and don't put two `brand` bands next to each other.
+
+## Examples
+
+<Canvas of={MarketingStories.LandingPage} />
+
+A features band with a grid of features:
+
+```tsx
+<Section
+  id="features"
+  eyebrow="Features"
+  title="Built for real months"
+  description="Plans that bend when life does."
+  tone="sunken"
+>
+  <FeatureGrid features={features} />
+</Section>
+```
+
+A closing call to action on the brand colour. `align` only centres the header, so centre the
+body content yourself:
+
+```tsx
+<Section title="Start your first month today" tone="brand" align="center">
+  <Inline justify="center">
+    <ButtonLink href="/start">Get started</ButtonLink>
+  </Inline>
+</Section>
+```
+
+## Accessibility
+
+- Renders a `<section>`. With a `title`, it is labelled by that title and shows up as a named
+  region. Pass `aria-label` to name a Section that has no title.
+- The title is a real heading at `headingLevel`. Pick levels that follow the page outline.
+- On a `brand` background all text switches to the brand's on-secondary colour, which is
+  contrast-checked against it.
+- Pass an `id` to link to a Section from the page, as in `href="#features"`.
+- Your app still keeps headings in order: one `h1` in the hero, then `h2` Sections.
+
+## Arabic and right-to-left
+
+- The layout uses logical CSS, so in Arabic `align="start"` puts the header on the right.
+- Letter spacing is turned off for Arabic on the eyebrow.
+- Section has no built-in strings. Pass Arabic text when the locale is Arabic.

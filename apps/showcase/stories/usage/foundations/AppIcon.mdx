@@ -1,0 +1,87 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as BrandStories from '../../foundations/Brand.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Foundations/AppIcon" />
+
+# AppIcon
+
+AppIcon is the rounded tile that stands for an app: the brand's mark on its icon colour. Use it in
+app switchers, lists of apps and "Open in" rows. For a logo in a header, use
+[Logo](?path=/docs/usage-foundations-logo--docs). For a person's picture or initials, use
+[Avatar](?path=/docs/usage-data-display-avatar--docs).
+
+```tsx
+import { AppIcon } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { AppIcon } from '@silsilalabs/ui/app-icon';
+```
+
+## Props
+
+<PropsTable of="AppIcon" />
+
+`size` defaults to `md`: `sm` is 32px, `md` 44px, `lg` 56px and `xl` 72px. `brand` sets the tile
+colour (`--sl-icon-bg`) and, for `silsila`, `sifr`, `qadr`, `sabr`, `zewar` and `khabar`, shows
+that brand's mark. Children replace the built-in mark, for example a Lucide icon on a brand
+without a mark of its own. `src` wins over both. Each brand's mark loads on demand, like
+[Logo](?path=/docs/usage-foundations-logo--docs).
+
+## Examples
+
+<Canvas of={BrandStories.LogosAndAppIcons} />
+
+The built-in tile for an app, named for screen readers by default:
+
+```tsx
+<AppIcon brand="sabr" size="lg" />
+```
+
+A tile built from an icon, with a name:
+
+```tsx
+import { Wallet } from 'lucide-react';
+
+<AppIcon brand="sifr" label="Sifr">
+  <Wallet size={20} aria-hidden />
+</AppIcon>;
+```
+
+A row of apps where each name is written under its tile:
+
+```tsx
+const apps = [
+  { brand: 'sifr', name: 'Sifr' },
+  { brand: 'zewar', name: 'Zewar' },
+  { brand: 'khabar', name: 'Khabar' },
+] as const;
+
+<Inline gap="4">
+  {apps.map((app) => (
+    <Stack key={app.brand} gap="1" align="center">
+      <AppIcon brand={app.brand} decorative />
+      <Text variant="caption">{app.name}</Text>
+    </Stack>
+  ))}
+</Inline>;
+```
+
+## Accessibility
+
+- With a mark or `src`, AppIcon renders an `img` whose `alt` is `label`, or the brand's name for
+  built-in brands.
+- While a built-in mark loads, or when the tile shows children, the tile itself has `role="img"`
+  and that name. With children on a brand that has no built-in mark, pass `label`: otherwise
+  the name is the raw `brand` value (such as "neutral"), or nothing when `brand` is unset.
+- `decorative` sets an empty `alt` and `aria-hidden`; use it when the app's name is written next
+  to the tile.
+- AppIcon isn't interactive and `sm` is only 32px. To make it open the app, put it inside a link
+  or button that is at least 44px and has its own name.
+- Icons inside the tile use `--sl-on-icon`, which pairs with the tile colour in light, dark and
+  black themes. The tile colour itself doesn't change with the theme.
+
+## Arabic and right-to-left
+
+- The marks don't mirror in Arabic.
+- The default names are in English. On Arabic screens, pass an Arabic `label`, or set
+  `decorative` when Arabic text next to the tile names the app.

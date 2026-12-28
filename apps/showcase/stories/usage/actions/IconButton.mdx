@@ -1,0 +1,73 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ActionStories from '../../components/Actions.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Actions/IconButton" />
+
+# IconButton
+
+IconButton is a square [Button](?path=/docs/usage-actions-button--docs) with only an icon:
+settings, close, more, delete in a table row. Use it where space is tight and the icon is
+well known. If the action is unusual, a Button with a text label is clearer.
+
+For copying text, use [CopyButton](?path=/docs/usage-actions-copybutton--docs), which is an
+IconButton with the copied state built in.
+
+```tsx
+import { IconButton } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { IconButton } from '@silsilalabs/ui/icon-button';
+```
+
+## Props
+
+<PropsTable of="IconButton" />
+
+`label` is required. It becomes the `aria-label`, and also the `title` tooltip unless you pass
+your own `title`. `variant` defaults to `ghost` and `size` to `md`. All `<button>` attributes
+pass through, and `type` defaults to `"button"` as on Button.
+
+## Examples
+
+<Canvas of={ActionStories.AllVariantsAndStates} />
+
+A settings button in a top bar:
+
+```tsx
+<IconButton icon={Settings} label="Settings" onClick={openSettings} />
+```
+
+A delete button in a list row. Name the item, so each button is different for screen readers:
+
+```tsx
+<IconButton
+  icon={Trash2}
+  label={`Delete ${entry.name}`}
+  variant="danger"
+  size="sm"
+  onClick={() => askToDelete(entry.id)}
+/>
+```
+
+A "next" chevron that points the right way in Arabic:
+
+```tsx
+<IconButton icon={ChevronRight} label="Next month" flipInRtl onClick={nextMonth} />
+```
+
+## Accessibility
+
+- Renders a native `<button>` with `aria-label` set from `label`, so Enter and Space work and
+  the button has a name.
+- `loading` shows a spinner instead of the icon, sets `aria-busy` and disables the button.
+- `md` is 44px square. `sm` is 36px square, and grows to 44px on touch screens. `lg` is 48px.
+- Shows `--sl-focus-ring` when focused from the keyboard.
+- The app must write a `label` that says what the button does, not what the icon looks like
+  ("Delete Groceries", not "Trash can").
+
+## Arabic and right-to-left
+
+- `flipInRtl` mirrors the icon in right-to-left layouts. Use it for arrows and chevrons that
+  mean a direction. Leave it off for icons like a gear or a bin.
+- The `title` tooltip and the screen reader name both come from `label`, so pass it in the
+  reader's language.

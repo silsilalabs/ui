@@ -21,19 +21,31 @@ export interface LoginSubmission {
 }
 
 export interface LoginFormProps {
+  /** `magic-link` (default) asks for an email only; `password` adds a password field. */
   readonly mode?: 'magic-link' | 'password';
+  /** Heading. Defaults to the "Sign in to {app}" message. */
   readonly title?: ReactNode;
+  /** Text under the heading. In `magic-link` mode it defaults to the sign-in hint message. */
   readonly subtitle?: ReactNode;
+  /** Shown above the heading, and on the "Check your email" screen. */
   readonly logo?: ReactNode;
+  /** Content above the email form, such as a Google sign-in button, followed by an "or with your email" divider. */
   readonly googleSlot?: ReactNode;
+  /** Content for the panel footer. */
   readonly footer?: ReactNode;
+  /** Error shown at the top, such as a message from your server. Takes the place of the built-in failure message. */
   readonly error?: string | null;
+  /** Disables the fields and shows the submit button as loading. */
   readonly loading?: boolean;
+  /** Starting value of the email field. */
   readonly initialEmail?: string;
   /** Controlled "check your email" state (defaults to internal state after magic-link submit). */
   readonly linkSentTo?: string | null;
+  /** Called when people press "Use a different email" on the "Check your email" screen. */
   readonly onResetLinkSent?: () => void;
+  /** Called after validation with the trimmed, lower-case email, plus the password in `password` mode. A rejected promise shows the "Sign-in did not complete" message. */
   readonly onSubmit: (payload: LoginSubmission) => void | Promise<void>;
+  /** Class for the panel. */
   readonly className?: string;
   /**
    * Heading level for the form title. Use 1 when the form is the whole page

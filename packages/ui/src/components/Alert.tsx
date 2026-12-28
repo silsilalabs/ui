@@ -36,11 +36,17 @@ const ALERT_ICONS: Readonly<Record<AlertTone, LucideIcon>> = {
 
 export interface AlertProps
   extends Omit<HTMLAttributes<HTMLDivElement>, 'title'>, VariantProps<typeof alertVariants> {
+  /** Colour and default icon. `warning` and `danger` use role `alert`; the others role `status`. */
   readonly tone?: AlertTone;
+  /** Replaces the tone's icon. */
   readonly icon?: LucideIcon;
+  /** Bold first line. */
   readonly title?: ReactNode;
+  /** Button or link shown at the end, such as "Review". */
   readonly action?: ReactNode;
+  /** Shows a dismiss button that runs this. Hide the alert yourself. */
   readonly onDismiss?: () => void;
+  /** Message text. */
   readonly children?: ReactNode;
 }
 

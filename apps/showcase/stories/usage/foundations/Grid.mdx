@@ -1,0 +1,70 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as LayoutStories from '../../foundations/Layout.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Foundations/Grid" />
+
+# Grid
+
+Grid lays out cards or tiles in columns of equal width. By default it fits as many columns as the
+space allows, so the same grid shows one column on a phone and several on a desktop without
+breakpoints. For a single column, use [Stack](?path=/docs/usage-foundations-stack--docs). For
+rows of data with headers, use a [Table](?path=/docs/usage-data-display-table--docs).
+
+```tsx
+import { Grid } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Grid } from '@silsilalabs/ui/grid';
+```
+
+## Props
+
+<PropsTable of="Grid" />
+
+With the default `columns="auto-fit"`, each column is at least `minItemWidth` wide (14rem when
+unset) and the columns share the rest of the space. A column is never wider than the grid, so one
+card still fits on a narrow phone. `columns` set to `1` to `4` gives that many equal columns at
+every width; use it only where the content is sure to fit. `minItemWidth` has no effect then.
+`gap` uses the spacing scale and defaults to `4` (16px).
+
+## Examples
+
+<Canvas of={LayoutStories.ResponsiveGrid} />
+
+Summary cards that wrap by themselves:
+
+```tsx
+const format = useFormatter();
+
+<Grid minItemWidth="12rem" gap="4">
+  <Stat label="Spent" value={format.currency(1240)} />
+  <Stat label="Budget" value={format.currency(1500)} />
+  <Stat label="Left" value={format.currency(260)} />
+</Grid>;
+```
+
+A list of app tiles, marked up as a list:
+
+```tsx
+<Grid as="ul" minItemWidth="16rem" gap="3" aria-label="Your apps">
+  {apps.map((app) => (
+    <li key={app.id}>
+      <Card>{app.name}</Card>
+    </li>
+  ))}
+</Grid>
+```
+
+## Accessibility
+
+- Renders a plain `div` by default (or `section`, `ul`, `ol` with `as`), not an ARIA grid. Arrow
+  keys don't move between cells; Tab goes through the controls in source order.
+- Items fill rows in source order, so reading order matches the layout.
+- With `as="ul"` or `as="ol"`, make each child an `li`.
+- Grid adds no focus styles or touch targets; the cards inside bring their own.
+
+## Arabic and right-to-left
+
+- Columns fill from the start side, so the first item is at the top right in Arabic.
+- Column widths and gaps are the same in both directions.
+- Grid has no text of its own; nothing to translate.

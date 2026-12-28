@@ -1,0 +1,101 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ShellStories from '../../components/NavigationAndShell.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Forms/LoginForm" />
+
+# LoginForm
+
+LoginForm is a ready-made sign-in panel. In `magic-link` mode (the default) people enter an
+email and get a sign-in link; after a successful submit the panel changes to a "Check your
+email" screen. In `password` mode it also asks for a password. It validates the email,
+disables itself while your `onSubmit` runs and shows a message when sign-in fails.
+
+It only draws the form. Sending the link, checking the password and keeping the session are
+up to your app. For other forms, build them from [Form](?path=/docs/usage-forms-form--docs),
+[TextField](?path=/docs/usage-forms-textfield--docs) and
+[PasswordField](?path=/docs/usage-forms-passwordfield--docs).
+
+```tsx
+import { LoginForm } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { LoginForm } from '@silsilalabs/ui/login-form';
+```
+
+## Props
+
+<PropsTable of="LoginForm" />
+
+`onSubmit` gets `{ email }`, plus `password` in `password` mode. The email is trimmed and
+lower-cased. If it returns a promise, the form shows "Sending…" until it settles; if the
+promise rejects, the "Sign-in did not complete" message shows. To show your own message, pass
+`error`.
+
+In `magic-link` mode the "Check your email" screen shows after `onSubmit` resolves. Control it
+with `linkSentTo` (the address, or `null` to go back to the form) and `onResetLinkSent`.
+`headingLevel` defaults to `2`; use `1` when the form is the whole page.
+
+## Examples
+
+<Canvas of={ShellStories.SignInMagicLink} />
+
+A magic-link sign-in with a Google button above the email form:
+
+```tsx
+<LoginForm
+  logo={<Logo brand="sifr" />}
+  googleSlot={
+    <Button variant="ghost" fullWidth onClick={signInWithGoogle}>
+      Continue with Google
+    </Button>
+  }
+  headingLevel={1}
+  onSubmit={({ email }) => sendSignInLink(email)}
+/>
+```
+
+<Canvas of={ShellStories.SignInPassword} />
+
+Password sign-in, with an error from your server:
+
+```tsx
+const [error, setError] = useState<string | null>(null);
+
+<LoginForm
+  mode="password"
+  error={error}
+  footer={
+    <ButtonLink href="/reset" variant="text" size="sm">
+      Forgot password?
+    </ButtonLink>
+  }
+  onSubmit={async ({ email, password }) => {
+    const result = await signIn(email, password ?? '');
+    if (!result.ok) setError('That email and password don’t match.');
+  }}
+/>;
+```
+
+## Accessibility
+
+- It is a real `<form>`, so Enter in a field submits it. The email field has
+  `autocomplete="email"` and the password field `autocomplete="current-password"`, so password
+  managers fill them.
+- Field errors appear under each field with `aria-invalid` and a `role="alert"` message. A
+  sign-in error appears in an [Alert](?path=/docs/usage-feedback-alert--docs) at the top.
+- While submitting, the fields are disabled and the button has `aria-busy` and the text
+  "Sending…".
+- The title is a real heading. Set `headingLevel` so it fits the page outline.
+- When the "Check your email" screen replaces the form, focus is not moved. If the button had
+  focus, move it to the heading or the "Use a different email" button yourself.
+- The panel scales in with the duration tokens, which drop to almost zero with reduced motion.
+
+## Arabic and right-to-left
+
+- Every built-in string comes from the `auth.*` keys in `@silsilalabs/messages`, with Arabic
+  translations: title, hint, labels, button text, the check-your-email screen and the error.
+- The default title is "Sign in to {app}". The app name comes from the `app` (and `appAr`)
+  option of [MessagesProvider](?path=/docs/usage-foundations-messagesprovider--docs) or
+  ThemeProvider's `messages`.
+- Email validation messages come from `validation.required` and `validation.invalidEmail`.
+  Pass your own `title`, `subtitle`, `footer` and `error` in the reader's language.

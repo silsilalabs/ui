@@ -12,10 +12,18 @@ const DOCK_QUERIES = {
 } as const;
 
 export interface DrawerProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
+  /** Whether the drawer is shown. */
   readonly open: boolean;
+  /**
+   * Called with `false` when people press the close button (or dismiss the sheet on narrow
+   * screens).
+   */
   readonly onOpenChange: (open: boolean) => void;
+  /** Heading at the top. It also names the panel for screen readers. */
   readonly title: ReactNode;
+  /** Short muted line under the title. */
   readonly description?: ReactNode;
+  /** Actions at the bottom, such as Apply. */
   readonly footer?: ReactNode;
   /** Side it docks on. `end` is the right in English and the left in Arabic. */
   readonly side?: 'start' | 'end';
@@ -23,6 +31,7 @@ export interface DrawerProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> 
   readonly dockFrom?: 'tablet' | 'desktop';
   /** Docked width. Defaults to `22rem`. */
   readonly width?: string;
+  /** Panel content. It scrolls when it is taller than the panel. */
   readonly children: ReactNode;
 }
 

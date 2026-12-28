@@ -29,8 +29,11 @@ const ICONS: Readonly<Record<InlineMessageTone, LucideIcon>> = {
 
 export interface InlineMessageProps
   extends HTMLAttributes<HTMLParagraphElement>, VariantProps<typeof inlineMessageVariants> {
+  /** Colour and icon. `danger` uses role `alert`; the others role `status`. */
   readonly tone?: InlineMessageTone;
+  /** Replaces the tone's icon. */
   readonly icon?: LucideIcon;
+  /** Short message text. */
   readonly children: ReactNode;
 }
 

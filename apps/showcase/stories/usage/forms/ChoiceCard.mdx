@@ -1,0 +1,95 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ChoiceStories from '../../components/ChoiceAndColor.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Forms/ChoiceCard" />
+
+# ChoiceCard
+
+Choice cards show options as whole cards with a title, a description, an icon and extra
+content such as a price. `ChoiceCardGroup` is one choice at a time by default (radio cards), or
+any number with `selectionMode="multiple"` (checkbox cards). Each `ChoiceCard` is one option,
+and the whole card is the hit area.
+
+Use cards when each option needs explaining, such as plans or account types. For short labels,
+use a [RadioGroup](?path=/docs/usage-forms-radiogroup--docs) or a
+[Checkbox](?path=/docs/usage-forms-checkbox--docs).
+
+```tsx
+import { ChoiceCard, ChoiceCardGroup } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { ChoiceCard, ChoiceCardGroup } from '@silsilalabs/ui/choice-card';
+```
+
+## Props
+
+### ChoiceCardGroup
+
+<PropsTable of="ChoiceCardGroup" />
+
+The value types follow `selectionMode`. In `single` mode, `value` is a string or `null` and
+`onChange` gives a string. In `multiple` mode, `value` is an array of strings and `onChange`
+gives an array. Use `value` and `onChange` to control it, or `defaultValue` to leave it to the
+group. `minCardWidth` defaults to `14rem`; cards wrap onto more rows below it.
+
+### ChoiceCard
+
+<PropsTable of="ChoiceCard" />
+
+Cards must be inside a `ChoiceCardGroup`, which tells them whether to act as radios or
+checkboxes. `meta` sits at the end of the card, for a price or a [Badge](?path=/docs/usage-data-display-badge--docs).
+
+## Examples
+
+<Canvas of={ChoiceStories.RadioCards} />
+
+A plan picker with prices:
+
+```tsx
+<ChoiceCardGroup label="Plan" value={plan} onChange={setPlan} hint="You can change it later">
+  <ChoiceCard value="monthly" title="Monthly" description="Cancel any time" meta="AED 19" />
+  <ChoiceCard value="yearly" title="Yearly" description="Two months free" meta="AED 190" />
+</ChoiceCardGroup>
+```
+
+<Canvas of={ChoiceStories.CheckboxCards} />
+
+Several accounts at once, with icons:
+
+```tsx
+<ChoiceCardGroup
+  selectionMode="multiple"
+  label="Accounts to track"
+  value={kinds}
+  onChange={setKinds}
+  minCardWidth="12rem"
+>
+  <ChoiceCard value="bank" title="Bank" description="Current and savings" icon={Landmark} />
+  <ChoiceCard value="card" title="Cards" description="Credit and debit" icon={CreditCard} />
+  <ChoiceCard value="cash" title="Cash" description="Wallet spending" icon={Banknote} />
+</ChoiceCardGroup>
+```
+
+## Accessibility
+
+- In `single` mode the group is a `role="radiogroup"` and each card is a radio. Tab moves to
+  the chosen card, and the arrow keys move between cards and choose them.
+- In `multiple` mode the group is a checkbox group and each card is a checkbox. Tab moves
+  through the cards, and Space toggles one.
+- Each card is a `<label>` around a visually hidden native input, so the title, description
+  and `meta` together make its name. Keep them short.
+- `error` marks the group and its cards invalid and shows a `role="alert"` message. The hint
+  is plain text under the cards.
+- Cards are at least 44px tall. A focused card shows `--sl-focus-ring`, and in Windows high
+  contrast mode the chosen card keeps a highlighted outline.
+- The icon and the check mark are hidden from screen readers.
+
+## Arabic and right-to-left
+
+- Inside a card, the icon is at the start and the check mark at the end, so they swap sides in
+  Arabic. The grid fills from right to left.
+- The arrow keys work the same in both directions: Down and Right move to the next card, Up and
+  Left to the previous one, in reading order.
+- The required word comes from `a11y.required` in `@silsilalabs/messages`. Pass titles,
+  descriptions, prices and the label in the reader's language, and format prices with the
+  locale.

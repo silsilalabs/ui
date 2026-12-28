@@ -1,0 +1,109 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as CommandStories from '../../components/RatingPhoneCommand.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Pickers/CommandPalette" />
+
+# CommandPalette
+
+A CommandPalette is a search-first list of places and actions, opened with Cmd+K on Apple
+devices and Ctrl+K elsewhere. People type a few letters, move with the arrow keys and press
+Enter. Use it as a fast path for people who know what they want, next to the normal navigation,
+not instead of it.
+
+For a short list of actions on one item, use an
+[ActionMenu](?path=/docs/usage-overlays-actionmenu--docs). To pick a value in a form, use a
+[Combobox](?path=/docs/usage-pickers-combobox--docs).
+
+```tsx
+import { CommandPalette, type CommandItem } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { CommandPalette, type CommandItem } from '@silsilalabs/ui/command-palette';
+```
+
+## Props
+
+<PropsTable of="CommandPalette" />
+
+The palette is always controlled: keep `open` in state and update it in `onOpenChange`. The
+keyboard shortcut is on by default and toggles `open` through `onOpenChange`. Pass
+`shortcut={false}` when the app handles Cmd+K itself.
+
+Choosing an item runs its own `onAction` first, then the palette's `onAction` with the item's
+id, then closes the palette. Typing matches the label, the description and the `keywords`,
+ignoring case and accents. Items keep their order, and items with the same `group` are listed
+together under that heading. `shortcut` on an item only shows a key hint; it doesn't bind the
+keys.
+
+## Examples
+
+<Canvas of={CommandStories.Commands_} />
+
+Commands with groups, keywords and a key hint, opened from a button as well as the shortcut:
+
+```tsx
+const commands: CommandItem[] = [
+  { id: 'home', label: 'Go to Home', icon: House, group: 'Navigate' },
+  {
+    id: 'budget',
+    label: 'Open budget',
+    icon: Wallet,
+    group: 'Navigate',
+    keywords: ['spending', 'limits'],
+  },
+  {
+    id: 'new',
+    label: 'New transaction',
+    description: 'Add income or an expense',
+    icon: FilePlus,
+    group: 'Create',
+    shortcut: ['Ctrl', 'N'],
+  },
+];
+
+function AppCommands() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Search commands</Button>
+      <CommandPalette open={open} onOpenChange={setOpen} items={commands} onAction={runCommand} />
+    </>
+  );
+}
+```
+
+Give one item its own action, and turn off one that doesn't apply right now:
+
+```tsx
+const items: CommandItem[] = [
+  { id: 'export', label: 'Export this month', icon: Download, onAction: exportMonth },
+  { id: 'sync', label: 'Sync bank accounts', disabled: !online },
+];
+```
+
+## Accessibility
+
+- Opens as a modal dialog named by `aria-label`, or by the "Command palette" message. A click
+  outside closes it. Escape first clears the search, and closes the palette once the search is
+  empty.
+- Focus moves to the search box when the palette opens. The search box is a `searchbox` named
+  by the placeholder.
+- The results are a `menu` of `menuitem`s, with each group's heading shown above its items.
+  Arrow keys move through the results and Enter runs the focused one. Disabled items can't be
+  run.
+- When nothing matches, the list shows `emptyState`, or the "No results" message.
+- Each result is at least 44px tall and shows `--sl-focus-ring` when focused from the keyboard.
+  The open animation uses the duration tokens, which drop to almost zero with reduced motion.
+- Key hints use [Kbd](?path=/docs/usage-code-kbd--docs). They are for display only.
+- The shortcut only opens the palette. Also give people a visible way in, such as a search
+  button in the top bar, since touch screen users have no keyboard.
+
+## Arabic and right-to-left
+
+- In Arabic, icons sit on the right, at the start of each result, and key hints at the left
+  end.
+- Built-in text comes from `@silsilalabs/messages` with Arabic translations: `command.label`
+  ("لوحة الأوامر"), `command.placeholder` ("اكتب أمرًا أو ابحث") and `empty.noResults.title`
+  ("لا توجد نتائج").
+- Pass labels, descriptions, group names and keywords in Arabic for Arabic screens. Add English
+  words to `keywords` too if people may type them.

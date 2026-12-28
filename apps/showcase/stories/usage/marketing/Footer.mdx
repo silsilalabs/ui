@@ -1,0 +1,88 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as MarketingStories from '../../components/Marketing.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Marketing/Footer" />
+
+# Footer
+
+Footer is the bottom of a marketing site: the brand and a tagline, columns of links, optional
+extra content such as a language switcher, and a legal row. Use it once per page, after
+`<main>`.
+
+App screens don't need a footer; put settings and legal links in the app's navigation. For a
+row of links at the top of a site, use [NavLink](?path=/docs/usage-navigation-navlink--docs).
+
+```tsx
+import { Footer } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Footer } from '@silsilalabs/ui/footer';
+```
+
+## Props
+
+<PropsTable of="Footer" />
+
+Each group has a `title` and `links`, and an optional `id` used as its key. Each link has a
+`label` and an `href`, and `external` for links to other sites. Links are keyed by `href`, so
+keep each `href` unique within a group.
+
+`headingLevel` defaults to 2 for the group titles. The link landmark is named by `navLabel`, or
+the "Footer" message by default. Leave out `groups` for a footer with no links.
+
+## Examples
+
+<Canvas of={MarketingStories.FooterOnly} />
+
+A footer with three groups and a link to another site:
+
+```tsx
+<Footer
+  brand={<Logo brand="silsila" variant="lockup" size="sm" adaptive />}
+  tagline="Small, calm apps for everyday life."
+  groups={[
+    {
+      id: 'product',
+      title: 'Product',
+      links: [
+        { label: 'Features', href: '/features' },
+        { label: 'Status', href: 'https://example.com/status', external: true },
+      ],
+    },
+    { id: 'company', title: 'Company', links: [{ label: 'Contact', href: '/contact' }] },
+    { id: 'legal', title: 'Legal', links: [{ label: 'Privacy', href: '/privacy' }] },
+  ]}
+  legal="© 2026 Silsila Labs"
+/>
+```
+
+With a language switcher between the links and the legal row:
+
+```tsx
+<Footer groups={groups} legal="© 2026 Silsila Labs">
+  <LanguageSwitcher />
+</Footer>
+```
+
+## Accessibility
+
+- Renders a `<footer>`, which is the page's content info landmark when it sits outside
+  `<main>` and other sections.
+- The links are in a `<nav>` named by `navLabel` or the "Footer" message. Group titles are real
+  headings at `headingLevel`.
+- External links open in a new tab with `rel="noopener noreferrer"` and add a hidden "(opens in
+  a new tab)" after the label. The icon is hidden from screen readers.
+- Each link is at least 44px tall and shows the standard focus ring.
+- Your app still passes a `brand` with a text name (for example a Logo that isn't
+  `decorative`), and keeps `legal` short.
+
+## Arabic and right-to-left
+
+- The layout uses logical CSS, so in Arabic the brand sits on the right and the link columns
+  run from right to left.
+- The external-link icon flips in right-to-left.
+- The built-in strings come from `@silsilalabs/messages`: `nav.footer` ("روابط التذييل") names
+  the link landmark and `a11y.opensInNewTab` ("(يفتح في علامة تبويب جديدة)") is added to
+  external links.
+- Group titles, labels, the tagline and the legal row are your own strings: pass Arabic ones
+  when the locale is Arabic.

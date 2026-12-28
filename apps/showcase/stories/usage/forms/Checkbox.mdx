@@ -1,0 +1,89 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as SelectionStories from '../../components/Selection.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Forms/Checkbox" />
+
+# Checkbox
+
+A checkbox turns one option on or off as part of a form that is saved later: "Include worn
+jewellery", "I agree to the terms". It can also show a partly selected state for a "select all"
+box. It is built on React Aria's Checkbox.
+
+For a setting that takes effect right away, use a
+[Switch](?path=/docs/usage-forms-switch--docs). For one choice out of several, use a
+[RadioGroup](?path=/docs/usage-forms-radiogroup--docs). For options that need a description
+and an icon each, use [ChoiceCard](?path=/docs/usage-forms-choicecard--docs) with
+`selectionMode="multiple"`.
+
+```tsx
+import { Checkbox } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Checkbox } from '@silsilalabs/ui/checkbox';
+```
+
+## Props
+
+<PropsTable of="Checkbox" />
+
+Use `isSelected` and `onChange` (which gives a boolean) to control it, or `defaultSelected` to
+leave it to the checkbox. `isIndeterminate` shows a dash instead of a check. `error` shows a
+message under the checkbox and marks it invalid, unless you set `isInvalid` yourself. The
+`ref` points at the `<label>`; `className` goes on the outer wrapper.
+
+## Examples
+
+<Canvas of={SelectionStories.AllSelectionControls} />
+
+A required agreement, with an error after a failed submit:
+
+```tsx
+<Checkbox
+  label="I agree to the terms"
+  isRequired
+  isSelected={agreed}
+  onChange={setAgreed}
+  error={errors['terms']}
+/>
+```
+
+An option with a short explanation:
+
+```tsx
+<Checkbox
+  label="Include worn jewellery"
+  description="Counted at its weight, not its price."
+  defaultSelected
+  name="includeWorn"
+/>
+```
+
+A "select all" box for a list:
+
+```tsx
+<Checkbox
+  label="Select all"
+  isSelected={selected.length === rows.length}
+  isIndeterminate={selected.length > 0 && selected.length < rows.length}
+  onChange={(on) => setSelected(on ? rows.map((row) => row.id) : [])}
+/>
+```
+
+## Accessibility
+
+- React Aria renders a visually hidden native `<input type="checkbox">` inside a `<label>`, so
+  Space toggles it and tapping the text works too. The label and description are its name.
+- `isIndeterminate` sets the native indeterminate state, which screen readers announce as
+  "mixed".
+- `error` sets the invalid state and shows a `role="alert"` message, which is announced when
+  it appears. It is not linked with `aria-describedby`, so keep it next to the checkbox.
+- The row is at least 44px tall, or 44px square for a checkbox with no label. The box shows
+  `--sl-focus-ring` when focused from the keyboard.
+- A checkbox without `label` needs an `aria-label`.
+
+## Arabic and right-to-left
+
+- The box sits at the start of the row, so it is on the right in Arabic, with the text after
+  it.
+- The check and dash icons have no direction and don't flip.
+- Pass the label, description and error in the reader's language.

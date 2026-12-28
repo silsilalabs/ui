@@ -37,13 +37,19 @@ export interface ColorInputProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
   'children' | 'color' | 'defaultValue' | 'onChange' | 'aria-label'
 > {
+  /** Visible label. */
   readonly label?: ReactNode;
   /** Accessible name when there is no visible label. */
   readonly 'aria-label'?: string;
+  /** Help text under the field, linked with `aria-describedby`. Hidden while `error` is set. */
   readonly hint?: ReactNode;
+  /** Error message. Marks the field invalid and takes the place of the hint. */
   readonly error?: ReactNode;
+  /** Marks the field required and shows a marker after the label. */
   readonly required?: boolean;
+  /** Turns off the hex field and the swatch button. */
   readonly disabled?: boolean;
+  /** Form field name for the hex value. */
   readonly name?: string;
   /** Colour as hex (`#RRGGBB`). */
   readonly value?: string;
@@ -51,6 +57,7 @@ export interface ColorInputProps extends Omit<
   readonly defaultValue?: string;
   /** Called with the new colour as uppercase `#RRGGBB`. */
   readonly onChange?: (hex: string) => void;
+  /** Class for the outer wrapper. */
   readonly className?: string;
 }
 

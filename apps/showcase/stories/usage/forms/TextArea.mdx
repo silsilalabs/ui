@@ -1,0 +1,79 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as FormStories from '../../components/Forms.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Forms/TextArea" />
+
+# TextArea
+
+TextArea is a multi-line text input for notes, descriptions and messages. It has the same
+label, hint and error as [TextField](?path=/docs/usage-forms-textfield--docs), and can show a
+character count.
+
+Use TextField for anything that fits on one line.
+
+```tsx
+import { TextArea } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { TextArea } from '@silsilalabs/ui/text-area';
+```
+
+## Props
+
+<PropsTable of="TextArea" />
+
+The `ref`, `className` and all native attributes go to the `<textarea>`. Use
+`containerClassName` for the outer wrapper.
+
+`showCount` shows `length/maxLength` under the field. It needs `maxLength`, and it counts the
+`value` you pass, so use it with a controlled text area. People can resize the height; the
+minimum is about four lines.
+
+## Examples
+
+<Canvas of={FormStories.InteractiveValidatedForm} />
+
+Optional notes with a limit and a count:
+
+```tsx
+<TextArea
+  label="Notes"
+  optional
+  maxLength={140}
+  showCount
+  value={notes}
+  onChange={(e) => setNotes(e.target.value)}
+/>
+```
+
+A required description with a hint and an error:
+
+```tsx
+<TextArea
+  label="What went wrong?"
+  required
+  rows={5}
+  hint="Include the steps you took."
+  value={report}
+  onChange={(e) => setReport(e.target.value)}
+  error={errors['report']}
+/>
+```
+
+## Accessibility
+
+- The label is a real `<label>` tied to the text area.
+- `error` sets `aria-invalid="true"`, links the message with `aria-describedby` and announces
+  it with `role="alert"`. Without an error, `hint` is linked instead. Your own
+  `aria-describedby` is kept.
+- The count is plain text and is not announced as people type. If the limit matters, say it in
+  the `hint` too.
+- `maxLength` is the native attribute, so the browser stops input at the limit.
+- Focus shows as a border and glow in the focus ring colour.
+
+## Arabic and right-to-left
+
+- Text follows the page direction, and the label and hint align to the start.
+- The count sits at the end of the footer row, so it is on the left in Arabic.
+- The required and optional words come from `a11y.required` and `a11y.optional` with Arabic
+  translations. Pass your own label, hint and error in the reader's language.

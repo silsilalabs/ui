@@ -1,0 +1,95 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ChartStories from '../../components/Charts.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Charts/BarChart" />
+
+# BarChart
+
+A BarChart compares one value across categories with vertical bars: spending by category, or
+cash flow by month with gains above zero and losses below. People can hover, touch or use the
+arrow keys to read each bar. For a trend over many points, use
+[LineChart](?path=/docs/usage-charts-linechart--docs). For parts of one total, use
+[DonutChart](?path=/docs/usage-charts-donutchart--docs). For exact figures people need to
+compare closely, a [Table](?path=/docs/usage-data-display-table--docs) is often clearer.
+
+```tsx
+import { BarChart } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { BarChart } from '@silsilalabs/ui/chart';
+```
+
+## Props
+
+<PropsTable of="BarChart" />
+
+Each bar is `{ label, value, id?, color? }`; `id` defaults to `label`. Bars use the brand
+`--sl-primary` unless you set `color` for all of them or `color` on one item. Use
+`chartColor(index)` to pick from the `--sl-chart-*` tokens instead of inventing a colour.
+
+The axis always includes zero. Negative values grow down from the zero line. `showValues`
+prints each value above its bar (below for negatives), formatted like the axis labels.
+
+The bar chart has no legend. The tooltip names its single value with `valueHeader`, or with
+`label` when you don't pass one, and `valueHeader` also heads that column of the hidden table.
+
+## Examples
+
+<Canvas of={ChartStories.Bar} />
+
+Spending by category:
+
+```tsx
+<BarChart
+  label="Spending by category, December"
+  title="Spending"
+  categoryHeader="Category"
+  valueHeader="Spent"
+  data={[
+    { label: 'Groceries', value: 2480 },
+    { label: 'Dining', value: 920 },
+    { label: 'Transport', value: 610 },
+  ]}
+  formatValue={(v) => formatAmount(v, { locale, minorUnits: false, decimals: 0 })}
+/>
+```
+
+Monthly cash flow, with losses in the danger colour and an average line:
+
+```tsx
+<BarChart
+  label="Cash flow by month"
+  showValues
+  referenceLine={{ value: 1200, label: 'Average' }}
+  data={flows.map((f) => ({
+    label: f.month,
+    value: f.net,
+    ...(f.net < 0 ? { color: 'var(--sl-danger-solid)' } : {}),
+  }))}
+/>
+```
+
+## Accessibility
+
+- Renders a `<figure>`. `title` and `description` become its `<figcaption>`.
+- The plot is a focusable `role="group"` with `aria-roledescription` "chart" and `label` as its
+  name. `label` is required.
+- With the plot focused, the right and up arrows move to the next bar, left and down to the
+  previous one, Home and End jump to the ends, and Escape clears the selection. The active bar
+  is highlighted, the others dim, and a polite live region announces it, such as
+  "Groceries: 2,480".
+- The tooltip is visual only. Screen readers also get a visually hidden `<table>` with every
+  value, captioned with `label`.
+- If colour marks something (such as a loss), the sign of the value says it too. Don't use
+  colour as the only difference between bars.
+- Focus shows `--sl-focus-ring`. The dimming uses the motion duration tokens, which drop to near
+  zero when reduced motion is on.
+
+## Arabic and right-to-left
+
+- The chart mirrors: the first bar is on the right and the value axis on the right side.
+- The arrow keys follow what people see: in Arabic, the left arrow moves to the next bar.
+- Numbers are formatted with `ar-AE` in Arabic and `en-AE` otherwise, unless you pass
+  `formatValue`.
+- Pass Arabic `label`, bar labels and table headers yourself. `chart.roleDescription` has an
+  Arabic translation.

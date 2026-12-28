@@ -25,7 +25,9 @@ const spinnerVariants = variants({
 
 export interface SpinnerProps
   extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'>, VariantProps<typeof spinnerVariants> {
+  /** Text for screen readers. Defaults to "Loading…". */
   readonly label?: string;
+  /** Hides the spinner from screen readers, when nearby text already says it is loading. */
   readonly decorative?: boolean;
 }
 

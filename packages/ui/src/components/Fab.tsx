@@ -25,9 +25,11 @@ export interface FabProps
   extends
     Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'>,
     Omit<VariantProps<typeof fabVariants>, 'iconOnly'> {
+  /** Lucide icon to show. */
   readonly icon: LucideIcon;
   /** Visible text for an extended FAB, or omit for an icon-only FAB (always supply ariaLabel). */
   readonly label?: string;
+  /** Accessible name. Needed when there is no `label`; used instead of `label` when both are set. */
   readonly ariaLabel?: string;
 }
 

@@ -17,6 +17,7 @@ export interface PullToRefreshProps extends HTMLAttributes<HTMLDivElement> {
   readonly onRefresh: () => Promise<unknown> | void;
   /** Pull distance in pixels that triggers a refresh. Defaults to 72. */
   readonly threshold?: number;
+  /** Turns off pulling and the Refresh button. */
   readonly disabled?: boolean;
 }
 

@@ -1,0 +1,133 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as EmailStories from '../../foundations/Email.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Email/Account emails" />
+
+# Account emails
+
+These templates cover signing up and signing in: confirming an address, welcoming, inviting,
+one-time codes and sign-in links. `NotificationEmail` is the general notice for anything else
+your app needs to tell people, such as a bill reminder. For notices about changes to an account,
+see [Security emails](?path=/docs/usage-email-security-emails--docs). For receipts and plans,
+see [Product emails](?path=/docs/usage-email-product-emails--docs). To build an email with no
+template, see [Email parts](?path=/docs/usage-email-email-parts--docs).
+
+```tsx
+import { SignInCodeEmail, emailSubject } from '@silsilalabs/ui/email';
+```
+
+## Props
+
+Every template takes the shared props `brand`, `locale` (`en` or `ar`), `appName`, `logoSrc`,
+`logoType`, `supportEmail`, `unsubscribeUrl` and `footerNote`; see
+[EmailLayout](?path=/docs/usage-email-email-parts--docs). The templates write their own heading,
+text and preview line in the chosen language.
+
+### WelcomeEmail
+
+<PropsTable of="WelcomeEmail" />
+
+### ConfirmEmailEmail
+
+<PropsTable of="ConfirmEmailEmail" />
+
+### SignInCodeEmail
+
+<PropsTable of="SignInCodeEmail" />
+
+### VerificationCodeEmail
+
+<PropsTable of="VerificationCodeEmail" />
+
+### SignInLinkEmail
+
+<PropsTable of="SignInLinkEmail" />
+
+### InviteEmail
+
+<PropsTable of="InviteEmail" />
+
+### NotificationEmail
+
+<PropsTable of="NotificationEmail" />
+
+`minutes` adds a line saying when the code or link expires; leave it out to say nothing about
+expiry. `ConfirmEmailEmail` and `InviteEmail` also take a `code` to type instead of opening the
+link. Use `SignInCodeEmail` for signing in with a code, and `VerificationCodeEmail` for a second
+step or before a sensitive change. In `NotificationEmail`, the button shows only when both
+`actionLabel` and `actionUrl` are set.
+
+`emailSubject(kind, props)` gives the subject line for a template, with the same words as its
+heading: `welcome`, `confirmEmail`, `signInCode`, `verificationCode`, `signInLink` and `invite`.
+`NotificationEmail` has no subject of its own; use its `title`.
+
+## Examples
+
+<Canvas of={EmailStories.Account} />
+
+Render a sign-in code on the server and send it with its subject. `render()` comes from
+`@react-email/components`, an optional peer dependency, so add it to your server app:
+
+```tsx
+import { render } from '@react-email/components';
+import { SignInCodeEmail, emailSubject } from '@silsilalabs/ui/email';
+
+const props = { brand: 'sifr', locale: 'en', supportEmail: 'help@example.com' } as const;
+const email = <SignInCodeEmail {...props} code="482913" minutes={10} />;
+
+await mailer.send({
+  to: 'alex@example.com',
+  subject: emailSubject('signInCode', props),
+  html: await render(email),
+  text: await render(email, { plainText: true }),
+});
+```
+
+Save an auth service's email template once. Placeholders such as Supabase's
+`{{ .ConfirmationURL }}` and `{{ .Token }}` pass through `render()` unchanged:
+
+```tsx
+const html = await render(
+  <ConfirmEmailEmail brand="zewar" url="{{ .ConfirmationURL }}" code="{{ .Token }}" />,
+);
+```
+
+An invitation from a person, and a general notice with facts and a button:
+
+```tsx
+<InviteEmail brand="sifr" inviterName="Alex" url="https://app.example/invite/abc" minutes={1440} />;
+
+<NotificationEmail
+  brand="sifr"
+  title="Your electricity bill is due Friday"
+  body="Pay it by Friday to avoid a late fee."
+  details={[
+    { label: 'Amount', value: 'AED 412.50' },
+    { label: 'Due', value: 'Friday, 2 January' },
+  ]}
+  actionLabel="See the bill"
+  actionUrl="https://app.example/bills"
+/>;
+```
+
+## Accessibility
+
+- Each template has one `h1` heading, then paragraphs, so it reads in order in a screen reader.
+- Link emails write the link out under the button, for clients that block buttons or images.
+  `WelcomeEmail` and `NotificationEmail` don't, since their button isn't essential.
+- Codes are large monospace digits, with a note not to share them and that the email can be
+  ignored.
+- The preview line repeats the heading or the first sentence. For code emails it is the title
+  and the code, so the code can be read from the inbox list.
+- The app still sends the plain-text version (`render(email, { plainText: true })`) and a clear
+  subject from `emailSubject`.
+
+## Arabic and right-to-left
+
+- `locale="ar"` writes the whole email right to left with the Arabic strings, including the
+  subject from `emailSubject(kind, { brand, locale: 'ar' })`.
+- Expiry lines use Arabic plural forms (`email.codeExpires`, `email.linkExpires`).
+- Codes and links stay left to right inside Arabic.
+- The app name defaults to the brand's English name; pass an Arabic `appName` for Arabic emails.
+  Text you pass, such as `inviterName`, `title`, `body` and `details`, is yours to translate.

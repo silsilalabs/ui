@@ -1,0 +1,124 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as EmailStories from '../../foundations/Email.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Email/Security emails" />
+
+# Security emails
+
+These templates cover passwords and changes to an account: a reset link, confirming a new
+address, and notices after a password, address, phone, two-step setting or sign-in method
+changed, after a sign-in from a new device, and after the account was deleted. Send a notice
+only for something already done, and keep these emails free of news or offers. For sign-up and
+sign-in, see [Account emails](?path=/docs/usage-email-account-emails--docs).
+
+```tsx
+import { NewSignInEmail, emailSubject } from '@silsilalabs/ui/email';
+```
+
+## Props
+
+Every template also takes the shared props `brand`, `locale`, `appName`, `logoSrc`, `logoType`,
+`supportEmail`, `unsubscribeUrl` and `footerNote`; see
+[EmailLayout](?path=/docs/usage-email-email-parts--docs).
+
+### PasswordResetEmail
+
+<PropsTable of="PasswordResetEmail" />
+
+### ChangeEmailEmail
+
+<PropsTable of="ChangeEmailEmail" />
+
+### PasswordChangedEmail
+
+<PropsTable of="PasswordChangedEmail" />
+
+### EmailChangedEmail
+
+<PropsTable of="EmailChangedEmail" />
+
+### NewSignInEmail
+
+<PropsTable of="NewSignInEmail" />
+
+### SecurityChangeEmail
+
+<PropsTable of="SecurityChangeEmail" />
+
+### AccountDeletedEmail
+
+<PropsTable of="AccountDeletedEmail" />
+
+`PasswordResetEmail` and `ChangeEmailEmail` are link emails: `url` for the button, an optional
+`code` to type instead, and `minutes` for an expiry line. Send `ChangeEmailEmail` to the new
+address before the switch, and `EmailChangedEmail` to the old address after it.
+
+The four notices (`PasswordChangedEmail`, `EmailChangedEmail`, `NewSignInEmail` and
+`SecurityChangeEmail`) end with "If this was you, there's nothing you need to do" and a "Wasn't
+you?" box. `secureUrl` adds a "Secure your account" link to that box; without it the box has no
+link. `time` adds a "Time" row, already formatted in the person's language and time zone. Their
+footer says the email was sent because of activity on the account.
+
+`SecurityChangeEmail` takes `change`: `phoneChanged`, `twoStepOn`, `twoStepOff`,
+`signInMethodAdded` or `signInMethodRemoved`, with an optional `detail` such as the method's
+name or the new number. `emailSubject` has a kind for each template and each `change`, such as
+`passwordReset`, `newSignIn` or `twoStepOff`.
+
+## Examples
+
+<Canvas of={EmailStories.Security} />
+
+`PasswordResetEmail` and `ChangeEmailEmail` are shown in the account story:
+
+<Canvas of={EmailStories.Account} />
+
+A notice after a sign-in from a new device. Your server decides when a device or place is new:
+
+```tsx
+const props = { brand: 'sifr', locale } as const;
+const email = (
+  <NewSignInEmail
+    {...props}
+    device="Chrome on Windows"
+    location="Dubai, United Arab Emirates"
+    time={format.dateTime(signedInAt)}
+    secureUrl="https://app.example/security"
+  />
+);
+const subject = emailSubject('newSignIn', props);
+```
+
+A notice that two-step verification was turned off:
+
+```tsx
+<SecurityChangeEmail brand="zewar" change="twoStepOff" secureUrl="https://app.example/security" />
+```
+
+Confirm an account deletion, and say what happens to the data:
+
+```tsx
+<AccountDeletedEmail brand="sabr">
+  Your entries were deleted. Shared reports stay with the people you shared them with.
+</AccountDeletedEmail>
+```
+
+## Accessibility
+
+- Each template has one `h1` heading. Facts such as the device and time are label and value rows
+  that read in order.
+- The "Wasn't you?" box has a bold title and a plain link, so it doesn't depend on colour.
+- The reset and change-address emails write the link out under the button, for clients that block
+  buttons.
+- The app still sends the plain-text version and the subject from `emailSubject`, and points
+  `secureUrl` at a page where people can change the password and sign out of other devices.
+
+## Arabic and right-to-left
+
+- `locale="ar"` writes the email right to left with the Arabic strings, including the labels
+  (`email.detailDevice`, `email.detailTime` and so on) and the "Wasn't you?" box.
+- Values such as addresses, devices and IP addresses sit in `<bdi>`, so they keep their own
+  direction inside Arabic text.
+- Values you pass (`device`, `location`, `time`, `detail`) are shown as they are: format and
+  translate them for the person's language.
+- The app name defaults to the brand's English name; pass an Arabic `appName` for Arabic emails.

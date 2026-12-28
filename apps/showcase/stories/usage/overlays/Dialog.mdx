@@ -1,0 +1,106 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as OverlayStories from '../../components/OverlaysAndFeedback.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Overlays/Dialog" />
+
+# Dialog
+
+A dialog is a modal window for a short task that has to be finished or cancelled before going
+back to the page: edit a budget, add a transaction. It is centred on wider screens and fills the
+screen on phones.
+
+For a yes-or-no question about a risky action, use
+[ConfirmDialog](?path=/docs/usage-overlays-confirmdialog--docs). For filters or details that
+slide in from the side or the bottom, use [Sheet](?path=/docs/usage-overlays-sheet--docs). For a
+small panel anchored to a button, use [Popover](?path=/docs/usage-overlays-popover--docs).
+
+```tsx
+import { Dialog } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Dialog } from '@silsilalabs/ui/dialog';
+```
+
+## Props
+
+<PropsTable of="Dialog" />
+
+The dialog is always controlled: keep `open` in state and update it in `onOpenChange`. It has
+no trigger of its own, so open it from any button.
+
+`size` defaults to `md` and `role` to `dialog`. `dismissable` defaults to `true`; set it to
+`false` to hide the close button and stop Escape and clicks outside from closing it, for example
+while a save is running. On phones (under 640px) the dialog fills the screen with room for the
+safe areas, unless `compactOnPhone` is set.
+
+## Examples
+
+<Canvas of={OverlayStories.AllOverlaysAndFeedback} />
+
+A form in a dialog, with the actions in `footer` so they stay in view while the body scrolls:
+
+```tsx
+const [open, setOpen] = useState(false);
+
+<Button onClick={() => setOpen(true)}>Edit budget</Button>
+<Dialog
+  open={open}
+  onOpenChange={setOpen}
+  title="Edit budget"
+  description="Changes apply from this month."
+  footer={
+    <>
+      <Button variant="ghost" onClick={() => setOpen(false)}>
+        Cancel
+      </Button>
+      <Button variant="primary" onClick={save}>
+        Save
+      </Button>
+    </>
+  }
+>
+  <TextField label="Monthly limit" inputMode="decimal" />
+</Dialog>
+```
+
+Keep the dialog open while saving, so a slip of the keyboard doesn't lose the form:
+
+```tsx
+<Dialog open={open} onOpenChange={setOpen} title="Edit budget" dismissable={!saving}>
+  <TextField label="Monthly limit" inputMode="decimal" disabled={saving} />
+</Dialog>
+```
+
+A wide dialog for a table or a preview:
+
+```tsx
+<Dialog open={open} onOpenChange={setOpen} title="Import preview" size="lg">
+  <Table columns={columns} rows={rows} getRowId={(row) => row.id} ariaLabel="Rows to import" />
+</Dialog>
+```
+
+## Accessibility
+
+- Built on React Aria's `Modal` and `Dialog`. Focus moves into the dialog and stays inside it,
+  the page behind it is hidden from screen readers and can't scroll, and focus goes back to the
+  button that opened it when it closes.
+- `title` is a heading that names the dialog. Always pass one: the component has no
+  `aria-label` prop, so a dialog without a title has no name.
+- `description` is shown under the title but isn't linked with `aria-describedby`. Put anything
+  people must hear first in the body.
+- Escape and the close button ("Close", from `action.close`) close it when `dismissable` is on.
+  The close button is a 44px-tall [IconButton](?path=/docs/usage-actions-iconbutton--docs) with
+  the focus ring.
+- `role="alertdialog"` is for urgent questions; ConfirmDialog sets it for you.
+- Open and close animations use the motion duration tokens, which drop to near zero under
+  `prefers-reduced-motion` or `data-reduced-motion="true"`.
+- The app still has to label every field in the body and decide where focus goes after a save.
+
+## Arabic and right-to-left
+
+- The header, body and footer use logical CSS properties. In Arabic the title sits on the right,
+  the close button on the left, and the footer actions line up at the end (the left).
+- The close button's label comes from `action.close` in `@silsilalabs/messages` ("إغلاق" in
+  Arabic).
+- Pass `title`, `description` and footer labels in the reader's language; the dialog doesn't
+  translate them.

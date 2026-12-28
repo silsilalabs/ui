@@ -7,7 +7,7 @@
         "name": "items",
         "type": "readonly AccordionItem[]",
         "required": true,
-        "description": "",
+        "description": "Sections, in order.",
         "source": "own"
       },
       {
@@ -15,7 +15,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Lets more than one section stay open. Defaults to false.",
         "source": "own"
       },
       {
@@ -29,14 +29,14 @@
         "name": "defaultExpandedKeys",
         "type": "readonly string[]",
         "required": false,
-        "description": "",
+        "description": "Ids open at first, when the accordion manages its own state.",
         "source": "own"
       },
       {
         "name": "expandedKeys",
         "type": "readonly string[]",
         "required": false,
-        "description": "",
+        "description": "Ids of the open sections, when you control them.",
         "source": "own"
       },
       {
@@ -51,7 +51,7 @@
         "name": "onExpandedChange",
         "type": "(keys: string[]) => void",
         "required": false,
-        "description": "",
+        "description": "Called with the ids of the open sections after each change.",
         "source": "own"
       }
     ],
@@ -66,7 +66,7 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours and name to use.",
         "source": "own"
       },
       {
@@ -137,14 +137,14 @@
         "name": "items",
         "type": "readonly ActionMenuItem[]",
         "required": true,
-        "description": "",
+        "description": "Actions in the menu, in order.",
         "source": "own"
       },
       {
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Class for the menu popover on wider screens.",
         "source": "own"
       },
       {
@@ -158,14 +158,14 @@
         "name": "trigger",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Your own element that opens the menu. Defaults to a \"More\" icon button.",
         "source": "own"
       },
       {
         "name": "triggerLabel",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Name of the default trigger. Defaults to \"More\", or \"More: {title}\" when `title` is set.",
         "source": "own"
       }
     ],
@@ -180,14 +180,14 @@
         "name": "items",
         "type": "readonly ActiveFilterItem[]",
         "required": true,
-        "description": "",
+        "description": "Applied filters, each shown as a chip with a remove button. Nothing renders when empty.",
         "source": "own"
       },
       {
         "name": "onClearAll",
         "type": "() => void",
         "required": false,
-        "description": "",
+        "description": "Adds a \"Clear all\" button that calls this.",
         "source": "own"
       }
     ],
@@ -206,7 +206,7 @@
         "name": "items",
         "type": "readonly ActivityFeedItem[]",
         "required": true,
-        "description": "",
+        "description": "Events, newest first or in the order you want them read.",
         "source": "own"
       }
     ],
@@ -225,21 +225,21 @@
         "name": "action",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Button or link shown at the end, such as \"Review\".",
         "source": "own"
       },
       {
         "name": "children",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Message text.",
         "source": "own"
       },
       {
         "name": "icon",
         "type": "LucideIcon",
         "required": false,
-        "description": "",
+        "description": "Replaces the tone's icon.",
         "source": "own"
       },
       {
@@ -254,14 +254,14 @@
         "name": "onDismiss",
         "type": "() => void",
         "required": false,
-        "description": "",
+        "description": "Shows a dismiss button that runs this. Hide the alert yourself.",
         "source": "own"
       },
       {
         "name": "title",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Bold first line.",
         "source": "own"
       },
       {
@@ -269,7 +269,7 @@
         "type": "AlertTone",
         "required": false,
         "default": "'info'",
-        "description": "",
+        "description": "Colour and default icon. `warning` and `danger` use role `alert`; the others role `status`.",
         "source": "own"
       }
     ],
@@ -296,7 +296,7 @@
         "type": "string",
         "required": false,
         "default": "'AED'",
-        "description": "",
+        "description": "ISO 4217 currency code. Defaults to `AED`.",
         "source": "own"
       },
       {
@@ -304,7 +304,7 @@
         "type": "\"symbol\" | \"code\" | \"narrowSymbol\"",
         "required": false,
         "default": "'code'",
-        "description": "",
+        "description": "How the currency is written, as in `Intl.NumberFormat`. Defaults to `code`.",
         "source": "own"
       },
       {
@@ -343,7 +343,7 @@
         "type": "\"sm\" | \"md\" | \"lg\"",
         "required": false,
         "default": "'md'",
-        "description": "",
+        "description": "Text size. Defaults to `md`.",
         "source": "own"
       },
       {
@@ -351,7 +351,7 @@
         "type": "AmountTone",
         "required": false,
         "default": "'neutral'",
-        "description": "",
+        "description": "Sets the colour and sign: `income` adds `+`, `expense` adds `−`. Defaults to `neutral`.",
         "source": "own"
       }
     ],
@@ -377,7 +377,7 @@
         "name": "children",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Content for the tile, such as an icon. Shown instead of the built-in mark; `src` wins over both.",
         "source": "own"
       },
       {
@@ -385,14 +385,14 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Hides the icon from screen readers, when text next to it already names the app.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Accessible name. Defaults to the brand's name.",
         "source": "own"
       },
       {
@@ -400,7 +400,7 @@
         "type": "\"sm\" | \"md\" | \"lg\" | \"xl\"",
         "required": false,
         "default": "'md'",
-        "description": "",
+        "description": "Tile size: `sm` 32px, `md` 44px, `lg` 56px or `xl` 72px.",
         "source": "own"
       },
       {
@@ -426,21 +426,21 @@
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "The page content, rendered inside `<main>`.",
         "source": "own"
       },
       {
         "name": "sidebarGroups",
         "type": "readonly SidebarGroup[]",
         "required": true,
-        "description": "",
+        "description": "Navigation groups for the desktop sidebar.",
         "source": "own"
       },
       {
         "name": "banner",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Content above the top bar, such as an OfflineBanner.",
         "source": "own"
       },
       {
@@ -454,7 +454,7 @@
         "name": "brand",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Logo or app name at the top of the desktop sidebar.",
         "source": "own"
       },
       {
@@ -462,14 +462,14 @@
         "type": "string",
         "required": false,
         "default": "'sl-main-content'",
-        "description": "",
+        "description": "id of the `<main>` element that the skip link jumps to. Defaults to `sl-main-content`.",
         "source": "own"
       },
       {
         "name": "onToggleSidebar",
         "type": "() => void",
         "required": false,
-        "description": "",
+        "description": "Called by the sidebar's collapse button; the button only shows when this is set.",
         "source": "own"
       },
       {
@@ -477,21 +477,21 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Shows the sidebar as icons only. Defaults to `false`.",
         "source": "own"
       },
       {
         "name": "sidebarFooter",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Content pinned to the bottom of the sidebar, hidden while it is collapsed.",
         "source": "own"
       },
       {
         "name": "topBar",
         "type": "TopBarProps",
         "required": false,
-        "description": "",
+        "description": "Props for a TopBar above the main content. Leave it out for no top bar.",
         "source": "own"
       }
     ],
@@ -510,7 +510,7 @@
         "name": "name",
         "type": "string",
         "required": true,
-        "description": "",
+        "description": "Person's name. Used as the image's alt text and to make the initials.",
         "source": "own"
       },
       {
@@ -524,7 +524,7 @@
         "name": "src",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Photo URL. Initials show when it is missing or fails to load.",
         "source": "own"
       },
       {
@@ -550,7 +550,7 @@
         "name": "people",
         "type": "readonly AvatarGroupPerson[]",
         "required": true,
-        "description": "",
+        "description": "People to show, in order.",
         "source": "own"
       },
       {
@@ -573,7 +573,7 @@
         "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"xs\"",
         "required": false,
         "default": "'sm'",
-        "description": "",
+        "description": "Size of every avatar. Defaults to `sm`.",
         "source": "own"
       }
     ],
@@ -592,14 +592,14 @@
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "Short text, such as a status.",
         "source": "own"
       },
       {
         "name": "icon",
         "type": "LucideIcon",
         "required": false,
-        "description": "",
+        "description": "Small icon before the text.",
         "source": "own"
       },
       {
@@ -639,42 +639,42 @@
         "name": "action",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Button or link shown at the end, such as \"Review\".",
         "source": "own"
       },
       {
         "name": "children",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Message text.",
         "source": "own"
       },
       {
         "name": "icon",
         "type": "LucideIcon",
         "required": false,
-        "description": "",
+        "description": "Replaces the tone's icon.",
         "source": "own"
       },
       {
         "name": "onDismiss",
         "type": "() => void",
         "required": false,
-        "description": "",
+        "description": "Shows a dismiss button that runs this. Hide the alert yourself.",
         "source": "own"
       },
       {
         "name": "title",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Bold first line.",
         "source": "own"
       },
       {
         "name": "tone",
         "type": "AlertTone",
         "required": false,
-        "description": "",
+        "description": "Colour and default icon. `warning` and `danger` use role `alert`; the others role `status`.",
         "source": "own"
       }
     ],
@@ -693,7 +693,7 @@
         "name": "data",
         "type": "readonly ChartDatum[]",
         "required": true,
-        "description": "",
+        "description": "One bar per item, in order. Negative values grow down from zero.",
         "source": "own"
       },
       {
@@ -785,14 +785,14 @@
         "name": "items",
         "type": "readonly BottomNavItem[]",
         "required": true,
-        "description": "",
+        "description": "Destinations, usually three to five. Each shows its icon and label.",
         "source": "own"
       },
       {
         "name": "aria-label",
         "type": "string",
         "required": false,
-        "description": "Defines a string value that labels the current element.",
+        "description": "Name of the navigation landmark. Defaults to the \"Bottom navigation\" message.",
         "source": "own"
       },
       {
@@ -819,7 +819,7 @@
         "name": "items",
         "type": "readonly BreadcrumbItem[]",
         "required": true,
-        "description": "",
+        "description": "Path from the top level to the current page. The last item is the current page.",
         "source": "own"
       }
     ],
@@ -943,7 +943,7 @@
         "name": "children",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Link text.",
         "source": "own"
       },
       {
@@ -967,7 +967,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Mirrors the trailing icon in right-to-left layouts, for arrows that point forward.",
         "source": "own"
       },
       {
@@ -995,7 +995,7 @@
         "name": "leadingIcon",
         "type": "LucideIcon",
         "required": false,
-        "description": "",
+        "description": "Icon shown before the label.",
         "source": "own"
       },
       {
@@ -1010,7 +1010,7 @@
         "name": "trailingIcon",
         "type": "LucideIcon",
         "required": false,
-        "description": "",
+        "description": "Icon shown after the label.",
         "source": "own"
       },
       {
@@ -1044,14 +1044,14 @@
         "name": "autoFocus",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Moves focus into the calendar when it first renders.",
         "source": "own"
       },
       {
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Extra class for the calendar element.",
         "source": "own"
       },
       {
@@ -1065,14 +1065,14 @@
         "name": "defaultValue",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Date picked at first, as `YYYY-MM-DD` (uncontrolled).",
         "source": "own"
       },
       {
         "name": "disabled",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Stops all interaction with the calendar.",
         "source": "own"
       },
       {
@@ -1086,7 +1086,7 @@
         "name": "id",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Id of the calendar element.",
         "source": "own"
       },
       {
@@ -1114,14 +1114,14 @@
         "name": "onChange",
         "type": "(isoDate: string) => void",
         "required": false,
-        "description": "",
+        "description": "Called with the picked date as `YYYY-MM-DD`.",
         "source": "own"
       },
       {
         "name": "readOnly",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Shows the value but does not let it change.",
         "source": "own"
       },
       {
@@ -1207,7 +1207,7 @@
         "type": "ContainerElement",
         "required": false,
         "default": "'article'",
-        "description": "",
+        "description": "Element to render. Defaults to `article`.",
         "source": "own"
       },
       {
@@ -1247,7 +1247,7 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours and name to use.",
         "source": "own"
       },
       {
@@ -1261,7 +1261,7 @@
         "name": "url",
         "type": "string",
         "required": true,
-        "description": "",
+        "description": "The link the button opens, such as the confirm or reset page.",
         "source": "own"
       },
       {
@@ -1346,21 +1346,21 @@
         "name": "description",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Smaller text under the label.",
         "source": "own"
       },
       {
         "name": "error",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Error message under the checkbox. Also marks it invalid unless `isInvalid` is set.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Text next to the box.",
         "source": "own"
       },
       {
@@ -1537,28 +1537,28 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Disables the chip button and its remove button.",
         "source": "own"
       },
       {
         "name": "leadingIcon",
         "type": "LucideIcon",
         "required": false,
-        "description": "",
+        "description": "Small icon before the text.",
         "source": "own"
       },
       {
         "name": "onPress",
         "type": "() => void",
         "required": false,
-        "description": "",
+        "description": "Makes the chip a toggle button. Has no effect when `onRemove` is set.",
         "source": "own"
       },
       {
         "name": "onRemove",
         "type": "() => void",
         "required": false,
-        "description": "",
+        "description": "Adds a remove button after the text.",
         "source": "own"
       },
       {
@@ -1573,7 +1573,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Shows the chip as chosen and sets `aria-pressed` when it is a button.",
         "source": "own"
       }
     ],
@@ -1592,42 +1592,42 @@
         "name": "title",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "Card title. It is the start of the card's accessible name.",
         "source": "own"
       },
       {
         "name": "value",
         "type": "string",
         "required": true,
-        "description": "",
+        "description": "Value the group reports when this card is chosen.",
         "source": "own"
       },
       {
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Class for the card.",
         "source": "own"
       },
       {
         "name": "description",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Smaller text under the title.",
         "source": "own"
       },
       {
         "name": "disabled",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Makes this card unavailable.",
         "source": "own"
       },
       {
         "name": "icon",
         "type": "LucideIcon",
         "required": false,
-        "description": "",
+        "description": "Lucide icon at the start of the card.",
         "source": "own"
       },
       {
@@ -1641,7 +1641,7 @@
         "name": "style",
         "type": "CSSProperties",
         "required": false,
-        "description": "",
+        "description": "Inline style for the card.",
         "source": "own"
       },
       {
@@ -1726,7 +1726,7 @@
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "The `ChoiceCard` items.",
         "source": "own"
       },
       {
@@ -1740,42 +1740,42 @@
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Class for the group element.",
         "source": "own"
       },
       {
         "name": "defaultValue",
         "type": "string | readonly string[]",
         "required": false,
-        "description": "",
+        "description": "Starting value when uncontrolled.\nStarting values when uncontrolled.",
         "source": "own"
       },
       {
         "name": "disabled",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Turns off every card.",
         "source": "own"
       },
       {
         "name": "error",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Error message. Marks the group invalid and takes the place of the hint.",
         "source": "own"
       },
       {
         "name": "hint",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Help text under the cards. Hidden while `error` is set.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Visible group label.",
         "source": "own"
       },
       {
@@ -1789,21 +1789,21 @@
         "name": "name",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Form field name.",
         "source": "own"
       },
       {
         "name": "onChange",
         "type": "((value: string) => void) | ((value: string[]) => void)",
         "required": false,
-        "description": "",
+        "description": "Called with the value of the chosen card.\nCalled with the values of all chosen cards.",
         "source": "own"
       },
       {
         "name": "required",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Marks the group required and shows a marker after the label.",
         "source": "own"
       },
       {
@@ -1817,14 +1817,14 @@
         "name": "style",
         "type": "CSSProperties",
         "required": false,
-        "description": "",
+        "description": "Inline style for the group element.",
         "source": "own"
       },
       {
         "name": "value",
         "type": "string | readonly string[] | null",
         "required": false,
-        "description": "",
+        "description": "Value of the chosen card, or null for none.\nValues of the chosen cards.",
         "source": "own"
       },
       {
@@ -1945,21 +1945,21 @@
         "type": "string",
         "required": false,
         "default": "''",
-        "description": "",
+        "description": "Starting code when uncontrolled.",
         "source": "own"
       },
       {
         "name": "error",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Error message. Marks the input invalid and takes the place of the hint.",
         "source": "own"
       },
       {
         "name": "hint",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Help text. Defaults to \"Enter the {length}-digit code\".",
         "source": "own"
       },
       {
@@ -1989,7 +1989,7 @@
         "name": "onChange",
         "type": "(value: string) => void",
         "required": false,
-        "description": "",
+        "description": "Called with the cleaned code (separators removed, letters in upper case) on every change.",
         "source": "own"
       },
       {
@@ -2011,7 +2011,7 @@
         "name": "value",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Controlled code.",
         "source": "own"
       }
     ],
@@ -2038,7 +2038,7 @@
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Class for the outer wrapper.",
         "source": "own"
       },
       {
@@ -2053,35 +2053,35 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Turns off the hex field and the swatch button.",
         "source": "own"
       },
       {
         "name": "error",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Error message. Marks the field invalid and takes the place of the hint.",
         "source": "own"
       },
       {
         "name": "hint",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Help text under the field, linked with `aria-describedby`. Hidden while `error` is set.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Visible label.",
         "source": "own"
       },
       {
         "name": "name",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Form field name for the hex value.",
         "source": "own"
       },
       {
@@ -2096,7 +2096,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Marks the field required and shows a marker after the label.",
         "source": "own"
       },
       {
@@ -2122,21 +2122,21 @@
         "name": "colors",
         "type": "readonly ColorSwatch[]",
         "required": true,
-        "description": "",
+        "description": "Preset colours, each with a hex `value` and a `label` that screen readers read.",
         "source": "own"
       },
       {
         "name": "onChange",
         "type": "(hex: string) => void",
         "required": true,
-        "description": "",
+        "description": "Called with the hex value of the chosen swatch or custom colour.",
         "source": "own"
       },
       {
         "name": "value",
         "type": "string",
         "required": true,
-        "description": "",
+        "description": "Selected colour as hex.",
         "source": "own"
       },
       {
@@ -2144,14 +2144,14 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Adds a native colour input for any other colour.",
         "source": "own"
       },
       {
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Class for the outer field wrapper.",
         "source": "own"
       },
       {
@@ -2159,28 +2159,28 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Turns off every swatch.",
         "source": "own"
       },
       {
         "name": "error",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Error message under the swatches.",
         "source": "own"
       },
       {
         "name": "hint",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Help text under the swatches. Hidden while `error` is set.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Visible label. A string label also names the radio group.",
         "source": "own"
       }
     ],
@@ -2195,7 +2195,7 @@
         "name": "options",
         "type": "readonly SelectOption[]",
         "required": true,
-        "description": "",
+        "description": "Options to filter and choose from.",
         "source": "own"
       },
       {
@@ -2203,28 +2203,28 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Keep typed text that matches no option, instead of putting the picked option's label back.",
         "source": "own"
       },
       {
         "name": "aria-label",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Accessible name when there is no `label`. Defaults to the placeholder.",
         "source": "own"
       },
       {
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Extra class for the field wrapper.",
         "source": "own"
       },
       {
         "name": "defaultValue",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Value of the option picked at first (uncontrolled).",
         "source": "own"
       },
       {
@@ -2232,63 +2232,63 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Stops typing and opening the list.",
         "source": "own"
       },
       {
         "name": "error",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Error message under the field. Marks the field invalid and is announced.",
         "source": "own"
       },
       {
         "name": "hint",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Help text under the field. Hidden while `error` is shown.",
         "source": "own"
       },
       {
         "name": "inputValue",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Text in the input (controlled). Pair it with `onInputChange`.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Visible label above the input. Without one, `aria-label` or the placeholder names the field.",
         "source": "own"
       },
       {
         "name": "name",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Form field name, so the value is sent with a native form.",
         "source": "own"
       },
       {
         "name": "onChange",
         "type": "(value: string | null) => void",
         "required": false,
-        "description": "",
+        "description": "Called with the value of the picked option, or `null` when the choice is cleared.",
         "source": "own"
       },
       {
         "name": "onInputChange",
         "type": "(input: string) => void",
         "required": false,
-        "description": "",
+        "description": "Called with the input text as it changes.",
         "source": "own"
       },
       {
         "name": "placeholder",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Text shown in the empty input. Defaults to the \"Search…\" message.",
         "source": "own"
       },
       {
@@ -2296,14 +2296,14 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Marks the field as required and shows an asterisk after the label.",
         "source": "own"
       },
       {
         "name": "value",
         "type": "string | null",
         "required": false,
-        "description": "",
+        "description": "Value of the picked option (controlled), or `null` for none.",
         "source": "own"
       }
     ],
@@ -2318,21 +2318,21 @@
         "name": "items",
         "type": "readonly CommandItem[]",
         "required": true,
-        "description": "",
+        "description": "Commands to list. Items with the same `group` are shown together under its heading.",
         "source": "own"
       },
       {
         "name": "onOpenChange",
         "type": "(open: boolean) => void",
         "required": true,
-        "description": "",
+        "description": "Called when the palette opens or closes: the shortcut, Escape, a click outside, or after an item runs.",
         "source": "own"
       },
       {
         "name": "open",
         "type": "boolean",
         "required": true,
-        "description": "",
+        "description": "Whether the palette is open.",
         "source": "own"
       },
       {
@@ -2346,7 +2346,7 @@
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Extra class for the modal element.",
         "source": "own"
       },
       {
@@ -2390,42 +2390,42 @@
         "name": "onConfirm",
         "type": "() => void | Promise<void>",
         "required": true,
-        "description": "",
+        "description": "Runs when the confirm button is pressed. The dialog does not close by itself.",
         "source": "own"
       },
       {
         "name": "onOpenChange",
         "type": "(open: boolean) => void",
         "required": true,
-        "description": "",
+        "description": "Called with `false` on Cancel, Escape or a click outside. Not called while `loading`.",
         "source": "own"
       },
       {
         "name": "open",
         "type": "boolean",
         "required": true,
-        "description": "",
+        "description": "Whether the dialog is shown.",
         "source": "own"
       },
       {
         "name": "cancelLabel",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Replaces the \"Cancel\" label.",
         "source": "own"
       },
       {
         "name": "confirmLabel",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Replaces the preset's confirm button label.",
         "source": "own"
       },
       {
         "name": "description",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Replaces the preset's text.",
         "source": "own"
       },
       {
@@ -2433,7 +2433,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Shows a spinner on the confirm button and keeps the dialog from closing.",
         "source": "own"
       },
       {
@@ -2441,21 +2441,21 @@
         "type": "ConfirmPreset",
         "required": false,
         "default": "'delete'",
-        "description": "",
+        "description": "Picks the built-in title, text, confirm label and tone.",
         "source": "own"
       },
       {
         "name": "title",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Replaces the preset's title.",
         "source": "own"
       },
       {
         "name": "tone",
         "type": "\"default\" | \"danger\"",
         "required": false,
-        "description": "",
+        "description": "`danger` shows a red confirm button and focuses Cancel on open. Defaults to the preset's tone.",
         "source": "own"
       }
     ],
@@ -2470,14 +2470,14 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours and name to use.",
         "source": "own"
       },
       {
         "name": "url",
         "type": "string",
         "required": true,
-        "description": "",
+        "description": "The link the button opens, such as the confirm or reset page.",
         "source": "own"
       },
       {
@@ -2570,7 +2570,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Stops the menu from opening.",
         "source": "own"
       },
       {
@@ -2592,7 +2592,7 @@
         "name": "menuClassName",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Class for the menu popover on wider screens.",
         "source": "own"
       },
       {
@@ -2654,7 +2654,7 @@
         "type": "\"sm\" | \"md\" | \"lg\"",
         "required": false,
         "default": "'md'",
-        "description": "",
+        "description": "Button size. Defaults to `md`.",
         "source": "own"
       },
       {
@@ -2662,7 +2662,7 @@
         "type": "\"primary\" | \"danger\" | \"secondary\" | \"ghost\" | \"text\"",
         "required": false,
         "default": "'ghost'",
-        "description": "",
+        "description": "Visual style, as on Button. Defaults to `ghost`.",
         "source": "own"
       }
     ],
@@ -2682,7 +2682,7 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours and name to use.",
         "source": "own"
       },
       {
@@ -2703,7 +2703,7 @@
         "name": "availableUntil",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Until when the download works, already formatted. Adds a line saying so.",
         "source": "own"
       },
       {
@@ -2760,14 +2760,14 @@
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Extra class for the field wrapper.",
         "source": "own"
       },
       {
         "name": "defaultValue",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Date shown at first, as `YYYY-MM-DD` (uncontrolled).",
         "source": "own"
       },
       {
@@ -2775,49 +2775,49 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Stops typing and opening the calendar.",
         "source": "own"
       },
       {
         "name": "error",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Error message under the field. Marks the field invalid and is announced.",
         "source": "own"
       },
       {
         "name": "hint",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Help text under the field. Hidden while `error` is shown.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Visible label above the field. Without one, the field is named by the \"Choose date\" message.",
         "source": "own"
       },
       {
         "name": "maxValue",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Latest date that can be picked, as `YYYY-MM-DD`.",
         "source": "own"
       },
       {
         "name": "minValue",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Earliest date that can be picked, as `YYYY-MM-DD`.",
         "source": "own"
       },
       {
         "name": "onChange",
         "type": "(isoDate: string | null) => void",
         "required": false,
-        "description": "",
+        "description": "Called with the date as `YYYY-MM-DD`, or `null` when it is cleared.",
         "source": "own"
       },
       {
@@ -2825,7 +2825,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Marks the field as required and shows an asterisk after the label.",
         "source": "own"
       },
       {
@@ -2847,14 +2847,14 @@
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Extra class for the field wrapper.",
         "source": "own"
       },
       {
         "name": "defaultValue",
         "type": "DateRangeValue",
         "required": false,
-        "description": "",
+        "description": "Range shown at first (uncontrolled).",
         "source": "own"
       },
       {
@@ -2862,49 +2862,49 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Stops typing and opening the calendar.",
         "source": "own"
       },
       {
         "name": "error",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Error message under the field. Marks the field invalid and is announced.",
         "source": "own"
       },
       {
         "name": "hint",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Help text under the field. Hidden while `error` is shown.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Visible label above the field. Without one, the field is named by the \"Choose date\" message.",
         "source": "own"
       },
       {
         "name": "maxValue",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Latest date that can be picked, as `YYYY-MM-DD`.",
         "source": "own"
       },
       {
         "name": "minValue",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Earliest date that can be picked, as `YYYY-MM-DD`.",
         "source": "own"
       },
       {
         "name": "onChange",
         "type": "(range: DateRangeValue | null) => void",
         "required": false,
-        "description": "",
+        "description": "Called with the range, or `null` when it is cleared.",
         "source": "own"
       },
       {
@@ -2912,14 +2912,14 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Marks the field as required and shows an asterisk after the label.",
         "source": "own"
       },
       {
         "name": "value",
         "type": "DateRangeValue | null",
         "required": false,
-        "description": "",
+        "description": "Picked range as `YYYY-MM-DD` strings (controlled), or `null` for none.",
         "source": "own"
       }
     ],
@@ -2941,14 +2941,14 @@
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Extra class for the field wrapper.",
         "source": "own"
       },
       {
         "name": "defaultValue",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Date and time shown at first, as `YYYY-MM-DDTHH:mm` (uncontrolled).",
         "source": "own"
       },
       {
@@ -2956,14 +2956,14 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Stops typing and opening the calendar.",
         "source": "own"
       },
       {
         "name": "error",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Error message under the field. Marks the field invalid.",
         "source": "own"
       },
       {
@@ -2978,63 +2978,63 @@
         "name": "hint",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Help text under the field. Hidden while `error` is shown.",
         "source": "own"
       },
       {
         "name": "hourCycle",
         "type": "12 | 24",
         "required": false,
-        "description": "",
+        "description": "Force a 12 or 24-hour clock. Defaults to the locale's.",
         "source": "own"
       },
       {
         "name": "id",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Id of the field element.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Visible label above the field.",
         "source": "own"
       },
       {
         "name": "maxValue",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Latest date and time allowed, as `YYYY-MM-DDTHH:mm`.",
         "source": "own"
       },
       {
         "name": "minValue",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Earliest date and time allowed, as `YYYY-MM-DDTHH:mm`.",
         "source": "own"
       },
       {
         "name": "name",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Form field name, so the value is sent with a native form.",
         "source": "own"
       },
       {
         "name": "onChange",
         "type": "(dateTime: string | null) => void",
         "required": false,
-        "description": "",
+        "description": "Called with `YYYY-MM-DDTHH:mm` (with `:ss` when `granularity` is `second`), or `null` when cleared.",
         "source": "own"
       },
       {
         "name": "readOnly",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Shows the value but does not let it change.",
         "source": "own"
       },
       {
@@ -3042,7 +3042,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Marks the field as required and shows an asterisk after the label.",
         "source": "own"
       },
       {
@@ -3190,7 +3190,7 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours and name to use.",
         "source": "own"
       },
       {
@@ -3204,7 +3204,7 @@
         "name": "date",
         "type": "string",
         "required": true,
-        "description": "",
+        "description": "The day the account will be deleted, already formatted.",
         "source": "own"
       },
       {
@@ -3268,28 +3268,28 @@
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "Body content. It scrolls when it is taller than the dialog.",
         "source": "own"
       },
       {
         "name": "onOpenChange",
         "type": "(open: boolean) => void",
         "required": true,
-        "description": "",
+        "description": "Called with `false` when people close it with the close button, Escape or a click outside.",
         "source": "own"
       },
       {
         "name": "open",
         "type": "boolean",
         "required": true,
-        "description": "",
+        "description": "Whether the dialog is shown. The dialog is always controlled.",
         "source": "own"
       },
       {
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Class for the modal box.",
         "source": "own"
       },
       {
@@ -3304,7 +3304,7 @@
         "name": "description",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Short muted line under the title.",
         "source": "own"
       },
       {
@@ -3312,14 +3312,14 @@
         "type": "boolean",
         "required": false,
         "default": "true",
-        "description": "",
+        "description": "Shows the close button and lets Escape and a click outside close the dialog.",
         "source": "own"
       },
       {
         "name": "footer",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Actions at the bottom, such as Cancel and Save. They stay in view while the body scrolls.",
         "source": "own"
       },
       {
@@ -3334,7 +3334,7 @@
         "type": "\"dialog\" | \"alertdialog\"",
         "required": false,
         "default": "'dialog'",
-        "description": "",
+        "description": "Use `alertdialog` for an urgent question that needs an answer.",
         "source": "own"
       },
       {
@@ -3342,14 +3342,14 @@
         "type": "\"sm\" | \"md\" | \"lg\"",
         "required": false,
         "default": "'md'",
-        "description": "",
+        "description": "Largest width on wider screens: `sm` 26rem, `md` 32rem, `lg` 44rem.",
         "source": "own"
       },
       {
         "name": "title",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Heading at the top. It also names the dialog for screen readers.",
         "source": "own"
       }
     ],
@@ -3364,7 +3364,7 @@
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Text in the middle of a horizontal divider, such as \"or\". Ignored when vertical.",
         "source": "own"
       },
       {
@@ -3372,14 +3372,14 @@
         "type": "\"horizontal\" | \"vertical\"",
         "required": false,
         "default": "'horizontal'",
-        "description": "",
+        "description": "`horizontal` renders an `hr` across the width; `vertical` draws a line between inline items.",
         "source": "own"
       },
       {
         "name": "spacing",
         "type": "\"0\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\"",
         "required": false,
-        "description": "",
+        "description": "Margin on both sides of the line, on the spacing scale. Defaults to `0`.",
         "source": "own"
       }
     ],
@@ -3506,35 +3506,35 @@
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "Panel content. It scrolls when it is taller than the panel.",
         "source": "own"
       },
       {
         "name": "onOpenChange",
         "type": "(open: boolean) => void",
         "required": true,
-        "description": "",
+        "description": "Called with `false` when people press the close button (or dismiss the sheet on narrow\nscreens).",
         "source": "own"
       },
       {
         "name": "open",
         "type": "boolean",
         "required": true,
-        "description": "",
+        "description": "Whether the drawer is shown.",
         "source": "own"
       },
       {
         "name": "title",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "Heading at the top. It also names the panel for screen readers.",
         "source": "own"
       },
       {
         "name": "description",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Short muted line under the title.",
         "source": "own"
       },
       {
@@ -3549,7 +3549,7 @@
         "name": "footer",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Actions at the bottom, such as Apply.",
         "source": "own"
       },
       {
@@ -3584,28 +3584,28 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours to use.",
         "source": "own"
       },
       {
         "name": "items",
         "type": "readonly EmailAmount[]",
         "required": true,
-        "description": "",
+        "description": "The lines, each with a `label` and an already formatted `amount`.",
         "source": "own"
       },
       {
         "name": "locale",
         "type": "Locale",
         "required": false,
-        "description": "",
+        "description": "Language, which sets which side the amounts sit on. Defaults to `en`.",
         "source": "own"
       },
       {
         "name": "total",
         "type": "EmailAmount",
         "required": false,
-        "description": "",
+        "description": "A bold last line for the total.",
         "source": "own"
       }
     ],
@@ -3620,28 +3620,28 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours to use.",
         "source": "own"
       },
       {
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "The button's label.",
         "source": "own"
       },
       {
         "name": "href",
         "type": "string",
         "required": true,
-        "description": "",
+        "description": "Where the button goes.",
         "source": "own"
       },
       {
         "name": "locale",
         "type": "Locale",
         "required": false,
-        "description": "",
+        "description": "Language of the line under the button. Defaults to `en`.",
         "source": "own"
       },
       {
@@ -3664,35 +3664,35 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours to use.",
         "source": "own"
       },
       {
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "The text under the title.",
         "source": "own"
       },
       {
         "name": "title",
         "type": "string",
         "required": true,
-        "description": "",
+        "description": "The bold first line, such as \"Wasn't you?\".",
         "source": "own"
       },
       {
         "name": "actionLabel",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Text of the link under the text. Needs `actionUrl` too.",
         "source": "own"
       },
       {
         "name": "actionUrl",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Where the link goes. Needs `actionLabel` too.",
         "source": "own"
       }
     ],
@@ -3707,21 +3707,21 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours and name to use.",
         "source": "own"
       },
       {
         "name": "newEmail",
         "type": "string",
         "required": true,
-        "description": "",
+        "description": "The address the account uses now.",
         "source": "own"
       },
       {
         "name": "oldEmail",
         "type": "string",
         "required": true,
-        "description": "",
+        "description": "The address the account used before.",
         "source": "own"
       },
       {
@@ -3821,21 +3821,21 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours to use.",
         "source": "own"
       },
       {
         "name": "items",
         "type": "readonly EmailDetail[]",
         "required": true,
-        "description": "",
+        "description": "The rows, each with a `label` and a `value`.",
         "source": "own"
       },
       {
         "name": "locale",
         "type": "Locale",
         "required": false,
-        "description": "",
+        "description": "Language, which sets the text alignment for right-to-left. Defaults to `en`.",
         "source": "own"
       }
     ],
@@ -3865,14 +3865,14 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours to use.",
         "source": "own"
       },
       {
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "The heading text.",
         "source": "own"
       },
       {
@@ -3895,14 +3895,14 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours and name to use.",
         "source": "own"
       },
       {
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "The email's content, inside the card.",
         "source": "own"
       },
       {
@@ -3980,14 +3980,14 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours to use.",
         "source": "own"
       },
       {
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "The paragraph's text.",
         "source": "own"
       },
       {
@@ -3995,7 +3995,7 @@
         "type": "\"default\" | \"muted\"",
         "required": false,
         "default": "'default'",
-        "description": "",
+        "description": "`muted` is smaller grey text, for notes and small print. Defaults to `default`.",
         "source": "own"
       }
     ],
@@ -4010,14 +4010,14 @@
         "name": "action",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Button or link under the text, such as \"Add transaction\".",
         "source": "own"
       },
       {
         "name": "description",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Replaces the variant's text.",
         "source": "own"
       },
       {
@@ -4032,14 +4032,14 @@
         "name": "icon",
         "type": "LucideIcon",
         "required": false,
-        "description": "",
+        "description": "Replaces the variant's icon.",
         "source": "own"
       },
       {
         "name": "title",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Replaces the variant's title.",
         "source": "own"
       },
       {
@@ -4047,7 +4047,7 @@
         "type": "EmptyStateVariant",
         "required": false,
         "default": "'default'",
-        "description": "",
+        "description": "Picks the default icon, title and text.",
         "source": "own"
       }
     ],
@@ -4066,7 +4066,7 @@
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "The content to protect.",
         "source": "own"
       },
       {
@@ -4116,14 +4116,14 @@
         "name": "action",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Extra button or link shown after the retry button.",
         "source": "own"
       },
       {
         "name": "description",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Replaces the variant's text.",
         "source": "own"
       },
       {
@@ -4138,14 +4138,14 @@
         "name": "icon",
         "type": "LucideIcon",
         "required": false,
-        "description": "",
+        "description": "Replaces the default icon (a warning sign, or no Wi-Fi for `offline`).",
         "source": "own"
       },
       {
         "name": "onRetry",
         "type": "() => void",
         "required": false,
-        "description": "",
+        "description": "Shows a primary \"Try again\" button that runs this.",
         "source": "own"
       },
       {
@@ -4153,21 +4153,21 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Shows a spinner on the retry button while it works.",
         "source": "own"
       },
       {
         "name": "retryLabel",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Replaces the \"Try again\" label.",
         "source": "own"
       },
       {
         "name": "title",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Replaces the variant's title.",
         "source": "own"
       },
       {
@@ -4175,7 +4175,7 @@
         "type": "ErrorStateVariant",
         "required": false,
         "default": "'generic'",
-        "description": "",
+        "description": "Picks the default title, text and icon.",
         "source": "own"
       }
     ],
@@ -4194,14 +4194,14 @@
         "name": "icon",
         "type": "LucideIcon",
         "required": true,
-        "description": "",
+        "description": "Lucide icon to show.",
         "source": "own"
       },
       {
         "name": "ariaLabel",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Accessible name. Needed when there is no `label`; used instead of `label` when both are set.",
         "source": "own"
       },
       {
@@ -4236,7 +4236,7 @@
         "name": "features",
         "type": "readonly FeatureGridItem[]",
         "required": true,
-        "description": "",
+        "description": "Features to list, each with a title, optional icon and description.",
         "source": "own"
       },
       {
@@ -4271,21 +4271,21 @@
         "name": "onFiles",
         "type": "(files: File[]) => void",
         "required": true,
-        "description": "",
+        "description": "Called with the picked or dropped files; only the first one unless `multiple` is set.",
         "source": "own"
       },
       {
         "name": "accept",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "File types the picker offers, as in the native `accept` attribute.",
         "source": "own"
       },
       {
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Class for the outer field wrapper.",
         "source": "own"
       },
       {
@@ -4293,14 +4293,14 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Turns off the button and dropping.",
         "source": "own"
       },
       {
         "name": "error",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Error message. Shown in place of the built-in \"too large\" message.",
         "source": "own"
       },
       {
@@ -4308,28 +4308,28 @@
         "type": "readonly File[]",
         "required": false,
         "default": "[]",
-        "description": "",
+        "description": "Files to list under the drop zone. The app keeps this list.",
         "source": "own"
       },
       {
         "name": "hint",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Help text under the drop zone. Hidden while there is an error.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Visible label.",
         "source": "own"
       },
       {
         "name": "maxSizeBytes",
         "type": "number",
         "required": false,
-        "description": "",
+        "description": "Largest allowed file size. If any file is bigger, none are passed on and a \"too large\" error shows.",
         "source": "own"
       },
       {
@@ -4337,14 +4337,14 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Lets people pick or drop more than one file at a time.",
         "source": "own"
       },
       {
         "name": "onRemoveFile",
         "type": "(index: number) => void",
         "required": false,
-        "description": "",
+        "description": "Called with the index of the file whose remove button was pressed. Without it, files have no remove button.",
         "source": "own"
       },
       {
@@ -4352,7 +4352,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Shows a required marker after the label.",
         "source": "own"
       }
     ],
@@ -4375,42 +4375,42 @@
         "name": "containerClassName",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Class for the outer field wrapper. `className` goes on the control row.",
         "source": "own"
       },
       {
         "name": "error",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Error message. Shown in place of the built-in \"too large\" message.",
         "source": "own"
       },
       {
         "name": "hint",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Help text under the field, linked with `aria-describedby`. Hidden while there is an error.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Visible label.",
         "source": "own"
       },
       {
         "name": "maxSizeBytes",
         "type": "number",
         "required": false,
-        "description": "",
+        "description": "Largest allowed file size. A bigger file shows a \"too large\" error and the value stays as it was.",
         "source": "own"
       },
       {
         "name": "onChange",
         "type": "(file: File | null) => void",
         "required": false,
-        "description": "",
+        "description": "Called with the chosen file, or null when it is cleared.",
         "source": "own"
       },
       {
@@ -4418,7 +4418,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Shows \"(Optional)\" after the label.",
         "source": "own"
       },
       {
@@ -4446,14 +4446,14 @@
         "name": "actions",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Extra controls at the end of the row, such as an export button.",
         "source": "own"
       },
       {
         "name": "activeFilters",
         "type": "readonly ActiveFilterItem[]",
         "required": false,
-        "description": "",
+        "description": "Applied filters, shown as removable chips under the row.",
         "source": "own"
       },
       {
@@ -4467,21 +4467,21 @@
         "name": "moreFiltersTitle",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Title of the phone sheet and its button. Defaults to the \"More filters\" message.",
         "source": "own"
       },
       {
         "name": "onClearAll",
         "type": "() => void",
         "required": false,
-        "description": "",
+        "description": "Clears every filter. Adds \"Clear all\" to the chips row and to the phone sheet.",
         "source": "own"
       },
       {
         "name": "onSearchChange",
         "type": "(value: string) => void",
         "required": false,
-        "description": "",
+        "description": "Called as the search text changes. The search field shows only when this is set.",
         "source": "own"
       },
       {
@@ -4495,21 +4495,21 @@
         "name": "searchPlaceholder",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Search field placeholder. Defaults to the \"Search…\" message.",
         "source": "own"
       },
       {
         "name": "searchValue",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Text in the search field.",
         "source": "own"
       },
       {
         "name": "sort",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Sort control shown after the filters, usually a `SortMenu`.",
         "source": "own"
       }
     ],
@@ -4528,28 +4528,28 @@
         "name": "label",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "Chip text.",
         "source": "own"
       },
       {
         "name": "onToggle",
         "type": "(selected: boolean) => void",
         "required": true,
-        "description": "",
+        "description": "Called with the new state when the chip is pressed.",
         "source": "own"
       },
       {
         "name": "selected",
         "type": "boolean",
         "required": true,
-        "description": "",
+        "description": "Whether the filter is on.",
         "source": "own"
       },
       {
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Extra class for the chip.",
         "source": "own"
       },
       {
@@ -4557,14 +4557,14 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Stops the chip from being pressed.",
         "source": "own"
       },
       {
         "name": "icon",
         "type": "LucideIcon",
         "required": false,
-        "description": "",
+        "description": "Icon shown before the label.",
         "source": "own"
       }
     ],
@@ -4654,56 +4654,56 @@
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "The control itself.",
         "source": "own"
       },
       {
         "name": "error",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Error message under the control, announced with `role=\"alert\"`.",
         "source": "own"
       },
       {
         "name": "errorId",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Id for the error paragraph, so the control can point to it with `aria-describedby`.",
         "source": "own"
       },
       {
         "name": "footerEnd",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Content at the end of the footer row, such as a character count.",
         "source": "own"
       },
       {
         "name": "hint",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Help text under the control. Hidden while `error` is set.",
         "source": "own"
       },
       {
         "name": "hintId",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Id for the hint paragraph, so the control can point to it with `aria-describedby`.",
         "source": "own"
       },
       {
         "name": "htmlFor",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Id of the control the label belongs to.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Visible label, rendered as a `<label>`.",
         "source": "own"
       },
       {
@@ -4711,7 +4711,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Shows \"(Optional)\" after the label. Ignored when `required` is set.",
         "source": "own"
       },
       {
@@ -4719,7 +4719,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Shows a required marker after the label, with a hidden \"Required\" for screen readers.",
         "source": "own"
       }
     ],
@@ -4738,7 +4738,7 @@
         "name": "align",
         "type": "\"start\" | \"center\" | \"end\" | \"stretch\"",
         "required": false,
-        "description": "",
+        "description": "How items line up inside their row (`align-items`). Defaults to `stretch`.",
         "source": "own"
       },
       {
@@ -4746,21 +4746,21 @@
         "type": "GridElement",
         "required": false,
         "default": "'div'",
-        "description": "",
+        "description": "The HTML element to render.",
         "source": "own"
       },
       {
         "name": "columns",
         "type": "\"2\" | \"3\" | \"4\" | \"1\" | \"auto-fit\"",
         "required": false,
-        "description": "",
+        "description": "A fixed number of columns, or `auto-fit` to fit as many as `minItemWidth` allows. Defaults to `auto-fit`.",
         "source": "own"
       },
       {
         "name": "gap",
         "type": "\"0\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"1\" | \"7\" | \"8\"",
         "required": false,
-        "description": "",
+        "description": "Space between cells, on the spacing scale. Defaults to `4`.",
         "source": "own"
       },
       {
@@ -4786,7 +4786,7 @@
         "name": "align",
         "type": "\"start\" | \"center\" | \"end\"",
         "required": false,
-        "description": "",
+        "description": "Text alignment, with `start` and `end` following the text direction.",
         "source": "own"
       },
       {
@@ -4794,28 +4794,28 @@
         "type": "HeadingLevel",
         "required": false,
         "default": "2",
-        "description": "",
+        "description": "Heading level, 1 to 6, which picks the `h1` to `h6` element.",
         "source": "own"
       },
       {
         "name": "size",
         "type": "\"title\" | \"section\" | \"display-xl\" | \"display-lg\" | \"display\" | \"body\"",
         "required": false,
-        "description": "",
+        "description": "Visual size. Defaults by level: 1 is `display`, 2 `title`, 3 `section`, 4 to 6 `body`.",
         "source": "own"
       },
       {
         "name": "tabular",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Uses tabular figures, so digits line up.",
         "source": "own"
       },
       {
         "name": "tone",
         "type": "\"default\" | \"muted\" | \"primary\" | \"inherit\"",
         "required": false,
-        "description": "",
+        "description": "Colour role. Defaults to `default`.",
         "source": "own"
       }
     ],
@@ -4834,7 +4834,7 @@
         "name": "title",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "The page title, rendered as a display heading.",
         "source": "own"
       },
       {
@@ -4920,7 +4920,7 @@
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "Card content: a title, a line or two of facts and at most one link.",
         "source": "own"
       },
       {
@@ -4941,7 +4941,7 @@
         "name": "aria-labelledby",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "id of an element that names the card, used instead of the trigger.",
         "source": "own"
       },
       {
@@ -4949,14 +4949,14 @@
         "type": "number",
         "required": false,
         "default": "200",
-        "description": "",
+        "description": "Time before it closes after the pointer leaves, in milliseconds.",
         "source": "own"
       },
       {
         "name": "defaultOpen",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Opens on first render when the card is uncontrolled.",
         "source": "own"
       },
       {
@@ -4971,7 +4971,7 @@
         "name": "disabled",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Stops the card from opening.",
         "source": "own"
       },
       {
@@ -4979,21 +4979,21 @@
         "type": "number",
         "required": false,
         "default": "8",
-        "description": "",
+        "description": "Gap between the trigger and the card, in pixels.",
         "source": "own"
       },
       {
         "name": "onOpenChange",
         "type": "(open: boolean) => void",
         "required": false,
-        "description": "",
+        "description": "Called when the card opens or closes.",
         "source": "own"
       },
       {
         "name": "open",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Controlled open state. Leave it out to let the card manage itself.",
         "source": "own"
       },
       {
@@ -5001,7 +5001,7 @@
         "type": "Placement",
         "required": false,
         "default": "'bottom start'",
-        "description": "",
+        "description": "Where it sits next to the trigger. `start` and `end` follow the text direction.",
         "source": "own"
       }
     ],
@@ -5018,14 +5018,14 @@
         "name": "icon",
         "type": "LucideIcon",
         "required": true,
-        "description": "",
+        "description": "The Lucide icon to draw, such as `ArrowRight`.",
         "source": "own"
       },
       {
         "name": "flipInRtl",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Mirrors the icon in right-to-left layouts, for arrows and chevrons.",
         "source": "own"
       },
       {
@@ -5040,21 +5040,21 @@
         "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"xs\"",
         "required": false,
         "default": "'md'",
-        "description": "",
+        "description": "Size: `xs` 14px, `sm` 16px, `md` 20px, `lg` 24px or `xl` 32px.",
         "source": "own"
       },
       {
         "name": "strokeWidth",
         "type": "number",
         "required": false,
-        "description": "",
+        "description": "Line width. Defaults to a value tuned for each size.",
         "source": "own"
       },
       {
         "name": "tone",
         "type": "\"default\" | \"muted\" | \"primary\" | \"inherit\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
         "required": false,
-        "description": "",
+        "description": "Colour role. Defaults to `inherit`, the colour of the text around it.",
         "source": "own"
       }
     ],
@@ -5073,7 +5073,7 @@
         "name": "icon",
         "type": "LucideIcon",
         "required": true,
-        "description": "",
+        "description": "Lucide icon to show.",
         "source": "own"
       },
       {
@@ -5088,7 +5088,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Mirrors the icon in right-to-left layouts, for icons that point a direction.",
         "source": "own"
       },
       {
@@ -5096,7 +5096,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Shows a spinner in place of the icon and disables the button.",
         "source": "own"
       },
       {
@@ -5104,7 +5104,7 @@
         "type": "\"sm\" | \"md\" | \"lg\"",
         "required": false,
         "default": "'md'",
-        "description": "",
+        "description": "Button size. Defaults to `md`.",
         "source": "own"
       },
       {
@@ -5112,7 +5112,7 @@
         "type": "\"primary\" | \"danger\" | \"secondary\" | \"ghost\" | \"text\"",
         "required": false,
         "default": "'ghost'",
-        "description": "",
+        "description": "Visual style, as on Button. Defaults to `ghost`.",
         "source": "own"
       }
     ],
@@ -5154,7 +5154,7 @@
         "type": "\"cover\" | \"contain\"",
         "required": false,
         "default": "'cover'",
-        "description": "",
+        "description": "How the image fills the box: crop to fill (`cover`, the default) or show it whole.",
         "source": "own"
       },
       {
@@ -5189,7 +5189,7 @@
         "name": "align",
         "type": "\"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\"",
         "required": false,
-        "description": "",
+        "description": "How children line up vertically (`align-items`). Defaults to `center`.",
         "source": "own"
       },
       {
@@ -5197,28 +5197,28 @@
         "type": "InlineElement",
         "required": false,
         "default": "'div'",
-        "description": "",
+        "description": "The HTML element to render.",
         "source": "own"
       },
       {
         "name": "gap",
         "type": "\"0\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"1\" | \"7\" | \"8\"",
         "required": false,
-        "description": "",
+        "description": "Space between children, on the spacing scale. Defaults to `3`.",
         "source": "own"
       },
       {
         "name": "justify",
         "type": "\"start\" | \"center\" | \"end\" | \"between\"",
         "required": false,
-        "description": "",
+        "description": "How children spread along the row (`justify-content`). Defaults to `start`.",
         "source": "own"
       },
       {
         "name": "wrap",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Lets children wrap onto more lines. Defaults to `true`.",
         "source": "own"
       }
     ],
@@ -5244,21 +5244,21 @@
         "name": "options",
         "type": "readonly SelectOption[]",
         "required": true,
-        "description": "",
+        "description": "Options to filter and choose from.",
         "source": "own"
       },
       {
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Extra class for the root element.",
         "source": "own"
       },
       {
         "name": "defaultValue",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Value of the option shown at first (uncontrolled).",
         "source": "own"
       },
       {
@@ -5266,7 +5266,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Stops editing.",
         "source": "own"
       },
       {
@@ -5287,14 +5287,14 @@
         "name": "placeholder",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Text shown when nothing is picked. Defaults to the \"Select an option\" message.",
         "source": "own"
       },
       {
         "name": "value",
         "type": "string | null",
         "required": false,
-        "description": "",
+        "description": "Value of the current option (controlled), or `null` for none.",
         "source": "own"
       },
       {
@@ -5470,14 +5470,14 @@
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "Short message text.",
         "source": "own"
       },
       {
         "name": "icon",
         "type": "LucideIcon",
         "required": false,
-        "description": "",
+        "description": "Replaces the tone's icon.",
         "source": "own"
       },
       {
@@ -5485,7 +5485,7 @@
         "type": "InlineMessageTone",
         "required": false,
         "default": "'info'",
-        "description": "",
+        "description": "Colour and icon. `danger` uses role `alert`; the others role `status`.",
         "source": "own"
       }
     ],
@@ -5504,14 +5504,14 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours and name to use.",
         "source": "own"
       },
       {
         "name": "url",
         "type": "string",
         "required": true,
-        "description": "",
+        "description": "The link the button opens, such as the confirm or reset page.",
         "source": "own"
       },
       {
@@ -5636,7 +5636,7 @@
         "name": "series",
         "type": "readonly ChartSeries[]",
         "required": true,
-        "description": "",
+        "description": "Lines to draw, each with one value per category. Keep to 8.",
         "source": "own"
       },
       {
@@ -5721,7 +5721,7 @@
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "Link text.",
         "source": "own"
       },
       {
@@ -5729,7 +5729,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Opens in a new tab with `rel=\"noopener noreferrer\"` and adds an external-link icon.",
         "source": "own"
       },
       {
@@ -5764,7 +5764,7 @@
         "type": "boolean",
         "required": false,
         "default": "true",
-        "description": "",
+        "description": "Draws a line between rows. Defaults to true.",
         "source": "own"
       }
     ],
@@ -5783,42 +5783,42 @@
         "name": "title",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "Main text of the row.",
         "source": "own"
       },
       {
         "name": "actionsTitle",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Title of the actions menu, also used in its button's name. Defaults to `title` when it is a string.",
         "source": "own"
       },
       {
         "name": "leading",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Shown before the text, such as an avatar or icon.",
         "source": "own"
       },
       {
         "name": "meta",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Small muted line under the subtitle, such as a date.",
         "source": "own"
       },
       {
         "name": "onPress",
         "type": "() => void",
         "required": false,
-        "description": "",
+        "description": "Makes the row's text area a button.",
         "source": "own"
       },
       {
         "name": "subtitle",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Muted line under the title.",
         "source": "own"
       },
       {
@@ -5832,7 +5832,7 @@
         "name": "trailing",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Shown at the end of the row, such as an amount. Stays outside the row button.",
         "source": "own"
       }
     ],
@@ -5851,35 +5851,35 @@
         "name": "onSubmit",
         "type": "(payload: LoginSubmission) => void | Promise<void>",
         "required": true,
-        "description": "",
+        "description": "Called after validation with the trimmed, lower-case email, plus the password in `password` mode. A rejected promise shows the \"Sign-in did not complete\" message.",
         "source": "own"
       },
       {
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Class for the panel.",
         "source": "own"
       },
       {
         "name": "error",
         "type": "string | null",
         "required": false,
-        "description": "",
+        "description": "Error shown at the top, such as a message from your server. Takes the place of the built-in failure message.",
         "source": "own"
       },
       {
         "name": "footer",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Content for the panel footer.",
         "source": "own"
       },
       {
         "name": "googleSlot",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Content above the email form, such as a Google sign-in button, followed by an \"or with your email\" divider.",
         "source": "own"
       },
       {
@@ -5895,7 +5895,7 @@
         "type": "string",
         "required": false,
         "default": "''",
-        "description": "",
+        "description": "Starting value of the email field.",
         "source": "own"
       },
       {
@@ -5910,14 +5910,14 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Disables the fields and shows the submit button as loading.",
         "source": "own"
       },
       {
         "name": "logo",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Shown above the heading, and on the \"Check your email\" screen.",
         "source": "own"
       },
       {
@@ -5925,28 +5925,28 @@
         "type": "\"password\" | \"magic-link\"",
         "required": false,
         "default": "'magic-link'",
-        "description": "",
+        "description": "`magic-link` (default) asks for an email only; `password` adds a password field.",
         "source": "own"
       },
       {
         "name": "onResetLinkSent",
         "type": "() => void",
         "required": false,
-        "description": "",
+        "description": "Called when people press \"Use a different email\" on the \"Check your email\" screen.",
         "source": "own"
       },
       {
         "name": "subtitle",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Text under the heading. In `magic-link` mode it defaults to the sign-in hint message.",
         "source": "own"
       },
       {
         "name": "title",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Heading. Defaults to the \"Sign in to {app}\" message.",
         "source": "own"
       }
     ],
@@ -5978,7 +5978,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Adds padding around the logo for its clear space.",
         "source": "own"
       },
       {
@@ -5986,7 +5986,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Hides the logo from screen readers, when text next to it already names the brand.",
         "source": "own"
       },
       {
@@ -6001,7 +6001,7 @@
         "type": "\"sm\" | \"md\" | \"lg\"",
         "required": false,
         "default": "'md'",
-        "description": "",
+        "description": "Height: `sm`, `md` or `lg`.",
         "source": "own"
       },
       {
@@ -6016,7 +6016,7 @@
         "type": "LogoVariant",
         "required": false,
         "default": "'lockup'",
-        "description": "",
+        "description": "`lockup` (mark and name), `lockup-on-dark`, `mark` or `mark-ink`.",
         "source": "own"
       }
     ],
@@ -6035,14 +6035,14 @@
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "The part of the app that reads these strings.",
         "source": "own"
       },
       {
         "name": "messages",
         "type": "Messages<\"validation.required\" | \"validation.tooShort\" | \"validation.tooLong\" | \"validation.invalidEmail\" | \"validation.invalidAmount\" | \"validation.invalidDate\" | \"validation.outOfRange\" | \"validation.minValue\" | \"validation.maxValue\" | \"validation.passwordMismatch\" | \"error.network.offline\" | \"error.network.timeout\" | \"error.network.server\" | \"error.generic\" | \"auth.sessionExpired\" | \"auth.signInLinkSent\" | \"auth.signInFailed\" | \"auth.signInTitle\" | \"auth.signInHint\" | \"auth.emailLabel\" | \"auth.emailPlaceholder\" | \"auth.passwordLabel\" | \"auth.sendLink\" | \"auth.sending\" | \"auth.signIn\" | \"auth.continueWithGoogle\" | \"auth.orWithEmail\" | \"auth.signOut\" | \"auth.checkEmailTitle\" | \"auth.checkEmailBody\" | \"auth.tryDifferentEmail\" | \"status.saved\" | \"status.deleted\" | \"status.copied\" | \"action.undo\" | \"action.retry\" | \"action.dismiss\" | \"action.close\" | \"action.cancel\" | \"action.confirm\" | \"action.save\" | \"action.delete\" | \"action.clearAll\" | \"action.back\" | \"action.more\" | \"action.moreFilters\" | \"action.showPassword\" | \"action.hidePassword\" | \"action.copy\" | \"action.copied\" | \"confirm.delete.title\" | \"confirm.delete.body\" | \"confirm.delete.confirm\" | \"confirm.discard.title\" | \"confirm.discard.body\" | \"confirm.discard.confirm\" | \"confirm.signOut.title\" | \"confirm.signOut.body\" | \"confirm.signOut.confirm\" | \"empty.noResults.title\" | \"empty.noResults.body\" | \"empty.nothingHere.title\" | \"empty.nothingHere.body\" | \"empty.noFilterMatches.title\" | \"empty.noFilterMatches.body\" | \"empty.notFound.title\" | \"empty.notFound.body\" | \"loading.default\" | \"loading.saving\" | \"loading.checking\" | \"nav.main\" | \"nav.bottom\" | \"nav.breadcrumb\" | \"nav.skipToContent\" | \"nav.more\" | \"nav.footer\" | \"theme.switchToLight\" | \"theme.switchToDark\" | \"filter.activeCount\" | \"table.selectedCount\" | \"pagination.pageOf\" | \"pagination.previous\" | \"pagination.next\" | \"input.selectPlaceholder\" | \"input.searchPlaceholder\" | \"input.clear\" | \"input.removeItem\" | \"input.increment\" | \"input.decrement\" | \"input.customColor\" | \"input.pickColor\" | \"input.fileDropTitle\" | \"input.fileDropButton\" | \"input.fileTooLarge\" | \"input.noFileChosen\" | \"input.tagPlaceholder\" | \"error.title\" | \"error.offlineTitle\" | \"date.pickDate\" | \"date.previousPeriod\" | \"date.nextPeriod\" | \"date.calendar\" | \"date.time\" | \"date.dateTime\" | \"period.month\" | \"period.quarter\" | \"period.quarterLabel\" | \"period.year\" | \"period.current\" | \"table.selectAll\" | \"table.selectRow\" | \"table.resizeColumn\" | \"chart.roleDescription\" | \"sort.label\" | \"a11y.required\" | \"a11y.optional\" | \"a11y.notifications\" | \"a11y.opensInNewTab\" | \"a11y.code\" | \"a11y.moreAvatars\" | \"a11y.newNotifications\" | \"input.codeLabel\" | \"input.codeHint\" | \"step.progress\" | \"step.completed\" | \"step.current\" | \"tour.next\" | \"tour.done\" | \"tour.skip\" | \"action.reorder\" | \"action.refresh\" | \"loading.refreshing\" | \"input.phoneLabel\" | \"input.countryCode\" | \"command.label\" | \"command.placeholder\" | \"rating.label\" | \"rating.stars\" | \"rating.summary\" | \"rating.count\">",
         "required": false,
-        "description": "",
+        "description": "A ready `Messages` instance to use as it is. The other options are then ignored.",
         "source": "own"
       }
     ],
@@ -6057,7 +6057,7 @@
         "name": "onChange",
         "type": "(minorUnits: number | null) => void",
         "required": true,
-        "description": "",
+        "description": "Called with whole minor units as people type, or null when the field is empty.",
         "source": "own"
       },
       {
@@ -6072,14 +6072,14 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Accepts a leading minus sign.",
         "source": "own"
       },
       {
         "name": "containerClassName",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Class for the outer field wrapper. `className` goes on the input.",
         "source": "own"
       },
       {
@@ -6087,42 +6087,42 @@
         "type": "string",
         "required": false,
         "default": "'AED'",
-        "description": "",
+        "description": "Currency code shown before the amount. Defaults to `AED`.",
         "source": "own"
       },
       {
         "name": "error",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Error message. Marks the input invalid and takes the place of the hint.",
         "source": "own"
       },
       {
         "name": "hint",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Help text under the field, linked with `aria-describedby`. Hidden while `error` is set.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Visible label.",
         "source": "own"
       },
       {
         "name": "leading",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Content inside the field before the input, such as a currency code or an icon.",
         "source": "own"
       },
       {
         "name": "loading",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Shows a small spinner at the end of the field in place of `trailing`.",
         "source": "own"
       },
       {
@@ -6137,21 +6137,21 @@
         "name": "optional",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Shows \"(Optional)\" after the label.",
         "source": "own"
       },
       {
         "name": "tabular",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Uses tabular figures so numbers line up.",
         "source": "own"
       },
       {
         "name": "trailing",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Content inside the field after the input.",
         "source": "own"
       }
     ],
@@ -6171,28 +6171,28 @@
         "name": "onChange",
         "type": "(nextValues: string[]) => void",
         "required": true,
-        "description": "",
+        "description": "Called with the full new list of picked values.",
         "source": "own"
       },
       {
         "name": "options",
         "type": "readonly SelectOption[]",
         "required": true,
-        "description": "",
+        "description": "Options to filter and choose from.",
         "source": "own"
       },
       {
         "name": "values",
         "type": "readonly string[]",
         "required": true,
-        "description": "",
+        "description": "Values of the picked options, shown as chips in this order.",
         "source": "own"
       },
       {
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Extra class for the field wrapper.",
         "source": "own"
       },
       {
@@ -6200,35 +6200,35 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Stops typing, picking and removing chips.",
         "source": "own"
       },
       {
         "name": "error",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Error message under the field. Marks the input invalid and is announced.",
         "source": "own"
       },
       {
         "name": "hint",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Help text under the field. Hidden while `error` is shown.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Visible label above the field. Pass one: it is the only way to name the input.",
         "source": "own"
       },
       {
         "name": "placeholder",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Text shown while nothing is picked. Defaults to the \"Select an option\" message.",
         "source": "own"
       },
       {
@@ -6236,7 +6236,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Marks the field as required and shows an asterisk after the label.",
         "source": "own"
       }
     ],
@@ -6251,7 +6251,7 @@
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "Link text.",
         "source": "own"
       },
       {
@@ -6274,7 +6274,7 @@
         "name": "icon",
         "type": "LucideIcon",
         "required": false,
-        "description": "",
+        "description": "Icon before the label.",
         "source": "own"
       }
     ],
@@ -6294,21 +6294,21 @@
         "name": "groups",
         "type": "readonly SidebarGroup[]",
         "required": true,
-        "description": "",
+        "description": "Groups of navigation items, each with an optional label.",
         "source": "own"
       },
       {
         "name": "aria-label",
         "type": "string",
         "required": false,
-        "description": "Defines a string value that labels the current element.",
+        "description": "Name of the navigation landmark. Defaults to the \"Main navigation\" message.",
         "source": "own"
       },
       {
         "name": "brand",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Logo or app name in the header. Hidden while collapsed.",
         "source": "own"
       },
       {
@@ -6316,21 +6316,21 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Shows icons only, with each label in a native `title` tooltip. Defaults to `false`.",
         "source": "own"
       },
       {
         "name": "footer",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Content pinned to the bottom, such as a sign-out button. Hidden while collapsed.",
         "source": "own"
       },
       {
         "name": "onToggleCollapse",
         "type": "() => void",
         "required": false,
-        "description": "",
+        "description": "Shows a collapse button in the header and calls this when it is pressed.",
         "source": "own"
       }
     ],
@@ -6349,7 +6349,7 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours and name to use.",
         "source": "own"
       },
       {
@@ -6377,7 +6377,7 @@
         "name": "ip",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "The IP address of the sign-in. Leave out to not show it.",
         "source": "own"
       },
       {
@@ -6448,21 +6448,21 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours and name to use.",
         "source": "own"
       },
       {
         "name": "items",
         "type": "readonly NewsItem[]",
         "required": true,
-        "description": "",
+        "description": "Short sections, each with a `title` and a `body`.",
         "source": "own"
       },
       {
         "name": "title",
         "type": "string",
         "required": true,
-        "description": "",
+        "description": "The heading, also used as the inbox preview line.",
         "source": "own"
       },
       {
@@ -6476,14 +6476,14 @@
         "name": "actionLabel",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "The button's label. Needs `actionUrl` too.",
         "source": "own"
       },
       {
         "name": "actionUrl",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Where the button goes. Needs `actionLabel` too.",
         "source": "own"
       },
       {
@@ -6504,7 +6504,7 @@
         "name": "intro",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "A paragraph under the title.",
         "source": "own"
       },
       {
@@ -6595,35 +6595,35 @@
         "name": "body",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "The main text.",
         "source": "own"
       },
       {
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours and name to use.",
         "source": "own"
       },
       {
         "name": "title",
         "type": "string",
         "required": true,
-        "description": "",
+        "description": "The heading, and the inbox preview line unless `preview` is set.",
         "source": "own"
       },
       {
         "name": "actionLabel",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "The button's label. Needs `actionUrl` too.",
         "source": "own"
       },
       {
         "name": "actionUrl",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Where the button goes. Needs `actionLabel` too.",
         "source": "own"
       },
       {
@@ -6708,28 +6708,28 @@
         "name": "error",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Error message. Marks the field invalid and takes the place of the hint.",
         "source": "own"
       },
       {
         "name": "hint",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Help text under the field, linked with `aria-describedby`. Hidden while `error` is set.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Visible label.",
         "source": "own"
       },
       {
         "name": "placeholder",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Placeholder text for the input.",
         "source": "own"
       },
       {
@@ -6737,7 +6737,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Marks the field required and shows a marker after the label.",
         "source": "own"
       },
       {
@@ -6745,14 +6745,14 @@
         "type": "boolean",
         "required": false,
         "default": "true",
-        "description": "",
+        "description": "Shows the decrease and increase buttons. Defaults to true.",
         "source": "own"
       },
       {
         "name": "suffix",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Content after the number inside the field, such as a unit.",
         "source": "own"
       },
       {
@@ -7013,7 +7013,7 @@
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Class for the banner.",
         "source": "own"
       },
       {
@@ -7027,7 +7027,7 @@
         "name": "onRetry",
         "type": "() => void",
         "required": false,
-        "description": "",
+        "description": "Shows a \"Try again\" button that runs this.",
         "source": "own"
       }
     ],
@@ -7042,7 +7042,7 @@
         "name": "brand",
         "type": "BuiltinLogoBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's logo and colours to use.",
         "source": "own"
       },
       {
@@ -7113,21 +7113,21 @@
         "name": "onPageChange",
         "type": "(nextPage: number) => void",
         "required": true,
-        "description": "",
+        "description": "Called with the page to show when a number or Previous/Next is pressed.",
         "source": "own"
       },
       {
         "name": "page",
         "type": "number",
         "required": true,
-        "description": "",
+        "description": "Current page, from 1.",
         "source": "own"
       },
       {
         "name": "totalPages",
         "type": "number",
         "required": true,
-        "description": "",
+        "description": "Number of pages. Values below 1 count as 1.",
         "source": "own"
       }
     ],
@@ -7147,7 +7147,7 @@
         "type": "ContainerElement",
         "required": false,
         "default": "'section'",
-        "description": "",
+        "description": "Element to render. Defaults to `section`.",
         "source": "own"
       },
       {
@@ -7206,7 +7206,7 @@
         "name": "actions",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Buttons or menus shown at the end of the heading row.",
         "source": "own"
       },
       {
@@ -7214,21 +7214,21 @@
         "type": "2 | 3 | 4",
         "required": false,
         "default": "2",
-        "description": "",
+        "description": "Level of the title's heading element, so it fits the page outline. Defaults to 2.",
         "source": "own"
       },
       {
         "name": "subtitle",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Muted line under the title.",
         "source": "own"
       },
       {
         "name": "title",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Heading text, rendered as a section-sized heading. Ignored when you pass `children`.",
         "source": "own"
       }
     ],
@@ -7258,7 +7258,7 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours and name to use.",
         "source": "own"
       },
       {
@@ -7336,7 +7336,7 @@
         "name": "containerClassName",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Class for the outer field wrapper. `className` goes on the input.",
         "source": "own"
       },
       {
@@ -7351,7 +7351,7 @@
         "name": "error",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Error message. Marks the input invalid and takes the place of the hint.",
         "source": "own"
       },
       {
@@ -7366,42 +7366,42 @@
         "name": "hint",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Help text under the field, linked with `aria-describedby`. Hidden while `error` is set.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Visible label.",
         "source": "own"
       },
       {
         "name": "leading",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Content inside the field before the input, such as a currency code or an icon.",
         "source": "own"
       },
       {
         "name": "loading",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Shows a small spinner at the end of the field in place of `trailing`.",
         "source": "own"
       },
       {
         "name": "onVisibleChange",
         "type": "(visible: boolean) => void",
         "required": false,
-        "description": "",
+        "description": "Called when the password is shown or hidden.",
         "source": "own"
       },
       {
         "name": "optional",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Shows \"(Optional)\" after the label.",
         "source": "own"
       },
       {
@@ -7415,7 +7415,7 @@
         "name": "tabular",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Uses tabular figures so numbers line up.",
         "source": "own"
       },
       {
@@ -7442,14 +7442,14 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours and name to use.",
         "source": "own"
       },
       {
         "name": "url",
         "type": "string",
         "required": true,
-        "description": "",
+        "description": "The link the button opens, such as the confirm or reset page.",
         "source": "own"
       },
       {
@@ -7527,7 +7527,7 @@
         "name": "amount",
         "type": "string",
         "required": true,
-        "description": "",
+        "description": "The amount that failed, already formatted.",
         "source": "own"
       },
       {
@@ -7541,7 +7541,7 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours and name to use.",
         "source": "own"
       },
       {
@@ -7619,14 +7619,14 @@
         "name": "onChange",
         "type": "(value: PeriodValue) => void",
         "required": true,
-        "description": "",
+        "description": "Called with the new period after a step, a pick or a change of granularity.",
         "source": "own"
       },
       {
         "name": "value",
         "type": "PeriodValue",
         "required": true,
-        "description": "",
+        "description": "Period shown: a month, a quarter or a year.",
         "source": "own"
       },
       {
@@ -7634,14 +7634,14 @@
         "type": "readonly PeriodGranularity[]",
         "required": false,
         "default": "['month', 'quarter', 'year']",
-        "description": "",
+        "description": "Granularities offered in the popover. With only one, the switch is hidden.",
         "source": "own"
       },
       {
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Extra class for the root element.",
         "source": "own"
       }
     ],
@@ -7672,28 +7672,28 @@
         "type": "string",
         "required": false,
         "default": "''",
-        "description": "",
+        "description": "Starting number in international form when uncontrolled.",
         "source": "own"
       },
       {
         "name": "error",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Error message. Marks the number input invalid and takes the place of the hint.",
         "source": "own"
       },
       {
         "name": "hint",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Help text under the field, linked with `aria-describedby`. Hidden while `error` is set.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Visible label. Defaults to the \"Phone number\" message.",
         "source": "own"
       },
       {
@@ -7735,7 +7735,7 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours and name to use.",
         "source": "own"
       },
       {
@@ -7749,14 +7749,14 @@
         "name": "event",
         "type": "\"trialEnding\" | \"renewing\" | \"cancelled\"",
         "required": true,
-        "description": "",
+        "description": "`trialEnding`, `renewing` or `cancelled`. Sets the title and text.",
         "source": "own"
       },
       {
         "name": "manageUrl",
         "type": "string",
         "required": true,
-        "description": "",
+        "description": "Where the person manages the plan.",
         "source": "own"
       },
       {
@@ -7841,28 +7841,28 @@
         "name": "children",
         "type": "ReactNode | ((props: { close: () => void; }) => ReactNode)",
         "required": true,
-        "description": "",
+        "description": "Content, or a function that gets `close` so a button inside can close the popover.",
         "source": "own"
       },
       {
         "name": "trigger",
         "type": "ReactElement<unknown, string | JSXElementConstructor<any>>",
         "required": true,
-        "description": "",
+        "description": "The element that opens the popover when pressed, usually a Button.",
         "source": "own"
       },
       {
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Class for the popover box.",
         "source": "own"
       },
       {
         "name": "defaultOpen",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Opens on first render when the popover is uncontrolled.",
         "source": "own"
       },
       {
@@ -7870,21 +7870,21 @@
         "type": "number",
         "required": false,
         "default": "8",
-        "description": "",
+        "description": "Gap between the trigger and the popover, in pixels.",
         "source": "own"
       },
       {
         "name": "onOpenChange",
         "type": "(open: boolean) => void",
         "required": false,
-        "description": "",
+        "description": "Called when the popover opens or closes.",
         "source": "own"
       },
       {
         "name": "open",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Controlled open state. Leave it out to let the popover manage itself.",
         "source": "own"
       },
       {
@@ -7892,7 +7892,7 @@
         "type": "Placement",
         "required": false,
         "default": "'bottom start'",
-        "description": "",
+        "description": "Where it sits next to the trigger. `start` and `end` follow the text direction.",
         "source": "own"
       }
     ],
@@ -7907,7 +7907,7 @@
         "name": "aria-label",
         "type": "string",
         "required": false,
-        "description": "Defines a string value that labels the current element.",
+        "description": "Name for the bar when `label` is not a string.",
         "source": "own"
       },
       {
@@ -7915,14 +7915,14 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Shows a moving stripe when the amount is not known.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Text above the bar. A string label also names the bar for screen readers.",
         "source": "own"
       },
       {
@@ -7930,7 +7930,7 @@
         "type": "number",
         "required": false,
         "default": "100",
-        "description": "",
+        "description": "Amount that counts as full.",
         "source": "own"
       },
       {
@@ -7938,7 +7938,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Shows the percentage at the end of the header.",
         "source": "own"
       },
       {
@@ -7946,7 +7946,7 @@
         "type": "ProgressTone",
         "required": false,
         "default": "'primary'",
-        "description": "",
+        "description": "Colour of the fill.",
         "source": "own"
       },
       {
@@ -7954,14 +7954,14 @@
         "type": "number",
         "required": false,
         "default": "0",
-        "description": "",
+        "description": "Current amount, from 0 to `max`. Values outside that range are clamped.",
         "source": "own"
       },
       {
         "name": "valueLabel",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Replaces the percentage shown at the end of the header.",
         "source": "own"
       }
     ],
@@ -7980,21 +7980,21 @@
         "name": "value",
         "type": "number",
         "required": true,
-        "description": "",
+        "description": "Current amount, from 0 to `max`. Values outside that range are clamped.",
         "source": "own"
       },
       {
         "name": "aria-label",
         "type": "string",
         "required": false,
-        "description": "Defines a string value that labels the current element.",
+        "description": "Name for the ring when `label` is not a string.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Caption under the ring. A string label also names the ring for screen readers.",
         "source": "own"
       },
       {
@@ -8002,7 +8002,7 @@
         "type": "number",
         "required": false,
         "default": "100",
-        "description": "",
+        "description": "Amount that counts as full.",
         "source": "own"
       },
       {
@@ -8026,14 +8026,14 @@
         "type": "ProgressTone",
         "required": false,
         "default": "'primary'",
-        "description": "",
+        "description": "Colour of the fill.",
         "source": "own"
       },
       {
         "name": "valueLabel",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Replaces the percentage in the middle.",
         "source": "own"
       }
     ],
@@ -8060,7 +8060,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Turns off pulling and the Refresh button.",
         "source": "own"
       },
       {
@@ -8087,7 +8087,7 @@
         "name": "label",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "Text next to the radio.",
         "source": "own"
       },
       {
@@ -8108,7 +8108,7 @@
         "name": "description",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Smaller text under the label.",
         "source": "own"
       },
       {
@@ -8207,7 +8207,7 @@
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "The `Radio` options.",
         "source": "own"
       },
       {
@@ -8221,21 +8221,21 @@
         "name": "error",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Error message. Marks the group invalid and takes the place of the hint.",
         "source": "own"
       },
       {
         "name": "hint",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Help text under the options. Hidden while `error` is set.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Visible group label.",
         "source": "own"
       },
       {
@@ -8251,7 +8251,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Marks the group required and shows a marker after the label.",
         "source": "own"
       },
       {
@@ -8392,14 +8392,14 @@
         "name": "autoFocus",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Moves focus into the calendar when it first renders.",
         "source": "own"
       },
       {
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Extra class for the calendar element.",
         "source": "own"
       },
       {
@@ -8413,14 +8413,14 @@
         "name": "defaultValue",
         "type": "DateRangeValue",
         "required": false,
-        "description": "",
+        "description": "Range picked at first (uncontrolled).",
         "source": "own"
       },
       {
         "name": "disabled",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Stops all interaction with the calendar.",
         "source": "own"
       },
       {
@@ -8434,7 +8434,7 @@
         "name": "id",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Id of the calendar element.",
         "source": "own"
       },
       {
@@ -8462,14 +8462,14 @@
         "name": "onChange",
         "type": "(range: DateRangeValue) => void",
         "required": false,
-        "description": "",
+        "description": "Called with the range once both ends are picked.",
         "source": "own"
       },
       {
         "name": "readOnly",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Shows the value but does not let it change.",
         "source": "own"
       },
       {
@@ -8554,28 +8554,28 @@
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Class for the slider root.",
         "source": "own"
       },
       {
         "name": "defaultValue",
         "type": "readonly [number, number]",
         "required": false,
-        "description": "",
+        "description": "Starting `[start, end]` when uncontrolled. Defaults to the whole range.",
         "source": "own"
       },
       {
         "name": "formatValue",
         "type": "(value: readonly [number, number]) => string",
         "required": false,
-        "description": "",
+        "description": "Formats the visible value. Screen readers read the values formatted with `formatOptions`.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Visible label.",
         "source": "own"
       },
       {
@@ -8589,14 +8589,14 @@
         "name": "onChange",
         "type": "(value: [number, number]) => void",
         "required": false,
-        "description": "",
+        "description": "Called with `[start, end]` while a thumb moves.",
         "source": "own"
       },
       {
         "name": "onChangeEnd",
         "type": "(value: [number, number]) => void",
         "required": false,
-        "description": "",
+        "description": "Called with `[start, end]` when a thumb is released.",
         "source": "own"
       },
       {
@@ -8604,7 +8604,7 @@
         "type": "boolean",
         "required": false,
         "default": "true",
-        "description": "",
+        "description": "Shows the current value next to the label. Defaults to true.",
         "source": "own"
       },
       {
@@ -8717,42 +8717,42 @@
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Class for the group element.",
         "source": "own"
       },
       {
         "name": "defaultValue",
         "type": "number",
         "required": false,
-        "description": "",
+        "description": "Starting stars when uncontrolled.",
         "source": "own"
       },
       {
         "name": "disabled",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Turns off every star.",
         "source": "own"
       },
       {
         "name": "error",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Error message. Marks the group invalid and takes the place of the hint.",
         "source": "own"
       },
       {
         "name": "hint",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Help text under the stars, linked to the group.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Visible label.",
         "source": "own"
       },
       {
@@ -8767,14 +8767,14 @@
         "name": "onChange",
         "type": "(value: number) => void",
         "required": false,
-        "description": "",
+        "description": "Called with the number of stars chosen.",
         "source": "own"
       },
       {
         "name": "required",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Marks the group required.",
         "source": "own"
       },
       {
@@ -8782,7 +8782,7 @@
         "type": "\"sm\" | \"md\"",
         "required": false,
         "default": "'md'",
-        "description": "",
+        "description": "Star size. Defaults to `md`.",
         "source": "own"
       },
       {
@@ -8860,7 +8860,7 @@
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Class for the wrapper.",
         "source": "own"
       },
       {
@@ -8875,7 +8875,7 @@
         "type": "number",
         "required": false,
         "default": "5",
-        "description": "",
+        "description": "Number of stars. Defaults to 5.",
         "source": "own"
       },
       {
@@ -8883,7 +8883,7 @@
         "type": "\"sm\" | \"md\"",
         "required": false,
         "default": "'sm'",
-        "description": "",
+        "description": "Star size. Defaults to `sm`.",
         "source": "own"
       }
     ],
@@ -8898,28 +8898,28 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours and name to use.",
         "source": "own"
       },
       {
         "name": "date",
         "type": "string",
         "required": true,
-        "description": "",
+        "description": "The payment date, already formatted.",
         "source": "own"
       },
       {
         "name": "items",
         "type": "readonly EmailAmount[]",
         "required": true,
-        "description": "",
+        "description": "The lines paid for, each with a `label` and a formatted `amount`.",
         "source": "own"
       },
       {
         "name": "total",
         "type": "string",
         "required": true,
-        "description": "",
+        "description": "The total, already formatted with its currency.",
         "source": "own"
       },
       {
@@ -8968,7 +8968,7 @@
         "name": "receiptNumber",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Shown as a detail row when set.",
         "source": "own"
       },
       {
@@ -9011,7 +9011,7 @@
         "name": "getKey",
         "type": "(item: T) => string",
         "required": true,
-        "description": "",
+        "description": "Stable, unique key for each item.",
         "source": "own"
       },
       {
@@ -9025,7 +9025,7 @@
         "name": "items",
         "type": "readonly T[]",
         "required": true,
-        "description": "",
+        "description": "Rows in their current order.",
         "source": "own"
       },
       {
@@ -9039,7 +9039,7 @@
         "name": "renderItem",
         "type": "(item: T) => ReactNode",
         "required": true,
-        "description": "",
+        "description": "Draws one row's content, shown after the drag handle.",
         "source": "own"
       },
       {
@@ -9054,7 +9054,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Turns off dragging and keyboard moves.",
         "source": "own"
       }
     ],
@@ -9117,7 +9117,7 @@
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Visible label. Without one, the placeholder is used as the accessible name.",
         "source": "own"
       },
       {
@@ -9125,14 +9125,14 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Shows a spinner in place of the clear button.",
         "source": "own"
       },
       {
         "name": "placeholder",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Placeholder text. Defaults to the \"Search…\" message.",
         "source": "own"
       },
       {
@@ -9465,7 +9465,7 @@
         "name": "title",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Section title. When set, it also names the section's landmark.",
         "source": "own"
       },
       {
@@ -9500,14 +9500,14 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours and name to use.",
         "source": "own"
       },
       {
         "name": "change",
         "type": "SecurityChange",
         "required": true,
-        "description": "",
+        "description": "Which change happened. Sets the title and text.",
         "source": "own"
       },
       {
@@ -9592,35 +9592,35 @@
         "name": "aria-label",
         "type": "string",
         "required": true,
-        "description": "",
+        "description": "Accessible name for the group, such as \"Period\".",
         "source": "own"
       },
       {
         "name": "onChange",
         "type": "(value: T) => void",
         "required": true,
-        "description": "",
+        "description": "Called with the value of the segment picked by click or arrow key.",
         "source": "own"
       },
       {
         "name": "options",
         "type": "readonly SegmentedOption<T>[]",
         "required": true,
-        "description": "",
+        "description": "Segments to show, in order.",
         "source": "own"
       },
       {
         "name": "value",
         "type": "T",
         "required": true,
-        "description": "",
+        "description": "Value of the selected segment.",
         "source": "own"
       },
       {
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Extra class for the group element.",
         "source": "own"
       },
       {
@@ -9628,7 +9628,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Stretch to the container's width, with the segments sharing the space.",
         "source": "own"
       }
     ],
@@ -9650,21 +9650,21 @@
         "name": "aria-label",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Accessible name when there is no `label`. Defaults to the placeholder.",
         "source": "own"
       },
       {
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Extra class for the field wrapper.",
         "source": "own"
       },
       {
         "name": "defaultValue",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Value of the option picked at first (uncontrolled).",
         "source": "own"
       },
       {
@@ -9672,49 +9672,49 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Stops the field from opening or changing.",
         "source": "own"
       },
       {
         "name": "error",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Error message under the field. Marks the field invalid and is announced.",
         "source": "own"
       },
       {
         "name": "hint",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Help text under the field. Hidden while `error` is shown.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Visible label above the trigger. Without one, `aria-label` or the placeholder names the field.",
         "source": "own"
       },
       {
         "name": "name",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Form field name, so the picked value is sent with a native form.",
         "source": "own"
       },
       {
         "name": "onChange",
         "type": "(value: string) => void",
         "required": false,
-        "description": "",
+        "description": "Called with the value of the option that was picked.",
         "source": "own"
       },
       {
         "name": "placeholder",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Text shown when nothing is picked. Defaults to the \"Select an option\" message.",
         "source": "own"
       },
       {
@@ -9722,14 +9722,14 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Marks the field as required and shows an asterisk after the label.",
         "source": "own"
       },
       {
         "name": "value",
         "type": "string | null",
         "required": false,
-        "description": "",
+        "description": "Value of the picked option (controlled), or `null` for none.",
         "source": "own"
       }
     ],
@@ -9744,35 +9744,35 @@
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "Body content. It scrolls when it is taller than the sheet.",
         "source": "own"
       },
       {
         "name": "onOpenChange",
         "type": "(open: boolean) => void",
         "required": true,
-        "description": "",
+        "description": "Called with `false` when people close it with the close button, Escape or a click outside.",
         "source": "own"
       },
       {
         "name": "open",
         "type": "boolean",
         "required": true,
-        "description": "",
+        "description": "Whether the sheet is shown. The sheet is always controlled.",
         "source": "own"
       },
       {
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Class for the sheet panel.",
         "source": "own"
       },
       {
         "name": "description",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Short muted line under the title.",
         "source": "own"
       },
       {
@@ -9780,14 +9780,14 @@
         "type": "boolean",
         "required": false,
         "default": "true",
-        "description": "",
+        "description": "Shows the close button and lets Escape and a click outside close the sheet.",
         "source": "own"
       },
       {
         "name": "footer",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Actions at the bottom, such as Apply. They stay in view while the body scrolls.",
         "source": "own"
       },
       {
@@ -9802,14 +9802,14 @@
         "type": "\"sm\" | \"md\" | \"lg\"",
         "required": false,
         "default": "'md'",
-        "description": "",
+        "description": "Width on wider screens: `sm` 22rem, `md` 26rem, `lg` 34rem. Phones always get full width.",
         "source": "own"
       },
       {
         "name": "title",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Heading at the top. It also names the sheet for screen readers.",
         "source": "own"
       }
     ],
@@ -9824,21 +9824,21 @@
         "name": "groups",
         "type": "readonly SidebarGroup[]",
         "required": true,
-        "description": "",
+        "description": "Groups of navigation items, each with an optional label.",
         "source": "own"
       },
       {
         "name": "aria-label",
         "type": "string",
         "required": false,
-        "description": "Defines a string value that labels the current element.",
+        "description": "Name of the navigation landmark. Defaults to the \"Main navigation\" message.",
         "source": "own"
       },
       {
         "name": "brand",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Logo or app name in the header. Hidden while collapsed.",
         "source": "own"
       },
       {
@@ -9846,21 +9846,21 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Shows icons only, with each label in a native `title` tooltip. Defaults to `false`.",
         "source": "own"
       },
       {
         "name": "footer",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Content pinned to the bottom, such as a sign-out button. Hidden while collapsed.",
         "source": "own"
       },
       {
         "name": "onToggleCollapse",
         "type": "() => void",
         "required": false,
-        "description": "",
+        "description": "Shows a collapse button in the header and calls this when it is pressed.",
         "source": "own"
       }
     ],
@@ -9879,14 +9879,14 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours and name to use.",
         "source": "own"
       },
       {
         "name": "code",
         "type": "string",
         "required": true,
-        "description": "",
+        "description": "The one-time code to show.",
         "source": "own"
       },
       {
@@ -9957,14 +9957,14 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours and name to use.",
         "source": "own"
       },
       {
         "name": "url",
         "type": "string",
         "required": true,
-        "description": "",
+        "description": "The sign-in link.",
         "source": "own"
       },
       {
@@ -10028,7 +10028,7 @@
         "name": "height",
         "type": "string | number",
         "required": false,
-        "description": "",
+        "description": "Height as a CSS length, or pixels when a number.",
         "source": "own"
       },
       {
@@ -10051,7 +10051,7 @@
         "name": "width",
         "type": "string | number",
         "required": false,
-        "description": "",
+        "description": "Width as a CSS length, or pixels when a number.",
         "source": "own"
       }
     ],
@@ -10070,21 +10070,21 @@
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Class for the slider root.",
         "source": "own"
       },
       {
         "name": "formatValue",
         "type": "(value: number) => string",
         "required": false,
-        "description": "",
+        "description": "Formats the visible value. Screen readers read the value formatted with `formatOptions`.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Visible label.",
         "source": "own"
       },
       {
@@ -10099,7 +10099,7 @@
         "type": "boolean",
         "required": false,
         "default": "true",
-        "description": "",
+        "description": "Shows the current value next to the label. Defaults to true.",
         "source": "own"
       },
       {
@@ -10219,35 +10219,35 @@
         "name": "onChange",
         "type": "(value: T) => void",
         "required": true,
-        "description": "",
+        "description": "Called with the value of the order that was picked.",
         "source": "own"
       },
       {
         "name": "options",
         "type": "readonly SortOption<T>[]",
         "required": true,
-        "description": "",
+        "description": "Sort orders to choose from.",
         "source": "own"
       },
       {
         "name": "value",
         "type": "T",
         "required": true,
-        "description": "",
+        "description": "Value of the current sort order.",
         "source": "own"
       },
       {
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Extra class for the menu popover on wider screens.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Menu title and button prefix. Defaults to the \"Sort by\" message.",
         "source": "own"
       }
     ],
@@ -10262,7 +10262,7 @@
         "name": "data",
         "type": "readonly number[]",
         "required": true,
-        "description": "",
+        "description": "Values in time order, oldest first.",
         "source": "own"
       },
       {
@@ -10329,14 +10329,14 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Hides the spinner from screen readers, when nearby text already says it is loading.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Text for screen readers. Defaults to \"Loading…\".",
         "source": "own"
       },
       {
@@ -10369,7 +10369,7 @@
         "name": "align",
         "type": "\"start\" | \"center\" | \"end\" | \"stretch\"",
         "required": false,
-        "description": "",
+        "description": "How children line up across the stack (`align-items`). Defaults to `stretch`.",
         "source": "own"
       },
       {
@@ -10377,28 +10377,28 @@
         "type": "StackElement",
         "required": false,
         "default": "'div'",
-        "description": "",
+        "description": "The HTML element to render.",
         "source": "own"
       },
       {
         "name": "gap",
         "type": "\"0\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"1\" | \"7\" | \"8\"",
         "required": false,
-        "description": "",
+        "description": "Space between children, on the spacing scale. Defaults to `4`.",
         "source": "own"
       },
       {
         "name": "justify",
         "type": "\"start\" | \"center\" | \"end\" | \"between\"",
         "required": false,
-        "description": "",
+        "description": "How children spread along the stack (`justify-content`). Defaults to `start`.",
         "source": "own"
       },
       {
         "name": "padding",
         "type": "\"0\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"1\" | \"7\" | \"8\"",
         "required": false,
-        "description": "",
+        "description": "Padding on every side, on the spacing scale. No padding when unset.",
         "source": "own"
       }
     ],
@@ -10417,7 +10417,7 @@
         "name": "label",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "What the number is, such as \"Net balance\".",
         "source": "own"
       },
       {
@@ -10446,7 +10446,7 @@
         "name": "helperText",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Muted note after the delta, such as \"vs last month\".",
         "source": "own"
       },
       {
@@ -10454,14 +10454,14 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Tinted card with a larger value, for the main figure on a screen.",
         "source": "own"
       },
       {
         "name": "icon",
         "type": "LucideIcon",
         "required": false,
-        "description": "",
+        "description": "Icon at the end of the label row.",
         "source": "own"
       },
       {
@@ -10501,7 +10501,7 @@
         "name": "steps",
         "type": "readonly StepperStep[]",
         "required": true,
-        "description": "",
+        "description": "Steps in order, each with a short label and an optional description.",
         "source": "own"
       },
       {
@@ -10542,28 +10542,28 @@
         "name": "actionLabel",
         "type": "string",
         "required": true,
-        "description": "",
+        "description": "The button's label.",
         "source": "own"
       },
       {
         "name": "actionUrl",
         "type": "string",
         "required": true,
-        "description": "",
+        "description": "Where the button goes.",
         "source": "own"
       },
       {
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours and name to use.",
         "source": "own"
       },
       {
         "name": "items",
         "type": "readonly EmailAmount[]",
         "required": true,
-        "description": "",
+        "description": "The lines, each with a `label` and a formatted `amount`.",
         "source": "own"
       },
       {
@@ -10598,7 +10598,7 @@
         "name": "intro",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "A paragraph under the title.",
         "source": "own"
       },
       {
@@ -10633,7 +10633,7 @@
         "name": "total",
         "type": "EmailAmount",
         "required": false,
-        "description": "",
+        "description": "A bold last line for the total.",
         "source": "own"
       }
     ],
@@ -10648,7 +10648,7 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours and name to use.",
         "source": "own"
       },
       {
@@ -10697,7 +10697,7 @@
         "name": "reference",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "A ticket or case number, shown as a detail row.",
         "source": "own"
       },
       {
@@ -10733,14 +10733,14 @@
         "name": "description",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Smaller text under the label.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Text next to the switch.",
         "source": "own"
       },
       {
@@ -11067,42 +11067,42 @@
         "name": "items",
         "type": "readonly TabItem[]",
         "required": true,
-        "description": "",
+        "description": "Tabs in order, each with its label and panel content.",
         "source": "own"
       },
       {
         "name": "aria-label",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Accessible name for the tab list.",
         "source": "own"
       },
       {
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Extra class on the outer element.",
         "source": "own"
       },
       {
         "name": "defaultSelectedKey",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "id of the tab selected at first, when Tabs keeps its own state. Defaults to the first enabled tab.",
         "source": "own"
       },
       {
         "name": "onSelectionChange",
         "type": "(key: string) => void",
         "required": false,
-        "description": "",
+        "description": "Called with the id of the newly selected tab.",
         "source": "own"
       },
       {
         "name": "selectedKey",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "id of the selected tab, when you control the selection.",
         "source": "own"
       }
     ],
@@ -11124,21 +11124,21 @@
         "name": "leadingIcon",
         "type": "LucideIcon",
         "required": false,
-        "description": "",
+        "description": "Small icon before the text.",
         "source": "own"
       },
       {
         "name": "onRemove",
         "type": "() => void",
         "required": false,
-        "description": "",
+        "description": "Adds a remove button after the text.",
         "source": "own"
       },
       {
         "name": "removeLabel",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Name used in the remove button's label. Defaults to the text when it is a string.",
         "source": "own"
       },
       {
@@ -11164,21 +11164,21 @@
         "name": "onChange",
         "type": "(nextTags: string[]) => void",
         "required": true,
-        "description": "",
+        "description": "Called with the new list after a tag is added or removed.",
         "source": "own"
       },
       {
         "name": "values",
         "type": "readonly string[]",
         "required": true,
-        "description": "",
+        "description": "Current tags. The app keeps this list.",
         "source": "own"
       },
       {
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Class for the outer field wrapper.",
         "source": "own"
       },
       {
@@ -11186,42 +11186,42 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Turns off typing and tag removal.",
         "source": "own"
       },
       {
         "name": "error",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Error message. Marks the input invalid and takes the place of the hint.",
         "source": "own"
       },
       {
         "name": "hint",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Help text under the field. Hidden while `error` is set.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Visible label.",
         "source": "own"
       },
       {
         "name": "maxTags",
         "type": "number",
         "required": false,
-        "description": "",
+        "description": "Most tags allowed. The text input turns off at the limit.",
         "source": "own"
       },
       {
         "name": "placeholder",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Shown while there are no tags. Defaults to the \"Add a tag…\" message.",
         "source": "own"
       },
       {
@@ -11229,7 +11229,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Shows a required marker after the label.",
         "source": "own"
       },
       {
@@ -11237,7 +11237,7 @@
         "type": "readonly string[]",
         "required": false,
         "default": "[]",
-        "description": "",
+        "description": "Tags offered in a list while typing. Ones already added are left out.",
         "source": "own"
       }
     ],
@@ -11252,7 +11252,7 @@
         "name": "align",
         "type": "\"start\" | \"center\" | \"end\"",
         "required": false,
-        "description": "",
+        "description": "Text alignment, with `start` and `end` following the text direction.",
         "source": "own"
       },
       {
@@ -11260,49 +11260,49 @@
         "type": "TextElement",
         "required": false,
         "default": "'p'",
-        "description": "",
+        "description": "The HTML element to render.",
         "source": "own"
       },
       {
         "name": "mono",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Uses the monospace font.",
         "source": "own"
       },
       {
         "name": "tabular",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Uses tabular figures, so digits line up in columns.",
         "source": "own"
       },
       {
         "name": "tone",
         "type": "\"default\" | \"muted\" | \"primary\" | \"inherit\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
         "required": false,
-        "description": "",
+        "description": "Colour role. Defaults to `default`.",
         "source": "own"
       },
       {
         "name": "truncate",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Keeps the text on one line and cuts it with an ellipsis.",
         "source": "own"
       },
       {
         "name": "variant",
         "type": "\"label\" | \"body\" | \"caption\"",
         "required": false,
-        "description": "",
+        "description": "Type size: `body` (16/24), `label` (14/20) or `caption` (12/16). Defaults to `body`.",
         "source": "own"
       },
       {
         "name": "weight",
         "type": "\"regular\" | \"medium\" | \"semibold\" | \"bold\"",
         "required": false,
-        "description": "",
+        "description": "Font weight. Defaults to `regular`.",
         "source": "own"
       }
     ],
@@ -11321,28 +11321,28 @@
         "name": "containerClassName",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Class for the outer field wrapper. `className` goes on the text area.",
         "source": "own"
       },
       {
         "name": "error",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Error message. Marks the text area invalid and takes the place of the hint.",
         "source": "own"
       },
       {
         "name": "hint",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Help text under the field, linked with `aria-describedby`. Hidden while `error` is set.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Visible label.",
         "source": "own"
       },
       {
@@ -11350,7 +11350,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Shows \"(Optional)\" after the label.",
         "source": "own"
       },
       {
@@ -11358,7 +11358,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Shows a `length/maxLength` count under the field. Needs `maxLength` and counts a controlled string `value`.",
         "source": "own"
       }
     ],
@@ -11378,35 +11378,35 @@
         "name": "containerClassName",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Class for the outer field wrapper. `className` goes on the input.",
         "source": "own"
       },
       {
         "name": "error",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Error message. Marks the input invalid and takes the place of the hint.",
         "source": "own"
       },
       {
         "name": "hint",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Help text under the field, linked with `aria-describedby`. Hidden while `error` is set.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Visible label.",
         "source": "own"
       },
       {
         "name": "leading",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Content inside the field before the input, such as a currency code or an icon.",
         "source": "own"
       },
       {
@@ -11414,7 +11414,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Shows a small spinner at the end of the field in place of `trailing`.",
         "source": "own"
       },
       {
@@ -11422,7 +11422,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Shows \"(Optional)\" after the label.",
         "source": "own"
       },
       {
@@ -11430,14 +11430,14 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Uses tabular figures so numbers line up.",
         "source": "own"
       },
       {
         "name": "trailing",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Content inside the field after the input.",
         "source": "own"
       }
     ],
@@ -11457,7 +11457,7 @@
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "The app, or the part of it, to theme.",
         "source": "own"
       },
       {
@@ -11465,7 +11465,7 @@
         "type": "BrandName",
         "required": false,
         "default": "'neutral'",
-        "description": "",
+        "description": "Built-in brand for the accent colours. Defaults to `neutral`.",
         "source": "own"
       },
       {
@@ -11493,7 +11493,7 @@
         "name": "direction",
         "type": "Direction",
         "required": false,
-        "description": "",
+        "description": "Text direction. Defaults to `rtl` for Arabic and `ltr` otherwise.",
         "source": "own"
       },
       {
@@ -11501,14 +11501,14 @@
         "type": "Locale",
         "required": false,
         "default": "'en'",
-        "description": "",
+        "description": "Language for built-in strings, dates and numbers. Defaults to `en`.",
         "source": "own"
       },
       {
         "name": "messages",
         "type": "Messages<\"validation.required\" | \"validation.tooShort\" | \"validation.tooLong\" | \"validation.invalidEmail\" | \"validation.invalidAmount\" | \"validation.invalidDate\" | \"validation.outOfRange\" | \"validation.minValue\" | \"validation.maxValue\" | \"validation.passwordMismatch\" | \"error.network.offline\" | \"error.network.timeout\" | \"error.network.server\" | \"error.generic\" | \"auth.sessionExpired\" | \"auth.signInLinkSent\" | \"auth.signInFailed\" | \"auth.signInTitle\" | \"auth.signInHint\" | \"auth.emailLabel\" | \"auth.emailPlaceholder\" | \"auth.passwordLabel\" | \"auth.sendLink\" | \"auth.sending\" | \"auth.signIn\" | \"auth.continueWithGoogle\" | \"auth.orWithEmail\" | \"auth.signOut\" | \"auth.checkEmailTitle\" | \"auth.checkEmailBody\" | \"auth.tryDifferentEmail\" | \"status.saved\" | \"status.deleted\" | \"status.copied\" | \"action.undo\" | \"action.retry\" | \"action.dismiss\" | \"action.close\" | \"action.cancel\" | \"action.confirm\" | \"action.save\" | \"action.delete\" | \"action.clearAll\" | \"action.back\" | \"action.more\" | \"action.moreFilters\" | \"action.showPassword\" | \"action.hidePassword\" | \"action.copy\" | \"action.copied\" | \"confirm.delete.title\" | \"confirm.delete.body\" | \"confirm.delete.confirm\" | \"confirm.discard.title\" | \"confirm.discard.body\" | \"confirm.discard.confirm\" | \"confirm.signOut.title\" | \"confirm.signOut.body\" | \"confirm.signOut.confirm\" | \"empty.noResults.title\" | \"empty.noResults.body\" | \"empty.nothingHere.title\" | \"empty.nothingHere.body\" | \"empty.noFilterMatches.title\" | \"empty.noFilterMatches.body\" | \"empty.notFound.title\" | \"empty.notFound.body\" | \"loading.default\" | \"loading.saving\" | \"loading.checking\" | \"nav.main\" | \"nav.bottom\" | \"nav.breadcrumb\" | \"nav.skipToContent\" | \"nav.more\" | \"nav.footer\" | \"theme.switchToLight\" | \"theme.switchToDark\" | \"filter.activeCount\" | \"table.selectedCount\" | \"pagination.pageOf\" | \"pagination.previous\" | \"pagination.next\" | \"input.selectPlaceholder\" | \"input.searchPlaceholder\" | \"input.clear\" | \"input.removeItem\" | \"input.increment\" | \"input.decrement\" | \"input.customColor\" | \"input.pickColor\" | \"input.fileDropTitle\" | \"input.fileDropButton\" | \"input.fileTooLarge\" | \"input.noFileChosen\" | \"input.tagPlaceholder\" | \"error.title\" | \"error.offlineTitle\" | \"date.pickDate\" | \"date.previousPeriod\" | \"date.nextPeriod\" | \"date.calendar\" | \"date.time\" | \"date.dateTime\" | \"period.month\" | \"period.quarter\" | \"period.quarterLabel\" | \"period.year\" | \"period.current\" | \"table.selectAll\" | \"table.selectRow\" | \"table.resizeColumn\" | \"chart.roleDescription\" | \"sort.label\" | \"a11y.required\" | \"a11y.optional\" | \"a11y.notifications\" | \"a11y.opensInNewTab\" | \"a11y.code\" | \"a11y.moreAvatars\" | \"a11y.newNotifications\" | \"input.codeLabel\" | \"input.codeHint\" | \"step.progress\" | \"step.completed\" | \"step.current\" | \"tour.next\" | \"tour.done\" | \"tour.skip\" | \"action.reorder\" | \"action.refresh\" | \"loading.refreshing\" | \"input.phoneLabel\" | \"input.countryCode\" | \"command.label\" | \"command.placeholder\" | \"rating.label\" | \"rating.stars\" | \"rating.summary\" | \"rating.count\"> | Omit<CreateMessagesOptions<Record<never, never>>, \"locale\">",
         "required": false,
-        "description": "",
+        "description": "A ready `Messages` instance, or options such as `app` and `overrides` for the built-in strings.",
         "source": "own"
       },
       {
@@ -11516,7 +11516,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Sets data-reduced-motion, which turns off library animations even when the device allows motion.",
         "source": "own"
       },
       {
@@ -11532,7 +11532,7 @@
         "type": "ThemePreference",
         "required": false,
         "default": "'light'",
-        "description": "",
+        "description": "`light`, `dark`, `black`, or `system` to follow the device setting. Defaults to `light`.",
         "source": "own"
       }
     ],
@@ -11558,14 +11558,14 @@
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Extra class for the field wrapper.",
         "source": "own"
       },
       {
         "name": "defaultValue",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Time shown at first, as `HH:mm` (uncontrolled).",
         "source": "own"
       },
       {
@@ -11573,14 +11573,14 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Stops typing and stepping.",
         "source": "own"
       },
       {
         "name": "error",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Error message under the field. Marks the field invalid.",
         "source": "own"
       },
       {
@@ -11595,7 +11595,7 @@
         "name": "hint",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Help text under the field. Hidden while `error` is shown.",
         "source": "own"
       },
       {
@@ -11609,35 +11609,35 @@
         "name": "id",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Id of the field element.",
         "source": "own"
       },
       {
         "name": "label",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Visible label above the field.",
         "source": "own"
       },
       {
         "name": "maxValue",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Latest time allowed, as `HH:mm`.",
         "source": "own"
       },
       {
         "name": "minValue",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Earliest time allowed, as `HH:mm`.",
         "source": "own"
       },
       {
         "name": "name",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Form field name, so the time is sent with a native form.",
         "source": "own"
       },
       {
@@ -11651,7 +11651,7 @@
         "name": "readOnly",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Shows the time but does not let it change.",
         "source": "own"
       },
       {
@@ -11659,7 +11659,7 @@
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Marks the field as required and shows an asterisk after the label.",
         "source": "own"
       },
       {
@@ -11751,7 +11751,7 @@
         "name": "items",
         "type": "readonly TimelineItem[]",
         "required": true,
-        "description": "",
+        "description": "Events in the order they happened.",
         "source": "own"
       },
       {
@@ -11777,7 +11777,7 @@
         "name": "children",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "Your app. Call `useToast()` anywhere inside it.",
         "source": "own"
       },
       {
@@ -11785,7 +11785,7 @@
         "type": "number",
         "required": false,
         "default": "4",
-        "description": "",
+        "description": "Most toasts shown at once. The oldest goes when a new one would pass this.",
         "source": "own"
       }
     ],
@@ -11800,35 +11800,35 @@
         "name": "aria-label",
         "type": "string",
         "required": true,
-        "description": "",
+        "description": "Accessible name for the group, such as \"View\".",
         "source": "own"
       },
       {
         "name": "items",
         "type": "readonly ToggleGroupItem[]",
         "required": true,
-        "description": "",
+        "description": "Buttons to show, in order.",
         "source": "own"
       },
       {
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Extra class for the group element.",
         "source": "own"
       },
       {
         "name": "defaultValue",
         "type": "readonly string[]",
         "required": false,
-        "description": "",
+        "description": "Ids of the buttons pressed at first (uncontrolled).",
         "source": "own"
       },
       {
         "name": "disabled",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Disables every button in the group.",
         "source": "own"
       },
       {
@@ -11842,14 +11842,14 @@
         "name": "id",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Id of the group element.",
         "source": "own"
       },
       {
         "name": "onChange",
         "type": "(value: string[]) => void",
         "required": false,
-        "description": "",
+        "description": "Called with the ids of every pressed button after a change.",
         "source": "own"
       },
       {
@@ -11865,14 +11865,14 @@
         "type": "\"sm\" | \"md\"",
         "required": false,
         "default": "'md'",
-        "description": "",
+        "description": "`sm` has less padding and smaller text. Defaults to `md`.",
         "source": "own"
       },
       {
         "name": "value",
         "type": "readonly string[]",
         "required": false,
-        "description": "",
+        "description": "Ids of the pressed buttons (controlled).",
         "source": "own"
       },
       {
@@ -11915,21 +11915,21 @@
         "name": "children",
         "type": "ReactElement<unknown, string | JSXElementConstructor<any>>",
         "required": true,
-        "description": "",
+        "description": "The focusable element the tooltip is about, such as an IconButton.",
         "source": "own"
       },
       {
         "name": "content",
         "type": "ReactNode",
         "required": true,
-        "description": "",
+        "description": "Short text shown in the tooltip.",
         "source": "own"
       },
       {
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Class for the tooltip box.",
         "source": "own"
       },
       {
@@ -11937,7 +11937,7 @@
         "type": "number",
         "required": false,
         "default": "150",
-        "description": "",
+        "description": "Time before it closes after the pointer leaves, in milliseconds.",
         "source": "own"
       },
       {
@@ -11945,7 +11945,7 @@
         "type": "number",
         "required": false,
         "default": "400",
-        "description": "",
+        "description": "Hover time before it opens, in milliseconds.",
         "source": "own"
       },
       {
@@ -11953,7 +11953,7 @@
         "type": "Placement",
         "required": false,
         "default": "'top'",
-        "description": "",
+        "description": "Side of the trigger to show on.",
         "source": "own"
       }
     ],
@@ -11968,21 +11968,21 @@
         "name": "actions",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Buttons at the end of the bar.",
         "source": "own"
       },
       {
         "name": "backLabel",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Accessible name for the back button. Defaults to the \"Back\" message.",
         "source": "own"
       },
       {
         "name": "compact",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Forces the compact or full state and ignores scrolling.",
         "source": "own"
       },
       {
@@ -11990,35 +11990,35 @@
         "type": "boolean",
         "required": false,
         "default": "true",
-        "description": "",
+        "description": "Shrinks the bar once the window scrolls past 24px. Defaults to `true`.",
         "source": "own"
       },
       {
         "name": "leading",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Content before the title, after the back button, such as an icon or avatar.",
         "source": "own"
       },
       {
         "name": "onBack",
         "type": "() => void",
         "required": false,
-        "description": "",
+        "description": "Shows a back button at the start of the bar and calls this when it is pressed.",
         "source": "own"
       },
       {
         "name": "subtitle",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "One line under the title. Hidden while the bar is compact.",
         "source": "own"
       },
       {
         "name": "title",
         "type": "ReactNode",
         "required": false,
-        "description": "",
+        "description": "Page title, rendered as the page's `h1`.",
         "source": "own"
       }
     ],
@@ -12037,28 +12037,28 @@
         "name": "onOpenChange",
         "type": "(open: boolean) => void",
         "required": true,
-        "description": "",
+        "description": "Called with `false` when the tour closes: Skip, Done or Escape.",
         "source": "own"
       },
       {
         "name": "open",
         "type": "boolean",
         "required": true,
-        "description": "",
+        "description": "Whether the tour is showing.",
         "source": "own"
       },
       {
         "name": "steps",
         "type": "readonly TourStep[]",
         "required": true,
-        "description": "",
+        "description": "Steps in order. A step whose target is not on the page is skipped.",
         "source": "own"
       },
       {
         "name": "className",
         "type": "string",
         "required": false,
-        "description": "",
+        "description": "Class for the tip box.",
         "source": "own"
       },
       {
@@ -12095,14 +12095,14 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours and name to use.",
         "source": "own"
       },
       {
         "name": "code",
         "type": "string",
         "required": true,
-        "description": "",
+        "description": "The one-time code to show.",
         "source": "own"
       },
       {
@@ -12187,14 +12187,14 @@
         "name": "items",
         "type": "readonly T[]",
         "required": true,
-        "description": "",
+        "description": "All rows, including those not drawn yet.",
         "source": "own"
       },
       {
         "name": "renderItem",
         "type": "(item: T, index: number) => ReactNode",
         "required": true,
-        "description": "",
+        "description": "Draws one row's content.",
         "source": "own"
       },
       {
@@ -12267,14 +12267,14 @@
         "type": "\"div\" | \"span\"",
         "required": false,
         "default": "'span'",
-        "description": "",
+        "description": "The HTML element to render.",
         "source": "own"
       },
       {
         "name": "focusable",
         "type": "boolean",
         "required": false,
-        "description": "",
+        "description": "Shows the content again while it, or something inside it, has focus, as for a skip link.",
         "source": "own"
       }
     ],
@@ -12300,7 +12300,7 @@
         "name": "brand",
         "type": "EmailBrand",
         "required": true,
-        "description": "",
+        "description": "Which app's colours and name to use.",
         "source": "own"
       },
       {

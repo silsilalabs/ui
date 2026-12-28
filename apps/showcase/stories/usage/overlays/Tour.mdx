@@ -1,0 +1,86 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as TourStories from '../../components/Tour.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Overlays/Tour" />
+
+# Tour
+
+A tour is a short series of tips that point at parts of the page, with Back, Next and Skip. Use
+it once, after people first reach a screen, to show three or four things they can do right now.
+Write each title as something people can do ("Add a transaction"), not as the name of the
+thing.
+
+For a single hint, use a [Popover](?path=/docs/usage-overlays-popover--docs) or an
+[InlineMessage](?path=/docs/usage-feedback-inlinemessage--docs). For a first-run screen with no
+data yet, use an [EmptyState](?path=/docs/usage-feedback-emptystate--docs) with an action.
+
+```tsx
+import { Tour, type TourStep } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Tour, type TourStep } from '@silsilalabs/ui/tour';
+```
+
+## Props
+
+<PropsTable of="Tour" />
+
+Each `TourStep` has an `id`, a `target`, a `title`, an optional `body` and an optional
+`placement`. `target` is either a ref to an element or a CSS selector such as `#add-button`.
+`placement` is `top`, `bottom` (the default), `start` or `end`.
+
+The tour is controlled: keep `open` in state. It starts at `startAt` (0) each time it opens. A
+step whose target isn't on the page is skipped, and if the last step's target is missing the
+tour closes. `onFinish` runs only when people press Done on the last step, not when they skip,
+so use it to remember that the tour was seen. `onStepChange` gets the index of each step shown.
+
+## Examples
+
+<Canvas of={TourStories.ProductTour} />
+
+Three steps, using a ref for one target and selectors for the others:
+
+```tsx
+const [open, setOpen] = useState(false);
+const addRef = useRef<HTMLButtonElement>(null);
+
+const steps: TourStep[] = [
+  { id: 'add', target: addRef, title: 'Add a transaction', body: 'Log income or an expense.' },
+  { id: 'insights', target: '#insights', title: 'See where your money went' },
+  { id: 'settings', target: '#settings', title: 'Make it yours', placement: 'top' },
+];
+
+<Button ref={addRef} leadingIcon={Plus}>Add</Button>
+<Tour steps={steps} open={open} onOpenChange={setOpen} onFinish={markTourSeen} />
+```
+
+Start it once, after the screen has loaded:
+
+```tsx
+useEffect(() => {
+  if (!tourSeen) setOpen(true);
+}, [tourSeen]);
+```
+
+## Accessibility
+
+- Each tip is a React Aria `Popover` holding a `dialog` named by the step's `title`. While a tip
+  is open, the rest of the page is hidden from screen readers. The tests check the tip with axe.
+- The Next (or Done) button gets focus when a step shows, so Enter moves on. Escape and the
+  "Skip tour" button close it.
+- The header says where people are, such as "Step 1 of 3", from `step.progress`. It counts every
+  step in `steps`, including ones that were skipped.
+- The target gets a `data-sl-tour-target` attribute and a 2px outline in the primary colour, and
+  is scrolled into view.
+- All buttons are at least 44px tall on touch screens with the focus ring.
+- The app must keep everything a tip mentions usable without the tour, and should not start it
+  again once it is finished or skipped.
+
+## Arabic and right-to-left
+
+- `start` and `end` placements follow the text direction: `end` puts the tip on the left of the
+  target in Arabic. The arrow turns to point at the target.
+- Next, Done, Back, Skip tour and "Step {current} of {total}" come from `@silsilalabs/messages`
+  (`tour.next`, `tour.done`, `action.back`, `tour.skip`, `step.progress`) with Arabic
+  translations. The tests check the Arabic "التالي".
+- Pass Arabic `title` and `body` for each step yourself.

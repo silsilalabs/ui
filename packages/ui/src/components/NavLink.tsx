@@ -8,7 +8,9 @@ export interface NavLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   readonly active?: boolean;
   /** Value for `aria-current` when active. Defaults to `"page"`. */
   readonly current?: 'page' | 'step' | 'location' | 'true';
+  /** Icon before the label. */
   readonly icon?: LucideIcon;
+  /** Link text. */
   readonly children: ReactNode;
 }
 

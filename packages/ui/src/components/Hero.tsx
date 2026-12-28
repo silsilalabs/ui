@@ -6,6 +6,7 @@ import type { MarketingAlign, MarketingTone } from './Section.js';
 export interface HeroProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   /** Short label above the title, such as the product name or a launch note. */
   readonly eyebrow?: ReactNode;
+  /** The page title, rendered as a display heading. */
   readonly title: ReactNode;
   /** One or two sentences that say what the product does. */
   readonly description?: ReactNode;

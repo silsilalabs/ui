@@ -11,14 +11,23 @@ export interface ColorSwatch {
 }
 
 export interface ColorSwatchPickerProps {
+  /** Visible label. A string label also names the radio group. */
   readonly label?: ReactNode;
+  /** Help text under the swatches. Hidden while `error` is set. */
   readonly hint?: ReactNode;
+  /** Error message under the swatches. */
   readonly error?: ReactNode;
+  /** Preset colours, each with a hex `value` and a `label` that screen readers read. */
   readonly colors: readonly ColorSwatch[];
+  /** Selected colour as hex. */
   readonly value: string;
+  /** Called with the hex value of the chosen swatch or custom colour. */
   readonly onChange: (hex: string) => void;
+  /** Adds a native colour input for any other colour. */
   readonly allowCustom?: boolean;
+  /** Turns off every swatch. */
   readonly disabled?: boolean;
+  /** Class for the outer field wrapper. */
   readonly className?: string;
 }
 

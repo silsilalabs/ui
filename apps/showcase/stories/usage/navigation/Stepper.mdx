@@ -1,0 +1,88 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as FlowStories from '../../components/FlowsAndCodes.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Navigation/Stepper" />
+
+# Stepper
+
+Stepper shows where people are in a multi-step form or onboarding: which steps are done, which
+one is current and what comes next. Keep each label to one or two words, and add a short
+`description` when a step needs it.
+
+Stepper only shows progress; your app renders the form for the current step and its Back and
+Next buttons. For the history of something that already happened, such as an order, use a
+[Timeline](?path=/docs/usage-data-display-timeline--docs). For a path through a hierarchy, use
+[Breadcrumbs](?path=/docs/usage-navigation-breadcrumbs--docs).
+
+```tsx
+import { Stepper } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Stepper } from '@silsilalabs/ui/stepper';
+```
+
+## Props
+
+<PropsTable of="Stepper" />
+
+`current` is the index of the current step, from 0. Steps before it show as completed with a
+check mark, and steps after it as upcoming. Set `current` to `steps.length` to show every step
+as completed.
+
+With `onStepSelect`, completed steps become buttons that call it with their index, so people
+can go back. The current step and later steps are never buttons.
+
+`orientation` defaults to `horizontal`. Below 640px a horizontal Stepper stacks into a column
+and hides the lines between steps. Use `vertical` for a side column on wide screens.
+
+## Examples
+
+<Canvas of={FlowStories.Steps} />
+
+A set-up flow where people can go back to finished steps:
+
+```tsx
+const STEPS = [
+  { id: 'income', label: 'Income', description: 'Salary and side income' },
+  { id: 'bills', label: 'Bills' },
+  { id: 'goals', label: 'Goals' },
+  { id: 'review', label: 'Review' },
+];
+
+const [step, setStep] = useState(0);
+
+<Stack gap="5">
+  <Stepper aria-label="Set up your budget" steps={STEPS} current={step} onStepSelect={setStep} />
+  <StepForm step={STEPS[step]} onNext={() => setStep((s) => s + 1)} />
+</Stack>;
+```
+
+A vertical Stepper beside the form:
+
+```tsx
+<Stepper aria-label="Household set-up" steps={STEPS} current={2} orientation="vertical" />
+```
+
+## Accessibility
+
+- Renders a `<nav>` with an ordered list. It has no default name: pass `aria-label`, such as
+  "Set up your budget".
+- The current step has `aria-current="step"`. Completed steps add a hidden ", Completed" after
+  their label, so the state is read out and doesn't rely on the check mark alone.
+- A hidden `aria-live="polite"` line announces "Step 2 of 4" whenever `current` changes.
+- The step numbers, check marks and connecting lines are hidden from screen readers.
+- Completed steps with `onStepSelect` are native buttons, at least 44px tall, with the standard
+  focus ring. Upcoming steps can't be focused.
+- In Windows high contrast mode the current and completed markers use the system highlight
+  colour.
+- Your app still moves focus to the new step's heading or first field after Next or Back, so
+  keyboard and screen reader users start in the right place.
+
+## Arabic and right-to-left
+
+- The layout uses logical CSS, so in Arabic the first step sits on the right and the lines run
+  from right to left.
+- The announcement and the hidden state come from `@silsilalabs/messages`: `step.progress`
+  ("الخطوة {current} من {total}") and `step.completed` ("مكتملة").
+- Step numbers in the markers use Western digits (0 to 9) in both languages.
+- Labels and descriptions are your own strings: pass Arabic ones when the locale is Arabic.

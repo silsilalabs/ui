@@ -1,0 +1,75 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ListStories from '../../components/ListsAndDrawer.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Lists/ReorderableList" />
+
+# ReorderableList
+
+A ReorderableList lets people put rows in their own order, such as budget categories or home
+screen shortcuts. They drag a row by its handle, or use the keyboard. The list doesn't keep the
+order itself: you get the new order in `onReorder` and save it. For rows that only need to be
+shown, use [List](?path=/docs/usage-lists-list--docs).
+
+```tsx
+import { ReorderableList } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { ReorderableList } from '@silsilalabs/ui/reorderable-list';
+```
+
+## Props
+
+<PropsTable of="ReorderableList" />
+
+`onReorder` gets a new array with the moved rows in their new place; pass it back as `items`.
+`getKey` must give each item a unique, stable string. `disabled` defaults to `false`.
+ReorderableList doesn't take native HTML props; only `className` is passed on.
+
+The same move logic is exported as `moveKeys(items, getKey, keys, targetKey, position)`, for
+example to apply a move on the server in the same way.
+
+## Examples
+
+<Canvas of={ListStories.DragToReorder} />
+
+Budget categories saved after each move:
+
+```tsx
+const [categories, setCategories] = useState<Category[]>(initial);
+
+<ReorderableList
+  aria-label="Budget categories"
+  items={categories}
+  getKey={(c) => c.id}
+  getTextValue={(c) => c.name}
+  renderItem={(c) => (
+    <Inline justify="between" style={{ inlineSize: '100%' }}>
+      <Text>{c.name}</Text>
+      <Amount value={c.limit} size="sm" />
+    </Inline>
+  )}
+  onReorder={(next) => {
+    setCategories(next);
+    saveOrder(next.map((c) => c.id));
+  }}
+/>;
+```
+
+## Accessibility
+
+- Built on React Aria's `GridList` with drag and drop. `aria-label` is required, such as
+  "Budget categories".
+- Each row has a drag handle, a button named "Drag to reorder" from the `action.reorder`
+  message. It is 44px square and shows `--sl-focus-ring` on keyboard focus.
+- From the keyboard: focus the handle, press Enter to pick the row up, move with the arrow keys,
+  and press Enter to drop it (Escape cancels). Screen readers hear each step.
+- `getTextValue` gives the text read for a row while it is moved, so return the row's name.
+- Keep interactive controls out of `renderItem` where you can; the row itself takes focus and
+  the arrow keys move between rows.
+
+## Arabic and right-to-left
+
+- The handle sits at the start of each row, so it is on the right in Arabic.
+- The handle's name and React Aria's drag announcements are localised. `action.reorder` has an
+  Arabic translation, and React Aria uses the locale from `ThemeProvider`.
+- Pass an Arabic `aria-label` and row content yourself.

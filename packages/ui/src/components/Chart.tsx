@@ -375,6 +375,7 @@ function yAxisWidth(labels: readonly string[]): number {
 export interface LineChartProps extends ChartBaseProps {
   /** X-axis categories, e.g. month names. One per data point. */
   readonly categories: readonly string[];
+  /** Lines to draw, each with one value per category. Keep to 8. */
   readonly series: readonly ChartSeries[];
   /** Plot height in px, excluding header and legend (default 220). */
   readonly height?: number;
@@ -694,6 +695,7 @@ function lastIndexOf(data: readonly (number | null)[]): number {
 /* -------------------------------------------------------------------------- */
 
 export interface BarChartProps extends ChartBaseProps {
+  /** One bar per item, in order. Negative values grow down from zero. */
   readonly data: readonly ChartDatum[];
   /** Plot height in px (default 220). */
   readonly height?: number;
@@ -1146,6 +1148,7 @@ export interface SparklineProps extends Omit<
   SVGAttributes<SVGSVGElement>,
   'children' | 'width' | 'height'
 > {
+  /** Values in time order, oldest first. */
   readonly data: readonly number[];
   /** Accessible description, e.g. "Spending, last 30 days, up 12%". */
   readonly label: string;

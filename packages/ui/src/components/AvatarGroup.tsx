@@ -9,9 +9,11 @@ export interface AvatarGroupPerson {
 }
 
 export interface AvatarGroupProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+  /** People to show, in order. */
   readonly people: readonly AvatarGroupPerson[];
   /** How many avatars to show before a "+N" counter. Defaults to 4. */
   readonly max?: number;
+  /** Size of every avatar. Defaults to `sm`. */
   readonly size?: AvatarProps['size'];
   /** Accessible name for the whole group, such as "Household members". */
   readonly label?: string;

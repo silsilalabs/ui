@@ -1,0 +1,89 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as DataStories from '../../components/DataAndPickers.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Data display/ActivityFeed" />
+
+# ActivityFeed
+
+An ActivityFeed lists recent events, each with an icon in a round marker, a title, an optional
+description and time, and something at the end such as an amount. A thin line joins the
+markers. Use it for "what happened lately" on a dashboard. For the steps of one thing, such as
+an order's history, use [Timeline](?path=/docs/usage-data-display-timeline--docs). For rows
+people can press or act on, use [List](?path=/docs/usage-lists-list--docs).
+
+```tsx
+import { ActivityFeed } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { ActivityFeed } from '@silsilalabs/ui/activity-feed';
+```
+
+## Props
+
+<PropsTable of="ActivityFeed" />
+
+Each item is `{ id, title, description?, timestamp?, icon?, marker?, trailing? }`. `marker`
+replaces the icon with your own content, such as an
+[Avatar](?path=/docs/usage-data-display-avatar--docs). `timestamp` is shown as given, so format
+it first. Other props go to the `<ol>`.
+
+## Examples
+
+<Canvas of={DataStories.ListsFeedsAndAccordion} />
+
+Recent money events with amounts:
+
+```tsx
+<ActivityFeed
+  aria-label="Recent activity"
+  items={[
+    {
+      id: 'a1',
+      title: 'Salary received',
+      description: 'Main account',
+      timestamp: 'Today · 09:15',
+      icon: Wallet,
+      trailing: <Amount value={1850000} tone="income" size="sm" />,
+    },
+    {
+      id: 'a2',
+      title: 'Receipt added',
+      description: 'Groceries',
+      timestamp: 'Yesterday · 19:40',
+      icon: Receipt,
+    },
+  ]}
+/>
+```
+
+People as markers:
+
+```tsx
+<ActivityFeed
+  items={comments.map((c) => ({
+    id: c.id,
+    title: c.author,
+    description: c.text,
+    marker: <Avatar name={c.author} size="sm" />,
+  }))}
+/>
+```
+
+## Accessibility
+
+- Renders an ordered list (`<ol>` with `<li>` items), so screen readers announce the number of
+  events. Add an `aria-label` such as "Recent activity" when there is no visible heading.
+- The marker and its icon are hidden from screen readers. If the icon carries meaning, say it
+  in the title or description.
+- `timestamp` is plain text, not a `<time>` element. If you need a machine-readable time, use
+  [Timeline](?path=/docs/usage-data-display-timeline--docs), which has `dateTime`.
+- Items are not interactive. Put links or buttons inside `title` or `trailing` if people need
+  to open an event.
+
+## Arabic and right-to-left
+
+- The marker and the connecting line sit at the start (the right in Arabic) and `trailing` at
+  the end, through logical properties.
+- Format `timestamp` and any numbers for the locale before passing them, for example with
+  `Intl.DateTimeFormat`.
+- Pass Arabic titles and descriptions yourself; the feed has no built-in text.

@@ -1,0 +1,106 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as OverlayStories from '../../components/OverlaysAndFeedback.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Feedback/Alert" />
+
+# Alert
+
+An Alert is a coloured box on the page that tells people something about the screen they are
+on: a sync finished, an import skipped rows, a rate is only an estimate. A Banner is the same
+thing laid out as a full-width strip with no rounded corners, for the top of a screen or app.
+
+For a message after an action that should go away by itself, use a
+[Toast](?path=/docs/usage-feedback-toast--docs). For a short note next to one field or value,
+use an [InlineMessage](?path=/docs/usage-feedback-inlinemessage--docs). For "you are offline",
+use the ready-made [OfflineBanner](?path=/docs/usage-feedback-offlinebanner--docs).
+
+```tsx
+import { Alert, Banner } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Alert, Banner } from '@silsilalabs/ui/alert';
+```
+
+## Props
+
+### Alert
+
+<PropsTable of="Alert" />
+
+### Banner
+
+<PropsTable of="Banner" />
+
+`tone` defaults to `info` and picks the colour and icon: info, a check for success, a triangle
+for warning, a circle for danger. `icon` replaces it. `layout` defaults to `inline`; Banner is
+an Alert with `layout="banner"` and takes the same props apart from `layout`.
+
+`onDismiss` only adds the dismiss button and calls you back. Remove the alert from the page
+yourself. Other HTML props go on the outer `<div>`.
+
+## Examples
+
+<Canvas of={OverlayStories.AllOverlaysAndFeedback} />
+
+A warning with a title and text:
+
+```tsx
+<Alert tone="warning" title="Estimated exchange rate">
+  The final AED amount updates once your bank posts the payment.
+</Alert>
+```
+
+A success message people can dismiss:
+
+```tsx
+{
+  showDone && (
+    <Alert tone="success" title="Backup exported" onDismiss={() => setShowDone(false)}>
+      Your file has downloaded.
+    </Alert>
+  );
+}
+```
+
+An error with an action:
+
+```tsx
+<Alert
+  tone="danger"
+  title="Import could not finish"
+  action={
+    <Button size="sm" onClick={openReport}>
+      View rows
+    </Button>
+  }
+>
+  Two rows had invalid dates and were skipped.
+</Alert>
+```
+
+A banner across the top of the app:
+
+```tsx
+<Banner tone="info">You are looking at sample data. Changes are not saved.</Banner>
+```
+
+## Accessibility
+
+- `warning` and `danger` alerts have `role="alert"`, which screen readers announce at once.
+  `info` and `success` have `role="status"`, which is announced politely. Pass `role` to change
+  it.
+- An alert that is on the page from the first render may not be announced. Render it when the
+  thing it reports happens.
+- The icon is decoration (`aria-hidden`); the tone must also be clear from the words.
+- The dismiss button is an IconButton named "Dismiss" (`action.dismiss`), with the focus ring.
+  When it removes the alert, move focus somewhere sensible, such as the heading above.
+- The fade-in uses the motion duration tokens, which drop to near zero under
+  `prefers-reduced-motion`.
+- Don't use `role="alert"` tones for messages that aren't urgent; too many interrupt people.
+
+## Arabic and right-to-left
+
+- The icon sits at the start (the right in Arabic) and the actions at the end. Spacing uses
+  logical properties.
+- The dismiss button's name comes from `action.dismiss` ("إغلاق" in Arabic).
+- Icons don't flip. Pass Arabic `title`, text and action labels yourself.

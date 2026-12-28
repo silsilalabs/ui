@@ -41,18 +41,27 @@ type ChoiceCardGroupPassThrough = Omit<
 > & { readonly [dataAttribute: `data-${string}`]: string | number | boolean | undefined };
 
 interface ChoiceCardGroupBaseProps {
+  /** Visible group label. */
   readonly label?: ReactNode;
   /** Accessible name when there is no visible label. */
   readonly 'aria-label'?: string;
+  /** Help text under the cards. Hidden while `error` is set. */
   readonly hint?: ReactNode;
+  /** Error message. Marks the group invalid and takes the place of the hint. */
   readonly error?: ReactNode;
+  /** Marks the group required and shows a marker after the label. */
   readonly required?: boolean;
+  /** Turns off every card. */
   readonly disabled?: boolean;
+  /** Form field name. */
   readonly name?: string;
   /** Narrowest card width before the grid wraps. Defaults to `14rem`. */
   readonly minCardWidth?: string;
+  /** Class for the group element. */
   readonly className?: string;
+  /** Inline style for the group element. */
   readonly style?: CSSProperties;
+  /** The `ChoiceCard` items. */
   readonly children: ReactNode;
 }
 
@@ -60,8 +69,11 @@ export interface ChoiceCardSingleProps
   extends ChoiceCardGroupBaseProps, ChoiceCardGroupPassThrough {
   /** One card at a time (radio cards). The default. */
   readonly selectionMode?: 'single';
+  /** Value of the chosen card, or null for none. */
   readonly value?: string | null;
+  /** Starting value when uncontrolled. */
   readonly defaultValue?: string;
+  /** Called with the value of the chosen card. */
   readonly onChange?: (value: string) => void;
 }
 
@@ -69,8 +81,11 @@ export interface ChoiceCardMultipleProps
   extends ChoiceCardGroupBaseProps, ChoiceCardGroupPassThrough {
   /** Any number of cards (checkbox cards). */
   readonly selectionMode: 'multiple';
+  /** Values of the chosen cards. */
   readonly value?: readonly string[];
+  /** Starting values when uncontrolled. */
   readonly defaultValue?: readonly string[];
+  /** Called with the values of all chosen cards. */
   readonly onChange?: (value: string[]) => void;
 }
 
@@ -187,14 +202,21 @@ type ChoiceCardPassThrough = Omit<
 > & { readonly [dataAttribute: `data-${string}`]: string | number | boolean | undefined };
 
 export interface ChoiceCardProps extends ChoiceCardPassThrough {
+  /** Value the group reports when this card is chosen. */
   readonly value: string;
+  /** Card title. It is the start of the card's accessible name. */
   readonly title: ReactNode;
+  /** Smaller text under the title. */
   readonly description?: ReactNode;
+  /** Lucide icon at the start of the card. */
   readonly icon?: LucideIcon;
   /** Extra content at the end of the card, such as a price or a badge. */
   readonly meta?: ReactNode;
+  /** Makes this card unavailable. */
   readonly disabled?: boolean;
+  /** Class for the card. */
   readonly className?: string;
+  /** Inline style for the card. */
   readonly style?: CSSProperties;
 }
 

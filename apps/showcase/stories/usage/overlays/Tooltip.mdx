@@ -1,0 +1,70 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as OverlayStories from '../../components/OverlaysAndFeedback.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Overlays/Tooltip" />
+
+# Tooltip
+
+A tooltip shows a short text hint when people hover over a control or move keyboard focus to it.
+It is most useful on icon buttons, to say what the icon does or show its keyboard shortcut.
+
+Tooltips don't open on touch screens, so never put anything people need only in a tooltip. For
+text with a link or a button, use a [Popover](?path=/docs/usage-overlays-popover--docs). For a
+richer preview of a linked item, use a [HoverCard](?path=/docs/usage-overlays-hovercard--docs).
+
+```tsx
+import { Tooltip } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Tooltip } from '@silsilalabs/ui/tooltip';
+```
+
+## Props
+
+<PropsTable of="Tooltip" />
+
+`placement` defaults to `top`, `delay` to 400ms and `closeDelay` to 150ms. The tooltip sits 6px
+from its trigger. `children` must be a single focusable element that forwards its ref, such as
+a [Button](?path=/docs/usage-actions-button--docs) or
+[IconButton](?path=/docs/usage-actions-iconbutton--docs).
+
+## Examples
+
+<Canvas of={OverlayStories.AllOverlaysAndFeedback} />
+
+A hint on an icon button. The button keeps its own name through `label`:
+
+```tsx
+<Tooltip content="Export as CSV">
+  <IconButton icon={Download} label="Export" variant="ghost" />
+</Tooltip>
+```
+
+Show a keyboard shortcut next to the action:
+
+```tsx
+<Tooltip content="Search (Ctrl K)" placement="bottom">
+  <IconButton icon={Search} label="Search" variant="ghost" />
+</Tooltip>
+```
+
+## Accessibility
+
+- Built on React Aria's `TooltipTrigger` and `Tooltip`. The tooltip has `role="tooltip"` and,
+  while open, the trigger points to it with `aria-describedby`.
+- It opens on mouse hover after `delay` and on keyboard focus, and Escape closes it. It doesn't
+  open on touch.
+- The tooltip describes the control; it doesn't name it. An icon-only button still needs its
+  own `label`.
+- Don't put links or buttons in `content`: people can't move focus into a tooltip.
+- The fade uses the motion duration tokens, which drop to near zero under
+  `prefers-reduced-motion`.
+- The app must make sure the same information is available without hovering, for touch users.
+
+## Arabic and right-to-left
+
+- `placement` values `start` and `end` follow the text direction; `left` and `right` don't.
+  Prefer `top`, `bottom`, `start` or `end`.
+- Tooltip text has no built-in strings. Pass Arabic `content` yourself.
+- Keyboard shortcuts in `content` read best in Latin letters in both languages, for example
+  "Ctrl K".

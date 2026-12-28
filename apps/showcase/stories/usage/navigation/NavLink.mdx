@@ -1,0 +1,82 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as SmallPartsStories from '../../components/SmallParts.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Navigation/NavLink" />
+
+# NavLink
+
+NavLink is a link for a website or app header, with an active state for the page being shown.
+Put a few of them in a `<nav>` with an `aria-label`.
+
+Inside an app with a sidebar, use [Sidebar](?path=/docs/usage-navigation-sidebar--docs) or
+[BottomNav](?path=/docs/usage-navigation-bottomnav--docs), which handle the layout for you. For a
+link inside text, use [Link](?path=/docs/usage-navigation-link--docs).
+
+```tsx
+import { NavLink } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { NavLink } from '@silsilalabs/ui/nav-link';
+```
+
+## Props
+
+<PropsTable of="NavLink" />
+
+`active` adds the active style and `aria-current`. `current` sets the value of `aria-current`
+and defaults to `"page"`; use `"location"` when the link points to a section of the page, such
+as an in-page anchor. Every native anchor prop passes through.
+
+## Examples
+
+<Canvas of={SmallPartsStories.HeaderNavigation} />
+
+A site header with the active link worked out from the path:
+
+```tsx
+<nav aria-label="Site">
+  <Inline gap="1" wrap>
+    <NavLink href="/" active={path === '/'} icon={Home}>
+      Home
+    </NavLink>
+    <NavLink href="/apps" active={path.startsWith('/apps')}>
+      Apps
+    </NavLink>
+    <NavLink href="/support" active={path === '/support'}>
+      Support
+    </NavLink>
+  </Inline>
+</nav>
+```
+
+With a router link, pass the router's own handling through the props NavLink forwards:
+
+```tsx
+<NavLink
+  href="/apps"
+  active={path === '/apps'}
+  onClick={(event) => {
+    event.preventDefault();
+    navigate('/apps');
+  }}
+>
+  Apps
+</NavLink>
+```
+
+## Accessibility
+
+- Renders a native `<a>`. The active link gets `aria-current` (`"page"` by default) and a bar
+  under its label, so the state doesn't rely on colour alone. In Windows high contrast mode the
+  bar uses the system link colour.
+- Each link is at least 44px tall and shows the standard focus ring.
+- The icon is hidden from screen readers; the label is the name.
+- NavLink doesn't add a `<nav>`. Your app wraps the links in one with an `aria-label`, and
+  marks only one link as active.
+
+## Arabic and right-to-left
+
+- The icon sits before the label, so on the right in Arabic, and the layout uses logical CSS.
+- Icons don't flip. Pick icons that read the same both ways.
+- NavLink has no built-in strings. Pass Arabic labels and an Arabic `aria-label` on the `<nav>`
+  when the locale is Arabic.

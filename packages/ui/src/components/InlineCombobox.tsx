@@ -36,15 +36,21 @@ type InlineComboboxPassThrough = Omit<
 export interface InlineComboboxProps extends InlineComboboxPassThrough {
   /** Required: a table cell has no visible label, so name it, e.g. "Category for Carrefour". */
   readonly 'aria-label': string;
+  /** Options to filter and choose from. */
   readonly options: readonly SelectOption[];
+  /** Value of the current option (controlled), or `null` for none. */
   readonly value?: string | null;
+  /** Value of the option shown at first (uncontrolled). */
   readonly defaultValue?: string;
   /** Called when a different option is picked. Typing alone never commits. */
   readonly onChange?: (value: string) => void;
+  /** Text shown when nothing is picked. Defaults to the "Select an option" message. */
   readonly placeholder?: string;
+  /** Stops editing. */
   readonly disabled?: boolean;
   /** Optional content before the text, such as a colour dot or an icon. */
   readonly leading?: ReactNode;
+  /** Extra class for the root element. */
   readonly className?: string;
 }
 

@@ -4,11 +4,17 @@ import { cx } from '../lib/variants.js';
 import { FormField } from './Form.js';
 
 export interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+  /** Visible label. */
   readonly label?: ReactNode;
+  /** Help text under the field, linked with `aria-describedby`. Hidden while `error` is set. */
   readonly hint?: ReactNode;
+  /** Error message. Marks the text area invalid and takes the place of the hint. */
   readonly error?: ReactNode;
+  /** Shows "(Optional)" after the label. */
   readonly optional?: boolean;
+  /** Shows a `length/maxLength` count under the field. Needs `maxLength` and counts a controlled string `value`. */
   readonly showCount?: boolean;
+  /** Class for the outer field wrapper. `className` goes on the text area. */
   readonly containerClassName?: string;
 }
 

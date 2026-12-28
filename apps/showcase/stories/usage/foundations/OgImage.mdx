@@ -1,0 +1,95 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as BrandStories from '../../foundations/Brand.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Foundations/OgImage" />
+
+# OgImage
+
+OgImage builds a link preview image (Open Graph) for a page: the brand's lockup, a title, an
+optional line above it and a short description, in the brand's colours. It returns plain elements
+with inline styles for `ImageResponse` from `next/og` or `@vercel/og`, which turn them into a PNG
+on the server. Outside Next.js, `ogImageSvg()` from the same module returns the same layout as an
+SVG string to turn into a PNG yourself. For pages without their own preview, each brand has a
+ready-made `og-default.png` in `@silsilalabs/ui/icons/<brand>/`.
+
+```tsx
+import { OG_IMAGE_SIZE, OgImage } from '@silsilalabs/ui/og';
+```
+
+## Props
+
+<PropsTable of="OgImage" />
+
+OgImage is a function that takes these options and returns an element, so call it as
+`OgImage({ ... })`. The image is 1200 by 630 unless you set `width` and `height`;
+`OG_IMAGE_SIZE` holds the default size. The title wraps onto at most three lines and the
+description onto two; longer text is cut with an ellipsis. The wrap is an estimate from the
+font size, so keep titles short. `theme="dark"` uses the brand's dark palette and the on-dark
+lockup. Colours come from the brand tokens, so they follow token changes.
+
+## Examples
+
+The story draws each brand with `ogImageSvg()`, which has the same layout as OgImage:
+
+<Canvas of={BrandStories.LinkPreviewImages} />
+
+A preview image for a page in a Next.js app, with its text alternative:
+
+```tsx
+// app/guides/budgeting/opengraph-image.tsx
+import { ImageResponse } from 'next/og';
+import { OG_IMAGE_SIZE, OgImage } from '@silsilalabs/ui/og';
+
+export const size = OG_IMAGE_SIZE;
+export const contentType = 'image/png';
+export const alt = 'Plan the month together';
+
+export default function Image() {
+  return new ImageResponse(
+    OgImage({ brand: 'sifr', eyebrow: 'Guide', title: 'Plan the month together' }),
+    OG_IMAGE_SIZE,
+  );
+}
+```
+
+The Arabic version, right to left in the dark theme, with an Arabic font first in the stack:
+
+```tsx
+OgImage({
+  brand: 'zewar',
+  theme: 'dark',
+  dir: 'rtl',
+  title: 'أسعار الذهب اليوم',
+  fontFamily: '"Noto Sans Arabic", sans-serif',
+});
+```
+
+The same layout as an SVG string, turned into a PNG with resvg:
+
+```ts
+import { Resvg } from '@resvg/resvg-js';
+import { ogImageSvg } from '@silsilalabs/ui/og';
+
+const svg = ogImageSvg({ brand: 'khabar', title: 'New episodes tonight' });
+const png = new Resvg(svg, { font: { fontFiles: ['./Inter-Bold.ttf'] } }).render().asPng();
+```
+
+## Accessibility
+
+- The image is for link previews in other apps, which show no text alternative of their own.
+  Set `og:image:alt` (in Next.js, an `alt` export next to the image) to the title, so screen
+  reader users of those apps hear what it shows.
+- The lockup inside OgImage has an empty `alt`, because the title and the app name around the
+  preview already say what it is. The SVG from `ogImageSvg()` has `role="img"` and the title as
+  its `aria-label`.
+- Text colours are the brand's own text and muted roles on its canvas colour.
+
+## Arabic and right-to-left
+
+- `dir="rtl"` mirrors the layout: the accent bar moves to the right edge, the lockup and the dot
+  swap sides, and text aligns right.
+- The lockup itself doesn't mirror.
+- OgImage has no built-in strings; pass Arabic `title`, `description` and `eyebrow`.
+- The renderer needs the font files. Load an Arabic font (the default stack names Noto Sans
+  Arabic and IBM Plex Sans Arabic) when the text is Arabic, or the letters may not draw.

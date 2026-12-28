@@ -13,6 +13,7 @@ export interface FeatureGridItem {
 }
 
 export interface FeatureGridProps extends HTMLAttributes<HTMLUListElement> {
+  /** Features to list, each with a title, optional icon and description. */
   readonly features: readonly FeatureGridItem[];
   /** Columns on wide screens. Tablets show two and phones one. Defaults to 3. */
   readonly columns?: 2 | 3 | 4;

@@ -4,12 +4,17 @@ import { Icon } from '../foundations/Icon.js';
 import { Button, type ButtonProps } from './Button.js';
 
 export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
+  /** Lucide icon to show. */
   readonly icon: LucideIcon;
   /** Accessible name — required because IconButton has no visible text label. */
   readonly label: string;
+  /** Visual style, as on Button. Defaults to `ghost`. */
   readonly variant?: ButtonProps['variant'];
+  /** Button size. Defaults to `md`. */
   readonly size?: ButtonProps['size'];
+  /** Shows a spinner in place of the icon and disables the button. */
   readonly loading?: boolean;
+  /** Mirrors the icon in right-to-left layouts, for icons that point a direction. */
   readonly flipInRtl?: boolean;
 }
 

@@ -5,10 +5,15 @@ import { useMessages } from '../foundations/MessagesContext.js';
 import { cx } from '../lib/variants.js';
 
 export interface ChipProps extends Omit<HTMLAttributes<HTMLElement>, 'onClick'> {
+  /** Shows the chip as chosen and sets `aria-pressed` when it is a button. */
   readonly selected?: boolean;
+  /** Disables the chip button and its remove button. */
   readonly disabled?: boolean;
+  /** Small icon before the text. */
   readonly leadingIcon?: LucideIcon;
+  /** Makes the chip a toggle button. Has no effect when `onRemove` is set. */
   readonly onPress?: () => void;
+  /** Adds a remove button after the text. */
   readonly onRemove?: () => void;
   /** Label used for the remove button's aria-label (e.g. "Groceries"). */
   readonly removeLabel?: string;

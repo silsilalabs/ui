@@ -1,0 +1,74 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ContainerStories from '../../components/ContainersAndDisplay.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Data display/Badge" />
+
+# Badge
+
+A Badge is a small, rounded label for a status or count next to other content: "Confirmed",
+"Overdue", "+8.4%". It can't be pressed or removed. For a choice people can toggle, use
+[Chip](?path=/docs/usage-data-display-chip--docs). For a label that people can remove, such as
+a category on a record, use [Tag](?path=/docs/usage-data-display-tag--docs). For a dot or
+count on an icon, use [NotificationDot](?path=/docs/usage-feedback-notificationdot--docs).
+
+```tsx
+import { Badge } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Badge } from '@silsilalabs/ui/badge';
+```
+
+## Props
+
+<PropsTable of="Badge" />
+
+Defaults are `tone="neutral"`, `variant="soft"` and `size="sm"`. `tone` sets the colour role:
+`neutral`, `primary`, `success`, `warning`, `danger` or `info`. `variant` sets the fill:
+`soft` (tinted), `solid` (strong fill) or `outline` (border only, in the tone's text colour).
+All other props go to the `<span>`.
+
+## Examples
+
+<Canvas of={ContainerStories.PanelsBadgesAndStates} />
+
+A status next to a record name:
+
+```tsx
+<Inline gap="2">
+  <Text weight="semibold">Invoice 1042</Text>
+  <Badge tone="danger" variant="solid">
+    Overdue
+  </Badge>
+</Inline>
+```
+
+A trend in a [Stat](?path=/docs/usage-data-display-stat--docs), with an icon:
+
+```tsx
+<Stat
+  label="Monthly savings"
+  value="AED 6,420"
+  delta={
+    <Badge tone="success" icon={TrendingUp}>
+      +8.4%
+    </Badge>
+  }
+  helperText="vs last month"
+/>
+```
+
+## Accessibility
+
+- Renders a plain `<span>` with no role, so screen readers read its text in place.
+- Colour alone must not carry the meaning. Write the status in the text ("Overdue", not just
+  a red badge).
+- The `icon` is decorative. Don't use a badge with only an icon and no text.
+- If a badge changes while people are on the screen and they need to hear it, announce the
+  change elsewhere, for example with a [Toast](?path=/docs/usage-feedback-toast--docs).
+
+## Arabic and right-to-left
+
+- The icon sits at the start of the text, so it moves to the right in Arabic.
+- The badge has no built-in text. Pass Arabic labels yourself, and format numbers in them
+  with `Intl` for the current locale.
+- Badges don't wrap (`white-space: nowrap`), so keep the text short in both languages.

@@ -16,9 +16,13 @@ import {
 /** Amounts and dates come in already formatted, in the person's language and currency. */
 
 export interface ReceiptEmailProps extends EmailBaseProps {
+  /** The lines paid for, each with a `label` and a formatted `amount`. */
   readonly items: readonly EmailAmount[];
+  /** The total, already formatted with its currency. */
   readonly total: string;
+  /** The payment date, already formatted. */
   readonly date: string;
+  /** Shown as a detail row when set. */
   readonly receiptNumber?: string;
   /** Such as "Visa ending 4242". */
   readonly paidWith?: string;
@@ -68,6 +72,7 @@ export function ReceiptEmail({
 export interface PaymentFailedEmailProps extends EmailBaseProps {
   /** The plan's name, such as "Sifr Plus". */
   readonly plan: string;
+  /** The amount that failed, already formatted. */
   readonly amount: string;
   /** Where to change the card. */
   readonly billingUrl: string;
@@ -112,6 +117,7 @@ const PLAN_KEYS = {
 } as const;
 
 export interface PlanEmailProps extends EmailBaseProps {
+  /** `trialEnding`, `renewing` or `cancelled`. Sets the title and text. */
   readonly event: keyof typeof PLAN_KEYS;
   /** The plan's name, such as "Sifr Plus". */
   readonly plan: string;
@@ -119,6 +125,7 @@ export interface PlanEmailProps extends EmailBaseProps {
   readonly date: string;
   /** What will be charged, if anything. */
   readonly amount?: string;
+  /** Where the person manages the plan. */
   readonly manageUrl: string;
   /** What happens after that date. */
   readonly children?: ReactNode;
@@ -162,6 +169,7 @@ export function PlanEmail({
 export interface DataExportEmailProps extends EmailBaseProps {
   /** Should need a sign-in, since the file holds personal data. */
   readonly downloadUrl: string;
+  /** Until when the download works, already formatted. Adds a line saying so. */
   readonly availableUntil?: string;
 }
 
@@ -186,6 +194,7 @@ export function DataExportEmail({ downloadUrl, availableUntil, ...base }: DataEx
 }
 
 export interface DeletionScheduledEmailProps extends EmailBaseProps {
+  /** The day the account will be deleted, already formatted. */
   readonly date: string;
   /** Where the person can call the deletion off. */
   readonly cancelUrl: string;
@@ -211,6 +220,7 @@ export function DeletionScheduledEmail({ date, cancelUrl, ...base }: DeletionSch
 export interface SupportReceivedEmailProps extends EmailBaseProps {
   /** The person's own message, so they can see what was sent. */
   readonly message?: string;
+  /** A ticket or case number, shown as a detail row. */
   readonly reference?: string;
 }
 
@@ -236,10 +246,15 @@ export function SupportReceivedEmail({ message, reference, ...base }: SupportRec
 export interface SummaryEmailProps extends EmailBaseProps {
   /** Such as "Your week in Sifr". */
   readonly title: string;
+  /** A paragraph under the title. */
   readonly intro?: ReactNode;
+  /** The lines, each with a `label` and a formatted `amount`. */
   readonly items: readonly EmailAmount[];
+  /** A bold last line for the total. */
   readonly total?: EmailAmount;
+  /** The button's label. */
   readonly actionLabel: string;
+  /** Where the button goes. */
   readonly actionUrl: string;
   /** Recurring emails need a way out. */
   readonly unsubscribeUrl: string;
@@ -273,10 +288,15 @@ export interface NewsItem {
 }
 
 export interface NewsEmailProps extends EmailBaseProps {
+  /** The heading, also used as the inbox preview line. */
   readonly title: string;
+  /** A paragraph under the title. */
   readonly intro?: ReactNode;
+  /** Short sections, each with a `title` and a `body`. */
   readonly items: readonly NewsItem[];
+  /** The button's label. Needs `actionUrl` too. */
   readonly actionLabel?: string;
+  /** Where the button goes. Needs `actionLabel` too. */
   readonly actionUrl?: string;
   readonly unsubscribeUrl: string;
 }

@@ -16,21 +16,37 @@ import type { SelectOption } from './Select.js';
 import { TopLayerPopover } from '../lib/TopLayerPopover.js';
 
 export interface ComboboxProps {
+  /** Visible label above the input. Without one, `aria-label` or the placeholder names the field. */
   readonly label?: ReactNode;
+  /** Help text under the field. Hidden while `error` is shown. */
   readonly hint?: ReactNode;
+  /** Error message under the field. Marks the field invalid and is announced. */
   readonly error?: ReactNode;
+  /** Marks the field as required and shows an asterisk after the label. */
   readonly required?: boolean;
+  /** Stops typing and opening the list. */
   readonly disabled?: boolean;
+  /** Text shown in the empty input. Defaults to the "Search…" message. */
   readonly placeholder?: string;
+  /** Form field name, so the value is sent with a native form. */
   readonly name?: string;
+  /** Options to filter and choose from. */
   readonly options: readonly SelectOption[];
+  /** Value of the picked option (controlled), or `null` for none. */
   readonly value?: string | null;
+  /** Value of the option picked at first (uncontrolled). */
   readonly defaultValue?: string;
+  /** Text in the input (controlled). Pair it with `onInputChange`. */
   readonly inputValue?: string;
+  /** Keep typed text that matches no option, instead of putting the picked option's label back. */
   readonly allowsCustomValue?: boolean;
+  /** Called with the value of the picked option, or `null` when the choice is cleared. */
   readonly onChange?: (value: string | null) => void;
+  /** Called with the input text as it changes. */
   readonly onInputChange?: (input: string) => void;
+  /** Extra class for the field wrapper. */
   readonly className?: string;
+  /** Accessible name when there is no `label`. Defaults to the placeholder. */
   readonly 'aria-label'?: string;
 }
 

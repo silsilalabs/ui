@@ -1,0 +1,68 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as OverlayStories from '../../components/OverlaysAndFeedback.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Feedback/OfflineBanner" />
+
+# OfflineBanner
+
+OfflineBanner shows a warning [Banner](?path=/docs/usage-feedback-alert--docs) while the device
+is offline, and hides itself when the connection comes back. It has a built-in, translated
+message: "You are offline. Changes will sync once you reconnect." Put it once at the top of the
+app.
+
+For a screen that can't load anything without a connection, show an
+[ErrorState](?path=/docs/usage-feedback-errorstate--docs) with `variant="offline"` in its place.
+
+```tsx
+import { OfflineBanner } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { OfflineBanner } from '@silsilalabs/ui/offline-banner';
+```
+
+## Props
+
+<PropsTable of="OfflineBanner" />
+
+It reads `navigator.onLine` when it first renders and then listens for the browser's `online`
+and `offline` events. `forceVisible` overrides that: `true` always shows it and `false` always
+hides it, which is handy in tests and stories. Without `onRetry` there is no button.
+
+## Examples
+
+<Canvas of={OverlayStories.AllOverlaysAndFeedback} />
+
+In [AppShell](?path=/docs/usage-navigation-appshell--docs)'s `banner` slot, above the top bar,
+with a retry that checks the connection again:
+
+```tsx
+<AppShell
+  sidebarGroups={navGroups}
+  topBar={{ title: 'Budgets' }}
+  banner={<OfflineBanner onRetry={syncNow} />}
+>
+  <BudgetsPage />
+</AppShell>
+```
+
+Always shown, for a story or a screenshot:
+
+```tsx
+<OfflineBanner forceVisible />
+```
+
+## Accessibility
+
+- It is a warning Banner, so it has `role="alert"` and is announced when it appears.
+- The Wi-Fi icon is decoration; the message says what is wrong.
+- The "Try again" button is a small ghost [Button](?path=/docs/usage-actions-button--docs) with
+  the focus ring.
+- `navigator.onLine` can say "online" when the network is up but your server isn't reachable.
+  Show an [ErrorState](?path=/docs/usage-feedback-errorstate--docs) or a
+  [Toast](?path=/docs/usage-feedback-toast--docs) for failed requests too.
+
+## Arabic and right-to-left
+
+- The message and button come from `@silsilalabs/messages` with Arabic translations:
+  `error.network.offline` and `action.retry`.
+- The icon sits at the start (the right in Arabic) and the button at the end, as in any Banner.

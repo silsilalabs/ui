@@ -1,0 +1,88 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as FlowStories from '../../components/FlowsAndCodes.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Data display/Timeline" />
+
+# Timeline
+
+A Timeline shows the events of one thing in order along a line, such as an order's history or
+the progress of a savings goal. Each event can have an icon, a coloured marker, a description
+and a time. For a mix of recent events from many places, use
+[ActivityFeed](?path=/docs/usage-data-display-activityfeed--docs). For steps people still have
+to complete, use [Stepper](?path=/docs/usage-navigation-stepper--docs).
+
+```tsx
+import { Timeline } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Timeline } from '@silsilalabs/ui/timeline';
+```
+
+## Props
+
+<PropsTable of="Timeline" />
+
+Each item is `{ id, title, description?, time?, dateTime?, icon?, tone? }`. `tone` defaults to
+`neutral`; the others are `primary`, `success`, `warning` and `danger`. `time` is shown as given,
+so format it first, and pass the same moment as an ISO string in `dateTime`. Other props go to
+the `<ol>`.
+
+## Examples
+
+<Canvas of={FlowStories.History} />
+
+An order's history:
+
+```tsx
+<Timeline
+  aria-label="Order history"
+  items={[
+    {
+      id: 'paid',
+      title: 'Paid',
+      time: '18 Dec, 10:02',
+      dateTime: '2026-12-18T10:02',
+      icon: CreditCard,
+      tone: 'primary',
+    },
+    { id: 'shipped', title: 'Shipped', time: '19 Dec, 16:40', dateTime: '2026-12-19T16:40' },
+    { id: 'late', title: 'Delivery delayed', description: 'New date: 22 Dec', tone: 'warning' },
+  ]}
+/>
+```
+
+Times formatted for the current locale:
+
+```tsx
+const format = new Intl.DateTimeFormat(locale === 'ar' ? 'ar-AE' : 'en-AE', {
+  dateStyle: 'medium',
+  timeStyle: 'short',
+});
+
+<Timeline
+  aria-label="Goal progress"
+  items={events.map((e) => ({
+    id: e.id,
+    title: e.title,
+    time: format.format(new Date(e.at)),
+    dateTime: e.at,
+  }))}
+/>;
+```
+
+## Accessibility
+
+- Renders an ordered list (`<ol>` with `<li>` items), so screen readers announce how many events
+  there are. Name it with `aria-label`, such as "Order history".
+- `time` is rendered in a `<time>` element, with `dateTime` as its machine-readable value when
+  you pass one.
+- The marker and its icon are hidden from screen readers, and `tone` is only a colour. Say the
+  status in the title ("Delivery delayed"), not only with a warning colour.
+- Events are not interactive.
+
+## Arabic and right-to-left
+
+- The marker and the line sit at the start, through `inset-inline-start`, so they move to the
+  right in Arabic.
+- Format `time` for the locale yourself, as in the example above.
+- Pass Arabic titles and descriptions yourself; the timeline has no built-in text.

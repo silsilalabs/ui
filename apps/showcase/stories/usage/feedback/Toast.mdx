@@ -1,0 +1,107 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as OverlayStories from '../../components/OverlaysAndFeedback.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Feedback/Toast" />
+
+# Toast
+
+A toast is a short message that appears in a corner after something happened: "Saved.",
+"Deleted." with Undo, "Copied to clipboard.". It disappears by itself. Wrap the app once in
+`ToastProvider`, then call `useToast()` from any component inside it to show one.
+
+Toasts are easy to miss. For a problem people must act on, use an
+[Alert](?path=/docs/usage-feedback-alert--docs) on the page. For a message about one field, use
+an [InlineMessage](?path=/docs/usage-feedback-inlinemessage--docs).
+
+```tsx
+import { ToastProvider, useToast } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { ToastProvider, useToast } from '@silsilalabs/ui/toast';
+```
+
+## Props
+
+<PropsTable of="ToastProvider" />
+
+`maxVisible` defaults to 4. When a new toast would go over it, the oldest one is removed.
+
+`useToast()` returns a controller with these methods. Outside a `ToastProvider` they do nothing.
+
+- `show(options)` shows a toast and returns its id. `options.title` is required; `description`,
+  `tone` (`info` by default, or `success`, `warning`, `danger`), `action` (`{ label, onAction }`)
+  and `durationMs` are optional.
+- `saved(onUndo?)`, `deleted(onUndo?)` and `copied()` show the built-in "Saved.", "Deleted." and
+  "Copied to clipboard." toasts. Pass `onUndo` to add an Undo button.
+- `dismiss(id)` closes one toast; `clear()` closes them all.
+
+A toast closes after 4.5 seconds, or 7 seconds when it has an action. Set `durationMs: 0` to keep
+it until people dismiss it. Pressing the action runs `onAction` and closes the toast.
+
+## Examples
+
+<Canvas of={OverlayStories.AllOverlaysAndFeedback} />
+
+Wrap the app once, inside the [ThemeProvider](?path=/docs/usage-foundations-themeprovider--docs)
+so toasts get the right text and language:
+
+```tsx
+<ThemeProvider brand="qadr" locale="en">
+  <ToastProvider>
+    <App />
+  </ToastProvider>
+</ThemeProvider>
+```
+
+Delete right away and offer Undo, instead of asking first:
+
+```tsx
+const toast = useToast();
+
+function remove(item: Transaction) {
+  removeLocally(item.id);
+  toast.deleted(() => restore(item));
+}
+```
+
+A custom message with a description and its own action:
+
+```tsx
+toast.show({
+  title: 'Sync delayed',
+  description: 'We will try again in a few minutes.',
+  tone: 'warning',
+  action: { label: 'Retry now', onAction: syncNow },
+});
+```
+
+A failure that should stay until it is read:
+
+```tsx
+toast.show({ title: 'Export failed', tone: 'danger', durationMs: 0 });
+```
+
+## Accessibility
+
+- Toasts appear in a `region` named "Notifications" (`a11y.notifications`) with
+  `aria-live="polite"`.
+- Each toast has `role="status"`, or `role="alert"` for the `danger` tone, so screen readers
+  read it without moving focus.
+- Focus never moves to a toast. People reach its buttons with Tab; each has a Dismiss button
+  ("Dismiss", from `action.dismiss`).
+- The timer doesn't pause on hover or focus. A toast with an action stays 7 seconds, but make
+  sure the same action (such as restoring a deleted item) can also be reached elsewhere, or use
+  `durationMs: 0`.
+- The slide-in uses the motion duration tokens, which drop to near zero under
+  `prefers-reduced-motion`.
+- Keep `title` short and plain; it is all most people will read.
+
+## Arabic and right-to-left
+
+- Toasts sit at the bottom end corner: bottom right in English, bottom left in Arabic. On phones
+  they span the width of the screen. The coloured edge is on the start side.
+- The built-in texts and buttons come from `@silsilalabs/messages` with Arabic translations:
+  `status.saved`, `status.deleted`, `status.copied`, `action.undo`, `action.dismiss` and
+  `a11y.notifications`.
+- Text you pass to `show` is shown as given. Pass Arabic `title`, `description` and action
+  labels yourself.

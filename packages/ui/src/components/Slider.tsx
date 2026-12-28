@@ -75,7 +75,9 @@ function Marks({
 }
 
 interface SliderSharedProps {
+  /** Visible label. */
   readonly label?: ReactNode;
+  /** Shows the current value next to the label. Defaults to true. */
   readonly showValue?: boolean;
   /**
    * Tick marks on the track. `true` draws one per `step` (skipped when that
@@ -83,11 +85,13 @@ interface SliderSharedProps {
    * optional label under each.
    */
   readonly marks?: SliderMarks;
+  /** Class for the slider root. */
   readonly className?: string;
 }
 
 export interface SliderProps
   extends Omit<AriaSliderProps<number>, 'children' | 'className'>, SliderSharedProps {
+  /** Formats the visible value. Screen readers read the value formatted with `formatOptions`. */
   readonly formatValue?: (value: number) => string;
 }
 
@@ -148,9 +152,13 @@ export interface RangeSliderProps
     SliderSharedProps {
   /** `[start, end]`. */
   readonly value?: readonly [number, number];
+  /** Starting `[start, end]` when uncontrolled. Defaults to the whole range. */
   readonly defaultValue?: readonly [number, number];
+  /** Called with `[start, end]` while a thumb moves. */
   readonly onChange?: (value: [number, number]) => void;
+  /** Called with `[start, end]` when a thumb is released. */
   readonly onChangeEnd?: (value: [number, number]) => void;
+  /** Formats the visible value. Screen readers read the values formatted with `formatOptions`. */
   readonly formatValue?: (value: readonly [number, number]) => string;
   /** Accessible names for the two thumbs. Defaults to the label plus "start"/"end" from React Aria. */
   readonly thumbLabels?: readonly [string, string];

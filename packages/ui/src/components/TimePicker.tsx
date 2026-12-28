@@ -57,27 +57,39 @@ type PassThrough = Omit<
   DataAttributes;
 
 export interface TimePickerProps extends PassThrough {
+  /** Visible label above the field. */
   readonly label?: ReactNode;
   /** Accessible name when there is no visible label. Defaults to the "Time" message. */
   readonly 'aria-label'?: string;
+  /** Help text under the field. Hidden while `error` is shown. */
   readonly hint?: ReactNode;
+  /** Error message under the field. Marks the field invalid. */
   readonly error?: ReactNode;
   /** 24-hour time as `HH:mm` (or `HH:mm:ss`), or `null` for none. */
   readonly value?: string | null;
+  /** Time shown at first, as `HH:mm` (uncontrolled). */
   readonly defaultValue?: string;
   /** Called with `HH:mm` (or `HH:mm:ss` when `granularity` is `second`), or `null` when cleared. */
   readonly onChange?: (time: string | null) => void;
+  /** Earliest time allowed, as `HH:mm`. */
   readonly minValue?: string;
+  /** Latest time allowed, as `HH:mm`. */
   readonly maxValue?: string;
   /** Smallest unit shown. Defaults to `minute`. */
   readonly granularity?: 'hour' | 'minute' | 'second';
   /** Force a 12 or 24-hour clock. Defaults to the locale's. */
   readonly hourCycle?: 12 | 24;
+  /** Marks the field as required and shows an asterisk after the label. */
   readonly required?: boolean;
+  /** Stops typing and stepping. */
   readonly disabled?: boolean;
+  /** Shows the time but does not let it change. */
   readonly readOnly?: boolean;
+  /** Form field name, so the time is sent with a native form. */
   readonly name?: string;
+  /** Id of the field element. */
   readonly id?: string;
+  /** Extra class for the field wrapper. */
   readonly className?: string;
 }
 

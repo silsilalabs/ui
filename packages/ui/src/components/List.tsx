@@ -15,6 +15,7 @@ import { ActionMenu, type ActionMenuItem } from './ActionMenu.js';
 import { Button } from './Button.js';
 
 export interface ListProps extends HTMLAttributes<HTMLUListElement> {
+  /** Draws a line between rows. Defaults to true. */
   readonly divided?: boolean;
 }
 
@@ -33,21 +34,30 @@ List.displayName = 'List';
 
 export interface ListSwipeAction {
   readonly id: string;
+  /** Visible text on the swipe button and the menu item. */
   readonly label: string;
   readonly icon?: LucideIcon;
+  /** `danger` styles the action as destructive. */
   readonly tone?: 'default' | 'danger';
   readonly onAction: () => void;
 }
 
 export interface ListItemProps extends Omit<HTMLAttributes<HTMLLIElement>, 'title'> {
+  /** Main text of the row. */
   readonly title: ReactNode;
+  /** Muted line under the title. */
   readonly subtitle?: ReactNode;
+  /** Small muted line under the subtitle, such as a date. */
   readonly meta?: ReactNode;
+  /** Shown before the text, such as an avatar or icon. */
   readonly leading?: ReactNode;
+  /** Shown at the end of the row, such as an amount. Stays outside the row button. */
   readonly trailing?: ReactNode;
+  /** Makes the row's text area a button. */
   readonly onPress?: () => void;
   /** Actions revealed by horizontal touch swipe on phone AND exposed in an accessible ActionMenu. */
   readonly swipeActions?: readonly ListSwipeAction[];
+  /** Title of the actions menu, also used in its button's name. Defaults to `title` when it is a string. */
   readonly actionsTitle?: string;
 }
 

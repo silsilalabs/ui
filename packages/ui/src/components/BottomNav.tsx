@@ -19,9 +19,11 @@ export interface BottomNavItem extends NavItem {
 }
 
 export interface BottomNavProps extends HTMLAttributes<HTMLElement> {
+  /** Destinations, usually three to five. Each shows its icon and label. */
   readonly items: readonly BottomNavItem[];
   /** Render statically inside containers (e.g. Storybook previews) instead of position: fixed. */
   readonly fixed?: boolean;
+  /** Name of the navigation landmark. Defaults to the "Bottom navigation" message. */
   readonly 'aria-label'?: string;
 }
 

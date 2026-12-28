@@ -1,0 +1,101 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as DataStories from '../../components/DataAndPickers.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Feedback/Progress" />
+
+# Progress
+
+ProgressBar and ProgressRing show how far along something is: a budget that is 64% spent, a
+savings goal, an upload. The bar suits lists and forms; the ring suits a compact summary or a
+dashboard tile. The bar can also show a moving stripe when the amount isn't known yet.
+
+When you can't measure progress at all, a [Spinner](?path=/docs/usage-feedback-spinner--docs)
+is simpler. For a number with a trend, use a [Stat](?path=/docs/usage-data-display-stat--docs).
+For steps in a flow, use a [Stepper](?path=/docs/usage-navigation-stepper--docs).
+
+```tsx
+import { ProgressBar, ProgressRing } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { ProgressBar, ProgressRing } from '@silsilalabs/ui/progress';
+```
+
+## Props
+
+### ProgressBar
+
+<PropsTable of="ProgressBar" />
+
+### ProgressRing
+
+<PropsTable of="ProgressRing" />
+
+Both take `value` out of `max` (100 by default) and clamp it to that range. A `max` of 0 or less
+is treated as 100. `tone` defaults to `primary`; use `warning` or `danger` as a limit gets close
+or is passed.
+
+ProgressBar's `value` defaults to 0. Its header row shows when there is a `label`, a
+`valueLabel` or `showValue`. `showValue` shows the percentage, and `valueLabel` replaces it with
+your own text, such as "AED 1,280 of 2,000". With `indeterminate`, the percentage is hidden.
+
+ProgressRing's `value` is required. It is 72px wide with a 7px stroke by default, always shows
+the percentage (or `valueLabel`) in the middle, and puts `label` under the ring.
+
+## Examples
+
+<Canvas of={DataStories.KpiAndProgress} />
+
+Budgets that change colour as they fill up:
+
+```tsx
+<Stack gap="4">
+  <ProgressBar label="Groceries" value={64} showValue />
+  <ProgressBar label="Dining" value={88} showValue tone="warning" />
+  <ProgressBar label="Travel" value={100} showValue tone="danger" />
+</Stack>
+```
+
+Show the amounts instead of a percentage:
+
+```tsx
+<ProgressBar label="Groceries" value={1280} max={2000} valueLabel="AED 1,280 of 2,000" />
+```
+
+Work of unknown length:
+
+```tsx
+<ProgressBar label="Syncing statements…" indeterminate />
+```
+
+A savings goal in a summary tile:
+
+```tsx
+<ProgressRing label="Holiday fund" value={76} tone="success" />
+```
+
+## Accessibility
+
+- Both render an element with `role="progressbar"`, `aria-valuemin` 0, `aria-valuemax` set to
+  `max` and `aria-valuenow` set to the clamped value. In indeterminate mode `aria-valuenow` is
+  left out, which marks the progress as unknown.
+- A string `label` names the progress bar. If `label` isn't a string (for example it has an
+  icon), pass `aria-label`, or the bar has no name.
+- `valueLabel` and the shown percentage are for the eyes only. Screen readers get the numbers
+  from `aria-valuenow` and `aria-valuemax`, so keep `value` and `max` in the same units as the
+  text, as in the "AED 1,280 of 2,000" example.
+- Colour isn't the only signal: keep the number or label visible when the tone changes.
+- In Windows high-contrast mode the track gets a border and the fill uses the system highlight
+  colour.
+- Fill changes animate with the motion duration tokens, which drop to near zero under
+  `prefers-reduced-motion`.
+
+## Arabic and right-to-left
+
+- The bar fills from the start side: from the right in Arabic. The indeterminate stripe moves
+  left to right in both directions.
+- The ring always starts at the top and fills clockwise.
+- The percentage is formatted with `Intl.NumberFormat` for `ar-AE` when the
+  [ThemeProvider](?path=/docs/usage-foundations-themeprovider--docs) locale is `ar`, and `en-AE`
+  otherwise.
+- There are no built-in strings. Pass Arabic `label` and `valueLabel` yourself, with amounts
+  formatted for the locale.

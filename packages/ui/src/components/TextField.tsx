@@ -4,14 +4,23 @@ import { FormField } from './Form.js';
 import { Spinner } from './Spinner.js';
 
 export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
+  /** Visible label. */
   readonly label?: ReactNode;
+  /** Help text under the field, linked with `aria-describedby`. Hidden while `error` is set. */
   readonly hint?: ReactNode;
+  /** Error message. Marks the input invalid and takes the place of the hint. */
   readonly error?: ReactNode;
+  /** Shows "(Optional)" after the label. */
   readonly optional?: boolean;
+  /** Shows a small spinner at the end of the field in place of `trailing`. */
   readonly loading?: boolean;
+  /** Content inside the field before the input, such as a currency code or an icon. */
   readonly leading?: ReactNode;
+  /** Content inside the field after the input. */
   readonly trailing?: ReactNode;
+  /** Uses tabular figures so numbers line up. */
   readonly tabular?: boolean;
+  /** Class for the outer field wrapper. `className` goes on the input. */
   readonly containerClassName?: string;
 }
 

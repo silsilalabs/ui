@@ -23,8 +23,11 @@ const tagVariants = variants({
 
 export interface TagProps
   extends HTMLAttributes<HTMLSpanElement>, VariantProps<typeof tagVariants> {
+  /** Small icon before the text. */
   readonly leadingIcon?: LucideIcon;
+  /** Adds a remove button after the text. */
   readonly onRemove?: () => void;
+  /** Name used in the remove button's label. Defaults to the text when it is a string. */
   readonly removeLabel?: string;
   readonly children: ReactNode;
 }

@@ -1,0 +1,123 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as SelectStories from '../../components/Select.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Pickers/Select" />
+
+# Select
+
+A Select lets people pick one option from a list that opens under a button: a category, an
+account, a currency. Use it when the list is short enough to scan. When people would rather type
+to find an option, use a [Combobox](?path=/docs/usage-pickers-combobox--docs). For several
+values at once, use a [MultiSelect](?path=/docs/usage-pickers-multiselect--docs).
+
+With two to four options that should always be visible, a
+[SegmentedControl](?path=/docs/usage-pickers-segmentedcontrol--docs) or a
+[RadioGroup](?path=/docs/usage-forms-radiogroup--docs) needs one tap less.
+
+```tsx
+import { Select } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Select } from '@silsilalabs/ui/select';
+```
+
+## Props
+
+<PropsTable of="Select" />
+
+Pass `value` and `onChange` to control the choice, or `defaultValue` to let the Select keep it.
+`value={null}` shows the placeholder. `onChange` is only called with a picked option's value,
+never with `null`.
+
+`placeholder` defaults to the "Select an option" message. Without a `label`, the field is named
+by `aria-label`, or by the placeholder when that is missing too. Items in `options` can be plain
+options or `{ label, options }` groups, and the two can be mixed. Empty groups are left out.
+
+## Examples
+
+<Canvas of={SelectStories.GroupedOptions} />
+
+A controlled Select with a label and a hint:
+
+```tsx
+const [category, setCategory] = useState<string | null>('groceries');
+
+<Select
+  label="Category"
+  hint="Used for your monthly budget"
+  options={[
+    { value: 'groceries', label: 'Groceries' },
+    { value: 'dining', label: 'Dining' },
+    { value: 'transport', label: 'Transport', description: 'Taxi, metro and fuel' },
+  ]}
+  value={category}
+  onChange={setCategory}
+/>;
+```
+
+Group options under headings, such as accounts by type. Mark an option `disabled` to keep it
+visible but not pickable:
+
+```tsx
+<Select
+  label="Account"
+  options={[
+    { value: 'all', label: 'All accounts' },
+    {
+      label: 'Bank',
+      options: [
+        { value: 'current', label: 'Current account' },
+        { value: 'savings', label: 'Savings' },
+      ],
+    },
+    { label: 'Cards', options: [{ value: 'visa', label: 'Visa', disabled: true }] },
+  ]}
+  defaultValue="all"
+/>
+```
+
+In a native form, `name` sends the picked value. Show what is wrong with `error`:
+
+```tsx
+<Select
+  label="Currency"
+  name="currency"
+  required
+  options={[
+    { value: 'AED', label: 'UAE dirham' },
+    { value: 'USD', label: 'US dollar' },
+  ]}
+  error={missing ? 'Choose a currency' : undefined}
+/>
+```
+
+## Accessibility
+
+- Built on React Aria's Select. The trigger is a button, and the list opens as a `listbox` of
+  `option`s. Each group is a `group` named by its heading.
+- Arrow Down opens the list on the picked option. Arrow keys move between options and across
+  groups, Enter picks, and Escape closes the list.
+- Inside a [Dialog](?path=/docs/usage-overlays-dialog--docs) or a
+  [Sheet](?path=/docs/usage-overlays-sheet--docs), Escape closes only the list, not the overlay.
+  The list is placed so the modal doesn't hide it from screen readers, also in an app's own
+  `<dialog>`.
+- `error` marks the field invalid and shows the message in a `role="alert"` paragraph, so it is
+  announced when it appears. The `hint` is plain text under the field and is not linked to the
+  trigger, so put anything people must know in the `label`.
+- `required` adds an asterisk that screen readers skip, plus a hidden "Required" text in the
+  label.
+- The trigger and each option are at least 44px tall on touch screens. The trigger shows
+  `--sl-focus-ring` when focused from the keyboard.
+- The list's open and close animation uses the duration tokens, which drop to almost zero with
+  reduced motion.
+- The app must give every Select a `label`, or an `aria-label` when the label is elsewhere on
+  screen.
+
+## Arabic and right-to-left
+
+- The trigger text and the option text start on the right in Arabic. Padding uses logical CSS
+  properties, so it mirrors too. The chevron points down and needs no flipping.
+- The default placeholder comes from the `input.selectPlaceholder` message ("اختر خيارًا" in
+  Arabic), and the hidden "Required" text from `a11y.required` ("مطلوب").
+- Option labels, descriptions, group headings, `hint` and `error` are your own text, so pass
+  them in Arabic for Arabic screens.

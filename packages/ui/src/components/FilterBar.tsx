@@ -11,11 +11,17 @@ import { SearchField } from './SearchField.js';
 import { Sheet } from './Sheet.js';
 
 export interface FilterChipProps {
+  /** Chip text. */
   readonly label: ReactNode;
+  /** Whether the filter is on. */
   readonly selected: boolean;
+  /** Called with the new state when the chip is pressed. */
   readonly onToggle: (selected: boolean) => void;
+  /** Icon shown before the label. */
   readonly icon?: LucideIcon;
+  /** Stops the chip from being pressed. */
   readonly disabled?: boolean;
+  /** Extra class for the chip. */
   readonly className?: string;
 }
 
@@ -45,10 +51,15 @@ export interface SortOption<T extends string = string> {
 }
 
 export interface SortMenuProps<T extends string = string> {
+  /** Sort orders to choose from. */
   readonly options: readonly SortOption<T>[];
+  /** Value of the current sort order. */
   readonly value: T;
+  /** Called with the value of the order that was picked. */
   readonly onChange: (value: T) => void;
+  /** Menu title and button prefix. Defaults to the "Sort by" message. */
   readonly label?: string;
+  /** Extra class for the menu popover on wider screens. */
   readonly className?: string;
 }
 
@@ -93,7 +104,9 @@ export interface ActiveFilterItem {
 }
 
 export interface ActiveFiltersProps extends HTMLAttributes<HTMLDivElement> {
+  /** Applied filters, each shown as a chip with a remove button. Nothing renders when empty. */
   readonly items: readonly ActiveFilterItem[];
+  /** Adds a "Clear all" button that calls this. */
   readonly onClearAll?: () => void;
 }
 
@@ -126,17 +139,25 @@ export const ActiveFilters = forwardRef<HTMLDivElement, ActiveFiltersProps>(func
 ActiveFilters.displayName = 'ActiveFilters';
 
 export interface FilterBarProps extends HTMLAttributes<HTMLDivElement> {
+  /** Text in the search field. */
   readonly searchValue?: string;
+  /** Called as the search text changes. The search field shows only when this is set. */
   readonly onSearchChange?: (value: string) => void;
+  /** Search field placeholder. Defaults to the "Search…" message. */
   readonly searchPlaceholder?: string;
   /** Quick filter chips shown inline on all viewports. */
   readonly quickFilters?: ReactNode;
   /** Secondary filters rendered inline on desktop and inside a bottom Sheet on phone (<640px). */
   readonly moreFilters?: ReactNode;
+  /** Title of the phone sheet and its button. Defaults to the "More filters" message. */
   readonly moreFiltersTitle?: string;
+  /** Sort control shown after the filters, usually a `SortMenu`. */
   readonly sort?: ReactNode;
+  /** Extra controls at the end of the row, such as an export button. */
   readonly actions?: ReactNode;
+  /** Applied filters, shown as removable chips under the row. */
   readonly activeFilters?: readonly ActiveFilterItem[];
+  /** Clears every filter. Adds "Clear all" to the chips row and to the phone sheet. */
   readonly onClearAll?: () => void;
 }
 

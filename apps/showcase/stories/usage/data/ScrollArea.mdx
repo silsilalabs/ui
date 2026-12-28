@@ -1,0 +1,74 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as DisplayStories from '../../components/DisplayParts.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Data display/ScrollArea" />
+
+# ScrollArea
+
+A ScrollArea is a box with a maximum size that scrolls its content, with slim themed scrollbars.
+When it scrolls up and down, soft shadows at the top and bottom show there is more. Use it for a
+short list inside a card or a panel that must not grow the page. For thousands of rows, use
+[VirtualList](?path=/docs/usage-lists-virtuallist--docs), which only draws the rows in view. For
+tables, [Table](?path=/docs/usage-data-display-table--docs) handles its own scrolling.
+
+```tsx
+import { ScrollArea } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { ScrollArea } from '@silsilalabs/ui/scroll-area';
+```
+
+## Props
+
+<PropsTable of="ScrollArea" />
+
+`orientation` defaults to `vertical`. `maxSize` becomes `max-block-size` for `vertical` and
+`both`, and `max-inline-size` for `horizontal`. Without `maxSize`, the box only scrolls if you
+limit its size some other way, for example with `style` or the parent layout. The edge shadows
+only appear for `vertical`.
+
+## Examples
+
+<Canvas of={DisplayStories.ImagesAndScrolling} />
+
+Recent transactions inside a panel:
+
+```tsx
+<ScrollArea aria-label="Recent transactions" maxSize="16rem">
+  <List>
+    {transactions.map((tx) => (
+      <ListItem key={tx.id} title={tx.payee} trailing={<Amount value={tx.amount} />} />
+    ))}
+  </List>
+</ScrollArea>
+```
+
+A row of cards that scrolls sideways:
+
+```tsx
+<ScrollArea aria-label="Accounts" orientation="horizontal" maxSize="100%">
+  <Inline gap="3">
+    {accounts.map((account) => (
+      <Card key={account.id}>{account.name}</Card>
+    ))}
+  </Inline>
+</ScrollArea>
+```
+
+## Accessibility
+
+- Renders a `<div role="region" tabindex="0">`, so keyboard users can Tab to it and scroll with
+  the arrow keys, Page Up, Page Down, Home and End.
+- `aria-label` is required. Name what is inside, such as "Recent transactions", so the region
+  makes sense when people land on it.
+- Focus shows `--sl-focus-ring`.
+- Don't nest a ScrollArea inside another one that scrolls the same way.
+- `overscroll-behavior: contain` stops a scroll that reaches the end from moving the page
+  behind it.
+
+## Arabic and right-to-left
+
+- A horizontal ScrollArea follows the text direction: it starts at the right in Arabic and
+  scrolls toward the left.
+- The vertical edge shadows are the same in both directions.
+- Pass an Arabic `aria-label` yourself.

@@ -1,0 +1,147 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ContainerStories from '../../components/ContainersAndDisplay.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Data display/Panel" />
+
+# Panel
+
+A Panel frames one section of a screen: a heading row, a body, and sometimes a footer with
+actions. The Panel itself has no padding. Its parts add the spacing, so a table or list can
+run edge to edge inside it.
+
+`Card` lives in the same file. It is not deprecated and not an alias: it is a separate,
+padded box for one self-contained item, such as a tile in a grid. Use Panel when the box needs
+a heading, actions or a footer, and Card for small items inside it. Don't wrap every piece of
+content in a box; plain [Stack](?path=/docs/usage-foundations-stack--docs) spacing is often
+enough.
+
+```tsx
+import {
+  Panel,
+  PanelHeading,
+  PanelBody,
+  PanelInset,
+  PanelBleed,
+  PanelFooter,
+  Card,
+} from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import {
+  Panel,
+  PanelHeading,
+  PanelBody,
+  PanelInset,
+  PanelBleed,
+  PanelFooter,
+  Card,
+} from '@silsilalabs/ui/card';
+```
+
+## Props
+
+### Panel
+
+<PropsTable of="Panel" />
+
+### PanelHeading
+
+<PropsTable of="PanelHeading" />
+
+### PanelBody
+
+<PropsTable of="PanelBody" />
+
+### PanelInset
+
+<PropsTable of="PanelInset" />
+
+### PanelBleed
+
+<PropsTable of="PanelBleed" />
+
+### PanelFooter
+
+<PropsTable of="PanelFooter" />
+
+### Card
+
+<PropsTable of="Card" />
+
+Panel's `elevation` defaults to `flat`. Its direct children should be the five parts:
+`PanelHeading`, `PanelBody`, `PanelInset` (a sunken box with its own margin), `PanelBleed` (no
+padding, scrolls sideways if too wide) and `PanelFooter` (actions aligned to the end). If you
+pass `children` to `PanelHeading`, they replace the built-in `title`, `subtitle` and `actions`
+layout.
+
+Card defaults to `variant="surface"`, `padding="4"` and `interactive={false}`. `interactive`
+only adds a pointer cursor and a hover lift; it doesn't make the card clickable.
+
+## Examples
+
+<Canvas of={ContainerStories.PanelsBadgesAndStates} />
+
+A section with a heading action, a list that runs to the edges and a footer:
+
+```tsx
+<Panel>
+  <PanelHeading
+    title="Recent activity"
+    subtitle="Last 30 days"
+    actions={<Button size="sm">See all</Button>}
+  />
+  <PanelBleed>
+    <List>
+      <ListItem title="Crescent Market" trailing={<Amount value={24850} tone="expense" />} />
+    </List>
+  </PanelBleed>
+  <PanelFooter>
+    <Button variant="ghost">Export</Button>
+  </PanelFooter>
+</Panel>
+```
+
+Inside a page that already has an `h2`, lower the heading level:
+
+```tsx
+<Panel as="article" elevation="raised">
+  <PanelHeading title="Gold coin" headingLevel={3} />
+  <PanelBody>
+    <Text>8.0 g, 22k</Text>
+  </PanelBody>
+</Panel>
+```
+
+Cards in a grid, for small items:
+
+```tsx
+<Grid columns="2" gap="3">
+  <Card variant="raised">
+    <Text weight="semibold">Savings</Text>
+  </Card>
+  <Card variant="sunken" padding="3">
+    <Text weight="semibold">Spending</Text>
+  </Card>
+</Grid>
+```
+
+## Accessibility
+
+- Panel renders a `<section>` by default and Card an `<article>`. Change it with `as`
+  (`section`, `article`, `div` or `aside`). A `<section>` is only a landmark when it has a
+  name, so add `aria-labelledby` pointing at the heading if people should find it that way.
+- `PanelHeading` renders its `title` as a real heading, `h2` by default. Set `headingLevel`
+  so the page outline has no gaps.
+- `PanelBleed` scrolls sideways when its content is too wide. If it holds something wide that
+  people must scroll with the keyboard, use a [ScrollArea](?path=/docs/usage-data-display-scrollarea--docs)
+  or [Table](?path=/docs/usage-data-display-table--docs) inside it.
+- An `interactive` Card is not focusable and has no click handling. If the whole card should
+  act like a link or button, put a real link or button inside it.
+- The Card hover lift uses the motion duration tokens, which drop to near zero when reduced
+  motion is on.
+
+## Arabic and right-to-left
+
+- All spacing uses logical properties, so the heading actions and footer buttons sit at the
+  end (the left in Arabic).
+- The parts have no built-in text. Pass Arabic titles and labels yourself.

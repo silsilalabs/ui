@@ -1,0 +1,98 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as OverlayStories from '../../components/OverlaysAndFeedback.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Overlays/ConfirmDialog" />
+
+# ConfirmDialog
+
+A ConfirmDialog asks people to confirm an action that is hard to undo: delete, discard changes,
+sign out. It comes with ready-made, translated text for those three cases, so most screens only
+pass `preset` and `onConfirm`.
+
+If the action can be undone, skip the question: do it and offer Undo in a
+[Toast](?path=/docs/usage-feedback-toast--docs). For anything that needs a form, use a
+[Dialog](?path=/docs/usage-overlays-dialog--docs).
+
+```tsx
+import { ConfirmDialog } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { ConfirmDialog } from '@silsilalabs/ui/confirm-dialog';
+```
+
+## Props
+
+<PropsTable of="ConfirmDialog" />
+
+`preset` defaults to `delete`. Each preset sets the title, the text, the confirm label and the
+tone: `delete` and `discard` are `danger`, `sign-out` is `default`. `title`, `description`,
+`confirmLabel`, `cancelLabel` and `tone` each replace one part and keep the rest.
+
+The dialog does not close itself after `onConfirm`. Close it by setting `open` to `false`
+when the work is done. While `loading` is `true`, Cancel is disabled, the close button is hidden,
+and Escape and clicks outside do nothing, so people can't leave half way.
+
+## Examples
+
+<Canvas of={OverlayStories.AllOverlaysAndFeedback} />
+
+Delete with the built-in text, showing progress while the request runs:
+
+```tsx
+const [open, setOpen] = useState(false);
+const [deleting, setDeleting] = useState(false);
+
+<ConfirmDialog
+  open={open}
+  onOpenChange={setOpen}
+  preset="delete"
+  loading={deleting}
+  onConfirm={async () => {
+    setDeleting(true);
+    await deleteTransaction(id);
+    setDeleting(false);
+    setOpen(false);
+  }}
+/>;
+```
+
+Name the thing being deleted, so people know what they are agreeing to:
+
+```tsx
+<ConfirmDialog
+  open={open}
+  onOpenChange={setOpen}
+  title="Delete the Groceries budget?"
+  confirmLabel="Delete budget"
+  onConfirm={removeBudget}
+/>
+```
+
+Ask before leaving a form with unsaved edits:
+
+```tsx
+<ConfirmDialog open={leaving} onOpenChange={setLeaving} preset="discard" onConfirm={goBack} />
+```
+
+## Accessibility
+
+- Renders a [Dialog](?path=/docs/usage-overlays-dialog--docs) with `role="alertdialog"`, named
+  by its title, so screen readers treat it as an urgent question.
+- With the `danger` tone, focus starts on Cancel when it opens, so pressing Enter straight away
+  doesn't delete anything.
+- `loading` puts the confirm button in its busy state (`aria-busy`, disabled) and disables
+  Cancel, so the action can't run twice.
+- Both buttons are [Buttons](?path=/docs/usage-actions-button--docs): at least 44px tall on touch
+  screens, with the focus ring.
+- It stays a small centred box on phones instead of going full-screen.
+- The app still has to tell people what happened afterwards, for example with a toast.
+
+## Arabic and right-to-left
+
+- The preset texts come from `@silsilalabs/messages` with Arabic translations:
+  `confirm.delete.*`, `confirm.discard.*`, `confirm.signOut.*` and `action.cancel`.
+- `confirm.signOut.title` and `confirm.signOut.body` fill in the app name from
+  [MessagesProvider](?path=/docs/usage-foundations-messagesprovider--docs) (`app`, `appAr`,
+  `appFull`, `appFullAr`), so set those for the Arabic name to show.
+- Custom `title`, `description` and labels are shown as given; pass Arabic text yourself.
+- The buttons line up at the end of the footer, which is the left in Arabic.

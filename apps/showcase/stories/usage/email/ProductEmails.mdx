@@ -1,0 +1,146 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as EmailStories from '../../foundations/Email.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Email/Product emails" />
+
+# Product emails
+
+These templates cover billing and the product itself: receipts, failed payments, trial and
+renewal dates, weekly or monthly summaries, product news, data exports, a scheduled account
+deletion and the automatic reply to a support request. For a notice that fits none of them, use
+`NotificationEmail` from [Account emails](?path=/docs/usage-email-account-emails--docs), or build
+one from the [Email parts](?path=/docs/usage-email-email-parts--docs).
+
+```tsx
+import { ReceiptEmail, emailSubject } from '@silsilalabs/ui/email';
+```
+
+## Props
+
+Every template also takes the shared props `brand`, `locale`, `appName`, `logoSrc`, `logoType`,
+`supportEmail`, `unsubscribeUrl` and `footerNote`; see
+[EmailLayout](?path=/docs/usage-email-email-parts--docs). Amounts and dates come in already
+formatted, in the person's language and currency: the templates show them as they are.
+
+### ReceiptEmail
+
+<PropsTable of="ReceiptEmail" />
+
+### PaymentFailedEmail
+
+<PropsTable of="PaymentFailedEmail" />
+
+### PlanEmail
+
+<PropsTable of="PlanEmail" />
+
+### SummaryEmail
+
+<PropsTable of="SummaryEmail" />
+
+### NewsEmail
+
+<PropsTable of="NewsEmail" />
+
+### DataExportEmail
+
+<PropsTable of="DataExportEmail" />
+
+### DeletionScheduledEmail
+
+<PropsTable of="DeletionScheduledEmail" />
+
+### SupportReceivedEmail
+
+<PropsTable of="SupportReceivedEmail" />
+
+`SummaryEmail` and `NewsEmail` require `unsubscribeUrl`, because recurring and news emails need
+a way out; send news only to people who agreed to get it. `PlanEmail` shows plan and amount rows
+only when `amount` is set. `children` on `PaymentFailedEmail` and `PlanEmail` says what happens
+next, which your billing setup decides. The `downloadUrl` of `DataExportEmail` should need a
+sign-in, since the file holds personal data.
+
+`emailSubject` has kinds `receipt`, `paymentFailed`, `planCancelled`, `dataExport` and
+`supportReceived`. The kinds `trialEnding`, `planRenewing` and `deletionScheduled` name a day, so
+they also take `date`. Summaries and news have no subject kind; use their `title`.
+
+## Examples
+
+<Canvas of={EmailStories.Billing} />
+
+<Canvas of={EmailStories.Product} />
+
+A receipt, with amounts formatted for the person's language:
+
+```tsx
+const format = createFormatter('en');
+
+<ReceiptEmail
+  brand="sifr"
+  items={[{ label: 'Plus, monthly', amount: format.currency(19) }]}
+  total={format.currency(19)}
+  date={format.date(paidAt)}
+  receiptNumber="R-1042"
+  paidWith="Visa ending 4242"
+  receiptUrl="https://app.example/receipts/R-1042"
+/>;
+```
+
+A trial about to end, with its subject:
+
+```tsx
+const props = { brand: 'zewar', locale: 'en' } as const;
+const date = '31 December';
+const email = (
+  <PlanEmail
+    {...props}
+    event="trialEnding"
+    plan="Zewar Plus"
+    date={date}
+    amount="AED 29.00"
+    manageUrl="https://app.example/plan"
+  />
+);
+const subject = emailSubject('trialEnding', { ...props, date });
+```
+
+A monthly summary with a total and an unsubscribe link:
+
+```tsx
+<SummaryEmail
+  brand="sifr"
+  title="Your spending in November"
+  items={[
+    { label: 'Groceries', amount: 'AED 1,240.00' },
+    { label: 'Transport', amount: 'AED 310.00' },
+  ]}
+  total={{ label: 'Total', amount: 'AED 1,550.00' }}
+  actionLabel="See the month"
+  actionUrl="https://app.example/reports/2026-11"
+  unsubscribeUrl="https://app.example/settings/email"
+/>
+```
+
+## Accessibility
+
+- Each template has one `h1` heading. `NewsEmail` adds an `h2` for each item, with a divider
+  between items.
+- Amount rows are label and value pairs, with tabular figures so the amounts line up, and the
+  total in bold as the last row.
+- Buttons that matter (fixing a payment, downloading an export, cancelling a deletion) write the
+  link out under them. Receipts, plans, summaries and news don't, since their button isn't
+  essential.
+- The app still sends the plain-text version and a clear subject, and keeps billing emails free
+  of offers.
+
+## Arabic and right-to-left
+
+- `locale="ar"` writes the email right to left with the Arabic strings and subjects. Amount rows
+  put the label on the right and the amount on the left.
+- Amounts and dates sit in `<bdi>` inside the rows, so a currency code and digits keep their order
+  inside Arabic.
+- Format amounts and dates for the person's language before you pass them, for example with
+  `createFormatter('ar')` from `@silsilalabs/ui/format`.
+- Text you pass (titles, items, plan names, `children`) is yours to translate. The app name
+  defaults to the brand's English name; pass an Arabic `appName` for Arabic emails.

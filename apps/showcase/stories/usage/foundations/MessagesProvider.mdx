@@ -1,0 +1,102 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as MessagesStories from '../../foundations/Messages.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Foundations/MessagesProvider" />
+
+# MessagesProvider
+
+MessagesProvider holds the strings that components show by themselves, such as "Try again" or
+"Clear", in English and Arabic from `@silsilalabs/messages`. Read them with `useMessages()`.
+[ThemeProvider](?path=/docs/usage-foundations-themeprovider--docs) already includes one, so use
+MessagesProvider only to change the strings for part of the app: another language, other app
+names, or your own wording for a few keys.
+
+```tsx
+import { MessagesProvider, useMessages } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { MessagesProvider, useMessages } from '@silsilalabs/ui/messages';
+```
+
+## Props
+
+<PropsTable of="MessagesProvider" />
+
+Besides `messages` and `children`, it takes the options of `createMessages`: `locale`, `app`,
+`appFull`, `appAr`, `appFullAr` and `overrides`. Each is optional. Any you pass extend the
+strings of the nearest provider above, so a nested provider only changes what you set. With none
+of them it passes the parent's strings through. A ready `messages` instance is used as it is and
+the other options are ignored.
+
+`t(key, params)` fills `{name}` style placeholders from `params`, and `{app}` and `{appFull}`
+from the app names (Arabic names when the locale is `ar`). An Arabic key that is missing falls
+back to English, and an unknown key comes back as the key itself.
+
+## Examples
+
+<Canvas of={MessagesStories.ScopedMessagesProvider} />
+
+Read a built-in string in your own component:
+
+```tsx
+function SkipLink() {
+  const { t } = useMessages();
+  return (
+    <VisuallyHidden focusable>
+      <a href="#main">{t('nav.skipToContent')}</a>
+    </VisuallyHidden>
+  );
+}
+```
+
+Change the wording of one key for one screen, in both languages:
+
+```tsx
+<MessagesProvider
+  overrides={{
+    en: { 'error.network.offline': 'No signal. Your entries are saved on this phone.' },
+    ar: { 'error.network.offline': 'لا توجد إشارة. إدخالاتك محفوظة على هذا الهاتف.' },
+  }}
+>
+  <EntriesScreen />
+</MessagesProvider>
+```
+
+Add your app's own keys with `createMessages` and pass the result to ThemeProvider. Plural
+forms choose the right one from `count`:
+
+```tsx
+import type { PluralForms } from '@silsilalabs/messages';
+import { createMessages, ThemeProvider } from '@silsilalabs/ui';
+
+const messages = createMessages<{ 'sifr.billsDue': PluralForms }>({
+  locale,
+  app: 'Sifr',
+  overrides: {
+    en: { 'sifr.billsDue': { one: '{count} bill due', other: '{count} bills due' } },
+  },
+});
+
+<ThemeProvider brand="sifr" locale={locale} messages={messages}>
+  <App />
+</ThemeProvider>;
+
+// later: messages.t('sifr.billsDue', { count: 3 }) → "3 bills due"
+```
+
+## Accessibility
+
+- MessagesProvider renders no element. It only changes which strings components read.
+- Built-in labels for screen readers come from these strings too, such as `a11y.required`,
+  `a11y.opensInNewTab` and `nav.main`, so they are in the same language as the screen.
+- A provider with another `locale` doesn't set `lang` or `dir`. Wrap that part in an element with
+  the matching `lang` and `dir` (as the story does with `dir`), or use a scoped
+  [ThemeProvider](?path=/docs/usage-foundations-themeprovider--docs) instead.
+
+## Arabic and right-to-left
+
+- Every built-in key has an Arabic translation in `@silsilalabs/messages`.
+- Plurals use `Intl.PluralRules`, so Arabic gets all six forms (`zero`, `one`, `two`, `few`,
+  `many`, `other`) when a key defines them. Give your own Arabic keys the forms they need.
+- `useMessages()` returns `dir` (`rtl` for Arabic) for laying out your own parts.
+- Pass `appAr` and `appFullAr` so `{app}` and `{appFull}` read in Arabic.

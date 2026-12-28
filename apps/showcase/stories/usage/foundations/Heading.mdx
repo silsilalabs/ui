@@ -1,0 +1,77 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as TypographyStories from '../../foundations/Typography.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Foundations/Heading" />
+
+# Heading
+
+Heading renders a real `h1` to `h6` in the shared type scale. Its `level` sets the page outline
+and its `size` sets how big it looks, so you can keep the outline right while a heading looks
+smaller or larger. For other text, use [Text](?path=/docs/usage-foundations-text--docs). For the
+top of a marketing page, see [Hero](?path=/docs/usage-marketing-hero--docs).
+
+```tsx
+import { Heading } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Heading } from '@silsilalabs/ui/heading';
+```
+
+## Props
+
+<PropsTable of="Heading" />
+
+`level` defaults to `2`. When `size` is unset it follows the level: `1` is `display` (32/36), `2`
+is `title` (24/30), `3` is `section` (18/24), and `4` to `6` are `body` size in semibold.
+`display-lg` (48/56) and `display-xl` (64/72) are for marketing pages and hero sections, once per
+page; on screens under 640px wide they step down one size so long words still fit.
+
+## Examples
+
+<Canvas of={TypographyStories.DisplaySizes} />
+
+A screen title and its sections:
+
+```tsx
+<Stack gap="5">
+  <Heading level={1}>Budget</Heading>
+  <Stack gap="3">
+    <Heading level={2} size="section">
+      This month
+    </Heading>
+    <BudgetList />
+  </Stack>
+</Stack>
+```
+
+A card title that stays in the outline at level 3 but looks like body text:
+
+```tsx
+<Heading level={3} size="body">
+  Shared with Alex
+</Heading>
+```
+
+A heading that names a section, linked with `aria-labelledby`:
+
+```tsx
+<section aria-labelledby="goals-heading">
+  <Heading level={2} id="goals-heading">
+    Goals
+  </Heading>
+</section>
+```
+
+## Accessibility
+
+- Renders a native heading element, so screen reader users can list and jump between headings.
+- Keep levels in order on a page (one `h1`, then `h2`, and so on) and change the look with
+  `size`, never by picking another level.
+- Display sizes use balanced wrapping, so short headlines break evenly.
+
+## Arabic and right-to-left
+
+- `align="start"` and `align="end"` follow the text direction.
+- The display sizes use tighter letter spacing in English, but none in Arabic (`:lang(ar)`),
+  because Arabic letters join and spacing would break them apart.
+- Heading has no strings of its own; pass Arabic titles.

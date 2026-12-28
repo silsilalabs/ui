@@ -1,0 +1,93 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as DisplayStories from '../../components/ContainersAndDisplay.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Feedback/EmptyState" />
+
+# EmptyState
+
+An EmptyState fills a list, table or screen that has nothing to show yet, and says what to do
+next. It comes with four ready-made, translated versions: nothing added yet, no search results,
+no matches for the filters, and not found.
+
+When something went wrong rather than nothing being there, use an
+[ErrorState](?path=/docs/usage-feedback-errorstate--docs). While data is still loading, show a
+[Skeleton](?path=/docs/usage-feedback-skeleton--docs) instead.
+
+```tsx
+import { EmptyState } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { EmptyState } from '@silsilalabs/ui/empty-state';
+```
+
+## Props
+
+<PropsTable of="EmptyState" />
+
+`variant` defaults to `default`. Each variant sets an icon, a title and a line of text:
+
+- `default`: an inbox, "Nothing here yet", "Items you add will appear here."
+- `no-results`: a search icon, "No results", "Try a different search term or check your
+  spelling."
+- `no-filter-matches`: a sliders icon, "No matches for these filters", "Clear or adjust your
+  filters to see more items."
+- `not-found`: a question-mark page, "Not found", "This item may have been moved or deleted."
+
+`icon`, `title` and `description` each replace one part. `headingLevel` defaults to 3; change it
+so the title fits the headings around it. Other HTML props go on the outer `<div>`.
+
+## Examples
+
+<Canvas of={DisplayStories.PanelsBadgesAndStates} />
+
+A first-run list, with the action that fills it:
+
+```tsx
+<EmptyState
+  title="No transactions yet"
+  description="Add your first one, or import a bank statement."
+  action={
+    <Button variant="primary" leadingIcon={Plus} onClick={openAdd}>
+      Add transaction
+    </Button>
+  }
+/>
+```
+
+Filters that hide everything, with a way out:
+
+```tsx
+<EmptyState
+  variant="no-filter-matches"
+  action={
+    <Button variant="secondary" onClick={clearFilters}>
+      Clear filters
+    </Button>
+  }
+/>
+```
+
+Search with no results, inside a section that already has an `<h3>`:
+
+```tsx
+<EmptyState variant="no-results" headingLevel={4} />
+```
+
+## Accessibility
+
+- The title is a real heading (`<h3>` by default), so people using headings to move around find
+  it. Set `headingLevel` to fit the page outline.
+- The icon is decoration (`aria-hidden`).
+- It has no live region. When a search or filter empties a list, the change isn't announced by
+  itself; announce the result count elsewhere if it matters, for example in a status line.
+- Put at most one main action in `action`, and make it a real
+  [Button](?path=/docs/usage-actions-button--docs) or
+  [ButtonLink](?path=/docs/usage-actions-buttonlink--docs).
+
+## Arabic and right-to-left
+
+- The content is centred, so it looks the same in both directions.
+- The default titles and texts come from `@silsilalabs/messages` with Arabic translations:
+  `empty.nothingHere.*`, `empty.noResults.*`, `empty.noFilterMatches.*` and `empty.notFound.*`.
+- Custom `title`, `description` and action labels are shown as given; pass Arabic text
+  yourself.

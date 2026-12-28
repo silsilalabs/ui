@@ -1,0 +1,85 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as LayoutStories from '../../foundations/Layout.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Foundations/Inline" />
+
+# Inline
+
+Inline puts its children in a row with even space between them, and wraps them onto more lines
+when they don't fit. Use it for button rows, chips, badges, or an icon next to a label. For a
+column, use [Stack](?path=/docs/usage-foundations-stack--docs). For equal columns, use
+[Grid](?path=/docs/usage-foundations-grid--docs).
+
+```tsx
+import { Inline } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Inline } from '@silsilalabs/ui/inline';
+```
+
+## Props
+
+<PropsTable of="Inline" />
+
+Without props, an Inline is a `div` with a `3` (12px) gap, children centred vertically, packed at
+the start, and wrapping. `gap` uses the same spacing scale as Stack. `align="baseline"` lines up
+text of different sizes, such as an amount and its currency. Set `wrap={false}` only when the
+row is sure to fit, or when a child is set to shrink or truncate.
+
+## Examples
+
+<Canvas of={LayoutStories.InlineExample} />
+
+The buttons at the end of a dialog or form, with the main action last:
+
+```tsx
+<Inline gap="2" justify="end">
+  <Button variant="ghost" onClick={close}>
+    Cancel
+  </Button>
+  <Button variant="primary" type="submit">
+    Save changes
+  </Button>
+</Inline>
+```
+
+A title with its actions, pushed to opposite ends:
+
+```tsx
+<Inline justify="between" gap="3">
+  <Heading level={2} size="section">
+    Accounts
+  </Heading>
+  <Button variant="secondary" leadingIcon={Plus}>
+    Add account
+  </Button>
+</Inline>
+```
+
+A list of tags, as a real list:
+
+```tsx
+<Inline as="ul" gap="2" aria-label="Tags">
+  {tags.map((tag) => (
+    <li key={tag}>
+      <Chip>{tag}</Chip>
+    </li>
+  ))}
+</Inline>
+```
+
+## Accessibility
+
+- Renders a plain `div` by default, with no role. Use `as` for a meaningful element, such as
+  `nav`, `header`, `footer` or `ul`. With `as="ul"` or `as="ol"`, make each child an `li`.
+- Keyboard and screen reader order is the source order. Don't reorder children with CSS, so
+  focus doesn't jump around.
+- Wrapping keeps content readable when text is zoomed to 200%; prefer it over a fixed row.
+- Inline adds no focus styles or touch targets; the controls inside bring their own.
+
+## Arabic and right-to-left
+
+- The row follows the text direction: the first child sits at the right in Arabic, and
+  `justify="start"` and `justify="end"` flip with it.
+- `gap` is the same on both sides, so nothing else needs to change.
+- Inline has no text of its own; pass Arabic labels to the children.

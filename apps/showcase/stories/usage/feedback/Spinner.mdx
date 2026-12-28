@@ -1,0 +1,69 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as DisplayStories from '../../components/ContainersAndDisplay.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Feedback/Spinner" />
+
+# Spinner
+
+A spinner is a small turning ring that shows something is working when you can't say how long it
+will take. Use it in a corner of a card, next to a label, or in a small area that is refreshing.
+
+A button that is saving should use its own `loading` prop (see
+[Button](?path=/docs/usage-actions-button--docs)), not a spinner beside it. To hold the place of
+content that is loading, use a [Skeleton](?path=/docs/usage-feedback-skeleton--docs). When you
+know how far along it is, use a [ProgressBar](?path=/docs/usage-feedback-progress--docs).
+
+```tsx
+import { Spinner } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Spinner } from '@silsilalabs/ui/spinner';
+```
+
+## Props
+
+<PropsTable of="Spinner" />
+
+`size` defaults to `md` (1.5rem). `xs` is 0.875rem, `sm` 1rem and `lg` 2.25rem. `tone` defaults
+to `inherit`, which takes the text colour around it; `primary` and `muted` pick a colour.
+`label` defaults to "Loading…". Other HTML props go on the `<span>`.
+
+## Examples
+
+<Canvas of={DisplayStories.PanelsBadgesAndStates} />
+
+A card header that shows it is refreshing:
+
+```tsx
+<Inline justify="between" align="center">
+  <Heading level={3} size="section">
+    Accounts
+  </Heading>
+  {refreshing && <Spinner size="sm" tone="primary" label="Refreshing accounts" />}
+</Inline>
+```
+
+Next to text that already says it is loading, hide the spinner from screen readers:
+
+```tsx
+<Inline gap="2" align="center">
+  <Spinner size="sm" decorative />
+  <Text variant="label">Importing statement…</Text>
+</Inline>
+```
+
+## Accessibility
+
+- By default it has `role="status"` and is named by `label` ("Loading…" from
+  `loading.default`), so screen readers announce it when it appears.
+- Set `decorative` when nearby text already says what is happening. It then has
+  `aria-hidden="true"` and no role.
+- Use a specific `label` when there are several things loading, such as "Refreshing accounts".
+- The turning uses the motion duration tokens. Under `prefers-reduced-motion` those drop to near
+  zero, so don't rely on the motion alone: keep a text label close by for long waits.
+
+## Arabic and right-to-left
+
+- The ring is round and looks the same in both directions.
+- The default name comes from `loading.default` in `@silsilalabs/messages` ("جارٍ التحميل…" in
+  Arabic). Pass an Arabic `label` when you set your own.

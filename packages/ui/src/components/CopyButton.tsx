@@ -23,7 +23,9 @@ export interface CopyButtonProps extends Omit<
    * `--sl-duration-feedback` token.
    */
   readonly resetAfter?: number;
+  /** Visual style, as on Button. Defaults to `ghost`. */
   readonly variant?: ButtonProps['variant'];
+  /** Button size. Defaults to `md`. */
   readonly size?: ButtonProps['size'];
 }
 

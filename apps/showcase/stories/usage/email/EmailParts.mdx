@@ -1,0 +1,181 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as EmailStories from '../../foundations/Email.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Email/Email parts" />
+
+# Email parts
+
+The email parts are the building blocks of the library's email templates, built on
+[React Email](https://react.email). Use them for an email that has no template: `EmailLayout`
+draws the brand header, the card and the footer, and the other parts go inside it. Before you
+build one, check the [account](?path=/docs/usage-email-account-emails--docs),
+[security](?path=/docs/usage-email-security-emails--docs) and
+[product](?path=/docs/usage-email-product-emails--docs) templates, and `NotificationEmail` for a
+general notice.
+
+```tsx
+import { EmailButton, EmailHeading, EmailLayout, EmailText } from '@silsilalabs/ui/email';
+```
+
+## Props
+
+Every part takes `brand` (`silsila`, `sifr`, `qadr`, `zewar`, `khabar` or `sabr`) and uses that
+brand's colours as hex values, because mail clients can't read CSS variables. Pass the same
+`brand` to every part, and the same `locale` to the parts that take one.
+
+### EmailLayout
+
+<PropsTable of="EmailLayout" />
+
+`preview` is the line inbox lists show after the subject. Without `logoSrc`, the header shows the
+app name in text. Mail clients don't show SVG, so `logoSrc` must be a hosted PNG, such as the
+brand's `icon-192.png` from `@silsilalabs/ui/icons/<brand>/` served from your site. Set
+`logoType="lockup"` when the image already includes the name. The footer always says who sent
+the email, and adds `reason`, `supportEmail`, `footerNote` and an unsubscribe link when you pass
+them.
+
+### EmailHeading
+
+<PropsTable of="EmailHeading" />
+
+### EmailText
+
+<PropsTable of="EmailText" />
+
+### EmailButton
+
+<PropsTable of="EmailButton" />
+
+By default the link is also written out under the button, for clients that block buttons. Set
+`showLink={false}` when the button isn't essential.
+
+### EmailCode
+
+<PropsTable of="EmailCode" />
+
+### EmailDetails
+
+<PropsTable of="EmailDetails" />
+
+### EmailAmounts
+
+<PropsTable of="EmailAmounts" />
+
+Amounts come in already formatted, with their currency.
+
+### EmailCallout
+
+<PropsTable of="EmailCallout" />
+
+The link shows only when both `actionLabel` and `actionUrl` are set.
+
+### EmailDivider
+
+<PropsTable of="EmailDivider" />
+
+## Examples
+
+<Canvas of={EmailStories.Product} />
+
+An email of your own, rendered to HTML and plain text on the server. `render()` comes from
+`@react-email/components`, an optional peer dependency of the library, so add it to your server
+app:
+
+```tsx
+import { render } from '@react-email/components';
+import {
+  EmailAmounts,
+  EmailButton,
+  EmailHeading,
+  EmailLayout,
+  EmailText,
+} from '@silsilalabs/ui/email';
+
+function BillDueEmail({ locale }: { readonly locale: 'en' | 'ar' }) {
+  return (
+    <EmailLayout
+      brand="sifr"
+      locale={locale}
+      preview="Your electricity bill is due Friday"
+      supportEmail="help@example.com"
+    >
+      <EmailHeading brand="sifr">Your electricity bill is due Friday</EmailHeading>
+      <EmailText brand="sifr">Pay it by Friday to avoid a late fee.</EmailText>
+      <EmailAmounts
+        brand="sifr"
+        locale={locale}
+        items={[{ label: 'Electricity', amount: 'AED 412.50' }]}
+      />
+      <EmailButton brand="sifr" href="https://app.example/bills" locale={locale}>
+        See the bill
+      </EmailButton>
+    </EmailLayout>
+  );
+}
+
+const html = await render(<BillDueEmail locale="en" />);
+const text = await render(<BillDueEmail locale="en" />, { plainText: true });
+// Send both with your mail provider.
+```
+
+Facts as label and value rows, and a warning people must not miss:
+
+```tsx
+<>
+  <EmailDetails
+    brand="sifr"
+    items={[
+      { label: 'Device', value: 'Chrome on Windows' },
+      { label: 'Place', value: 'Dubai, United Arab Emirates' },
+    ]}
+  />
+  <EmailCallout
+    brand="sifr"
+    title="Wasn't you?"
+    actionLabel="Secure your account"
+    actionUrl="https://app.example/security"
+  >
+    Change your password and sign out of devices you don't recognise.
+  </EmailCallout>
+</>
+```
+
+For a part of your own, `emailTheme(brand, scheme)` returns the brand's palette as hex values:
+
+```tsx
+import { Text } from '@react-email/components';
+import { emailTheme } from '@silsilalabs/ui/email';
+
+const theme = emailTheme('zewar');
+<Text style={{ color: theme.muted, fontSize: 14 }}>Prices are per gram.</Text>;
+```
+
+## Accessibility
+
+- `EmailLayout` sets `lang` and `dir` on the `html` element, and `dir` on its sections, so
+  clients read and lay out the email in the right language.
+- `EmailHeading` renders `h1` (level 1, the email's title) or `h2` (level 2, a section). Use one
+  level 1 per email.
+- `EmailButton` is a link styled as a button, and the link is written out under it by default.
+- The header logo has an empty `alt` when the app name is written next to it, and the app name as
+  `alt` for a lockup, so the name is read once.
+- The library's tests run axe (without the colour contrast rule) on a rendered email for every
+  brand.
+- Body text is 16px and the button text 16px, with 14px for muted notes.
+- Dark mode: the inline styles carry the light palette, and a `prefers-color-scheme` style block
+  switches to the dark palette in clients that support it, such as Apple Mail and Outlook for Mac.
+- The app still writes a clear subject, sends the plain-text version too, and keeps each email
+  to one purpose.
+
+## Arabic and right-to-left
+
+- `locale="ar"` on `EmailLayout` sets `dir="rtl"` and right-aligned text for the whole email,
+  and the footer strings in Arabic. `EmailHeading`, `EmailText` and `EmailCallout` follow it.
+- `EmailButton`, `EmailDetails` and `EmailAmounts` take their own `locale`: pass the same one, so
+  the fallback line is in Arabic, labels sit on the right and amounts on the left.
+- Codes, links, and the values in `EmailDetails` and `EmailAmounts` keep their own direction
+  (`dir="ltr"` or `<bdi>`), so a code or an email address doesn't get reversed inside Arabic.
+- Built-in strings, such as `email.buttonFallback`, `email.sentBy` and `email.unsubscribe`, come
+  in English and Arabic from `EMAIL_MESSAGES`. Your own text in the parts is yours to translate.
+- `appName` defaults to the brand's English name. Pass the Arabic name for Arabic emails.

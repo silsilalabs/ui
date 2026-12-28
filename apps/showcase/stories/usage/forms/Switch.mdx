@@ -1,0 +1,80 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as SelectionStories from '../../components/Selection.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Forms/Switch" />
+
+# Switch
+
+A switch turns a setting on or off, and the change takes effect right away: notifications,
+automatic SMS review, dark mode. It is built on React Aria's Switch.
+
+If the choice is only saved when a form is submitted, use a
+[Checkbox](?path=/docs/usage-forms-checkbox--docs) instead. For more than two states, use a
+[SegmentedControl](?path=/docs/usage-pickers-segmentedcontrol--docs) or a
+[RadioGroup](?path=/docs/usage-forms-radiogroup--docs).
+
+```tsx
+import { Switch } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Switch } from '@silsilalabs/ui/switch';
+```
+
+## Props
+
+<PropsTable of="Switch" />
+
+Use `isSelected` and `onChange` (which gives a boolean) to control it, or `defaultSelected` to
+leave it to the switch. The `ref` points at the `<label>`. Switch has no `error` prop; when
+saving a setting fails, put it back and say so, for example in a toast.
+
+## Examples
+
+<Canvas of={SelectionStories.AllSelectionControls} />
+
+A setting with an explanation:
+
+```tsx
+<Switch
+  label="Automatic bank SMS review"
+  description="Keep parsed drafts in Inbox until approved."
+  isSelected={autoReview}
+  onChange={setAutoReview}
+/>
+```
+
+A setting saved to the server, turned off while the save runs:
+
+```tsx
+<Switch
+  label="Email me a weekly summary"
+  isSelected={weekly}
+  isDisabled={saving}
+  onChange={async (on) => {
+    setWeekly(on);
+    const ok = await saveSetting('weekly', on);
+    if (!ok) setWeekly(!on);
+  }}
+/>
+```
+
+## Accessibility
+
+- React Aria renders a visually hidden native checkbox with `role="switch"` inside a
+  `<label>`, so it is announced as a switch that is on or off. Space toggles it, and tapping
+  the text works too.
+- The label and description are part of its name. A switch without `label` needs an
+  `aria-label`.
+- The row is at least 44px tall. The track shows `--sl-focus-ring` when focused from the
+  keyboard.
+- The thumb slides with the `--sl-duration-base` token, which drops to almost zero with
+  reduced motion.
+- Write the label as the setting ("Weekly summary"), not as an action ("Turn on weekly
+  summary"), so it makes sense in both states.
+
+## Arabic and right-to-left
+
+- The track sits at the start of the row, on the right in Arabic, with the text after it.
+- "On" moves the thumb toward the end of the track in both directions: to the right in English
+  and to the left in Arabic.
+- Pass the label and description in the reader's language.

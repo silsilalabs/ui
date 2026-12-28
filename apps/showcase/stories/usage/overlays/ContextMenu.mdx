@@ -1,0 +1,100 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as MenuStories from '../../components/MenusAndPreviews.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Overlays/ContextMenu" />
+
+# ContextMenu
+
+A ContextMenu opens a menu of actions for an area when people right-click it, long-press it on
+touch, or press Shift+F10 or the Menu key while something inside has focus. On phones (under
+640px) the actions open in a bottom sheet. It is a shortcut for people who know it is there, on
+rows, cards and canvas items.
+
+A context menu is invisible until you find it, so always offer the same actions somewhere
+visible too, usually an [ActionMenu](?path=/docs/usage-overlays-actionmenu--docs) on the same
+row. Both take the same item list.
+
+```tsx
+import { ContextMenu, type ContextMenuItem } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { ContextMenu, type ContextMenuItem } from '@silsilalabs/ui/context-menu';
+```
+
+## Props
+
+<PropsTable of="ContextMenu" />
+
+`items` uses the same shape as ActionMenu (`ContextMenuItem` is `ActionMenuItem`): `id`,
+`label` and `onAction` are required, with optional `icon`, `tone`, `disabled`, `shortcut` and
+`separatorBefore`. See [ActionMenu](?path=/docs/usage-overlays-actionmenu--docs) for each field.
+
+`label` names the menu and titles the phone sheet; it defaults to "More". `longPressDelay`
+defaults to 500ms, and a finger that moves more than 10px cancels the long-press so scrolling
+still works. The menu doesn't open when `disabled` is set or `items` is empty.
+
+ContextMenu renders a `<div>` around `children` and passes other HTML props to it. Your own
+`onContextMenu`, `onKeyDown` and pointer handlers still run first. If your `onContextMenu` or
+`onKeyDown` calls `preventDefault()`, the menu doesn't open for that event.
+
+## Examples
+
+<Canvas of={MenuStories.ContextMenuOnACard} />
+
+A transaction card with the same actions in a context menu and a visible ActionMenu:
+
+```tsx
+const items: ContextMenuItem[] = [
+  { id: 'edit', label: 'Edit', icon: Edit, onAction: edit },
+  { id: 'duplicate', label: 'Duplicate', icon: Copy, onAction: duplicate },
+  {
+    id: 'delete',
+    label: 'Delete',
+    icon: Trash2,
+    tone: 'danger',
+    separatorBefore: true,
+    onAction: askToDelete,
+  },
+];
+
+<ContextMenu items={items} label="Transaction actions">
+  <Card>
+    <Inline gap="3" justify="between" align="center">
+      <Text weight="semibold">Groceries</Text>
+      <ActionMenu title="Groceries" items={items} />
+    </Inline>
+  </Card>
+</ContextMenu>;
+```
+
+Turn it off while a row is being edited:
+
+```tsx
+<ContextMenu items={rowActions} label="Row actions" disabled={editing}>
+  <ListItem title="Rent" trailing="AED 6,500" />
+</ContextMenu>
+```
+
+## Accessibility
+
+- On wider screens the menu is a React Aria `Menu` named by `label`. Focus moves to the first
+  item, arrow keys move between items, and Escape closes it and returns focus to where it was.
+- Keyboard users open it with Shift+F10 or the Menu key on any focused element inside the area.
+  The area itself isn't focusable, so put a focusable element inside, such as a button or link.
+- Touch users open it with a long-press. The area turns off the iOS callout
+  (`-webkit-touch-callout: none`) so the system menu doesn't compete.
+- On phones the items are buttons with `role="menuitem"` in a `role="menu"` list, inside a
+  modal [Sheet](?path=/docs/usage-overlays-sheet--docs) titled by `label`. Shortcuts aren't
+  shown there.
+- Items are at least 44px tall and show the focus ring.
+- Tests cover right-click, Shift+F10, Escape returning focus, long-press and axe.
+- The app must offer every action somewhere visible, and confirm destructive ones.
+
+## Arabic and right-to-left
+
+- The menu opens at the pointer, lined up on its start edge, so in Arabic it extends to the left.
+- From the keyboard it is anchored to the bottom-left corner of the focused element in both
+  directions. In Arabic the menu then extends to the left of that corner.
+- Icons sit before the label and shortcuts at the end, following the text direction.
+- The default name "More" comes from `action.more` ("المزيد" in Arabic). Pass `label` and item
+  labels in Arabic yourself.

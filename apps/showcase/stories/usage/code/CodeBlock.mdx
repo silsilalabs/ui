@@ -1,0 +1,82 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as SmallPartsStories from '../../components/SmallParts.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Code/CodeBlock" />
+
+# CodeBlock
+
+CodeBlock shows a command or a piece of code that people will read or paste, with a header and
+a copy button. Use it in docs, set-up screens and developer settings.
+
+For a name inside a sentence, use inline `<code>`. To copy a value that isn't code, such as an
+account number, use a [CopyButton](?path=/docs/usage-actions-copybutton--docs) on its own. For
+keyboard shortcuts, use [Kbd](?path=/docs/usage-code-kbd--docs).
+
+```tsx
+import { CodeBlock } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { CodeBlock } from '@silsilalabs/ui/code-block';
+```
+
+## Props
+
+<PropsTable of="CodeBlock" />
+
+`code` is shown exactly as given, with its line breaks and spaces. CodeBlock doesn't highlight
+syntax; `language` is shown in the header and set as `data-language` on the `<code>` element, so
+a highlighter can pick it up.
+
+The header shows `title`, or `language` when there is no title. It is left out only when there
+is no `title`, no `language` and `copyable` is `false`.
+
+Long lines scroll sideways. Set `wrap` to wrap them instead, which suits logs and messages.
+
+## Examples
+
+<Canvas of={SmallPartsStories.CodeBlocks} />
+
+An install command:
+
+```tsx
+<CodeBlock code="npm install @silsilalabs/ui" language="bash" />
+```
+
+A file, named in the header:
+
+```tsx
+<CodeBlock
+  title="vite.config.js"
+  language="js"
+  code={`import { silsilaLocales } from '@silsilalabs/ui/vite-plugin';\n\nexport default { plugins: [react(), silsilaLocales()] };`}
+/>
+```
+
+Tracking copies, for example to show a hint after the first one:
+
+```tsx
+<CodeBlock code={apiExample} language="bash" onCopy={() => setCopied(true)} />
+```
+
+## Accessibility
+
+- Renders a `<figure>`, with the header as its `<figcaption>`, and the code in `<pre><code>`.
+- The `<pre>` can be focused with Tab, so keyboard users can scroll long lines. It shows a focus
+  ring inside its edge and is named by the title (when it is text), the language, or the
+  "Code" message.
+- The copy button is a [CopyButton](?path=/docs/usage-actions-copybutton--docs) named "Copy"
+  plus the same name, such as "Copy bash". After copying it shows a check and announces "Copied
+  to clipboard." through a polite status message.
+- The copy button is at least 44px and shows the standard focus ring.
+- Your app still gives each block a clear `title` or `language` when a page has several, so
+  the copy buttons have different names.
+
+## Arabic and right-to-left
+
+- Code always reads left to right: the `<pre>` has `dir="ltr"`, also on Arabic pages.
+- The header follows the page direction, so in Arabic the title sits on the right and the copy
+  button on the left.
+- The built-in strings come from `@silsilalabs/messages`: `action.copy` ("نسخ"), `a11y.code`
+  ("رمز برمجي") and `status.copied` ("تم النسخ إلى الحافظة.").
+- `title` is your own string: pass an Arabic one when the locale is Arabic. Leave file names
+  and code as they are.

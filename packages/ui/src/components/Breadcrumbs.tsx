@@ -11,6 +11,7 @@ export interface BreadcrumbItem {
 }
 
 export interface BreadcrumbsProps extends HTMLAttributes<HTMLElement> {
+  /** Path from the top level to the current page. The last item is the current page. */
   readonly items: readonly BreadcrumbItem[];
 }
 

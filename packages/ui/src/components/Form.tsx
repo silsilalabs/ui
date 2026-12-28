@@ -17,15 +17,25 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
 Form.displayName = 'Form';
 
 export interface FormFieldProps extends HTMLAttributes<HTMLDivElement> {
+  /** Visible label, rendered as a `<label>`. */
   readonly label?: ReactNode;
+  /** Id of the control the label belongs to. */
   readonly htmlFor?: string;
+  /** Help text under the control. Hidden while `error` is set. */
   readonly hint?: ReactNode;
+  /** Id for the hint paragraph, so the control can point to it with `aria-describedby`. */
   readonly hintId?: string;
+  /** Error message under the control, announced with `role="alert"`. */
   readonly error?: ReactNode;
+  /** Id for the error paragraph, so the control can point to it with `aria-describedby`. */
   readonly errorId?: string;
+  /** Shows a required marker after the label, with a hidden "Required" for screen readers. */
   readonly required?: boolean;
+  /** Shows "(Optional)" after the label. Ignored when `required` is set. */
   readonly optional?: boolean;
+  /** Content at the end of the footer row, such as a character count. */
   readonly footerEnd?: ReactNode;
+  /** The control itself. */
   readonly children: ReactNode;
 }
 

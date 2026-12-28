@@ -62,25 +62,39 @@ type PassThrough = Omit<
   DataAttributes;
 
 export interface DateTimeFieldProps extends PassThrough {
+  /** Visible label above the field. */
   readonly label?: ReactNode;
   /** Accessible name when there is no visible label. Defaults to the "Date and time" message. */
   readonly 'aria-label'?: string;
+  /** Help text under the field. Hidden while `error` is shown. */
   readonly hint?: ReactNode;
+  /** Error message under the field. Marks the field invalid. */
   readonly error?: ReactNode;
   /** Local date and time as `YYYY-MM-DDTHH:mm`, or `null` for none. No time zone. */
   readonly value?: string | null;
+  /** Date and time shown at first, as `YYYY-MM-DDTHH:mm` (uncontrolled). */
   readonly defaultValue?: string;
+  /** Called with `YYYY-MM-DDTHH:mm` (with `:ss` when `granularity` is `second`), or `null` when cleared. */
   readonly onChange?: (dateTime: string | null) => void;
+  /** Earliest date and time allowed, as `YYYY-MM-DDTHH:mm`. */
   readonly minValue?: string;
+  /** Latest date and time allowed, as `YYYY-MM-DDTHH:mm`. */
   readonly maxValue?: string;
   /** Smallest time unit shown. Defaults to `minute`. */
   readonly granularity?: 'hour' | 'minute' | 'second';
+  /** Force a 12 or 24-hour clock. Defaults to the locale's. */
   readonly hourCycle?: 12 | 24;
+  /** Marks the field as required and shows an asterisk after the label. */
   readonly required?: boolean;
+  /** Stops typing and opening the calendar. */
   readonly disabled?: boolean;
+  /** Shows the value but does not let it change. */
   readonly readOnly?: boolean;
+  /** Form field name, so the value is sent with a native form. */
   readonly name?: string;
+  /** Id of the field element. */
   readonly id?: string;
+  /** Extra class for the field wrapper. */
   readonly className?: string;
 }
 

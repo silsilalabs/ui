@@ -12,16 +12,25 @@ import { cx } from '../lib/variants.js';
 import { IconButton } from './IconButton.js';
 
 export interface SheetProps {
+  /** Whether the sheet is shown. The sheet is always controlled. */
   readonly open: boolean;
+  /** Called with `false` when people close it with the close button, Escape or a click outside. */
   readonly onOpenChange: (open: boolean) => void;
+  /** Heading at the top. It also names the sheet for screen readers. */
   readonly title?: ReactNode;
+  /** Short muted line under the title. */
   readonly description?: ReactNode;
+  /** Width on wider screens: `sm` 22rem, `md` 26rem, `lg` 34rem. Phones always get full width. */
   readonly size?: 'sm' | 'md' | 'lg';
+  /** Shows the close button and lets Escape and a click outside close the sheet. */
   readonly dismissable?: boolean;
+  /** Actions at the bottom, such as Apply. They stay in view while the body scrolls. */
   readonly footer?: ReactNode;
+  /** Class for the sheet panel. */
   readonly className?: string;
   /** id of the dialog element, e.g. for a trigger's aria-controls. */
   readonly id?: string;
+  /** Body content. It scrolls when it is taller than the sheet. */
   readonly children: ReactNode;
 }
 

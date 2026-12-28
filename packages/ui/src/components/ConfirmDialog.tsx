@@ -7,15 +7,27 @@ import { Dialog } from './Dialog.js';
 export type ConfirmPreset = 'delete' | 'discard' | 'sign-out';
 
 export interface ConfirmDialogProps {
+  /** Whether the dialog is shown. */
   readonly open: boolean;
+  /** Called with `false` on Cancel, Escape or a click outside. Not called while `loading`. */
   readonly onOpenChange: (open: boolean) => void;
+  /** Picks the built-in title, text, confirm label and tone. */
   readonly preset?: ConfirmPreset;
+  /** Replaces the preset's title. */
   readonly title?: ReactNode;
+  /** Replaces the preset's text. */
   readonly description?: ReactNode;
+  /** Replaces the preset's confirm button label. */
   readonly confirmLabel?: string;
+  /** Replaces the "Cancel" label. */
   readonly cancelLabel?: string;
+  /**
+   * `danger` shows a red confirm button and focuses Cancel on open. Defaults to the preset's tone.
+   */
   readonly tone?: 'danger' | 'default';
+  /** Shows a spinner on the confirm button and keeps the dialog from closing. */
   readonly loading?: boolean;
+  /** Runs when the confirm button is pressed. The dialog does not close by itself. */
   readonly onConfirm: () => void | Promise<void>;
 }
 

@@ -6,13 +6,21 @@ import { cx } from '../lib/variants.js';
 export type ProgressTone = 'primary' | 'success' | 'warning' | 'danger';
 
 export interface ProgressBarProps extends HTMLAttributes<HTMLDivElement> {
+  /** Current amount, from 0 to `max`. Values outside that range are clamped. */
   readonly value?: number;
+  /** Amount that counts as full. */
   readonly max?: number;
+  /** Text above the bar. A string label also names the bar for screen readers. */
   readonly label?: ReactNode;
+  /** Replaces the percentage shown at the end of the header. */
   readonly valueLabel?: ReactNode;
+  /** Shows the percentage at the end of the header. */
   readonly showValue?: boolean;
+  /** Shows a moving stripe when the amount is not known. */
   readonly indeterminate?: boolean;
+  /** Colour of the fill. */
   readonly tone?: ProgressTone;
+  /** Name for the bar when `label` is not a string. */
   readonly 'aria-label'?: string;
 }
 
@@ -80,15 +88,21 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(function
 ProgressBar.displayName = 'ProgressBar';
 
 export interface ProgressRingProps extends HTMLAttributes<HTMLDivElement> {
+  /** Current amount, from 0 to `max`. Values outside that range are clamped. */
   readonly value: number;
+  /** Amount that counts as full. */
   readonly max?: number;
   /** Diameter in pixels (default 72). */
   readonly size?: number;
   /** Stroke thickness in pixels (default 7). */
   readonly strokeWidth?: number;
+  /** Colour of the fill. */
   readonly tone?: ProgressTone;
+  /** Caption under the ring. A string label also names the ring for screen readers. */
   readonly label?: ReactNode;
+  /** Replaces the percentage in the middle. */
   readonly valueLabel?: ReactNode;
+  /** Name for the ring when `label` is not a string. */
   readonly 'aria-label'?: string;
 }
 

@@ -17,7 +17,9 @@ const skeletonVariants = variants({
 
 export interface SkeletonProps
   extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'>, VariantProps<typeof skeletonVariants> {
+  /** Width as a CSS length, or pixels when a number. */
   readonly width?: string | number;
+  /** Height as a CSS length, or pixels when a number. */
   readonly height?: string | number;
   /** Number of stacked text lines when variant="text". */
   readonly lines?: number;

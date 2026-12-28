@@ -37,6 +37,17 @@ for (const file of mdxFiles(usage)) {
   if (!title) problems.push(`${rel}: no <Meta title="...">`);
   else pageIds.add(idOf(title));
   pages.push({ rel, text, file });
+  // In MDX prose, a bare { starts a JavaScript expression: "{count} new" breaks the page
+  // at runtime. Write \{ or put the text in backticks.
+  let fenced = false;
+  text.split('\n').forEach((line, index) => {
+    if (line.trim().startsWith('```')) fenced = !fenced;
+    if (fenced || /^\s*(import |<)/.test(line)) return;
+    const prose = line.replace(/`[^`]*`/g, '');
+    if (/(^|[^\\])[{}]/.test(prose)) {
+      problems.push(`${rel}:${index + 1}: unescaped { or } in text (write \\{ or use backticks)`);
+    }
+  });
   if (rel === 'Overview.mdx') continue;
   // Every <Canvas of={X.Story} /> must point at a story that exists.
   const imports = new Map(

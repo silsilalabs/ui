@@ -606,7 +606,8 @@
       inset-inline-end: 21px;
     }
 
-    .sl-table__th--resizable {
+    /* Specific enough to beat the clipping on resizable and virtual table headers. */
+    .sl-table thead th.sl-table__th--resizable {
       overflow: visible;
     }
   }

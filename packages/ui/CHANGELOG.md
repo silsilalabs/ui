@@ -1,5 +1,30 @@
 # @silsilalabs/ui
 
+## 1.0.0-beta.11
+
+### Patch Changes
+
+- 099c4b1: Accessibility fixes: the Sidebar collapse button is now named "Sidebar" (new `nav.sidebar`
+  message, with Arabic) and sets `aria-expanded` and `aria-controls`; Dialog and Sheet link their
+  `description` with `aria-describedby` and show it even without a title; Select, Combobox,
+  DatePicker, DateRangePicker, RadioGroup, ChoiceCardGroup, MultiSelect, TagInput and
+  ColorSwatchPicker link their hint (or error) to the control; Checkbox links its error.
+- 627595d: Corrects the form adapter's comments: `registerField` and `useRegisterField` are for TextField,
+  TextArea and PasswordField; MoneyField, NumberField and SearchField give a value and use
+  `useFormField`. Comments only.
+- 7bb4a71: Right-to-left and Arabic fixes: Pagination's Previous chevron now flips in Arabic (new
+  `flipLeadingIconInRtl` on Button and ButtonLink), ContextMenu opened from the keyboard anchors to
+  the element's start corner in Arabic, and CodeInput and PhoneField turn Arabic-Indic digits
+  (٠-٩, ۰-۹) into Western digits instead of dropping them.
+- d400038: Toast timers pause while the pointer is over the toasts or focus is inside them. Under reduced
+  motion, Spinner and indeterminate ProgressBar fade slowly in place instead of spinning or sliding
+  at near-zero duration (which flickered). Buttons inside fields (NumberField steps, SearchField and
+  FileInput clear, PasswordField eye, date and time picker buttons, Combobox chevron) now take
+  presses across a full touch target; NumberField's step buttons are 44px wide.
+- Updated dependencies [099c4b1]
+  - @silsilalabs/messages@1.0.0-beta.11
+  - @silsilalabs/tokens@1.0.0-beta.11
+
 ## 1.0.0-beta.10
 
 ### Minor Changes

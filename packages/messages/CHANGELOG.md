@@ -1,5 +1,15 @@
 # @silsilalabs/messages
 
+## 1.0.0-beta.11
+
+### Patch Changes
+
+- 099c4b1: Accessibility fixes: the Sidebar collapse button is now named "Sidebar" (new `nav.sidebar`
+  message, with Arabic) and sets `aria-expanded` and `aria-controls`; Dialog and Sheet link their
+  `description` with `aria-describedby` and show it even without a title; Select, Combobox,
+  DatePicker, DateRangePicker, RadioGroup, ChoiceCardGroup, MultiSelect, TagInput and
+  ColorSwatchPicker link their hint (or error) to the control; Checkbox links its error.
+
 ## 1.0.0-beta.10
 
 No changes in this release.

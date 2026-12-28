@@ -7,3 +7,4 @@ apps/showcase/storybook-static/
 logos/
 docs/
 *.md
+apps/showcase/stories/usage/props.generated.json

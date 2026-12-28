@@ -1,0 +1,80 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ActionStories from '../../components/Actions.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Actions/Button" />
+
+# Button
+
+A button runs an action on the current screen: save, delete, open a dialog. For moving to
+another page, use [ButtonLink](?path=/docs/usage-actions-buttonlink--docs) so it is a real
+link.
+
+```tsx
+import { Button } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Button } from '@silsilalabs/ui/button';
+```
+
+## Props
+
+<PropsTable of="Button" />
+
+`type` defaults to `"button"`, so a Button inside a form doesn't submit it by accident. Pass
+`type="submit"` for the form's main button. `variant` defaults to `ghost`.
+
+## Examples
+
+<Canvas of={ActionStories.AllVariantsAndStates} />
+
+One `primary` button per screen or dialog, for the main action:
+
+```tsx
+<Inline gap="2">
+  <Button variant="ghost" onClick={close}>
+    Cancel
+  </Button>
+  <Button variant="primary" type="submit" loading={saving}>
+    Save changes
+  </Button>
+</Inline>
+```
+
+Destructive actions use `danger`, usually behind a
+[ConfirmDialog](?path=/docs/usage-overlays-confirmdialog--docs):
+
+```tsx
+<Button variant="danger" leadingIcon={Trash2} onClick={askToDelete}>
+  Delete account
+</Button>
+```
+
+An arrow that points "forward" should flip in Arabic:
+
+```tsx
+<Button variant="text" trailingIcon={ArrowRight} flipTrailingIconInRtl>
+  Next
+</Button>
+```
+
+## Accessibility
+
+- Renders a native `<button>`, so Enter and Space work and it is announced as a button.
+- `loading` sets `aria-busy` and disables the button, so it can't be pressed twice. Keep the
+  label (for example "Saving…") so the change is announced.
+- `disabled` uses the native attribute, which takes the button out of the tab order. If people
+  need to find out why it is unavailable, keep it enabled and explain with an
+  [InlineMessage](?path=/docs/usage-feedback-inlinemessage--docs) instead.
+- Every size is at least 44px tall on touch screens and shows `--sl-focus-ring` when focused
+  from the keyboard.
+- A button with only an icon needs a name: use [IconButton](?path=/docs/usage-actions-iconbutton--docs),
+  which requires `label`.
+
+## Arabic and right-to-left
+
+- The label and icons follow the text direction: `leadingIcon` sits at the start (the right in
+  Arabic).
+- Icons with a direction (arrows, chevrons) don't flip by themselves. Set
+  `flipTrailingIconInRtl` when the trailing icon means "forward".
+- Arabic labels are often longer or shorter than English; avoid fixed widths and let
+  `fullWidth` or the layout set the size.

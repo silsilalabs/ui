@@ -1,0 +1,39 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Usage/Overview" />
+
+# Using the components
+
+Every component exported by `@silsilalabs/ui` has a usage page in this section. Each page has
+the same parts:
+
+- **Import**: the package entry and the smaller subpath entry.
+- **Props**: read from the TypeScript source, so they match the published types. Props that
+  come from [React Aria](https://react-spectrum.adobe.com/react-aria/) are folded under the
+  component's own props.
+- **Examples**: live examples from the showcase stories, and code to copy.
+- **Accessibility**: what the component does for keyboard and screen reader users, and what
+  your app still has to provide (usually a label).
+- **Arabic and right-to-left**: what flips, what stays, and what to watch for with Arabic text
+  and numbers.
+
+Use the toolbar to switch brand, theme (light, dark, black) and locale. Choosing العربية
+switches every live example to Arabic and right-to-left.
+
+## Setting up
+
+```tsx
+import '@silsilalabs/ui/styles.css';
+import { ThemeProvider } from '@silsilalabs/ui';
+
+export function App() {
+  return (
+    <ThemeProvider brand="sifr" theme="light" locale="en" target="document">
+      <Routes />
+    </ThemeProvider>
+  );
+}
+```
+
+Each component also has its own subpath entry (for example `@silsilalabs/ui/button`), which
+keeps bundles small when an app imports only a few components.

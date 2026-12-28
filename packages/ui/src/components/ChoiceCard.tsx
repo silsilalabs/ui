@@ -11,6 +11,7 @@ import {
   type CheckboxProps as AriaCheckboxProps,
   type RadioGroupProps as AriaRadioGroupProps,
   type RadioProps as AriaRadioProps,
+  Text as AriaText,
 } from 'react-aria-components';
 import { Icon } from '../foundations/Icon.js';
 import { useMessages } from '../foundations/MessagesContext.js';
@@ -151,12 +152,16 @@ export const ChoiceCardGroup = forwardRef<HTMLDivElement, ChoiceCardGroupProps>(
           {children}
         </div>
         {error ? (
-          <p role="alert" className="sl-field__error">
+          <AriaText slot="errorMessage" elementType="p" role="alert" className="sl-field__error">
             <Icon icon={AlertCircle} size="xs" />
             <span>{error}</span>
-          </p>
+          </AriaText>
         ) : (
-          hint && <p className="sl-field__hint">{hint}</p>
+          hint && (
+            <AriaText slot="description" elementType="p" className="sl-field__hint">
+              {hint}
+            </AriaText>
+          )
         )}
       </>
     );

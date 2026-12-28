@@ -86,8 +86,8 @@ A wide dialog for a table or a preview:
   button that opened it when it closes.
 - `title` is a heading that names the dialog. Always pass one: the component has no
   `aria-label` prop, so a dialog without a title has no name.
-- `description` is shown under the title but isn't linked with `aria-describedby`. Put anything
-  people must hear first in the body.
+- `description` is shown under the title and linked to the dialog with `aria-describedby`, so
+  screen readers read it after the name when the dialog opens.
 - Escape and the close button ("Close", from `action.close`) close it when `dismissable` is on.
   The close button is a 44px-tall [IconButton](?path=/docs/usage-actions-iconbutton--docs) with
   the focus ring.

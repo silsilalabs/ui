@@ -79,7 +79,8 @@ Several accounts at once, with icons:
 - Each card is a `<label>` around a visually hidden native input, so the title, description
   and `meta` together make its name. Keep them short.
 - `error` marks the group and its cards invalid and shows a `role="alert"` message. The hint
-  is plain text under the cards.
+  under the cards, or the error while there is one, is linked to the group with
+  `aria-describedby`.
 - Cards are at least 44px tall. A focused card shows `--sl-focus-ring`, and in Windows high
   contrast mode the chosen card keeps a highlighted outline.
 - The icon and the check mark are hidden from screen readers.

@@ -9,6 +9,7 @@ import {
   ListBoxSection as AriaListBoxSection,
   Select as AriaSelect,
   SelectValue as AriaSelectValue,
+  Text as AriaText,
 } from 'react-aria-components';
 import { Icon } from '../foundations/Icon.js';
 import { useMessages } from '../foundations/MessagesContext.js';
@@ -150,12 +151,16 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
         </AriaListBox>
       </TopLayerPopover>
       {error ? (
-        <p role="alert" className="sl-field__error">
+        <AriaText slot="errorMessage" elementType="p" role="alert" className="sl-field__error">
           <Icon icon={AlertCircle} size="xs" />
           <span>{error}</span>
-        </p>
+        </AriaText>
       ) : (
-        hint && <p className="sl-field__hint">{hint}</p>
+        hint && (
+          <AriaText slot="description" elementType="p" className="sl-field__hint">
+            {hint}
+          </AriaText>
+        )
       )}
     </AriaSelect>
   );

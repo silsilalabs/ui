@@ -99,7 +99,7 @@
     "./segmented-control": 9216,
     "./select": 73728,
     "./sheet": 31232,
-    "./sidebar": 9472,
+    "./sidebar": 9728,
     "./skeleton": 768,
     "./slider": 16896,
     "./spinner": 6656,

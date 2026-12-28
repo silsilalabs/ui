@@ -1,4 +1,4 @@
-import { forwardRef, type ReactNode } from 'react';
+import { forwardRef, useId, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 import {
   Dialog as AriaDialog,
@@ -51,6 +51,8 @@ export const Sheet = forwardRef<HTMLDivElement, SheetProps>(function Sheet(
   ref,
 ) {
   const { t } = useMessages();
+  const descriptionId = useId();
+  const hasDescription = description !== undefined && description !== null && description !== false;
 
   return (
     <AriaModalOverlay
@@ -70,10 +72,14 @@ export const Sheet = forwardRef<HTMLDivElement, SheetProps>(function Sheet(
         )}
       >
         <span className="sl-sheet__handle" aria-hidden="true" />
-        <AriaDialog {...(id !== undefined ? { id } : {})} className="sl-dialog">
+        <AriaDialog
+          {...(id !== undefined ? { id } : {})}
+          className="sl-dialog"
+          {...(hasDescription ? { 'aria-describedby': descriptionId } : {})}
+        >
           {({ close }) => (
             <>
-              {(title !== undefined || dismissable) && (
+              {(title !== undefined || hasDescription || dismissable) && (
                 <div className="sl-dialog__header">
                   <div className="sl-dialog__titles">
                     {title !== undefined && (
@@ -81,8 +87,8 @@ export const Sheet = forwardRef<HTMLDivElement, SheetProps>(function Sheet(
                         {title}
                       </AriaHeading>
                     )}
-                    {description !== undefined && (
-                      <Text variant="label" tone="muted">
+                    {hasDescription && (
+                      <Text id={descriptionId} variant="label" tone="muted">
                         {description}
                       </Text>
                     )}

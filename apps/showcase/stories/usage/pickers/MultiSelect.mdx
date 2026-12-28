@@ -72,7 +72,8 @@ Require at least one pick and say so with `error`:
 - The input has the `combobox` role with `aria-expanded` and `aria-autocomplete="list"`. The
   open list is a `listbox` with `aria-multiselectable`, and each `option` sets `aria-selected`.
 - The `label` is linked to the input. `error` sets `aria-invalid` on the input and shows the
-  message in a `role="alert"` paragraph. The `hint` is plain text and is not linked.
+  message in a `role="alert"` paragraph. The `hint` is linked to the input with `aria-describedby`, and the error takes its place while
+  there is one.
 - Arrow Down and Arrow Up open the list and move the highlight, wrapping at the ends. Enter
   picks or unpicks the highlighted option, and the list stays open for more picks. Escape closes
   it. Backspace in the empty input removes the last chip.

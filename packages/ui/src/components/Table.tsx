@@ -1,11 +1,15 @@
 import {
   useEffect,
   useId,
+  useLayoutEffect,
+  useMemo,
   useRef,
   useState,
+  type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
+  type UIEvent,
 } from 'react';
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
 import { Icon } from '../foundations/Icon.js';
@@ -96,8 +100,56 @@ export interface TableProps<T> {
   readonly onColumnResize?: (columnId: string, width: number) => void;
   /** Force a specific layout or adapt responsively at 640px (default). */
   readonly layout?: 'responsive' | 'table' | 'cards';
+  /**
+   * Draws only the rows in view (plus `overscan`), so tables with thousands of rows
+   * scroll smoothly. The table scrolls inside its own box (`height`), every row is
+   * `rowHeight` tall and cell text stays on one line. Screen readers still hear the full
+   * row count and each row's position. On phones the cards are added in batches of 50
+   * as the reader nears the end instead. Defaults to `false`.
+   */
+  readonly virtualRows?: boolean;
+  /**
+   * With `virtualRows`, the height in CSS pixels of every body row and group header row.
+   * Defaults to 52 (a 44px touch target plus breathing room). Content taller than this
+   * makes the scroll position drift, so keep cells to one line.
+   */
+  readonly rowHeight?: number;
+  /** With `virtualRows`, the height of the scrolling box. Defaults to `32rem`. */
+  readonly height?: CSSProperties['blockSize'];
+  /**
+   * With `virtualRows`, how many rows to draw above and below the visible ones, so fast
+   * scrolling doesn't flash empty space. Defaults to 8.
+   */
+  readonly overscan?: number;
   readonly className?: string;
 }
+
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
+const DEFAULT_ROW_HEIGHT = 52;
+const DEFAULT_VIRTUAL_HEIGHT = '32rem';
+const DEFAULT_OVERSCAN = 8;
+/** Rows drawn before the scroll box is measured, when its height can't be read. */
+const FALLBACK_ROW_COUNT = 20;
+const CARD_BATCH = 50;
+const CARD_ROOT_MARGIN = '400px';
+const ROOT_FONT_SIZE = 16;
+
+/** Rows that fit in `height` before anything is measured (server render, tests). */
+function firstScreenful(height: CSSProperties['blockSize'], rowHeight: number): number {
+  let px: number | null = null;
+  if (typeof height === 'number') px = height;
+  else if (typeof height === 'string') {
+    const match = /^\s*(\d+(?:\.\d+)?)(px|rem)\s*$/.exec(height);
+    if (match) px = Number(match[1]) * (match[2] === 'rem' ? ROOT_FONT_SIZE : 1);
+  }
+  return px !== null && px > 0 ? Math.ceil(px / rowHeight) : FALLBACK_ROW_COUNT;
+}
+
+/** One line of a virtual table: a group header row or a data row. */
+type VirtualItem<T> =
+  | { readonly kind: 'group'; readonly group: TableGroup<T>; readonly end: number }
+  | { readonly kind: 'row'; readonly row: T; readonly header: number };
 
 function useIsPhone(): boolean {
   const [phone, setPhone] = useState(() =>
@@ -144,13 +196,123 @@ export function Table<T>({
   resizableColumns = false,
   columnWidths,
   onColumnResize,
+  virtualRows = false,
+  rowHeight = DEFAULT_ROW_HEIGHT,
+  height = DEFAULT_VIRTUAL_HEIGHT,
+  overscan = DEFAULT_OVERSCAN,
   className,
 }: TableProps<T>) {
   const { t } = useMessages();
   const isPhone = useIsPhone();
   const showCards = layout === 'cards' || (layout === 'responsive' && isPhone);
   const groupIdPrefix = useId();
-  const rows: readonly T[] = groups ? groups.flatMap((g) => g.rows) : flatRows;
+  const rows: readonly T[] = useMemo(
+    () => (groups ? groups.flatMap((g) => g.rows) : flatRows),
+    [groups, flatRows],
+  );
+
+  // Virtual rows (desktop table): only the rows in view are drawn. Grouped tables are
+  // flattened into header + row items so the spacer maths stays exact.
+  const virtualTable = virtualRows && !showCards;
+  // The skeleton isn't windowed: it keeps the virtual box and row height only.
+  const windowed = virtualTable && !loading;
+  const groupItems = useMemo<VirtualItem<T>[] | null>(() => {
+    if (!virtualRows || !groups) return null;
+    const items: VirtualItem<T>[] = [];
+    for (const group of groups) {
+      const header = items.length;
+      items.push({ kind: 'group', group, end: header + 1 + group.rows.length });
+      for (const row of group.rows) items.push({ kind: 'row', row, header });
+    }
+    return items;
+  }, [virtualRows, groups]);
+  const itemCount = groupItems ? groupItems.length : rows.length;
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const theadRef = useRef<HTMLTableSectionElement | null>(null);
+  // Index of the first row at the top of the scroll box (header rows count as rows).
+  const [startItem, setStartItem] = useState(0);
+  const [viewport, setViewport] = useState(0);
+  const [headOffset, setHeadOffset] = useState(0);
+  const hasRows = rows.length > 0;
+
+  const startAt = (scrollTop: number, head: number) =>
+    Math.floor(Math.max(0, scrollTop - head) / rowHeight);
+
+  useIsomorphicLayoutEffect(() => {
+    if (!virtualTable) return;
+    const box = scrollRef.current;
+    if (!box) return;
+    const measure = () => {
+      const head = theadRef.current?.offsetHeight ?? 0;
+      setViewport(box.clientHeight);
+      setHeadOffset(head);
+      setStartItem(startAt(box.scrollTop, head));
+    };
+    measure();
+    if (typeof ResizeObserver !== 'function') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, [virtualTable, hasRows, rowHeight]);
+
+  function windowAt(start: number) {
+    // Without a measured box (server rendering, tests), draw a first screenful.
+    const visible =
+      (viewport > 0 ? Math.ceil(viewport / rowHeight) : firstScreenful(height, rowHeight)) + 1;
+    return {
+      first: Math.min(itemCount, Math.max(0, start - overscan)),
+      last: Math.min(itemCount, start + visible + overscan),
+    };
+  }
+
+  /** Whether the item at `index` is drawn for the window `[first, last)`. */
+  function isDrawn(index: number, { first, last }: { first: number; last: number }) {
+    if (index >= first && index < last) return true;
+    // A group header stays drawn while any of its rows are, so the rowgroup keeps its th.
+    const item = groupItems?.[index];
+    return item?.kind === 'group' && index < last && item.end > first;
+  }
+
+  function onVirtualScroll(event: UIEvent<HTMLDivElement>) {
+    const box = event.currentTarget;
+    const nextStart = startAt(box.scrollTop, headOffset);
+    // Before a focused row scrolls out of the window and unmounts, park focus on the
+    // scroll box so it never falls back to <body>.
+    const active = typeof document === 'undefined' ? null : document.activeElement;
+    if (active && active !== box && box.contains(active)) {
+      const rowIndex = Number(active.closest('tr[aria-rowindex]')?.getAttribute('aria-rowindex'));
+      if (rowIndex >= 2 && !isDrawn(rowIndex - 2, windowAt(nextStart))) {
+        box.focus({ preventScroll: true });
+      }
+    }
+    setStartItem(nextStart);
+  }
+
+  // Phone cards with virtualRows: cards vary in height, so add them in batches as the
+  // reader nears the end instead of windowing.
+  const cardBatching = virtualRows && showCards && !loading;
+  const [cardLimit, setCardLimit] = useState(CARD_BATCH);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const moreCards = cardBatching && cardLimit < rows.length;
+  useEffect(() => {
+    if (!moreCards) return;
+    if (typeof IntersectionObserver !== 'function') {
+      setCardLimit(Number.POSITIVE_INFINITY);
+      return;
+    }
+    const sentinel = sentinelRef.current;
+    if (!sentinel) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setCardLimit((limit) => limit + CARD_BATCH);
+        }
+      },
+      { rootMargin: CARD_ROOT_MARGIN },
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [moreCards, cardLimit]);
 
   // Column resizing. Widths live in state (seeded from each column's `width`) unless the
   // app controls them with `columnWidths`.
@@ -261,7 +423,7 @@ export function Table<T>({
   }
 
   const selectedSet = new Set(selectedIds);
-  const allRowIds = rows.map(getRowId);
+  const allRowIds = useMemo(() => rows.map(getRowId), [rows, getRowId]);
   const selectedCount = allRowIds.filter((id) => selectedSet.has(id)).length;
   const allSelected = rows.length > 0 && selectedCount === rows.length;
   const someSelected = selectedCount > 0 && !allSelected;
@@ -297,10 +459,11 @@ export function Table<T>({
     }
     anchorRef.current = id;
     shiftRef.current = false;
+    const known = new Set(allRowIds);
     onSelectionChange(
       allRowIds
         .filter((rowId) => next.has(rowId))
-        .concat(Array.from(next).filter((rowId) => !allRowIds.includes(rowId))),
+        .concat(Array.from(next).filter((rowId) => !known.has(rowId))),
     );
   }
 
@@ -379,7 +542,16 @@ export function Table<T>({
     );
   }
 
-  function renderRow(row: T) {
+  /** Row style: fixed height in virtual mode, pointer cursor when rows are clickable. */
+  const virtualRowStyle: CSSProperties = { blockSize: rowHeight };
+  const rowStyle: CSSProperties | undefined = virtualTable
+    ? { ...virtualRowStyle, ...(onRowClick ? { cursor: 'pointer' } : {}) }
+    : onRowClick
+      ? { cursor: 'pointer' }
+      : undefined;
+
+  /** `rowIndex` is the 1-based aria-rowindex, given only in virtual mode. */
+  function renderRow(row: T, rowIndex?: number) {
     const id = getRowId(row);
     const selected = selectedSet.has(id);
     return (
@@ -387,7 +559,8 @@ export function Table<T>({
         key={id}
         className={cx(selected && 'sl-table__row--selected')}
         onClick={onRowClick ? () => onRowClick(row) : undefined}
-        style={onRowClick ? { cursor: 'pointer' } : undefined}
+        style={rowStyle}
+        aria-rowindex={rowIndex}
       >
         {selectable && (
           <td
@@ -415,6 +588,94 @@ export function Table<T>({
       </tr>
     );
   }
+
+  function renderGroupHeader(group: TableGroup<T>, rowIndex?: number) {
+    return (
+      <tr
+        className="sl-table__group-header"
+        aria-rowindex={rowIndex}
+        style={virtualTable ? virtualRowStyle : undefined}
+      >
+        <th scope="rowgroup" colSpan={columnCount} className="sl-table__group-cell">
+          <span className="sl-table-group-header">
+            <span>{group.label}</span>
+            {group.summary !== undefined && (
+              <span className="sl-table-group-header__summary sl-tabular">{group.summary}</span>
+            )}
+          </span>
+        </th>
+      </tr>
+    );
+  }
+
+  /** An aria-hidden row that stands in for `count` rows that aren't drawn. */
+  function renderSpacer(key: string, count: number) {
+    if (count <= 0) return null;
+    const size: CSSProperties = { blockSize: count * rowHeight };
+    return (
+      <tr key={key} aria-hidden="true" className="sl-table__spacer" style={size}>
+        <td colSpan={columnCount} style={size} />
+      </tr>
+    );
+  }
+
+  function renderVirtualBodies() {
+    const { first, last } = windowAt(startItem);
+    if (!groupItems) {
+      return (
+        <tbody>
+          {renderSpacer(`${groupIdPrefix}-spacer-top`, first)}
+          {rows.slice(first, last).map((row, offset) => renderRow(row, first + offset + 2))}
+          {renderSpacer(`${groupIdPrefix}-spacer-bottom`, itemCount - last)}
+        </tbody>
+      );
+    }
+    // Start at the header of the group the window opens in, so every drawn row sits
+    // in its rowgroup under its <th scope="rowgroup">.
+    const firstItem = groupItems[first];
+    const top = firstItem?.kind === 'row' ? firstItem.header : first;
+    const bodies: ReactNode[] = [];
+    for (let header = top; header < last;) {
+      const item = groupItems[header];
+      if (item?.kind !== 'group') break;
+      const from = Math.max(header + 1, first);
+      const to = Math.min(item.end, last);
+      const rowsInGroup: ReactNode[] = [];
+      for (let index = from; index < to; index += 1) {
+        const rowItem = groupItems[index];
+        if (rowItem?.kind === 'row') rowsInGroup.push(renderRow(rowItem.row, index + 2));
+      }
+      bodies.push(
+        <tbody key={item.group.id} className="sl-table__group">
+          {renderGroupHeader(item.group, header + 2)}
+          {renderSpacer(`${groupIdPrefix}-gap`, from - header - 1)}
+          {rowsInGroup}
+        </tbody>,
+      );
+      header = item.end;
+    }
+    const spacerBody = (key: string, count: number) =>
+      count > 0 ? (
+        <tbody key={key} aria-hidden="true" className="sl-table__spacer-group">
+          {renderSpacer(key, count)}
+        </tbody>
+      ) : null;
+    return (
+      <>
+        {spacerBody(`${groupIdPrefix}-spacer-top`, top)}
+        {bodies}
+        {spacerBody(`${groupIdPrefix}-spacer-bottom`, itemCount - last)}
+      </>
+    );
+  }
+
+  // Phone cards with virtualRows: only the first `cardLimit` rows, counted across groups.
+  let cardsLeft = cardBatching ? cardLimit : Number.POSITIVE_INFINITY;
+  const takeCards = (groupRows: readonly T[]) => {
+    const shown = cardsLeft >= groupRows.length ? groupRows : groupRows.slice(0, cardsLeft);
+    cardsLeft -= shown.length;
+    return shown;
+  };
 
   return (
     <div
@@ -452,6 +713,7 @@ export function Table<T>({
               ))
             : groups
               ? groups.map((group) => {
+                  if (cardsLeft <= 0) return null;
                   const headerId = `${groupIdPrefix}-${group.id}`;
                   return (
                     <div
@@ -471,24 +733,38 @@ export function Table<T>({
                         )}
                       </div>
                       <div role="list" className="sl-table-cards__list">
-                        {group.rows.map(renderCard)}
+                        {takeCards(group.rows).map(renderCard)}
                       </div>
                     </div>
                   );
                 })
-              : rows.map(renderCard)}
+              : takeCards(rows).map(renderCard)}
         </div>
       ) : (
-        <div className="sl-table-scroll">
+        <div
+          ref={scrollRef}
+          className={cx('sl-table-scroll', virtualTable && 'sl-table-scroll--virtual')}
+          {...(virtualTable
+            ? {
+                role: 'region',
+                'aria-label': ariaLabel,
+                tabIndex: 0,
+                style: { blockSize: height },
+                onScroll: onVirtualScroll,
+              }
+            : {})}
+        >
           <table
             aria-label={ariaLabel}
+            aria-rowcount={windowed ? itemCount + 1 : undefined}
             className={cx(
               'sl-table',
               stickyHeader && 'sl-table--sticky',
               anyResizable && 'sl-table--resizable',
+              virtualTable && 'sl-table--virtual',
             )}
           >
-            {anyResizable && (
+            {(anyResizable || virtualTable) && (
               <colgroup>
                 {selectable && <col style={{ inlineSize: '3rem' }} />}
                 {columns.map((col) => {
@@ -503,8 +779,8 @@ export function Table<T>({
                 {rowActions && <col style={{ inlineSize: '4rem' }} />}
               </colgroup>
             )}
-            <thead>
-              <tr>
+            <thead ref={theadRef}>
+              <tr aria-rowindex={windowed ? 1 : undefined}>
                 {selectable && (
                   <th scope="col" style={{ inlineSize: '3rem' }}>
                     <Checkbox
@@ -595,11 +871,12 @@ export function Table<T>({
                 )}
               </tr>
             </thead>
-            {(loading || !groups) && (
+            {windowed && renderVirtualBodies()}
+            {(loading || !groups) && !windowed && (
               <tbody>
                 {loading
                   ? Array.from({ length: skeletonRows }, (_, rowIdx) => (
-                      <tr key={`sk-${rowIdx}`}>
+                      <tr key={`sk-${rowIdx}`} style={virtualTable ? virtualRowStyle : undefined}>
                         {selectable && (
                           <td>
                             <Skeleton variant="rect" width="1.25rem" height="1.25rem" />
@@ -617,29 +894,22 @@ export function Table<T>({
                         )}
                       </tr>
                     ))
-                  : rows.map(renderRow)}
+                  : rows.map((row) => renderRow(row))}
               </tbody>
             )}
             {!loading &&
+              !virtualTable &&
               groups?.map((group) => (
                 <tbody key={group.id} className="sl-table__group">
-                  <tr className="sl-table__group-header">
-                    <th scope="rowgroup" colSpan={columnCount} className="sl-table__group-cell">
-                      <span className="sl-table-group-header">
-                        <span>{group.label}</span>
-                        {group.summary !== undefined && (
-                          <span className="sl-table-group-header__summary sl-tabular">
-                            {group.summary}
-                          </span>
-                        )}
-                      </span>
-                    </th>
-                  </tr>
-                  {group.rows.map(renderRow)}
+                  {renderGroupHeader(group)}
+                  {group.rows.map((row) => renderRow(row))}
                 </tbody>
               ))}
           </table>
         </div>
+      )}
+      {moreCards && (
+        <div ref={sentinelRef} className="sl-table-cards__sentinel" aria-hidden="true" />
       )}
     </div>
   );

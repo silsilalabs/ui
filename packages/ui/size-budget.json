@@ -108,7 +108,7 @@
     "./stepper": 9216,
     "./styles.css": 21248,
     "./switch": 16384,
-    "./table": 28672,
+    "./table": 32768,
     "./tabs": 37888,
     "./tag": 8960,
     "./tag-input": 10496,

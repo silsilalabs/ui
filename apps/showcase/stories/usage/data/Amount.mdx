@@ -1,0 +1,75 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as DataStories from '../../components/DataAndPickers.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Data display/Amount" />
+
+# Amount
+
+Amount shows a sum of money, formatted for the current locale with `Intl.NumberFormat`. It
+uses tabular digits so columns of amounts line up, and it can colour and sign income and
+expenses. Use it wherever money appears. For a number that isn't money, format it with `Intl`
+and show it in [Text](?path=/docs/usage-foundations-text--docs). For a headline figure with a
+label and trend, put an Amount inside a [Stat](?path=/docs/usage-data-display-stat--docs). For
+entering money, use [MoneyField](?path=/docs/usage-forms-moneyfield--docs).
+
+```tsx
+import { Amount } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Amount } from '@silsilalabs/ui/amount';
+```
+
+## Props
+
+<PropsTable of="Amount" />
+
+`value` is in minor units by default (fils or cents), so `value={1250}` shows 12.50. Pass
+`minorUnits={false}` to give major units. `decimals` sets both how minor units divide and how
+many decimals show.
+
+The sign depends on `tone` and `showSign`. A negative value always gets a minus sign
+(`−`). With `tone="income"` or `"expense"`, `showSign` defaults to `true`: income shows `+` and
+a positive expense shows `−`. With `tone="neutral"` there is no `+` unless you set `showSign`.
+`estimated` adds a leading `~`.
+
+The same rules are available as a function, `formatAmount(value, { locale, ... })`, for places
+that need a string, such as a chart's `formatValue`.
+
+## Examples
+
+<Canvas of={DataStories.KpiAndProgress} />
+
+An expense in a list row:
+
+```tsx
+<ListItem title="Crescent Market" trailing={<Amount value={24850} tone="expense" size="sm" />} />
+```
+
+A large, estimated total in another currency, with its symbol:
+
+```tsx
+<Amount value={1294050} currency="USD" currencyDisplay="symbol" estimated size="lg" />
+```
+
+Whole dirhams from an API that sends major units:
+
+```tsx
+<Amount value={4825} minorUnits={false} decimals={0} />
+```
+
+## Accessibility
+
+- Renders a `<span>` with the formatted text, so screen readers read the amount as written.
+- The minus sign is the Unicode minus (`−`), which most screen readers read as "minus".
+- Colour is not the only signal: income and expense also get a `+` or `−` unless you turn
+  `showSign` off. If you do, say "income" or "expense" in nearby text.
+- Apps can adjust the colours through `--sl-amount-income` and `--sl-amount-expense`; they fall
+  back to the success and danger text colours.
+
+## Arabic and right-to-left
+
+- The number is formatted with `ar-AE` when the locale is `ar`, and `en-AE` otherwise, so the
+  currency position and separators follow the locale.
+- The `<span>` always has `dir="ltr"`, so the sign, number and currency code stay in one
+  readable run inside Arabic text.
+- `currency` defaults to `AED` in both languages; pass the record's own currency.

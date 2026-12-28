@@ -12,11 +12,17 @@ export interface SegmentedOption<T extends string = string> {
 }
 
 export interface SegmentedControlProps<T extends string = string> {
+  /** Segments to show, in order. */
   readonly options: readonly SegmentedOption<T>[];
+  /** Value of the selected segment. */
   readonly value: T;
+  /** Called with the value of the segment picked by click or arrow key. */
   readonly onChange: (value: T) => void;
+  /** Accessible name for the group, such as "Period". */
   readonly 'aria-label': string;
+  /** Stretch to the container's width, with the segments sharing the space. */
   readonly fullWidth?: boolean;
+  /** Extra class for the group element. */
   readonly className?: string;
 }
 

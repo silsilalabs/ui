@@ -56,15 +56,20 @@ function readSystemDark(): boolean {
 }
 
 export interface ThemeProviderProps extends Omit<HTMLAttributes<HTMLDivElement>, 'dir'> {
+  /** Built-in brand for the accent colours. Defaults to `neutral`. */
   readonly brand?: BrandName;
   /**
    * The app's own brand from `defineBrand`. Takes the place of `brand` for
    * `data-brand`, and its CSS is added to the page.
    */
   readonly customBrand?: CustomBrand;
+  /** `light`, `dark`, `black`, or `system` to follow the device setting. Defaults to `light`. */
   readonly theme?: ThemePreference;
+  /** Language for built-in strings, dates and numbers. Defaults to `en`. */
   readonly locale?: Locale;
+  /** Text direction. Defaults to `rtl` for Arabic and `ltr` otherwise. */
   readonly direction?: Direction;
+  /** Sets data-reduced-motion, which turns off library animations even when the device allows motion. */
   readonly reducedMotion?: boolean;
   /**
    * Sets data-density. 'compact' tightens spacing, and shrinks controls to 36px
@@ -81,7 +86,9 @@ export interface ThemeProviderProps extends Omit<HTMLAttributes<HTMLDivElement>,
    * 'scoped' applies them to a wrapper div — ideal for embedded previews and side-by-side comparisons.
    */
   readonly target?: 'document' | 'scoped';
+  /** A ready `Messages` instance, or options such as `app` and `overrides` for the built-in strings. */
   readonly messages?: Messages | Omit<CreateMessagesOptions, 'locale'>;
+  /** The app, or the part of it, to theme. */
   readonly children: ReactNode;
 }
 

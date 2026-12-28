@@ -23,11 +23,17 @@ export interface SidebarGroup {
 }
 
 export interface SidebarProps extends HTMLAttributes<HTMLElement> {
+  /** Logo or app name in the header. Hidden while collapsed. */
   readonly brand?: ReactNode;
+  /** Groups of navigation items, each with an optional label. */
   readonly groups: readonly SidebarGroup[];
+  /** Content pinned to the bottom, such as a sign-out button. Hidden while collapsed. */
   readonly footer?: ReactNode;
+  /** Shows icons only, with each label in a native `title` tooltip. Defaults to `false`. */
   readonly collapsed?: boolean;
+  /** Shows a collapse button in the header and calls this when it is pressed. */
   readonly onToggleCollapse?: () => void;
+  /** Name of the navigation landmark. Defaults to the "Main navigation" message. */
   readonly 'aria-label'?: string;
 }
 

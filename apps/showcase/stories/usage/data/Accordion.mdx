@@ -1,0 +1,81 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as DataStories from '../../components/DataAndPickers.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Data display/Accordion" />
+
+# Accordion
+
+An Accordion is a stack of sections whose content opens and closes under a heading. Use it for
+questions and answers, or for settings and details that most people skip. Don't hide content
+that most people need; show it on the page. For switching between views of the same space, use
+[Tabs](?path=/docs/usage-navigation-tabs--docs). For details that stay open next to the content,
+use a [Drawer](?path=/docs/usage-overlays-drawer--docs).
+
+```tsx
+import { Accordion } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Accordion } from '@silsilalabs/ui/accordion';
+```
+
+## Props
+
+<PropsTable of="Accordion" />
+
+Each item is `{ id, title, content, disabled? }`. Only one section is open at a time unless
+`allowsMultipleExpanded` is set.
+
+The accordion manages its own state by default; set the first open sections with
+`defaultExpandedKeys`. To control it, pass `expandedKeys` and update them in
+`onExpandedChange`, which gets the ids of the open sections as a string array. Accordion
+doesn't take native HTML props; only `className` is passed on.
+
+## Examples
+
+<Canvas of={DataStories.ListsFeedsAndAccordion} />
+
+Questions and answers, with the first one open:
+
+```tsx
+<Accordion
+  defaultExpandedKeys={['export']}
+  items={[
+    { id: 'export', title: 'How do I export my data?', content: 'Open Settings, then Export.' },
+    { id: 'delete', title: 'Can I delete my account?', content: 'Yes, from Settings > Account.' },
+  ]}
+/>
+```
+
+Controlled, several open at once, under an `h2`:
+
+```tsx
+const [open, setOpen] = useState<string[]>([]);
+
+<Accordion
+  headingLevel={3}
+  allowsMultipleExpanded
+  expandedKeys={open}
+  onExpandedChange={setOpen}
+  items={sections}
+/>;
+```
+
+## Accessibility
+
+- Built on React Aria's `DisclosureGroup`. Each trigger is a `<button>` inside a heading (`h3`
+  by default; set `headingLevel` to fit the page outline).
+- The trigger has `aria-expanded` and `aria-controls`. The panel has `role="group"` and is
+  labelled by its trigger.
+- Enter and Space open and close a section. Tab moves between triggers and into open content.
+- Closed panels use `hidden="until-found"`, so in browsers that support it, find-in-page can
+  open a section to show a match.
+- Triggers are at least 44px tall and show `--sl-focus-ring` when focused from the keyboard.
+- The chevron turn and the opening animation use the motion duration tokens, which drop to near
+  zero when reduced motion is on.
+
+## Arabic and right-to-left
+
+- The title is aligned to the start and the chevron sits at the end, so in Arabic the title is
+  on the right and the chevron on the left.
+- The chevron points down and turns up when open, so it doesn't need to flip.
+- Pass Arabic titles and content yourself; the accordion has no built-in text.

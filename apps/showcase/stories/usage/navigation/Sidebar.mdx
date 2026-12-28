@@ -1,0 +1,105 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as NavStories from '../../components/NavigationAndShell.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Navigation/Sidebar" />
+
+# Sidebar
+
+Sidebar is the vertical navigation of an app on wide screens: grouped items with icons,
+optional badges, a brand at the top and a footer at the bottom. `Navbar` is the same component
+under another name. [AppShell](?path=/docs/usage-navigation-appshell--docs) already renders a
+Sidebar on screens 1024px and wider, so use Sidebar on its own only when you build your own
+layout.
+
+On phones, use [BottomNav](?path=/docs/usage-navigation-bottomnav--docs). For a row of links in
+a website header, use [NavLink](?path=/docs/usage-navigation-navlink--docs).
+
+```tsx
+import { Sidebar, Navbar } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Sidebar, Navbar } from '@silsilalabs/ui/sidebar';
+```
+
+## Props
+
+### Sidebar
+
+<PropsTable of="Sidebar" />
+
+### Navbar
+
+<PropsTable of="Navbar" />
+
+Each item in `groups[].items` needs an `id`, a `label` and a Lucide `icon`. An item with `href`
+renders a link; without it, a button that runs `onClick`. Set `active` on the item for the
+page being shown, and `badge` for a count.
+
+The collapse button only shows when you pass `onToggleCollapse`. Sidebar doesn't keep the
+collapsed state: hold it in your app and pass it back as `collapsed`.
+
+## Examples
+
+<Canvas of={NavStories.SidebarVariants} />
+
+Two groups with a sign-out button in the footer:
+
+```tsx
+<Sidebar
+  brand={<Logo brand="qadr" variant="lockup" size="sm" adaptive />}
+  groups={[
+    {
+      id: 'main',
+      label: 'Workspace',
+      items: [
+        { id: 'home', label: 'Home', icon: Home, href: '/', active: true },
+        { id: 'activity', label: 'Activity', icon: List, href: '/activity', badge: 3 },
+      ],
+    },
+    {
+      id: 'system',
+      label: 'System',
+      items: [{ id: 'settings', label: 'Settings', icon: Settings, href: '/settings' }],
+    },
+  ]}
+  footer={
+    <Button variant="secondary" size="sm" fullWidth onClick={signOut}>
+      Sign out
+    </Button>
+  }
+/>
+```
+
+A sidebar that people can collapse to icons:
+
+```tsx
+const [collapsed, setCollapsed] = useState(false);
+
+<Sidebar groups={groups} collapsed={collapsed} onToggleCollapse={() => setCollapsed((c) => !c)} />;
+```
+
+## Accessibility
+
+- Renders an `<aside>` with a `<nav>` inside. The nav is named by `aria-label`, or the
+  "Main navigation" message by default. Give each Sidebar on a page its own name.
+- The active item gets `aria-current="page"` and a coloured bar at its start edge, so the
+  state doesn't rely on colour alone.
+- Items are at least 44px tall on touch screens and show the standard focus ring.
+- When collapsed, the label text is not rendered; each item's name comes from its `title`
+  attribute, which also shows as a native tooltip. Group labels, badges, the brand and the
+  footer are hidden too.
+- The collapse button's name is the "Main navigation" message, and it doesn't set
+  `aria-expanded`.
+- An item's `onClick` gets no event, so it can't cancel a link. With a client-side router,
+  either let the router handle the `href` clicks or leave out `href` and navigate in
+  `onClick`.
+- Your app still sets `active` on the right item for the current route.
+
+## Arabic and right-to-left
+
+- The layout uses logical CSS. In Arabic the sidebar border, the active bar and the badges
+  follow the text direction, so the active bar sits on the right edge of the item.
+- The collapse button's panel icon flips in right-to-left.
+- The default landmark name comes from the `nav.main` message ("التنقل الرئيسي" in Arabic).
+- Item and group labels are your own strings: pass Arabic ones when the locale is Arabic.
+  Badges show the value you pass as is, so format numbers for the locale first if needed.

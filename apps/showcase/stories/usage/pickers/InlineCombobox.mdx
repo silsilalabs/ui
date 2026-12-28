@@ -1,0 +1,90 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as TableEditingStories from '../../components/TableEditing.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Pickers/InlineCombobox" />
+
+# InlineCombobox
+
+An InlineCombobox edits one value in place, such as a transaction's category inside a
+[Table](?path=/docs/usage-data-display-table--docs) cell. It reads as plain text until it is
+hovered or focused. It filters as people type and saves only when they pick an option.
+
+In a form with a visible label, use a [Combobox](?path=/docs/usage-pickers-combobox--docs) or a
+[Select](?path=/docs/usage-pickers-select--docs) instead.
+
+```tsx
+import { InlineCombobox } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { InlineCombobox } from '@silsilalabs/ui/inline-combobox';
+```
+
+## Props
+
+<PropsTable of="InlineCombobox" />
+
+`aria-label` is required, because a table cell has no visible label. Name the row in it, for
+example "Category for Carrefour".
+
+Typing alone never saves. `onChange` is called only when people pick an option that differs
+from `value`. Escape puts the old value back. The list opens as soon as the field gets focus.
+Other React Aria ComboBox props, such as `id`, `data-*` attributes and `onOpenChange`, are passed
+to the root element.
+
+## Examples
+
+<Canvas of={TableEditingStories.RangeSelectAndInlineEdit} />
+
+A category picker in a Table column. Each cell saves its own row:
+
+```tsx
+const columns: TableColumn<Txn>[] = [
+  { id: 'payee', header: 'Payee', cell: (row) => row.payee, primary: true },
+  {
+    id: 'category',
+    header: 'Category',
+    cell: (row) => (
+      <InlineCombobox
+        aria-label={`Category for ${row.payee}`}
+        options={categories}
+        value={row.category}
+        onChange={(category) => saveCategory(row.id, category)}
+      />
+    ),
+  },
+];
+```
+
+Put a colour dot or an icon before the text with `leading`. Keep it decorative, since the
+option label already says what it is:
+
+```tsx
+<InlineCombobox
+  aria-label="Category for Talabat"
+  leading={<Icon icon={UtensilsCrossed} size="xs" tone="muted" />}
+  options={categories}
+  defaultValue="dining"
+/>
+```
+
+## Accessibility
+
+- Built on React Aria's ComboBox. The input has the `combobox` role and is named by
+  `aria-label`. The chevron button gets the same name.
+- The list is a `listbox` of `option`s. Arrow keys move, Enter picks, and Escape closes the
+  list and puts the old value back. When nothing matches, the list shows the "No results"
+  message.
+- The control is at least 44px tall, and the chevron button is 44px wide. The chevron fades in
+  on hover and focus, and is always shown on touch screens that can't hover.
+- The input hides its own outline, so the whole control shows `--sl-focus-ring` when focused
+  from the keyboard.
+- The app must write an `aria-label` that says which row the value belongs to, so screen reader
+  users can tell the cells apart.
+
+## Arabic and right-to-left
+
+- In Arabic, `leading` and the text sit on the right and the chevron on the left. Padding uses
+  logical CSS properties, and the list opens aligned to the start of the field.
+- The default placeholder comes from the `input.selectPlaceholder` message ("اختر خيارًا"),
+  and the empty list text from `empty.noResults.title` ("لا توجد نتائج").
+- Pass `aria-label` and option labels in Arabic for Arabic screens.

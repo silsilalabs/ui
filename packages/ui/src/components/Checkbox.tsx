@@ -8,8 +8,11 @@ import { Icon } from '../foundations/Icon.js';
 import { cx } from '../lib/variants.js';
 
 export interface CheckboxProps extends Omit<AriaCheckboxProps, 'children'> {
+  /** Text next to the box. */
   readonly label?: ReactNode;
+  /** Smaller text under the label. */
   readonly description?: ReactNode;
+  /** Error message under the checkbox. Also marks it invalid unless `isInvalid` is set. */
   readonly error?: ReactNode;
   readonly className?: string;
 }

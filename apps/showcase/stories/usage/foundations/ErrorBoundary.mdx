@@ -1,0 +1,88 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ErrorBoundaryStories from '../../components/ErrorBoundary.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Foundations/ErrorBoundary" />
+
+# ErrorBoundary
+
+ErrorBoundary catches errors thrown while its children render, and shows
+[ErrorState](?path=/docs/usage-feedback-errorstate--docs) with a "Try again" button instead of a
+blank screen. Wrap each screen, and any panel that can fail on its own, so one broken part doesn't
+take down the rest. React boundaries don't catch errors in event handlers, timers or promises;
+handle those where they happen and show an
+[InlineMessage](?path=/docs/usage-feedback-inlinemessage--docs) or a
+[Toast](?path=/docs/usage-feedback-toast--docs).
+
+```tsx
+import { ErrorBoundary } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { ErrorBoundary } from '@silsilalabs/ui/error-boundary';
+```
+
+## Props
+
+<PropsTable of="ErrorBoundary" />
+
+Without `fallback`, it shows `ErrorState` with `fallbackProps` (such as `title`, `description` or
+`headingLevel`) and wires its retry button to reset the boundary. A `fallback` element replaces
+that. A `fallback` function gets `{ error, reset }`, so your own UI can retry. Resetting renders
+the children again and then calls `onReset`. When any value in `resetKeys` changes while the
+error shows, the boundary resets by itself.
+
+## Examples
+
+<Canvas of={ErrorBoundaryStories.CatchesRenderErrors} />
+
+A screen that reports errors and clears them when the route changes:
+
+```tsx
+<ErrorBoundary
+  resetKeys={[location.pathname]}
+  onError={(error, info) => logError(error, info.componentStack)}
+  fallbackProps={{ headingLevel: 1 }}
+>
+  <BudgetScreen />
+</ErrorBoundary>
+```
+
+A panel that reloads its data before it tries again:
+
+```tsx
+<ErrorBoundary onReset={() => refetch()} fallbackProps={{ headingLevel: 2 }}>
+  <SpendingChart />
+</ErrorBoundary>
+```
+
+Your own fallback, with the error and `reset`:
+
+```tsx
+<ErrorBoundary
+  fallback={({ reset }) => (
+    <Stack gap="2">
+      <Text>This chart couldn't load.</Text>
+      <Button onClick={reset}>Try again</Button>
+    </Stack>
+  )}
+>
+  <SpendingChart />
+</ErrorBoundary>
+```
+
+## Accessibility
+
+- ErrorBoundary renders nothing of its own until an error happens.
+- The default `ErrorState` has `role="alert"`, so the error is announced when it appears.
+- Set `fallbackProps.headingLevel` to fit the page outline: `1` for a whole screen, `2` or `3`
+  for a panel. It defaults to `3`.
+- "Try again" is a [Button](?path=/docs/usage-actions-button--docs), with its 44px target and
+  focus ring.
+- Focus doesn't move on its own. If the error replaced the part that had focus, the app may want
+  to move focus to the error's heading.
+
+## Arabic and right-to-left
+
+- The default title, text and button come from `@silsilalabs/messages`: `error.title` ("Something
+  went wrong"), `error.generic` and `action.retry` ("Try again"), all with Arabic translations.
+- The default `ErrorState` is centred, so it looks the same in both directions.
+- Your own `fallback` and `fallbackProps` text must be translated by the app.

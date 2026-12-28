@@ -6,6 +6,7 @@ export type SpaceScale = '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8';
 const stackVariants = variants({
   base: 'sl-stack',
   variants: {
+    /** Space between children, on the spacing scale. Defaults to `4`. */
     gap: {
       '0': 'sl-gap-0',
       '1': 'sl-gap-1',
@@ -17,6 +18,7 @@ const stackVariants = variants({
       '7': 'sl-gap-7',
       '8': 'sl-gap-8',
     },
+    /** Padding on every side, on the spacing scale. No padding when unset. */
     padding: {
       '0': 'sl-pad-0',
       '1': 'sl-pad-1',
@@ -28,12 +30,14 @@ const stackVariants = variants({
       '7': 'sl-pad-7',
       '8': 'sl-pad-8',
     },
+    /** How children line up across the stack (`align-items`). Defaults to `stretch`. */
     align: {
       start: 'sl-align-start',
       center: 'sl-align-center',
       end: 'sl-align-end',
       stretch: 'sl-align-stretch',
     },
+    /** How children spread along the stack (`justify-content`). Defaults to `start`. */
     justify: {
       start: 'sl-justify-start',
       center: 'sl-justify-center',
@@ -53,6 +57,7 @@ export type StackElement =
 
 export interface StackProps
   extends HTMLAttributes<HTMLElement>, VariantProps<typeof stackVariants> {
+  /** The HTML element to render. */
   readonly as?: StackElement;
 }
 

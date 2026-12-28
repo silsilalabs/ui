@@ -20,17 +20,27 @@ import { TopLayerPopover } from '../lib/TopLayerPopover.js';
 import { CalendarBody, safeParseDate, type DateRangeValue } from './Calendar.js';
 
 export interface DatePickerProps {
+  /** Visible label above the field. Without one, the field is named by the "Choose date" message. */
   readonly label?: ReactNode;
+  /** Help text under the field. Hidden while `error` is shown. */
   readonly hint?: ReactNode;
+  /** Error message under the field. Marks the field invalid and is announced. */
   readonly error?: ReactNode;
   /** ISO date string 'YYYY-MM-DD'. */
   readonly value?: string | null;
+  /** Date shown at first, as `YYYY-MM-DD` (uncontrolled). */
   readonly defaultValue?: string;
+  /** Called with the date as `YYYY-MM-DD`, or `null` when it is cleared. */
   readonly onChange?: (isoDate: string | null) => void;
+  /** Earliest date that can be picked, as `YYYY-MM-DD`. */
   readonly minValue?: string;
+  /** Latest date that can be picked, as `YYYY-MM-DD`. */
   readonly maxValue?: string;
+  /** Marks the field as required and shows an asterisk after the label. */
   readonly required?: boolean;
+  /** Stops typing and opening the calendar. */
   readonly disabled?: boolean;
+  /** Extra class for the field wrapper. */
   readonly className?: string;
 }
 
@@ -121,16 +131,27 @@ DatePicker.displayName = 'DatePicker';
 export type { DateRangeValue };
 
 export interface DateRangePickerProps {
+  /** Visible label above the field. Without one, the field is named by the "Choose date" message. */
   readonly label?: ReactNode;
+  /** Help text under the field. Hidden while `error` is shown. */
   readonly hint?: ReactNode;
+  /** Error message under the field. Marks the field invalid and is announced. */
   readonly error?: ReactNode;
+  /** Picked range as `YYYY-MM-DD` strings (controlled), or `null` for none. */
   readonly value?: DateRangeValue | null;
+  /** Range shown at first (uncontrolled). */
   readonly defaultValue?: DateRangeValue;
+  /** Called with the range, or `null` when it is cleared. */
   readonly onChange?: (range: DateRangeValue | null) => void;
+  /** Earliest date that can be picked, as `YYYY-MM-DD`. */
   readonly minValue?: string;
+  /** Latest date that can be picked, as `YYYY-MM-DD`. */
   readonly maxValue?: string;
+  /** Marks the field as required and shows an asterisk after the label. */
   readonly required?: boolean;
+  /** Stops typing and opening the calendar. */
   readonly disabled?: boolean;
+  /** Extra class for the field wrapper. */
   readonly className?: string;
 }
 

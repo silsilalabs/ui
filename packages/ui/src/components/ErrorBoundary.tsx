@@ -8,6 +8,7 @@ export interface ErrorBoundaryFallbackProps {
 }
 
 export interface ErrorBoundaryProps {
+  /** The content to protect. */
   readonly children: ReactNode;
   /**
    * What to show after a render error. Defaults to `ErrorState` with a "Try again"

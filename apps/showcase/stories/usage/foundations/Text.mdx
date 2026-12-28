@@ -1,0 +1,80 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as TypographyStories from '../../foundations/Typography.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Foundations/Text" />
+
+# Text
+
+Text sets body copy, labels and captions in the shared type scale and colour roles, so you don't
+style paragraphs by hand. For titles and section headings use
+[Heading](?path=/docs/usage-foundations-heading--docs). For money, use
+[Amount](?path=/docs/usage-data-display-amount--docs), which formats the number for you.
+
+```tsx
+import { Text } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Text } from '@silsilalabs/ui/text';
+```
+
+## Props
+
+<PropsTable of="Text" />
+
+Text renders a `p` unless you set `as`, so set `as="span"` when it sits inside a line of other
+content, such as in a button row or a table cell. With no props it is `body` size, `regular`
+weight and the `default` colour. `tone="inherit"` takes the colour of its parent, for text inside
+a coloured banner. `truncate` keeps the text on one line, so the parent needs a set width (a flex
+child with room to shrink, or a `maxInlineSize`).
+
+## Examples
+
+<Canvas of={TypographyStories.TypeScale} />
+
+A label with a muted caption under it:
+
+```tsx
+<Stack gap="1">
+  <Text variant="label" weight="semibold">
+    Groceries
+  </Text>
+  <Text variant="caption" tone="muted">
+    Updated 2 minutes ago
+  </Text>
+</Stack>
+```
+
+Numbers in a column line up with `tabular`:
+
+```tsx
+<Text as="span" variant="label" tabular align="end">
+  {format.number(1240.5)}
+</Text>
+```
+
+A long name in a narrow row, cut with an ellipsis and with the full name kept in `title`:
+
+```tsx
+<Text as="span" truncate title={account.name} style={{ maxInlineSize: '12rem' }}>
+  {account.name}
+</Text>
+```
+
+## Accessibility
+
+- Renders the element you choose with `as` (`p` by default). Pick the one that fits the meaning,
+  such as `strong` for importance, `label` for a form label or `dt` and `dd` in a description
+  list.
+- Tones change only the colour, and colour alone doesn't carry meaning. Say "Over budget" in
+  words, not only in `danger` red.
+- Truncated text is cut on screen only; screen readers still read all of it. Give sighted people
+  a way to see the rest too, such as a `title`, a details page or a wrap on larger screens.
+
+## Arabic and right-to-left
+
+- `align="start"` and `align="end"` follow the text direction, so they flip in Arabic. Leave
+  `align` unset to inherit.
+- The UI font stack includes Noto Sans Arabic and IBM Plex Sans Arabic, so Arabic text gets an
+  Arabic font.
+- Text has no strings of its own. Pass Arabic copy, and format numbers and dates with
+  `useFormatter()` so they follow the locale.

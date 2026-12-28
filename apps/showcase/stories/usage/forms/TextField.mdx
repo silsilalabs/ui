@@ -1,0 +1,90 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as FormStories from '../../components/Forms.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Forms/TextField" />
+
+# TextField
+
+TextField is a one-line text input with a label, hint and error: names, emails, references,
+short notes. It is a native `<input>` inside the library's field frame, so every input
+attribute works.
+
+Several fields build on it. Use [TextArea](?path=/docs/usage-forms-textarea--docs) for longer
+text, [MoneyField](?path=/docs/usage-forms-moneyfield--docs) for amounts,
+[NumberField](?path=/docs/usage-forms-numberfield--docs) for counts,
+[PasswordField](?path=/docs/usage-forms-passwordfield--docs),
+[SearchField](?path=/docs/usage-forms-searchfield--docs) and
+[PhoneField](?path=/docs/usage-forms-phonefield--docs) for those kinds of input.
+
+```tsx
+import { TextField } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { TextField } from '@silsilalabs/ui/text-field';
+```
+
+## Props
+
+<PropsTable of="TextField" />
+
+The `ref`, `className` and all native attributes go to the `<input>`. Use `containerClassName`
+to style the outer wrapper. Without an `id`, one is generated to tie the label, hint and error
+to the input. `loading` replaces `trailing` with a spinner while it is on.
+
+## Examples
+
+<Canvas of={FormStories.InteractiveValidatedForm} />
+
+An email field with an error from validation:
+
+```tsx
+<TextField
+  label="Email"
+  type="email"
+  autoComplete="email"
+  required
+  value={email}
+  onChange={(e) => setEmail(e.target.value)}
+  error={errors['email']}
+/>
+```
+
+An optional field with a hint:
+
+```tsx
+<TextField label="Reference" optional hint="Shown on the receipt." name="reference" />
+```
+
+Content inside the field, and a spinner while a check runs:
+
+```tsx
+<TextField
+  label="Username"
+  leading="@"
+  loading={checking}
+  value={username}
+  onChange={(e) => setUsername(e.target.value)}
+/>
+```
+
+## Accessibility
+
+- The label is a real `<label>` tied to the input, so tapping it focuses the field.
+- `error` sets `aria-invalid="true"` on the input, links the message with `aria-describedby`
+  and announces it with `role="alert"`. Without an error, `hint` is linked instead. Your own
+  `aria-describedby` is kept and comes first.
+- `required` sets the native `required` attribute and adds a hidden "Required" to the label.
+- The field frame is at least 44px tall. Focus shows on the whole frame with the focus ring
+  colour, and in red while there is an error.
+- The `loading` spinner is decorative. If a check takes a while, say what is happening in the
+  `hint`.
+
+## Arabic and right-to-left
+
+- Text, the label and the hint align to the start. `leading` sits at the start of the field
+  and `trailing` at the end, so they swap sides in Arabic.
+- The input follows the page direction. For values that are always left to right, such as an
+  email address or a code, pass `dir="ltr"`.
+- The required and optional words come from `a11y.required` and `a11y.optional` in
+  `@silsilalabs/messages`, with Arabic translations. Pass your own label, hint and error in the
+  reader's language.

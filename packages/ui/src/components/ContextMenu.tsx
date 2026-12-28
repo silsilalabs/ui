@@ -34,9 +34,11 @@ export interface ContextMenuProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   readonly label?: string;
   /** Long-press time for touch, in milliseconds. */
   readonly longPressDelay?: number;
+  /** Stops the menu from opening. */
   readonly disabled?: boolean;
   /** Called when the menu opens or closes. */
   readonly onOpenChange?: (open: boolean) => void;
+  /** Class for the menu popover on wider screens. */
   readonly menuClassName?: string;
   /** The area that responds to right-click, long-press, Shift+F10 and the Menu key. */
   readonly children: ReactNode;

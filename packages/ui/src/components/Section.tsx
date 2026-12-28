@@ -9,6 +9,7 @@ export type SectionTitleSize = 'display-lg' | 'display' | 'title';
 export interface SectionProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   /** Short label above the title, such as "Why Sifr". */
   readonly eyebrow?: ReactNode;
+  /** Section title. When set, it also names the section's landmark. */
   readonly title?: ReactNode;
   /** One or two sentences under the title. */
   readonly description?: ReactNode;

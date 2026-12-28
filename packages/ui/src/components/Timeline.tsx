@@ -11,11 +11,14 @@ export interface TimelineItem {
   readonly time?: ReactNode;
   /** Machine-readable time for the `<time>` element, such as an ISO date. */
   readonly dateTime?: string;
+  /** Icon in the marker dot. */
   readonly icon?: LucideIcon;
+  /** Colour of the marker. Defaults to `neutral`. */
   readonly tone?: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
 }
 
 export interface TimelineProps extends Omit<HTMLAttributes<HTMLOListElement>, 'children'> {
+  /** Events in the order they happened. */
   readonly items: readonly TimelineItem[];
   /** Name the list, such as "Order history". */
   readonly 'aria-label'?: string;

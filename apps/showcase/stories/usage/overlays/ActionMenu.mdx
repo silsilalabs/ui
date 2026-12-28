@@ -1,0 +1,99 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as OverlayStories from '../../components/OverlaysAndFeedback.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Overlays/ActionMenu" />
+
+# ActionMenu
+
+An ActionMenu is the "More" button on a row, a card or a screen header. It opens a list of
+actions for that item: edit, copy, delete. On wider screens it is a dropdown menu; on phones
+(under 640px) it opens as a bottom [Sheet](?path=/docs/usage-overlays-sheet--docs).
+
+For the same actions on right-click or long-press, add a
+[ContextMenu](?path=/docs/usage-overlays-contextmenu--docs) as well. For a single main action,
+use a [Button](?path=/docs/usage-actions-button--docs). To pick a value rather than run an
+action, use [Select](?path=/docs/usage-pickers-select--docs).
+
+```tsx
+import { ActionMenu, type ActionMenuItem } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { ActionMenu, type ActionMenuItem } from '@silsilalabs/ui/action-menu';
+```
+
+## Props
+
+<PropsTable of="ActionMenu" />
+
+Each entry in `items` is an `ActionMenuItem`:
+
+- `id` (required): unique within the menu.
+- `label` (required): the item's text. Start with a verb.
+- `onAction` (required): runs when the item is chosen.
+- `icon`: a Lucide icon shown before the label.
+- `tone`: `'default'` or `'danger'`, for destructive actions.
+- `disabled`: shown, but can't be chosen.
+- `shortcut`: a hint at the end of the item, on wider screens only.
+- `separatorBefore`: draws a line above the item, to start a group.
+
+With no `trigger`, the menu draws a ghost icon button with a vertical "more" icon. `title` is
+shown at the top of the menu and as the phone sheet's title, and is added to the button's name
+("More: Primary checking"). `triggerLabel` replaces that name.
+
+## Examples
+
+<Canvas of={OverlayStories.AllOverlaysAndFeedback} />
+
+Actions on an account card, with the destructive one last:
+
+```tsx
+<ActionMenu
+  title="Primary checking"
+  items={[
+    { id: 'edit', label: 'Edit account', icon: Edit, onAction: openEditor },
+    { id: 'copy', label: 'Copy IBAN', icon: Copy, onAction: copyIban },
+    {
+      id: 'delete',
+      label: 'Delete account',
+      icon: Trash2,
+      tone: 'danger',
+      separatorBefore: true,
+      onAction: askToDelete,
+    },
+  ]}
+/>
+```
+
+Your own trigger, for a header with a text button:
+
+```tsx
+<ActionMenu
+  title="Budget"
+  trigger={<Button trailingIcon={ChevronDown}>Options</Button>}
+  items={budgetActions}
+/>
+```
+
+## Accessibility
+
+- On wider screens it uses React Aria's `MenuTrigger` and `Menu`: the trigger opens it with
+  Enter, Space, a click or the arrow keys, arrow keys move between items, typing a letter jumps
+  to an item, and Escape closes it and returns focus to the trigger.
+- The default trigger is named "More" (from `action.more`), or "More: \{title\}" when `title` is
+  set, so a list of rows has distinct names.
+- On phones the items are buttons with `role="menuitem"` inside a `role="menu"` list in a modal
+  sheet, with the sheet's focus trap and close button. Tab moves between them.
+- Items are at least 44px tall and show the focus ring. Disabled items stay visible but can't be
+  chosen.
+- `shortcut` is only a visual hint, and it isn't shown on phones. Bind the key yourself.
+- A custom `trigger` must be a focusable element that forwards its ref, such as a Button.
+- Put destructive items last, after a separator, and confirm them with a
+  [ConfirmDialog](?path=/docs/usage-overlays-confirmdialog--docs).
+
+## Arabic and right-to-left
+
+- On wider screens the menu opens at `bottom end` of the trigger, which is the left edge in
+  Arabic.
+- Icons sit before the label and shortcuts at the end, following the text direction.
+- The default trigger name and the sheet title fall back to `action.more` ("المزيد" in Arabic).
+  Pass `title`, `triggerLabel` and item labels in Arabic yourself.

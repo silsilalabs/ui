@@ -8,11 +8,17 @@ import {
 import { cx } from '../lib/variants.js';
 
 export interface TooltipProps {
+  /** Short text shown in the tooltip. */
   readonly content: ReactNode;
+  /** Side of the trigger to show on. */
   readonly placement?: AriaTooltipProps['placement'];
+  /** Hover time before it opens, in milliseconds. */
   readonly delay?: number;
+  /** Time before it closes after the pointer leaves, in milliseconds. */
   readonly closeDelay?: number;
+  /** Class for the tooltip box. */
   readonly className?: string;
+  /** The focusable element the tooltip is about, such as an IconButton. */
   readonly children: ReactElement;
 }
 

@@ -1,0 +1,72 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ActionStories from '../../components/Actions.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Actions/Fab" />
+
+# Fab
+
+A floating action button (FAB) is the one main action on a phone screen, such as "Add
+transaction". It floats over the content in the bottom corner. Use at most one per screen.
+
+On wider screens, or when the action belongs to a section, use a primary
+[Button](?path=/docs/usage-actions-button--docs) in the layout instead.
+
+```tsx
+import { Fab } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Fab } from '@silsilalabs/ui/fab';
+```
+
+## Props
+
+<PropsTable of="Fab" />
+
+`fixed` defaults to `true`: the button is placed at the bottom end corner of the viewport,
+above the safe area on phones with a home bar. Set `fixed={false}` to place it yourself.
+
+Pass `label` for an extended FAB with visible text. Leave it out for a round icon-only FAB,
+and pass `ariaLabel` instead. `type` defaults to `"button"`.
+
+## Examples
+
+<Canvas of={ActionStories.AllVariantsAndStates} />
+
+An icon-only FAB on a list screen:
+
+```tsx
+<Fab icon={Plus} ariaLabel="Add transaction" onClick={openNewTransaction} />
+```
+
+An extended FAB, when the icon alone is not clear:
+
+```tsx
+<Fab icon={ScanLine} label="Scan receipt" onClick={openScanner} />
+```
+
+Only on small screens, using the library's media query hook:
+
+```tsx
+function AddTransactionFab() {
+  const isPhone = useMediaQuery('(max-width: 639px)');
+  if (!isPhone) return null;
+  return <Fab icon={Plus} ariaLabel="Add transaction" onClick={openNewTransaction} />;
+}
+```
+
+## Accessibility
+
+- Renders a native `<button>`. Its name is `ariaLabel`, or `label` when there is no
+  `ariaLabel`. An icon-only FAB without `ariaLabel` has no name, so always pass one.
+- At least 56px in both directions, larger than the 44px touch target.
+- Shows `--sl-focus-ring` when focused from the keyboard. Hover and press animations use the
+  duration tokens, which drop to almost zero with reduced motion.
+- A fixed FAB can cover the last item in a list. Leave room at the end of scrolling content.
+- It is hidden when printing.
+
+## Arabic and right-to-left
+
+- The fixed position uses `inset-inline-end`, so the FAB sits at the bottom left in Arabic and
+  the bottom right in English.
+- The icon does not flip. Pick an icon that has no direction, such as a plus.
+- Pass `label` and `ariaLabel` in the reader's language.

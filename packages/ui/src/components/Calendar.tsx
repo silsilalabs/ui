@@ -123,10 +123,15 @@ interface CalendarOwnProps {
   readonly visibleMonths?: 1 | 2;
   /** Show a message under the grid, such as why a date cannot be picked. */
   readonly errorMessage?: string;
+  /** Stops all interaction with the calendar. */
   readonly disabled?: boolean;
+  /** Shows the value but does not let it change. */
   readonly readOnly?: boolean;
+  /** Moves focus into the calendar when it first renders. */
   readonly autoFocus?: boolean;
+  /** Id of the calendar element. */
   readonly id?: string;
+  /** Extra class for the calendar element. */
   readonly className?: string;
 }
 
@@ -170,7 +175,9 @@ function splitCommon<P extends CalendarCommonProps>(props: P) {
 export interface CalendarProps extends CalendarCommonProps {
   /** Picked date as `YYYY-MM-DD`, or `null` for none. */
   readonly value?: string | null;
+  /** Date picked at first, as `YYYY-MM-DD` (uncontrolled). */
   readonly defaultValue?: string;
+  /** Called with the picked date as `YYYY-MM-DD`. */
   readonly onChange?: (isoDate: string) => void;
 }
 
@@ -222,7 +229,9 @@ export interface DateRangeValue {
 export interface RangeCalendarProps extends CalendarCommonProps {
   /** Picked range as `YYYY-MM-DD` strings, or `null` for none. */
   readonly value?: DateRangeValue | null;
+  /** Range picked at first (uncontrolled). */
   readonly defaultValue?: DateRangeValue;
+  /** Called with the range once both ends are picked. */
   readonly onChange?: (range: DateRangeValue) => void;
   /** Let a range run across unavailable dates. Off by default. */
   readonly allowsNonContiguousRanges?: boolean;

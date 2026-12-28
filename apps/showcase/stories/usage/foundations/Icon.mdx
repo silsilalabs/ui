@@ -1,0 +1,78 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as IconStories from '../../foundations/Icon.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Foundations/Icon" />
+
+# Icon
+
+Icon draws a [Lucide](https://lucide.dev) icon at one of five sizes, with a stroke width tuned for
+each size and the colour roles of the theme. Use it next to text, in lists and in your own
+components. For an icon that is pressed, use
+[IconButton](?path=/docs/usage-actions-iconbutton--docs), or the `leadingIcon` and
+`trailingIcon` props of [Button](?path=/docs/usage-actions-button--docs).
+
+```tsx
+import { Icon } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Icon } from '@silsilalabs/ui/icon';
+```
+
+`lucide-react` is a peer dependency: import the icons you need from it.
+
+## Props
+
+<PropsTable of="Icon" />
+
+`size` defaults to `md` (20px). `tone` defaults to `inherit`, so the icon takes the colour of the
+text around it. `strokeWidth` defaults to 2 at `xs`, 1.9 at `sm`, 1.75 at `md` and `lg`, and 1.5
+at `xl`; set it only to match an icon from somewhere else. Without `label` the icon is
+decorative.
+
+## Examples
+
+<Canvas of={IconStories.SizesAndTones} />
+
+A decorative icon beside text that already says what it means:
+
+```tsx
+import { CalendarClock } from 'lucide-react';
+
+<Inline gap="2">
+  <Icon icon={CalendarClock} size="sm" tone="muted" />
+  <Text as="span" variant="label">
+    Renews on 31 December
+  </Text>
+</Inline>;
+```
+
+An icon that carries meaning on its own needs a `label`:
+
+```tsx
+<Icon icon={AlertTriangle} tone="warning" label="Over budget" />
+```
+
+A "forward" arrow mirrors in Arabic:
+
+```tsx
+<Icon icon={ChevronRight} flipInRtl />
+```
+
+## Accessibility
+
+- Without `label`, the wrapping `span` has `aria-hidden`, so screen readers skip it. Use this
+  whenever text next to the icon says the same thing.
+- With `label`, the `span` gets `role="img"` and `aria-label`, so the label is read out. The SVG
+  inside always has `aria-hidden` and `focusable="false"`.
+- Icon isn't focusable or pressable. Don't put `onClick` on it; use
+  [IconButton](?path=/docs/usage-actions-iconbutton--docs), which has a 44px touch target and a
+  focus ring.
+- Write labels in the screen's language: pass translated text or a string from `useMessages()`.
+
+## Arabic and right-to-left
+
+- Icons don't flip by default, because most (a clock, a bell, a tick) mean the same in both
+  directions.
+- `flipInRtl` mirrors the icon when it is inside `dir="rtl"`. Use it for arrows and chevrons that
+  point forward or back, not for icons such as play or a check mark.
+- `label` is your own text; pass the Arabic label for Arabic screens.

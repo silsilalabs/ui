@@ -5,6 +5,7 @@ import { variants, type VariantProps } from '../lib/variants.js';
 const iconVariants = variants({
   base: 'sl-icon',
   variants: {
+    /** Size: `xs` 14px, `sm` 16px, `md` 20px, `lg` 24px or `xl` 32px. */
     size: {
       xs: 'sl-icon--xs',
       sm: 'sl-icon--sm',
@@ -12,6 +13,7 @@ const iconVariants = variants({
       lg: 'sl-icon--lg',
       xl: 'sl-icon--xl',
     },
+    /** Colour role. Defaults to `inherit`, the colour of the text around it. */
     tone: {
       inherit: 'sl-tone-inherit',
       default: 'sl-tone-default',
@@ -22,6 +24,7 @@ const iconVariants = variants({
       danger: 'sl-tone-danger',
       info: 'sl-tone-info',
     },
+    /** Mirrors the icon in right-to-left layouts, for arrows and chevrons. */
     flipInRtl: {
       true: 'sl-icon--flip-rtl',
       false: '',
@@ -44,7 +47,9 @@ const strokeForSize: Readonly<Record<'xs' | 'sm' | 'md' | 'lg' | 'xl', number>> 
 
 export interface IconProps
   extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'>, VariantProps<typeof iconVariants> {
+  /** The Lucide icon to draw, such as `ArrowRight`. */
   readonly icon: LucideIcon;
+  /** Line width. Defaults to a value tuned for each size. */
   readonly strokeWidth?: number;
   /** Accessible label for standalone meaningful icons; omit for decorative icons. */
   readonly label?: string;

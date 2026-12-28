@@ -1,0 +1,81 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as LayoutStories from '../../foundations/Layout.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Foundations/Stack" />
+
+# Stack
+
+Stack puts its children in a column with even space between them. Use it for the vertical rhythm
+of a screen, a form or a card, instead of adding margins to each child. For items side by side,
+use [Inline](?path=/docs/usage-foundations-inline--docs). For a grid of cards, use
+[Grid](?path=/docs/usage-foundations-grid--docs).
+
+```tsx
+import { Stack } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Stack } from '@silsilalabs/ui/stack';
+```
+
+## Props
+
+<PropsTable of="Stack" />
+
+`gap` and `padding` use the spacing scale: `1` is 4px, `2` 8px, `3` 12px, `4` 16px, `5` 24px,
+`6` 32px, `7` 48px and `8` 64px. Without props, a Stack is a `div` with a `4` gap, children
+stretched to its full width, and no padding. It is a flex column with `min-inline-size: 0`, so
+long content inside it can shrink and wrap instead of overflowing.
+
+## Examples
+
+<Canvas of={LayoutStories.StackExample} />
+
+A settings section: a heading, a short note and the fields, with more space before the
+buttons:
+
+```tsx
+<Stack as="section" gap="5" aria-labelledby="profile-heading">
+  <Stack gap="2">
+    <Heading level={2} id="profile-heading">
+      Profile
+    </Heading>
+    <Text tone="muted">Shown to people you share a budget with.</Text>
+  </Stack>
+  <Stack gap="4">
+    <TextField label="Name" />
+    <TextField label="Email" type="email" />
+  </Stack>
+  <Inline gap="2" justify="end">
+    <Button variant="primary" type="submit">
+      Save
+    </Button>
+  </Inline>
+</Stack>
+```
+
+Centre an empty screen's content and keep it at its natural width:
+
+```tsx
+<Stack align="center" justify="center" gap="3" padding="6" style={{ minBlockSize: '60vh' }}>
+  <Heading level={1} size="title">
+    No accounts yet
+  </Heading>
+  <Button variant="primary">Add an account</Button>
+</Stack>
+```
+
+## Accessibility
+
+- Renders a plain `div` by default, with no role. Use `as` to pick a meaningful element, such as
+  `section`, `nav`, `main` or `ul`. With `as="ul"` or `as="ol"`, make each child an `li`.
+- The visual order is the source order, so keyboard and screen reader order match what people see.
+- Stack adds no focus styles or touch targets of its own; the controls inside it bring theirs.
+- The app still decides the page structure: one `main`, headings in order, and labelled
+  sections where they help.
+
+## Arabic and right-to-left
+
+- A column looks the same in both directions. `align="start"` and `align="end"` follow the text
+  direction, so `start` is the right edge in Arabic.
+- `padding` is the same on every side, so it needs no flipping.
+- Stack has no text of its own; nothing to translate.

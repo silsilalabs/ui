@@ -1,0 +1,74 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ListStories from '../../components/ListsAndDrawer.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Lists/PullToRefresh" />
+
+# PullToRefresh
+
+PullToRefresh wraps a scrolling area so that pulling down from the top on a touch screen
+reloads it, with an arrow that turns into a spinner. People who don't use touch get the same
+action from a "Refresh" button that appears when it gets keyboard focus. Use it on phone
+screens with a feed or list that changes often. On desktop, a visible refresh
+[Button](?path=/docs/usage-actions-button--docs) is easier to find.
+
+```tsx
+import { PullToRefresh } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { PullToRefresh } from '@silsilalabs/ui/pull-to-refresh';
+```
+
+## Props
+
+<PropsTable of="PullToRefresh" />
+
+PullToRefresh is the scrolling box itself (`overflow-y: auto`), so give it a height, for example
+with `style` or the parent layout. A pull only starts when the box is scrolled to the top.
+
+Return a promise from `onRefresh`: the spinner stays until it settles, and a second refresh
+can't start meanwhile. `threshold` (72px by default) is the distance on screen the indicator
+must reach; the pull is damped, so the finger travels about twice as far. Your own touch
+handlers still run.
+
+## Examples
+
+<Canvas of={ListStories.PullDownToRefresh} />
+
+A feed that reloads from the server:
+
+```tsx
+<PullToRefresh onRefresh={() => refetch()} style={{ blockSize: '100%' }}>
+  <List>
+    {items.map((item) => (
+      <ListItem key={item.id} title={item.title} subtitle={item.when} />
+    ))}
+  </List>
+</PullToRefresh>
+```
+
+Turned off while offline:
+
+```tsx
+<PullToRefresh onRefresh={reload} disabled={!online} style={{ blockSize: '24rem' }}>
+  <Feed />
+</PullToRefresh>
+```
+
+## Accessibility
+
+- The first thing inside is a native "Refresh" button (from the `action.refresh` message). It is
+  visually hidden until it gets keyboard focus, so Tab into the area to find it.
+- While refreshing, the box has `aria-busy` and a hidden `role="status"` region says
+  "Refreshing…" (`loading.refreshing`).
+- The arrow and spinner are hidden from screen readers.
+- The pull gesture is touch only. On screens without touch, also show a visible refresh button
+  if refreshing is a main action.
+- `disabled` turns off both the gesture and the button.
+- The arrow's turn uses the motion duration tokens, which drop to near zero when reduced motion
+  is on.
+
+## Arabic and right-to-left
+
+- Pulling is vertical, so it works the same in both directions.
+- The button text and the status come from `action.refresh` and `loading.refreshing`, which have
+  Arabic translations.

@@ -1,0 +1,76 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as UtilityStories from '../../foundations/Utilities.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Foundations/VisuallyHidden" />
+
+# VisuallyHidden
+
+VisuallyHidden hides content from the screen but keeps it for screen readers. Use it to add
+context that sighted people get from the layout, such as which row a "Delete" button belongs to,
+or for a skip link that appears when focused. Don't use it to hide content from everyone; use
+conditional rendering or the `hidden` attribute for that.
+
+```tsx
+import { VisuallyHidden } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { VisuallyHidden } from '@silsilalabs/ui/visually-hidden';
+```
+
+## Props
+
+<PropsTable of="VisuallyHidden" />
+
+It renders a `span` by default. Use `as="div"` around block content. `focusable` shows the
+content again while it, or something inside it, has focus, and hides it when focus leaves.
+
+## Examples
+
+<Canvas of={UtilityStories.DividersAndVisuallyHidden} />
+
+Give repeated buttons a full name, while the screen shows only "Delete":
+
+```tsx
+<Button variant="ghost" onClick={() => remove(item.id)}>
+  Delete <VisuallyHidden>{item.name}</VisuallyHidden>
+</Button>
+```
+
+A skip link as the first thing on the page, with the built-in string:
+
+```tsx
+const { t } = useMessages();
+
+<VisuallyHidden focusable>
+  <a href="#main">{t('nav.skipToContent')}</a>
+</VisuallyHidden>;
+```
+
+A heading for a part of the page that has no visible title:
+
+```tsx
+<section aria-labelledby="filters-heading">
+  <VisuallyHidden as="div">
+    <Heading level={2} id="filters-heading">
+      Filters
+    </Heading>
+  </VisuallyHidden>
+  <AccountFilters />
+</section>
+```
+
+## Accessibility
+
+- Hides with `clip-path` and a 1px box, not `display: none`, so screen readers still read it and
+  it stays in the accessibility tree.
+- Content inside can still receive focus. Without `focusable`, a focused element would be
+  invisible, so only use focusable children with `focusable` set.
+- With `focusable`, the content shows in place while focused. Give a skip link a visible style so
+  it stands out when it appears.
+- Keep hidden text short and in the screen's language.
+
+## Arabic and right-to-left
+
+- Hiding works the same in both directions.
+- The text is your own, or from `useMessages()`: `nav.skipToContent` reads "Skip to content" in
+  English and "انتقل إلى المحتوى" in Arabic.

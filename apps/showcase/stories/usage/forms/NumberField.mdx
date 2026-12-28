@@ -1,0 +1,98 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as FormStories from '../../components/Forms.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Forms/NumberField" />
+
+# NumberField
+
+NumberField takes a number with optional limits and step buttons: quantities, instalments,
+days, percentages. It is built on React Aria's NumberField, so typing, arrow keys and the
+buttons all respect `minValue`, `maxValue` and `step`.
+
+For money, use [MoneyField](?path=/docs/usage-forms-moneyfield--docs), which stores exact minor
+units. For a value people judge by feel, a
+[Slider](?path=/docs/usage-forms-slider--docs) may be easier. For a phone number or code, use
+[PhoneField](?path=/docs/usage-forms-phonefield--docs) or
+[CodeInput](?path=/docs/usage-forms-codeinput--docs); those aren't quantities.
+
+```tsx
+import { NumberField } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { NumberField } from '@silsilalabs/ui/number-field';
+```
+
+## Props
+
+<PropsTable of="NumberField" />
+
+`onChange` gives a `number` (or `NaN` when the field is cleared), not an event. Use `value`
+and `onChange` to control it, or `defaultValue` to leave it to the field. `formatOptions` takes
+`Intl.NumberFormatOptions`, for example a percent or a fixed number of decimals.
+
+`showSteppers` defaults to `true`. Use `required` and `error` rather than React Aria's
+`isRequired` and `isInvalid`; `error` also marks the field invalid. The `ref` points at the
+outer wrapper, not the input.
+
+## Examples
+
+<Canvas of={FormStories.InteractiveValidatedForm} />
+
+A count with limits:
+
+```tsx
+<NumberField
+  label="Instalments"
+  value={instalments}
+  onChange={setInstalments}
+  minValue={1}
+  maxValue={24}
+/>
+```
+
+A percentage with a unit, without step buttons:
+
+```tsx
+<NumberField
+  label="Savings rate"
+  defaultValue={0.2}
+  formatOptions={{ style: 'percent' }}
+  step={0.05}
+  showSteppers={false}
+/>
+```
+
+A weight with a suffix and a hint:
+
+```tsx
+<NumberField
+  label="Weight"
+  suffix="g"
+  formatOptions={{ maximumFractionDigits: 2 }}
+  hint="Net weight of the piece"
+  value={grams}
+  onChange={setGrams}
+/>
+```
+
+## Accessibility
+
+- The input is a text box that React Aria describes as a number field, inside a `role="group"`.
+  Arrow Up and Down change the value by `step`, Page Up and Down by a larger step, and Home and
+  End go to the limits. A value is clamped and snapped to `step` when the field loses focus.
+- The decrease and increase buttons are named "Decrease" and "Increase" and are skipped by the
+  Tab key, so keyboard users stay in the input.
+- `error` marks the field invalid, links the message with `aria-describedby` and announces it
+  with `role="alert"`. Without an error, `hint` is linked instead.
+- The field frame is at least 44px tall. The step buttons are 32px, so on phones people may
+  find typing easier.
+- Keep the unit in the label or `suffix`, so screen reader users hear it.
+
+## Arabic and right-to-left
+
+- React Aria formats and reads numbers for the locale. Under
+  [ThemeProvider](?path=/docs/usage-foundations-themeprovider--docs) that is `ar-AE` in Arabic
+  and `en-AE` in English.
+- The suffix and step buttons sit at the end of the field, so they are on the left in Arabic.
+- The button names come from `input.decrement` and `input.increment` in `@silsilalabs/messages`,
+  with Arabic translations. Pass your own label and hint in the reader's language.

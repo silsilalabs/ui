@@ -54,6 +54,7 @@ const FONT_STACK =
 const MONO_STACK = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
 export interface EmailBaseProps {
+  /** Which app's colours and name to use. */
   readonly brand: EmailBrand;
   /** Defaults to `en`. `ar` also sets right-to-left. */
   readonly locale?: Locale;
@@ -162,6 +163,7 @@ export interface EmailLayoutProps extends EmailBaseProps {
   readonly preview: string;
   /** Why the person got this email, in the footer. */
   readonly reason?: ReactNode;
+  /** The email's content, inside the card. */
   readonly children: ReactNode;
 }
 
@@ -295,9 +297,11 @@ export function EmailHeading({
   level = 1,
   children,
 }: {
+  /** Which app's colours to use. */
   readonly brand: EmailBrand;
   /** 1 for the email's title, 2 for a section. */
   readonly level?: 1 | 2;
+  /** The heading text. */
   readonly children: ReactNode;
 }) {
   return (
@@ -322,8 +326,11 @@ export function EmailText({
   tone = 'default',
   children,
 }: {
+  /** Which app's colours to use. */
   readonly brand: EmailBrand;
+  /** `muted` is smaller grey text, for notes and small print. Defaults to `default`. */
   readonly tone?: 'default' | 'muted';
+  /** The paragraph's text. */
   readonly children: ReactNode;
 }) {
   const theme = emailTheme(brand);
@@ -351,9 +358,13 @@ export function EmailButton({
   locale,
   showLink = true,
 }: {
+  /** Which app's colours to use. */
   readonly brand: EmailBrand;
+  /** Where the button goes. */
   readonly href: string;
+  /** The button's label. */
   readonly children: ReactNode;
+  /** Language of the line under the button. Defaults to `en`. */
   readonly locale?: Locale | undefined;
   /** Write the link out under the button. Turn off when the button isn't essential. */
   readonly showLink?: boolean;
@@ -440,8 +451,11 @@ export function EmailDetails({
   items,
   locale,
 }: {
+  /** Which app's colours to use. */
   readonly brand: EmailBrand;
+  /** The rows, each with a `label` and a `value`. */
   readonly items: readonly EmailDetail[];
+  /** Language, which sets the text alignment for right-to-left. Defaults to `en`. */
   readonly locale?: Locale | undefined;
 }) {
   const theme = emailTheme(brand);
@@ -484,10 +498,15 @@ export function EmailCallout({
   actionLabel,
   actionUrl,
 }: {
+  /** Which app's colours to use. */
   readonly brand: EmailBrand;
+  /** The bold first line, such as "Wasn't you?". */
   readonly title: string;
+  /** The text under the title. */
   readonly children: ReactNode;
+  /** Text of the link under the text. Needs `actionUrl` too. */
   readonly actionLabel?: string | undefined;
+  /** Where the link goes. Needs `actionLabel` too. */
   readonly actionUrl?: string | undefined;
 }) {
   const theme = emailTheme(brand);
@@ -541,9 +560,13 @@ export function EmailAmounts({
   total,
   locale,
 }: {
+  /** Which app's colours to use. */
   readonly brand: EmailBrand;
+  /** The lines, each with a `label` and an already formatted `amount`. */
   readonly items: readonly EmailAmount[];
+  /** A bold last line for the total. */
   readonly total?: EmailAmount | undefined;
+  /** Language, which sets which side the amounts sit on. Defaults to `en`. */
   readonly locale?: Locale | undefined;
 }) {
   const theme = emailTheme(brand);

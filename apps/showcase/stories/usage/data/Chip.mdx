@@ -1,0 +1,85 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ContainerStories from '../../components/ContainersAndDisplay.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Data display/Chip" />
+
+# Chip
+
+A Chip is a pill that people can press to turn a quick filter on or off, such as "Income" or
+"Expense" above a list. It can also show a remove button. For a status that can't be pressed,
+use [Badge](?path=/docs/usage-data-display-badge--docs). For a row of filters with a sort menu
+and a "clear all", use [FilterBar](?path=/docs/usage-pickers-filterbar--docs). For picking one
+view out of a few, use [SegmentedControl](?path=/docs/usage-pickers-segmentedcontrol--docs).
+
+```tsx
+import { Chip } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Chip } from '@silsilalabs/ui/chip';
+```
+
+## Props
+
+<PropsTable of="Chip" />
+
+A Chip has three forms, picked from the props you pass:
+
+- `onPress` only: a toggle `<button>` with `aria-pressed` set from `selected`.
+- `onRemove`: a `<span>` with a remove button after the text. `onPress` has no effect then.
+- Neither: a plain `<span>` that only shows text.
+
+`selected` and `disabled` default to `false`. The chip doesn't keep its own state, so update
+`selected` in `onPress`.
+
+## Examples
+
+<Canvas of={ContainerStories.PanelsBadgesAndStates} />
+
+Quick filters where one is on at a time:
+
+```tsx
+const [type, setType] = useState<'all' | 'income' | 'expense'>('all');
+
+<Inline gap="2">
+  <Chip selected={type === 'all'} onPress={() => setType('all')}>
+    All
+  </Chip>
+  <Chip selected={type === 'income'} onPress={() => setType('income')}>
+    Income
+  </Chip>
+  <Chip selected={type === 'expense'} onPress={() => setType('expense')}>
+    Expense
+  </Chip>
+</Inline>;
+```
+
+A removable chip whose text is not a plain string needs `removeLabel`:
+
+```tsx
+<Chip leadingIcon={ShoppingCart} onRemove={() => removeFilter('groceries')} removeLabel="Groceries">
+  <strong>Groceries</strong>
+</Chip>
+```
+
+## Accessibility
+
+- The toggle form is a native `<button type="button">` with `aria-pressed`, so screen readers
+  say whether it is on. Enter and Space press it.
+- The remove button is named from the `input.removeItem` message, such as "Remove Groceries".
+  It uses the chip's text when that is a string, otherwise `removeLabel`. Without either, the
+  name is just "Remove", so always pass `removeLabel` for non-text children.
+- The toggle form is at least 44px tall on touch screens (`pointer: coarse`). The remove button
+  is smaller, so leave space around it.
+- `disabled` uses the native attribute on both buttons.
+- Focus shows `--sl-focus-ring`. The press effect uses the motion duration tokens, which drop to
+  near zero when reduced motion is on.
+- `selected` is shown with a fill. In forced-colours mode it switches to the system highlight
+  colour.
+
+## Arabic and right-to-left
+
+- The leading icon sits at the start and the remove button at the end, so they swap sides in
+  Arabic.
+- The remove button's name comes from `input.removeItem`, which has an Arabic translation
+  ("إزالة \{item\}"). Pass an Arabic `removeLabel` when the text isn't a string.
+- Pass Arabic chip text yourself.

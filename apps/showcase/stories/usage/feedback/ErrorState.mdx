@@ -1,0 +1,84 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as DisplayStories from '../../components/ContainersAndDisplay.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Feedback/ErrorState" />
+
+# ErrorState
+
+An ErrorState takes the place of a screen or panel that couldn't load, says what went wrong in
+plain words and offers "Try again". It has ready-made, translated text for a general error,
+being offline, a timeout and a server error.
+
+For a problem that leaves the rest of the screen usable, use an
+[Alert](?path=/docs/usage-feedback-alert--docs). For an empty list that isn't an error, use an
+[EmptyState](?path=/docs/usage-feedback-emptystate--docs). To catch render errors and show this
+for you, wrap the screen in an [ErrorBoundary](?path=/docs/usage-foundations-errorboundary--docs).
+
+```tsx
+import { ErrorState } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { ErrorState } from '@silsilalabs/ui/error-state';
+```
+
+## Props
+
+<PropsTable of="ErrorState" />
+
+`variant` defaults to `generic`. All variants use the title "Something went wrong" and a warning
+icon, except `offline`, which uses "You are offline" and a no-Wi-Fi icon. The text differs for
+each: `generic`, `offline`, `timeout` and `server`.
+
+The "Try again" button only shows when `onRetry` is set. `retrying` (default `false`) puts it in
+its loading state. `action` adds another button after it, such as "Contact support".
+`headingLevel` defaults to 3.
+
+## Examples
+
+<Canvas of={DisplayStories.PanelsBadgesAndStates} />
+
+A panel that failed to load, with retry:
+
+```tsx
+if (query.isError) {
+  return (
+    <ErrorState
+      variant={navigator.onLine ? 'server' : 'offline'}
+      onRetry={() => query.refetch()}
+      retrying={query.isFetching}
+    />
+  );
+}
+```
+
+Your own title and a second action:
+
+```tsx
+<ErrorState
+  title="We couldn't load your budgets"
+  onRetry={reload}
+  action={
+    <ButtonLink href="/help" variant="ghost">
+      Get help
+    </ButtonLink>
+  }
+/>
+```
+
+## Accessibility
+
+- The whole block has `role="alert"`, so it is announced when it appears.
+- The title is a heading (`<h3>` by default). Set `headingLevel` to fit the page outline.
+- The icon is decoration (`aria-hidden`).
+- The retry button is a primary [Button](?path=/docs/usage-actions-button--docs). While
+  `retrying`, it is disabled with `aria-busy`, so it can't be pressed twice.
+- After a successful retry the ErrorState is replaced by content. Move focus to that content's
+  heading if people were on the retry button.
+
+## Arabic and right-to-left
+
+- The content is centred, so it looks the same in both directions. The retry icon doesn't flip.
+- The default texts come from `@silsilalabs/messages` with Arabic translations: `error.title`,
+  `error.offlineTitle`, `error.generic`, `error.network.offline`, `error.network.timeout`,
+  `error.network.server` and `action.retry`.
+- Custom `title`, `description` and `retryLabel` are shown as given; pass Arabic text yourself.

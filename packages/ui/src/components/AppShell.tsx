@@ -6,16 +6,25 @@ import { Sidebar, type SidebarGroup } from './Sidebar.js';
 import { TopBar, type TopBarProps } from './TopBar.js';
 
 export interface AppShellProps extends HTMLAttributes<HTMLDivElement> {
+  /** Logo or app name at the top of the desktop sidebar. */
   readonly brand?: ReactNode;
+  /** Navigation groups for the desktop sidebar. */
   readonly sidebarGroups: readonly SidebarGroup[];
+  /** Content pinned to the bottom of the sidebar, hidden while it is collapsed. */
   readonly sidebarFooter?: ReactNode;
+  /** Shows the sidebar as icons only. Defaults to `false`. */
   readonly sidebarCollapsed?: boolean;
+  /** Called by the sidebar's collapse button; the button only shows when this is set. */
   readonly onToggleSidebar?: () => void;
   /** Bottom navigation destinations for phone/tablet (<1024px). Defaults to first 5 items from sidebarGroups. */
   readonly bottomNavItems?: readonly BottomNavItem[];
+  /** Props for a TopBar above the main content. Leave it out for no top bar. */
   readonly topBar?: TopBarProps;
+  /** Content above the top bar, such as an OfflineBanner. */
   readonly banner?: ReactNode;
+  /** id of the `<main>` element that the skip link jumps to. Defaults to `sl-main-content`. */
   readonly mainId?: string;
+  /** The page content, rendered inside `<main>`. */
   readonly children: ReactNode;
 }
 

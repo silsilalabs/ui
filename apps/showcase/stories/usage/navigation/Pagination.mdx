@@ -1,0 +1,80 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Navigation/Pagination" />
+
+# Pagination
+
+Pagination moves through a long list or table one page at a time. It shows "Page 2 of 8",
+Previous and Next buttons, and up to five page numbers around the current page.
+
+For feeds where people keep scrolling, use a
+[VirtualList](?path=/docs/usage-lists-virtuallist--docs) with infinite loading instead.
+
+```tsx
+import { Pagination } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Pagination } from '@silsilalabs/ui/pagination';
+```
+
+## Props
+
+<PropsTable of="Pagination" />
+
+Pagination is always controlled: keep `page` in your app and update it in `onPageChange`.
+Pages count from 1. A `page` outside 1 to `totalPages` is shown as the nearest valid page, and
+a `totalPages` below 1 counts as 1.
+
+Previous is disabled on the first page and Next on the last.
+
+## Examples
+
+Under a [Table](?path=/docs/usage-data-display-table--docs), with the rows for the current page:
+
+```tsx
+const PAGE_SIZE = 20;
+const [page, setPage] = useState(1);
+const rows = transactions.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
+<Stack gap="4">
+  <Table ariaLabel="Transactions" columns={columns} rows={rows} getRowId={(row) => row.id} />
+  <Pagination
+    page={page}
+    totalPages={Math.ceil(transactions.length / PAGE_SIZE)}
+    onPageChange={setPage}
+  />
+</Stack>;
+```
+
+With pages loaded from a server, keeping the page in the address:
+
+```tsx
+<Pagination
+  page={Number(searchParams.get('page') ?? 1)}
+  totalPages={data.pageCount}
+  onPageChange={(next) => setSearchParams({ page: String(next) })}
+/>
+```
+
+## Accessibility
+
+- Renders a `<nav>` named with the current position, such as "Page 2 of 8". The same text
+  shows at the start of the bar.
+- Previous, Next and the page numbers are [Buttons](?path=/docs/usage-actions-button--docs).
+  The current page number is filled and has `aria-current="page"`.
+- Disabled buttons use the native `disabled` attribute.
+- The buttons are the small size: 36px on mouse screens and at least 44px on touch screens.
+  They show the standard focus ring.
+- Below 640px the page numbers are hidden, leaving "Page 2 of 8", Previous and Next.
+- Your app still moves focus or scrolls back to the top of the list after a page change, if
+  people would otherwise lose their place.
+
+## Arabic and right-to-left
+
+- The bar uses logical layout, so in Arabic the position text sits on the right and Previous
+  comes before Next from right to left.
+- The Next chevron flips in right-to-left. The Previous chevron doesn't flip, so in Arabic it
+  still points left.
+- The strings come from `@silsilalabs/messages`: `pagination.pageOf` ("صفحة \{page\} من \{total\}"),
+  `pagination.previous` ("السابق") and `pagination.next` ("التالي").
+- Page numbers are written with Western digits (0 to 9) in both languages.

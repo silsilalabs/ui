@@ -1,0 +1,96 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as OverlayStories from '../../components/OverlaysAndFeedback.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Overlays/Sheet" />
+
+# Sheet
+
+A sheet is a modal panel for filters, settings or details of one item. On phones (under 640px)
+it rises from the bottom with a grab handle; on wider screens it slides in from the end edge and
+fills the height of the window.
+
+For a short task that should hold attention in the middle of the screen, use a
+[Dialog](?path=/docs/usage-overlays-dialog--docs). For a side panel that sits next to the page
+and leaves it usable on desktop, use a [Drawer](?path=/docs/usage-overlays-drawer--docs).
+
+```tsx
+import { Sheet } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Sheet } from '@silsilalabs/ui/sheet';
+```
+
+## Props
+
+<PropsTable of="Sheet" />
+
+Like Dialog, the sheet is always controlled through `open` and `onOpenChange`. `size` defaults to
+`md` and only changes the width on wider screens; on phones the sheet is full width and at most
+90% of the screen tall. `dismissable` defaults to `true`.
+
+## Examples
+
+<Canvas of={OverlayStories.AllOverlaysAndFeedback} />
+
+Filters with an Apply button in the footer:
+
+```tsx
+const [open, setOpen] = useState(false);
+
+<Button leadingIcon={SlidersHorizontal} onClick={() => setOpen(true)}>
+  Filters
+</Button>
+<Sheet
+  open={open}
+  onOpenChange={setOpen}
+  title="Filters"
+  description="Narrow the list"
+  footer={
+    <Button variant="primary" onClick={() => apply()}>
+      Apply
+    </Button>
+  }
+>
+  <Stack gap="3">
+    <TextField label="Merchant" />
+    <Select label="Category" options={categories} value={category} onChange={setCategory} />
+  </Stack>
+</Sheet>
+```
+
+A narrow sheet for a short list of choices:
+
+```tsx
+<Sheet open={open} onOpenChange={setOpen} title="Sort by" size="sm">
+  <RadioGroup label="Sort by" value={sort} onChange={setSort}>
+    <Radio value="newest" label="Newest first" />
+    <Radio value="amount" label="Largest amount" />
+  </RadioGroup>
+</Sheet>
+```
+
+Select, Combobox and DatePicker lists open above the sheet, so they work inside it:
+
+<Canvas of={OverlayStories.SelectInsideDialogAndSheet} />
+
+## Accessibility
+
+- Built on React Aria's `Modal` and `Dialog`, like Dialog: focus moves in and stays inside, the
+  page behind is hidden from screen readers, and focus goes back to the trigger on close.
+- `title` is a heading that names the sheet. Always pass one, because there is no `aria-label`
+  prop.
+- The grab handle on phones is decoration only (`aria-hidden`). Closing is done with the close
+  button ("Close"), Escape or a tap on the dimmed page, not by dragging.
+- The close button is a 44px-tall IconButton with the focus ring.
+- The slide animation uses the motion duration tokens, which drop to near zero under
+  `prefers-reduced-motion`.
+- The bottom sheet pads itself for the phone's safe area. The app still has to label the fields
+  inside it.
+
+## Arabic and right-to-left
+
+- On wider screens the sheet docks to the end edge: the right in English, the left in Arabic. The
+  slide-in animation runs from that side, and its border is on the inline start.
+- The phone bottom sheet looks the same in both directions.
+- The close button's label comes from `action.close` in `@silsilalabs/messages`. Pass `title`,
+  `description` and footer labels in Arabic yourself.

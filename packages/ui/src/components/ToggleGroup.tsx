@@ -33,18 +33,27 @@ type ToggleGroupPassThrough = Omit<
 > & { readonly [dataAttribute: `data-${string}`]: string | number | boolean | undefined };
 
 export interface ToggleGroupProps extends ToggleGroupPassThrough {
+  /** Id of the group element. */
   readonly id?: string;
+  /** Buttons to show, in order. */
   readonly items: readonly ToggleGroupItem[];
   /** `single` keeps at most one pressed (like text alignment); `multiple` any number (bold, italic). */
   readonly selectionMode?: 'single' | 'multiple';
+  /** Ids of the pressed buttons (controlled). */
   readonly value?: readonly string[];
+  /** Ids of the buttons pressed at first (uncontrolled). */
   readonly defaultValue?: readonly string[];
+  /** Called with the ids of every pressed button after a change. */
   readonly onChange?: (value: string[]) => void;
   /** In `single` mode, stop the pressed button from being turned off. */
   readonly disallowEmptySelection?: boolean;
+  /** `sm` has less padding and smaller text. Defaults to `md`. */
   readonly size?: 'sm' | 'md';
+  /** Disables every button in the group. */
   readonly disabled?: boolean;
+  /** Accessible name for the group, such as "View". */
   readonly 'aria-label': string;
+  /** Extra class for the group element. */
   readonly className?: string;
 }
 

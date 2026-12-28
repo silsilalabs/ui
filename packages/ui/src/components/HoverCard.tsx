@@ -24,21 +24,30 @@ export interface HoverCardProps extends Pick<
    * in it must also be reachable by following the trigger.
    */
   readonly trigger: ReactElement;
+  /** Controlled open state. Leave it out to let the card manage itself. */
   readonly open?: boolean;
+  /** Opens on first render when the card is uncontrolled. */
   readonly defaultOpen?: boolean;
+  /** Called when the card opens or closes. */
   readonly onOpenChange?: (open: boolean) => void;
   /** Hover time before opening, in milliseconds. */
   readonly delay?: number;
+  /** Time before it closes after the pointer leaves, in milliseconds. */
   readonly closeDelay?: number;
+  /** Where it sits next to the trigger. `start` and `end` follow the text direction. */
   readonly placement?: AriaPopoverProps['placement'];
+  /** Gap between the trigger and the card, in pixels. */
   readonly offset?: number;
+  /** Stops the card from opening. */
   readonly disabled?: boolean;
   /**
    * Accessible name for the card. By default the card is named by its trigger
    * (the trigger gets an id if it has none).
    */
   readonly 'aria-label'?: string;
+  /** id of an element that names the card, used instead of the trigger. */
   readonly 'aria-labelledby'?: string;
+  /** Card content: a title, a line or two of facts and at most one link. */
   readonly children: ReactNode;
 }
 

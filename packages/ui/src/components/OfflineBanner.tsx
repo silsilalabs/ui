@@ -7,7 +7,9 @@ import { Button } from './Button.js';
 export interface OfflineBannerProps {
   /** Override online detection (useful for testing and Storybook). */
   readonly forceVisible?: boolean;
+  /** Shows a "Try again" button that runs this. */
   readonly onRetry?: () => void;
+  /** Class for the banner. */
   readonly className?: string;
 }
 

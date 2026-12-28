@@ -1,0 +1,88 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as RatingStories from '../../components/RatingPhoneCommand.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Forms/Rating" />
+
+# Rating
+
+`Rating` lets people give a number of whole stars with a tap or the arrow keys, for example to
+rate a delivery. `RatingDisplay` shows a rating that can't change, such as an average of 4.3,
+as stars with one spoken summary.
+
+For a score on a wider scale, use a [Slider](?path=/docs/usage-forms-slider--docs). For a
+yes-or-no answer, use a [RadioGroup](?path=/docs/usage-forms-radiogroup--docs).
+
+```tsx
+import { Rating, RatingDisplay } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Rating, RatingDisplay } from '@silsilalabs/ui/rating';
+```
+
+## Props
+
+### Rating
+
+<PropsTable of="Rating" />
+
+`value` is a whole number of stars from 1 to `max`, or `0` for none. `onChange` gives a number.
+Use `value` and `onChange` to control it, or `defaultValue` to leave it to the rating. `max`
+defaults to `5` and `size` to `md`. Without a visible `label`, the group is named by
+`aria-label`, which defaults to the "Rating" message.
+
+### RatingDisplay
+
+<PropsTable of="RatingDisplay" />
+
+`value` is rounded to the nearest half star and kept between 0 and `max`. `count` adds the
+number of ratings after the stars.
+
+## Examples
+
+<Canvas of={RatingStories.Ratings_} />
+
+Ask for a rating, with a hint:
+
+```tsx
+<Rating label="How was your delivery?" value={stars} onChange={setStars} hint="Tap a star" />
+```
+
+Require a rating before people continue:
+
+```tsx
+<Rating
+  label="Rate your visit"
+  required
+  value={stars}
+  onChange={setStars}
+  error={stars === 0 && submitted ? 'Choose a rating to continue' : undefined}
+/>
+```
+
+Show an average with the number of reviews:
+
+```tsx
+<RatingDisplay value={4.3} count={128} />
+```
+
+## Accessibility
+
+- Rating is a React Aria radio group with `orientation="horizontal"`. Each star is a radio
+  named, for example, "3 stars out of 5". Tab moves to the chosen star, and the arrow keys
+  change it.
+- The hint is linked to the group as its description, and `error` as its error message.
+- Stars are 44px square at `md`. At `sm` they are 36px, and 44px on touch screens. A focused
+  star shows `--sl-focus-ring`, and the press shrink uses the duration tokens.
+- RatingDisplay is one `role="img"` with an `aria-label` such as "Rated 4.5 out of 5, 128
+  ratings". The stars and count inside are hidden from screen readers.
+
+## Arabic and right-to-left
+
+- Stars fill from the start, so in Arabic the first star is on the right. Half stars in
+  RatingDisplay are filled from the right too.
+- React Aria swaps the Left and Right arrow keys in right-to-left layouts, so Left gives one
+  more star in Arabic.
+- The star names and the summary come from `rating.label`, `rating.stars`, `rating.summary` and
+  `rating.count` in `@silsilalabs/messages`. They have Arabic translations with the right
+  plural forms. The average in RatingDisplay and its visible count are formatted for the
+  locale.

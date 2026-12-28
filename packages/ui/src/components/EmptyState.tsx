@@ -49,10 +49,15 @@ const DEFAULTS: Readonly<
 };
 
 export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
+  /** Picks the default icon, title and text. */
   readonly variant?: EmptyStateVariant;
+  /** Replaces the variant's icon. */
   readonly icon?: LucideIcon;
+  /** Replaces the variant's title. */
   readonly title?: ReactNode;
+  /** Replaces the variant's text. */
   readonly description?: ReactNode;
+  /** Button or link under the text, such as "Add transaction". */
   readonly action?: ReactNode;
   /** Heading level for the title, so it fits the page outline. Defaults to 3. */
   readonly headingLevel?: HeadingLevel;

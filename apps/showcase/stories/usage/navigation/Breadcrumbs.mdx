@@ -1,0 +1,80 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Navigation/Breadcrumbs" />
+
+# Breadcrumbs
+
+Breadcrumbs show where the current page sits in a hierarchy, such as Accounts › Savings ›
+Statement, and let people jump back up a level. Use them on deep pages of a desktop app or a
+docs site, not on top-level screens.
+
+To go back one step on a phone, use the back button of the
+[TopBar](?path=/docs/usage-navigation-topbar--docs). For steps of a form, use a
+[Stepper](?path=/docs/usage-navigation-stepper--docs).
+
+```tsx
+import { Breadcrumbs } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Breadcrumbs } from '@silsilalabs/ui/breadcrumbs';
+```
+
+## Props
+
+<PropsTable of="Breadcrumbs" />
+
+Each item has a `label` and an optional `href` or `onClick`. The last item is always the
+current page: it renders as plain text, whatever `href` it has.
+
+Give every other item an `href`. An item with only `onClick` renders a link to `#` and runs
+`onClick` without following it; an item with neither links to `#`.
+
+## Examples
+
+A three-level path:
+
+```tsx
+<Breadcrumbs
+  items={[
+    { label: 'Accounts', href: '/accounts' },
+    { label: 'Savings', href: '/accounts/savings' },
+    { label: 'December statement' },
+  ]}
+/>
+```
+
+With a client-side router that navigates in code:
+
+```tsx
+<Breadcrumbs
+  items={[{ label: 'Settings', onClick: () => navigate('/settings') }, { label: 'Household' }]}
+/>
+```
+
+Above a page title:
+
+```tsx
+<Stack gap="2">
+  <Breadcrumbs items={path} />
+  <Heading level={1}>December statement</Heading>
+</Stack>
+```
+
+## Accessibility
+
+- Renders a `<nav>` with an ordered list. The nav is named by `aria-label`, or the
+  "Breadcrumb" message by default.
+- The current page is a `<span>` with `aria-current="page"`, in a heavier weight than the links.
+- Earlier items are [Link](?path=/docs/usage-navigation-link--docs) components in the muted
+  tone, with the standard focus ring.
+- The chevrons between items are hidden from screen readers.
+- The list wraps onto more lines when it doesn't fit, so long paths stay readable on narrow
+  screens.
+- Your app still keeps the last item in step with the page's own `h1`.
+
+## Arabic and right-to-left
+
+- The list follows the text direction, so in Arabic the path reads from right to left.
+- The chevrons flip in right-to-left, so they always point from parent to child.
+- The default landmark name comes from the `nav.breadcrumb` message ("مسار التنقل" in Arabic).
+- Labels are your own strings: pass Arabic ones when the locale is Arabic.

@@ -4,10 +4,12 @@ import { variants, type VariantProps } from '../lib/variants.js';
 const dividerVariants = variants({
   base: 'sl-divider',
   variants: {
+    /** `horizontal` renders an `hr` across the width; `vertical` draws a line between inline items. */
     orientation: {
       horizontal: 'sl-divider--horizontal',
       vertical: 'sl-divider--vertical',
     },
+    /** Margin on both sides of the line, on the spacing scale. Defaults to `0`. */
     spacing: {
       '0': 'sl-divider--space-0',
       '2': 'sl-divider--space-2',
@@ -32,6 +34,7 @@ export interface DividerProps
   extends
     Omit<HTMLAttributes<HTMLElement>, 'children'>,
     Omit<VariantProps<typeof dividerVariants>, 'labeled'> {
+  /** Text in the middle of a horizontal divider, such as "or". Ignored when vertical. */
   readonly label?: ReactNode;
 }
 

@@ -12,17 +12,26 @@ import { Icon } from '../foundations/Icon.js';
 import { cx } from '../lib/variants.js';
 
 export interface AccordionItem {
+  /** Stable key, used in `expandedKeys`. */
   readonly id: string;
+  /** Text of the trigger button. */
   readonly title: ReactNode;
+  /** Shown when the item is open. */
   readonly content: ReactNode;
+  /** Stops the item from opening or closing. */
   readonly disabled?: boolean;
 }
 
 export interface AccordionProps {
+  /** Sections, in order. */
   readonly items: readonly AccordionItem[];
+  /** Lets more than one section stay open. Defaults to false. */
   readonly allowsMultipleExpanded?: boolean;
+  /** Ids of the open sections, when you control them. */
   readonly expandedKeys?: readonly string[];
+  /** Ids open at first, when the accordion manages its own state. */
   readonly defaultExpandedKeys?: readonly string[];
+  /** Called with the ids of the open sections after each change. */
   readonly onExpandedChange?: (keys: string[]) => void;
   readonly className?: string;
   /** Heading level wrapping each trigger, so it fits the page outline. Defaults to 3. */

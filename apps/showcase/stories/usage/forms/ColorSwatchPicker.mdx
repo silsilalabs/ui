@@ -1,0 +1,77 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ChoiceStories from '../../components/ChoiceAndColor.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Forms/ColorSwatchPicker" />
+
+# ColorSwatchPicker
+
+ColorSwatchPicker lets people pick one colour from a preset palette, shown as round swatches:
+a category colour, a tag colour, an account colour. Presets keep colours consistent and look
+right in light and dark themes.
+
+When any colour must be possible, add `allowCustom` for the device's own colour picker, or use
+[ColorInput](?path=/docs/usage-forms-colorinput--docs), which takes a hex code.
+
+```tsx
+import { ColorSwatchPicker } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { ColorSwatchPicker } from '@silsilalabs/ui/color-swatch-picker';
+```
+
+## Props
+
+<PropsTable of="ColorSwatchPicker" />
+
+`value` and `onChange` are required, so it is always controlled. Values are compared without
+regard to case, so `#54245f` selects the `#54245F` swatch. `onChange` gives the swatch's
+`value` as written in `colors`, or the native picker's value with `allowCustom`.
+
+## Examples
+
+<Canvas of={ChoiceStories.ColourInput} />
+
+A category colour from a small palette:
+
+```tsx
+const PALETTE = [
+  { value: '#54245F', label: 'Plum' },
+  { value: '#294C80', label: 'Sapphire' },
+  { value: '#07564D', label: 'Teal' },
+];
+
+<ColorSwatchPicker label="Category colour" colors={PALETTE} value={colour} onChange={setColour} />;
+```
+
+The same palette with a way out for any other colour:
+
+```tsx
+<ColorSwatchPicker
+  label="Category swatch"
+  colors={PALETTE}
+  value={colour}
+  onChange={setColour}
+  allowCustom
+/>
+```
+
+## Accessibility
+
+- The swatches are in a `role="radiogroup"`. Each swatch is a `<button role="radio">` with
+  `aria-checked` and its `label` as the name, so people hear "Plum" rather than a hex code.
+- Every swatch is its own tab stop. Enter or Space picks it. Arrow keys don't move between
+  swatches.
+- The group is named by `label` when it is a string. With no string label it is named "Custom
+  colour", so always pass a string `label`.
+- Swatches are 44px round, with `--sl-focus-ring` when focused from the keyboard and a check
+  mark on the chosen one. The hover grow uses the duration tokens, which drop to almost zero
+  with reduced motion.
+- `allowCustom` adds a native `<input type="color">` with a visible "Custom colour" label.
+- Write swatch labels people can say, and make sure nothing depends on colour alone.
+
+## Arabic and right-to-left
+
+- Swatches wrap in the text direction, so the first one is on the right in Arabic.
+- The custom colour label comes from `input.customColor` in `@silsilalabs/messages`, with an
+  Arabic translation.
+- Pass the group label and each swatch `label` in the reader's language.

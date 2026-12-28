@@ -1,0 +1,93 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as MarketingStories from '../../components/Marketing.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Marketing/Hero" />
+
+# Hero
+
+Hero is the opening band of a marketing page: a short eyebrow, a large title, one or two
+sentences, the calls to action and an optional picture. Use one per page, at the top, on public
+sites and landing pages only.
+
+Inside an app screen, use a [TopBar](?path=/docs/usage-navigation-topbar--docs) for the title.
+For the bands further down a landing page, use
+[Section](?path=/docs/usage-marketing-section--docs).
+
+```tsx
+import { Hero } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Hero } from '@silsilalabs/ui/hero';
+```
+
+## Props
+
+<PropsTable of="Hero" />
+
+`headingLevel` defaults to 1, because the hero carries the page title. Only lower it when the
+page already has its own `h1`.
+
+With `media`, the text and the media sit side by side from 1024px up and stack below that.
+With `align="center"`, the media always goes under the text.
+
+`tone` sets the background: `plain` (page canvas), `sunken`, or `brand`, which uses the
+brand's secondary colour pair. All colours and type come from tokens, so the hero follows the
+active brand and theme.
+
+## Examples
+
+<Canvas of={MarketingStories.HeroCentered} />
+
+A hero with a product preview and two actions:
+
+```tsx
+<Hero
+  eyebrow="Budgeting, calmly"
+  title="Know where every dirham goes"
+  description="Track spending across every account and plan the month ahead."
+  actions={
+    <>
+      <ButtonLink href="/start" trailingIcon={ArrowRight} flipTrailingIconInRtl>
+        Get started
+      </ButtonLink>
+      <ButtonLink href="#features" variant="secondary">
+        See features
+      </ButtonLink>
+    </>
+  }
+  note="Free while in beta. No card needed."
+  media={<img src="/preview.png" alt="The Sifr month view with spending by category" />}
+/>
+```
+
+A smaller title for a secondary landing page, with no media:
+
+```tsx
+<Hero
+  size="lg"
+  title="Your media, one search away"
+  description="Ask for a film the way you would ask a friend."
+  actions={<ButtonLink href="/open">Open Khabar</ButtonLink>}
+/>
+```
+
+## Accessibility
+
+- Renders a `<section>` labelled by its title, so it shows up as a named region. Pass
+  `aria-label` to name it yourself.
+- The title is a real heading (`h1` by default). The eyebrow, description and note are
+  paragraphs.
+- On a `brand` background all text switches to the brand's on-secondary colour, which is
+  contrast-checked against it.
+- Below 640px the title steps down one size and each action takes the full width, so buttons
+  stay easy to tap.
+- Your app still writes `alt` text for an image in `media` (or `alt=""` if it is decorative),
+  and keeps to one primary action.
+
+## Arabic and right-to-left
+
+- The layout uses logical CSS. In Arabic the text sits on the right and the media on the left.
+- Letter spacing is turned off for Arabic on the eyebrow and the display title, because Arabic
+  letters join.
+- Hero has no built-in strings. Pass Arabic text when the locale is Arabic, and set
+  `flipTrailingIconInRtl` on arrow icons in ButtonLinks.

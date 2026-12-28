@@ -1,0 +1,94 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ChartStories from '../../components/Charts.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Charts/LineChart" />
+
+# LineChart
+
+A LineChart shows how one or more values change over ordered categories, usually time: net
+worth by month, or assets against debts. People can hover, touch or use the arrow keys to read
+each point. For comparing separate categories, use
+[BarChart](?path=/docs/usage-charts-barchart--docs). For a tiny trend next to a number, use
+[Sparkline](?path=/docs/usage-charts-sparkline--docs). For parts of a whole, use
+[DonutChart](?path=/docs/usage-charts-donutchart--docs).
+
+```tsx
+import { LineChart } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { LineChart } from '@silsilalabs/ui/chart';
+```
+
+## Props
+
+<PropsTable of="LineChart" />
+
+Each series is `{ id, label, data, color? }`, with one value in `data` per entry in
+`categories`. A `null` value leaves a gap in the line.
+
+Defaults change with the number of series. With one series the line uses the brand
+`--sl-primary`, has a soft area fill and no legend. With two or more, the series take
+`--sl-chart-1` to `--sl-chart-8` in order, with no fill and a legend. Past eight series the
+colour falls back to the muted neutral, so group extra series into "Other". Set `area` or
+`showLegend` to override.
+
+The y-axis fits the data and doesn't start at zero unless you set `includeZero`. Without
+`formatValue`, values are formatted with `Intl.NumberFormat`, and axis labels of 10,000 or more
+use the compact form ("25K"). `formatValue` replaces the format everywhere: axis, tooltip,
+announcements and the hidden table.
+
+## Examples
+
+<Canvas of={ChartStories.Line} />
+
+Net worth by month, with a target line:
+
+```tsx
+<LineChart
+  label="Net worth, last 6 months"
+  title="Net worth"
+  categories={['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']}
+  series={[{ id: 'net', label: 'Net worth', data: [410, 425, 432, 440, 452, 480] }]}
+  referenceLine={{ value: 450, label: 'Goal' }}
+  formatValue={(v) => `AED ${v}K`}
+/>
+```
+
+Two series compared, with a header for the hidden table:
+
+```tsx
+<LineChart
+  label="Assets and debts by month"
+  categoryHeader="Month"
+  categories={months}
+  series={[
+    { id: 'assets', label: 'Assets', data: assets },
+    { id: 'debts', label: 'Debts', data: debts },
+  ]}
+  includeZero
+/>
+```
+
+## Accessibility
+
+- Renders a `<figure>`. `title` and `description` become its `<figcaption>`.
+- The plot is a focusable `role="group"` with `aria-roledescription` "chart" (from
+  `chart.roleDescription`) and `label` as its name. `label` is required.
+- With the plot focused, the right and up arrows move to the next point, left and down to the
+  previous one, Home and End jump to the ends, and Escape clears the selection. Each move is
+  announced in a polite live region, such as "Jan: Assets 410, Debts 120".
+- The tooltip is visual only. Screen readers also get a visually hidden `<table>` with every
+  value, captioned with `label`. Set `categoryHeader` to name its first column.
+- On touch screens, touching the plot shows the nearest point; vertical scrolling still works.
+- Focus shows `--sl-focus-ring` around the plot.
+- Lines are told apart by colour and legend only. Keep to a few series and name them clearly.
+
+## Arabic and right-to-left
+
+- The time axis mirrors: the first category is on the right and the y-axis labels on the right
+  side.
+- The arrow keys follow what people see: in Arabic, the left arrow moves forward in time.
+- Numbers are formatted with `ar-AE` in Arabic and `en-AE` otherwise. A `formatValue` you pass
+  replaces this, so format for the locale yourself.
+- `chart.roleDescription` has an Arabic translation ("مخطط بياني"). Pass Arabic `label`,
+  category names and series labels yourself.

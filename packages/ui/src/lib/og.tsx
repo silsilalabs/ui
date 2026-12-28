@@ -30,6 +30,7 @@ export type OgBrand = BuiltinLogoBrand;
 export type OgTheme = 'light' | 'dark';
 
 export interface OgImageOptions {
+  /** Which app's logo and colours to use. */
   readonly brand: OgBrand;
   /** The page title, wrapped onto up to three lines. */
   readonly title: string;

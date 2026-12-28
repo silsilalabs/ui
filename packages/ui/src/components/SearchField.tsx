@@ -13,8 +13,11 @@ import { cx } from '../lib/variants.js';
 import { Spinner } from './Spinner.js';
 
 export interface SearchFieldProps extends Omit<AriaSearchFieldProps, 'children'> {
+  /** Visible label. Without one, the placeholder is used as the accessible name. */
   readonly label?: ReactNode;
+  /** Placeholder text. Defaults to the "Search…" message. */
   readonly placeholder?: string;
+  /** Shows a spinner in place of the clear button. */
   readonly loading?: boolean;
   readonly className?: string;
 }

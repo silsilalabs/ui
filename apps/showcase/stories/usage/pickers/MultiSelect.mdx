@@ -1,0 +1,99 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as SelectionStories from '../../components/Selection.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Pickers/MultiSelect" />
+
+# MultiSelect
+
+A MultiSelect lets people pick several options from a fixed list, such as the categories a
+report covers. Picked options show as chips inside the field, and typing filters the list. For
+one value, use a [Select](?path=/docs/usage-pickers-select--docs) or a
+[Combobox](?path=/docs/usage-pickers-combobox--docs). When people type their own words rather
+than pick from a list, use a [TagInput](?path=/docs/usage-forms-taginput--docs). For a few
+options that should always be visible, a list of
+[Checkbox](?path=/docs/usage-forms-checkbox--docs)es is easier.
+
+```tsx
+import { MultiSelect } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { MultiSelect } from '@silsilalabs/ui/multi-select';
+```
+
+## Props
+
+<PropsTable of="MultiSelect" />
+
+MultiSelect is always controlled: pass `values` and update them in `onChange`, which gets the
+whole new list. A new pick is added to the end. Typing filters by label and description,
+ignoring case. `placeholder` shows only while nothing is picked, and defaults to the "Select an
+option" message.
+
+There is no `aria-label` prop, so always pass a `label`.
+
+## Examples
+
+<Canvas of={SelectionStories.AllSelectionControls} />
+
+Pick the categories to include in a report:
+
+```tsx
+const [categories, setCategories] = useState<string[]>(['groceries']);
+
+<MultiSelect
+  label="Categories"
+  hint="Leave empty to include all"
+  options={[
+    { value: 'groceries', label: 'Groceries' },
+    { value: 'dining', label: 'Dining' },
+    { value: 'transport', label: 'Transport' },
+    { value: 'bills', label: 'Bills', description: 'Electricity, water, internet' },
+  ]}
+  values={categories}
+  onChange={setCategories}
+/>;
+```
+
+Require at least one pick and say so with `error`:
+
+```tsx
+<MultiSelect
+  label="Notify me about"
+  required
+  options={topics}
+  values={picked}
+  onChange={setPicked}
+  error={picked.length === 0 ? 'Choose at least one topic' : undefined}
+/>
+```
+
+## Accessibility
+
+- The input has the `combobox` role with `aria-expanded` and `aria-autocomplete="list"`. The
+  open list is a `listbox` with `aria-multiselectable`, and each `option` sets `aria-selected`.
+- The `label` is linked to the input. `error` sets `aria-invalid` on the input and shows the
+  message in a `role="alert"` paragraph. The `hint` is plain text and is not linked.
+- Arrow Down and Arrow Up open the list and move the highlight, wrapping at the ends. Enter
+  picks or unpicks the highlighted option, and the list stays open for more picks. Escape closes
+  it. Backspace in the empty input removes the last chip.
+- The highlight is shown visually only. The input doesn't point to it with
+  `aria-activedescendant`, so screen reader users hear the options when they read the list, not
+  while they press the arrows. For long lists that screen reader users depend on, test this
+  with your users or offer checkboxes.
+- Each chip has a remove button named with the `input.removeItem` message, such as "Remove
+  Groceries".
+- The field is at least 44px tall and shows a `--sl-focus-ring` border and glow while focus is
+  inside it. Chips are 36px tall.
+- The list is drawn inside the field, not in a top layer. Leave room below the field in
+  containers that clip their content.
+- The app must pass a `label`.
+
+## Arabic and right-to-left
+
+- In Arabic, chips and the input run from right to left, and a new line of chips starts again on
+  the right. The list lines up with both edges of the field using logical CSS properties.
+- Built-in text comes from `@silsilalabs/messages` with Arabic translations:
+  `input.selectPlaceholder` ("اختر خيارًا"), `input.removeItem` ("إزالة \{item\}"),
+  `empty.noResults.title` ("لا توجد نتائج") and `a11y.required`.
+- Pass option labels in Arabic for Arabic screens. Filtering lower-cases the text, which leaves
+  Arabic letters as they are.

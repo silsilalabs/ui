@@ -3,7 +3,9 @@ import { Switch as AriaSwitch, type SwitchProps as AriaSwitchProps } from 'react
 import { cx } from '../lib/variants.js';
 
 export interface SwitchProps extends Omit<AriaSwitchProps, 'children'> {
+  /** Text next to the switch. */
   readonly label?: ReactNode;
+  /** Smaller text under the label. */
   readonly description?: ReactNode;
   readonly className?: string;
 }

@@ -1,0 +1,96 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ListStories from '../../components/ListsAndDrawer.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Overlays/Drawer" />
+
+# Drawer
+
+A drawer is a side panel for details or filters that people use while they keep working on the
+page. On wide screens it docks beside the content and the page stays usable. On narrower screens
+it opens as a [Sheet](?path=/docs/usage-overlays-sheet--docs) over the page instead.
+
+If the panel should always cover the page and hold focus, use a Sheet directly. For a short task,
+use a [Dialog](?path=/docs/usage-overlays-dialog--docs).
+
+```tsx
+import { Drawer } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Drawer } from '@silsilalabs/ui/drawer';
+```
+
+## Props
+
+<PropsTable of="Drawer" />
+
+`title` is required. `side` defaults to `end`, `dockFrom` to `desktop` (1024px and wider) and
+`width` to `22rem`. With `dockFrom="tablet"` it docks from 640px.
+
+When docked, the drawer is a normal element in the page, so place it in a flex row next to the
+main content, such as the body of [AppShell](?path=/docs/usage-navigation-appshell--docs). It
+renders nothing while `open` is `false`. Other HTML props such as `data-*` go on the docked
+`<aside>`; when it falls back to a Sheet, only `id` and `className` are passed on.
+
+## Examples
+
+<Canvas of={ListStories.DockedDrawer} />
+
+Filters that sit next to the list on desktop:
+
+```tsx
+const [open, setOpen] = useState(false);
+
+<div style={{ display: 'flex', minBlockSize: '100%' }}>
+  <main style={{ flex: 1 }}>
+    <Button onClick={() => setOpen(true)}>Filters</Button>
+    <TransactionList />
+  </main>
+  <Drawer
+    open={open}
+    onOpenChange={setOpen}
+    title="Filters"
+    description="Narrow the list"
+    footer={<Button onClick={() => setOpen(false)}>Apply</Button>}
+  >
+    <TextField label="Merchant" />
+  </Drawer>
+</div>;
+```
+
+Details of the selected row on the start side, docking from tablet width:
+
+```tsx
+<Drawer
+  open={selected !== null}
+  onOpenChange={(next) => {
+    if (!next) setSelected(null);
+  }}
+  title="Transaction details"
+  side="start"
+  dockFrom="tablet"
+  width="26rem"
+>
+  <TransactionDetails transaction={selected} />
+</Drawer>
+```
+
+## Accessibility
+
+- Docked, it renders an `<aside>` (a complementary landmark) named by its `title`, which is an
+  `<h2>`. It doesn't trap focus or hide the page, because the page stays usable.
+- When it opens docked, focus stays where it was. Move focus into the drawer yourself if people
+  should land there, and back to the trigger when it closes.
+- The close button ("Close") is a 44px IconButton with the focus ring. Escape doesn't close the
+  docked panel.
+- On narrow screens it is a Sheet, with that component's focus trap and Escape to close.
+- The app has to give the button that opens it a clear name, and keep content inside the panel
+  labelled.
+
+## Arabic and right-to-left
+
+- `side` is logical: `end` is the right in English and the left in Arabic, `start` the opposite.
+  Its border is on the side that faces the content.
+- `side="start"` uses CSS `order: -1`, so it moves before the main content in a flex row without
+  changing the DOM order.
+- The close button's label comes from `action.close` in `@silsilalabs/messages`. Pass `title`
+  and `description` in Arabic yourself.

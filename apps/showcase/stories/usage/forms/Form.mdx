@@ -1,0 +1,136 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as FormStories from '../../components/Forms.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Forms/Form" />
+
+# Form
+
+`Form` is a `<form>` that stacks its fields with the standard gap and turns off the browser's
+own validation bubbles, so errors show in the library's style and language. `FormField` is the
+label, hint, error and footer wrapper that every text-like field uses. Use it directly only to
+wrap a control the library doesn't have.
+
+The fields themselves have their own pages, starting with
+[TextField](?path=/docs/usage-forms-textfield--docs). For a ready-made sign-in form, use
+[LoginForm](?path=/docs/usage-forms-loginform--docs).
+
+```tsx
+import { Form, FormField } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Form, FormField } from '@silsilalabs/ui/form';
+```
+
+## Props
+
+### Form
+
+<PropsTable of="Form" />
+
+`Form` takes every `<form>` attribute. `noValidate` defaults to `true`. Validate in
+`onSubmit` and pass the messages to each field's `error`.
+
+### FormField
+
+<PropsTable of="FormField" />
+
+`FormField` doesn't wire up its child. Give the control the `id` you pass as `htmlFor`, and
+point its `aria-describedby` at `errorId` or `hintId`. While `error` is set the hint is hidden.
+`required` wins over `optional`.
+
+## Examples
+
+<Canvas of={FormStories.InteractiveValidatedForm} />
+
+Validate on submit with the built-in rules. The messages come from `@silsilalabs/messages`, so
+they follow the current language:
+
+```tsx
+const messages = useMessages();
+const [errors, setErrors] = useState<Record<string, string | undefined>>({});
+
+function handleSubmit(event: FormEvent) {
+  event.preventDefault();
+  const next = validateFields(
+    { email, amount },
+    { email: [rules.required(), rules.email()], amount: [rules.required(), rules.min(100)] },
+    messages,
+  );
+  setErrors(next);
+  if (Object.keys(next).length === 0) save();
+}
+
+<Form onSubmit={handleSubmit}>
+  <TextField
+    label="Email"
+    type="email"
+    required
+    value={email}
+    onChange={(e) => setEmail(e.target.value)}
+    error={errors['email']}
+  />
+  <MoneyField
+    label="Amount"
+    required
+    value={amount}
+    onChange={setAmount}
+    error={errors['amount']}
+  />
+  <Button type="submit" variant="primary">
+    Save
+  </Button>
+</Form>;
+```
+
+With react-hook-form and zod, use the adapter at `@silsilalabs/ui/form-adapter`.
+`react-hook-form` is an optional peer dependency, so install it in the app first. Error
+messages that are message keys, such as `'validation.required'`, are translated; other text is
+shown as written:
+
+```tsx
+import { useCheckboxField, useFormField, useRegisterField } from '@silsilalabs/ui/form-adapter';
+
+const form = useForm<Values>({ resolver: zodResolver(schema) });
+const field = useRegisterField(form); // TextField, TextArea, PasswordField
+const account = useFormField({ control: form.control, name: 'account' }); // Select, MoneyField and others
+const terms = useCheckboxField({ control: form.control, name: 'terms' }); // Checkbox, Switch
+
+<Form onSubmit={form.handleSubmit(save)}>
+  <TextField label="Email" {...field('email')} />
+  <Select
+    label="Account"
+    options={accounts}
+    value={account.value || null}
+    onChange={account.onChange}
+    {...(account.error ? { error: account.error } : {})}
+  />
+  <Checkbox label="I agree" {...terms} />
+</Form>;
+```
+
+`useRegisterField` (or `registerField`, which takes the messages as an argument) is for fields
+whose `onChange` gives an event. Fields whose `onChange` gives a value, such as MoneyField,
+NumberField, SearchField, PhoneField and Rating, use `useFormField`.
+
+`FormField` around a control the library doesn't have:
+
+<Canvas of={FormStories.FormFieldWrapper} />
+
+## Accessibility
+
+- `FormField` renders the label as a real `<label>` tied to `htmlFor`.
+- `required` shows a red `*` that screen readers skip, followed by a visually hidden
+  "Required". `optional` shows "(Optional)".
+- The error is a `<p role="alert">` with an icon, so it is announced when it appears. Its
+  short shake animation is turned off with reduced motion.
+- Library fields set `aria-invalid` and `aria-describedby` for you. With a custom control in
+  `FormField`, set them yourself, as in the story above.
+- After a failed submit, move focus to the first field with an error. The form doesn't do this.
+
+## Arabic and right-to-left
+
+- Labels, hints and errors align to the start of the line, so they sit on the right in Arabic.
+  The footer puts `footerEnd` at the end.
+- The required and optional words come from `a11y.required` and `a11y.optional`. Validation
+  messages come from the `validation.*` keys. All have Arabic translations.
+- Your own labels, hints and errors must be passed in the reader's language.

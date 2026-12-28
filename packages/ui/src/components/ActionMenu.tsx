@@ -22,22 +22,34 @@ import { Sheet } from './Sheet.js';
 import { TopLayerPopover } from '../lib/TopLayerPopover.js';
 
 export interface ActionMenuItem {
+  /** Unique id for the item. */
   readonly id: string;
+  /** Text of the item. Start with a verb, such as "Edit". */
   readonly label: string;
+  /** Icon shown before the label. */
   readonly icon?: LucideIcon;
+  /** `danger` colours the item red, for destructive actions. */
   readonly tone?: 'default' | 'danger';
+  /** Shows the item but stops it from being chosen. */
   readonly disabled?: boolean;
+  /** Shortcut hint shown at the end of the item on wider screens. It does not add a key binding. */
   readonly shortcut?: string;
+  /** Draws a line above the item, to start a new group. */
   readonly separatorBefore?: boolean;
+  /** Runs when the item is chosen. */
   readonly onAction: () => void;
 }
 
 export interface ActionMenuProps {
   /** Item or context title shown at top of the menu / phone sheet. */
   readonly title?: string;
+  /** Actions in the menu, in order. */
   readonly items: readonly ActionMenuItem[];
+  /** Your own element that opens the menu. Defaults to a "More" icon button. */
   readonly trigger?: ReactNode;
+  /** Name of the default trigger. Defaults to "More", or "More: {title}" when `title` is set. */
   readonly triggerLabel?: string;
+  /** Class for the menu popover on wider screens. */
   readonly className?: string;
 }
 

@@ -1,0 +1,79 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ChoiceStories from '../../components/ChoiceAndColor.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Forms/ColorInput" />
+
+# ColorInput
+
+ColorInput takes any colour. People type a hex code, or press the swatch to open a picker with
+a saturation and brightness area and a hue slider. It is built on React Aria's colour
+components.
+
+When a preset palette is enough, such as category colours, offer
+[ColorSwatchPicker](?path=/docs/usage-forms-colorswatchpicker--docs) first. It is quicker and
+keeps colours consistent.
+
+```tsx
+import { ColorInput } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { ColorInput } from '@silsilalabs/ui/color-input';
+```
+
+## Props
+
+<PropsTable of="ColorInput" />
+
+`value` and `defaultValue` are hex strings such as `#54245F`. `onChange` gives the new colour as
+upper-case `#RRGGBB`. Use `value` and `onChange` to control it, or `defaultValue` to leave it
+to the field. With neither, it starts at the theme's `--sl-primary` colour.
+
+Without a visible `label`, pass `aria-label`. `name` puts the hex value in a normal form post.
+Other `<div>` attributes go to the outer wrapper.
+
+## Examples
+
+<Canvas of={ChoiceStories.ColourInput} />
+
+A brand colour with a hint:
+
+```tsx
+<ColorInput
+  label="Accent colour"
+  value={accent}
+  onChange={setAccent}
+  hint="Type a hex code or pick one"
+/>
+```
+
+Swatches first, with ColorInput for anything else:
+
+```tsx
+<Stack gap="4">
+  <ColorSwatchPicker label="Category colour" colors={PALETTE} value={colour} onChange={setColour} />
+  <ColorInput label="Other colour" value={colour} onChange={setColour} />
+</Stack>
+```
+
+## Accessibility
+
+- The hex field is a text input tied to the label. Its value is checked when it loses focus;
+  an invalid code goes back to the last good colour.
+- The swatch is a button named "Choose a colour". It opens a dialog in a popover with the same
+  name. Escape closes it and returns focus to the swatch.
+- In the picker, the area and the hue slider work with the arrow keys and show
+  `--sl-focus-ring` when focused. React Aria names the channels, such as hue and saturation.
+- `error` marks the field invalid, links the message with `aria-describedby` and shows it with
+  `role="alert"`. Without an error, `hint` is linked instead.
+- The swatch button is 32px square inside a field at least 44px tall. Typing a hex code is the
+  most precise way in, so keep the field visible.
+- A colour on its own carries no meaning for many people. If the colour means something, also
+  say it in words.
+
+## Arabic and right-to-left
+
+- The hex field is always left to right (`dir="ltr"`), since hex codes are written that way in
+  Arabic too. The swatch stays at the start of the field, on the right in Arabic.
+- The swatch and dialog name come from `input.pickColor`, and the required word from
+  `a11y.required`, in `@silsilalabs/messages` with Arabic translations.
+- Pass the label, hint and error in the reader's language.

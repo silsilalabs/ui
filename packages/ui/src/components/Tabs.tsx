@@ -20,11 +20,17 @@ export interface TabItem {
 }
 
 export interface TabsProps {
+  /** Tabs in order, each with its label and panel content. */
   readonly items: readonly TabItem[];
+  /** id of the selected tab, when you control the selection. */
   readonly selectedKey?: string;
+  /** id of the tab selected at first, when Tabs keeps its own state. Defaults to the first enabled tab. */
   readonly defaultSelectedKey?: string;
+  /** Called with the id of the newly selected tab. */
   readonly onSelectionChange?: (key: string) => void;
+  /** Accessible name for the tab list. */
   readonly 'aria-label'?: string;
+  /** Extra class on the outer element. */
   readonly className?: string;
 }
 

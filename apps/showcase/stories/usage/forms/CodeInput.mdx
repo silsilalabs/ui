@@ -1,0 +1,82 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as FlowStories from '../../components/FlowsAndCodes.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Forms/CodeInput" />
+
+# CodeInput
+
+CodeInput takes a short code shown as separate boxes: a one-time code from a text or email, a
+PIN, an invite code. Underneath it is a single input, so paste, SMS autofill, password
+managers and screen readers work as they do in any text field.
+
+For passwords, use [PasswordField](?path=/docs/usage-forms-passwordfield--docs). For longer
+references, use a [TextField](?path=/docs/usage-forms-textfield--docs).
+
+```tsx
+import { CodeInput } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { CodeInput } from '@silsilalabs/ui/code-input';
+```
+
+## Props
+
+<PropsTable of="CodeInput" />
+
+`length` defaults to `6` and `kind` to `numeric`, which keeps digits only. `alphanumeric` keeps
+letters and digits and turns letters to upper case. Spaces, dashes and anything else are
+removed, so a pasted `123 456` or `12-34-56` works. Text past `length` is cut off.
+
+`onComplete` runs once when the last box is filled. `secret` hides the characters, for a PIN.
+`label` defaults to "Verification code" and `hint` to "Enter the 6-digit code" (with the real
+length). `autoComplete` defaults to `one-time-code`.
+
+## Examples
+
+<Canvas of={FlowStories.OneTimeCodes} />
+
+Verify a texted code as soon as it is complete:
+
+```tsx
+<CodeInput
+  onComplete={(code) => verify(code)}
+  error={expired ? 'That code has expired. Ask for a new one.' : undefined}
+/>
+```
+
+A four-digit PIN that stays hidden:
+
+```tsx
+<CodeInput label="PIN" length={4} secret value={pin} onChange={setPin} />
+```
+
+An invite code with letters:
+
+```tsx
+<CodeInput label="Invite code" kind="alphanumeric" length={8} onComplete={joinWithCode} />
+```
+
+## Accessibility
+
+- One native `<input>` covers the boxes. The boxes are drawn on top for looks and are hidden
+  from screen readers, so the field reads as one text box with its label.
+- `inputmode="numeric"` for numeric codes brings up the number keypad. `autocomplete` is
+  `one-time-code`, so phones offer the code from a text message.
+- The hint is linked with `aria-describedby`. `error` replaces it, sets `aria-invalid` and is
+  announced with `role="alert"`.
+- The box where the next character goes is outlined with `--sl-focus-ring` while the field has
+  focus. Boxes are 44px wide, and 40px on screens narrower than 400px.
+- `secret` makes the input `type="password"`, so the code isn't read aloud as people type.
+- Don't submit on `onComplete` if a wrong code locks the account. Give people a chance to check
+  what they typed.
+
+## Arabic and right-to-left
+
+- The boxes always run left to right (`dir="ltr"`), the same order the code is written in the
+  message people received.
+- The default label and hint come from `input.codeLabel` and `input.codeHint` in
+  `@silsilalabs/messages`, with Arabic translations. `input.codeHint` gets the length from
+  `length`.
+- Both kinds keep only the Western digits 0 to 9 (and, for `alphanumeric`, the letters A to Z).
+  Arabic-Indic digits such as `٣` are removed, so write codes in your texts and emails with
+  Western digits.

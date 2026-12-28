@@ -21,6 +21,7 @@ const panelVariants = variants({
 
 export interface PanelProps
   extends HTMLAttributes<HTMLElement>, VariantProps<typeof panelVariants> {
+  /** Element to render. Defaults to `section`. */
   readonly as?: ContainerElement;
 }
 
@@ -48,9 +49,13 @@ export const Panel = forwardRef<HTMLElement, PanelProps>(function Panel(
 Panel.displayName = 'Panel';
 
 export interface PanelHeadingProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
+  /** Heading text, rendered as a section-sized heading. Ignored when you pass `children`. */
   readonly title?: ReactNode;
+  /** Muted line under the title. */
   readonly subtitle?: ReactNode;
+  /** Buttons or menus shown at the end of the heading row. */
   readonly actions?: ReactNode;
+  /** Level of the title's heading element, so it fits the page outline. Defaults to 2. */
   readonly headingLevel?: 2 | 3 | 4;
 }
 
@@ -141,6 +146,7 @@ const cardVariants = variants({
 });
 
 export interface CardProps extends HTMLAttributes<HTMLElement>, VariantProps<typeof cardVariants> {
+  /** Element to render. Defaults to `article`. */
   readonly as?: ContainerElement;
 }
 

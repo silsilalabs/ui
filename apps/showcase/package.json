@@ -22,9 +22,11 @@
     "storybook": "^11.0.6"
   },
   "scripts": {
-    "dev": "storybook dev -p 6006",
-    "build": "storybook build",
-    "test:a11y": "playwright test tests/a11y.spec.ts tests/system-theme.spec.ts tests/stepper-layout.spec.ts",
+    "props": "node scripts/build-props.mjs",
+    "dev": "node scripts/build-props.mjs && storybook dev -p 6006",
+    "build": "node scripts/build-props.mjs --check && storybook build",
+    "test": "node scripts/build-props.mjs --check && node scripts/check-usage-docs.mjs",
+    "test:a11y": "playwright test tests/a11y.spec.ts tests/system-theme.spec.ts tests/stepper-layout.spec.ts tests/usage-docs.spec.ts",
     "test:visual": "playwright test tests/visual.spec.ts",
     "test:visual:update": "playwright test tests/visual.spec.ts --update-snapshots=all"
   },

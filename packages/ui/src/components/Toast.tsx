@@ -19,16 +19,22 @@ import { IconButton } from './IconButton.js';
 export type ToastTone = 'info' | 'success' | 'warning' | 'danger';
 
 export interface ToastAction {
+  /** Button text, such as "Undo". */
   readonly label: string;
+  /** Runs when the button is pressed. The toast then closes. */
   readonly onAction: () => void;
 }
 
 export interface ToastOptions {
+  /** Main line of the toast. */
   readonly title: string;
+  /** Second, muted line. */
   readonly description?: string;
+  /** Colour and icon. Defaults to `info`. `danger` is announced right away. */
   readonly tone?: ToastTone;
   /** Auto-dismiss timeout in ms. Defaults to 4500 (7000 when action is provided). Set 0 to persist. */
   readonly durationMs?: number;
+  /** One button in the toast, such as Undo. */
   readonly action?: ToastAction;
 }
 
@@ -65,7 +71,9 @@ const TONE_ICONS: Readonly<Record<ToastTone, LucideIcon>> = {
 };
 
 export interface ToastProviderProps {
+  /** Most toasts shown at once. The oldest goes when a new one would pass this. */
   readonly maxVisible?: number;
+  /** Your app. Call `useToast()` anywhere inside it. */
   readonly children: ReactNode;
 }
 

@@ -1,0 +1,82 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as DisplayStories from '../../components/DisplayParts.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Data display/Image" />
+
+# Image
+
+Image shows a picture in a box with a fixed shape, so the page doesn't jump while it loads. It
+lazy-loads by default and shows a fallback if the file fails to load. Use it for product
+photos, receipts and article pictures. For a person's photo, use
+[Avatar](?path=/docs/usage-data-display-avatar--docs). For a brand or app logo, use
+[Logo](?path=/docs/usage-foundations-logo--docs) or [AppIcon](?path=/docs/usage-foundations-appicon--docs).
+
+```tsx
+import { Image } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Image } from '@silsilalabs/ui/image';
+```
+
+## Props
+
+<PropsTable of="Image" />
+
+`loading` defaults to `"lazy"` and `decoding` to `"async"`; pass `loading="eager"` for an image
+at the top of the page. `fit` defaults to `cover` and `radius` to `card`.
+
+The `<img>` sits inside a `<span>` frame. `className` and `style` go on the frame; `ref` and the
+other native props go on the `<img>`. While the fallback shows there is no `<img>`, so the ref
+is `null`. The fallback also shows when there is neither `src` nor `srcSet`. A new `src` or
+`srcSet` clears the failed state and tries again. Your own `onError` still runs.
+
+## Examples
+
+<Canvas of={DisplayStories.ImagesAndScrolling} />
+
+A product photo in a 4:3 box:
+
+```tsx
+<Image src="/items/bangle.jpg" alt="Gold bangle with a floral pattern" ratio="4 / 3" />
+```
+
+A decorative picture, with responsive sources:
+
+```tsx
+<Image
+  alt=""
+  srcSet="/hero-640.webp 640w, /hero-1280.webp 1280w"
+  sizes="(max-width: 640px) 100vw, 50vw"
+  ratio="16 / 9"
+  loading="eager"
+/>
+```
+
+A receipt shown whole, with a custom fallback:
+
+```tsx
+<Image
+  src={receiptUrl}
+  alt="Receipt from Crescent Market"
+  ratio={3 / 4}
+  fit="contain"
+  fallback={<Text tone="muted">Receipt not available</Text>}
+/>
+```
+
+## Accessibility
+
+- `alt` is required. Describe what the picture shows, or pass `""` when it is only decoration.
+- When loading fails and `alt` is not empty, the fallback gets `role="img"` with `alt` as its
+  name, so screen readers still hear what should be there. With `alt=""`, the fallback is not
+  announced.
+- Because the named fallback is an image, screen readers read `alt`, not the words inside a
+  custom `fallback`. Keep `alt` meaningful even when you pass one.
+- `ratio` reserves the space before the file arrives, so content below doesn't jump while
+  people are reading or about to press something.
+
+## Arabic and right-to-left
+
+- Images are never flipped. If a picture has a direction (an arrow, a chart screenshot), supply
+  a separate file for Arabic.
+- Write `alt` in the language of the page; the component adds no text of its own.

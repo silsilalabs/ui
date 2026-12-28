@@ -8,6 +8,7 @@ export interface ImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'a
   readonly alt: string;
   /** Box shape, such as `16 / 9` or `1`. Reserves space so the page does not jump. */
   readonly ratio?: number | `${number} / ${number}`;
+  /** How the image fills the box: crop to fill (`cover`, the default) or show it whole. */
   readonly fit?: 'cover' | 'contain';
   /** Corner style. Defaults to `card`. */
   readonly radius?: 'none' | 'control' | 'card';

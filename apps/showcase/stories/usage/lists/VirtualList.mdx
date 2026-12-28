@@ -1,0 +1,91 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ListStories from '../../components/ListsAndDrawer.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Lists/VirtualList" />
+
+# VirtualList
+
+A VirtualList shows a very long list, such as thousands of transactions or log lines, by only
+drawing the rows in view plus a few around them. It can also load more rows as people near the
+end (infinite scroll). Every row must be the same height. For a few dozen rows, a plain
+[List](?path=/docs/usage-lists-list--docs) is simpler and lets rows grow. For data that people
+sort by column, use [Table](?path=/docs/usage-data-display-table--docs).
+
+```tsx
+import { VirtualList } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { VirtualList } from '@silsilalabs/ui/virtual-list';
+```
+
+## Props
+
+<PropsTable of="VirtualList" />
+
+`itemHeight` is in pixels and must match the real height of each row; content taller than that
+overlaps the next row. `height` sets the scrolling box and defaults to `24rem`. `overscan`
+defaults to 6.
+
+`onEndReached` is called once when the last drawn row is within `endReachedThreshold` rows of
+the end (5 by default). It is not called while `loadingMore` is true, and it can fire again
+after `items` gets longer. Set `loadingMore` while you fetch, so a loading row shows at the end.
+`emptyState` shows when `items` is empty and nothing is loading.
+
+The list is generic: `renderItem` and `getKey` get your own item type.
+
+## Examples
+
+<Canvas of={ListStories.InfiniteScroll} />
+
+Infinite scroll over a paged API:
+
+```tsx
+const [rows, setRows] = useState<Transaction[]>(firstPage);
+const [loading, setLoading] = useState(false);
+
+async function loadMore() {
+  setLoading(true);
+  const next = await fetchPage(rows.length);
+  setRows((current) => [...current, ...next]);
+  setLoading(false);
+}
+
+<VirtualList
+  aria-label="Transactions"
+  items={rows}
+  getKey={(tx) => tx.id}
+  itemHeight={56}
+  height="70vh"
+  onEndReached={loadMore}
+  loadingMore={loading}
+  emptyState={<EmptyState title="No transactions yet" />}
+  renderItem={(tx) => (
+    <Inline justify="between" style={{ inlineSize: '100%' }}>
+      <Text>{tx.payee}</Text>
+      <Amount value={tx.amount} tone="expense" size="sm" />
+    </Inline>
+  )}
+/>;
+```
+
+## Accessibility
+
+- The box is `role="list"` and each drawn row is `role="listitem"` with `aria-setsize` (the full
+  count) and `aria-posinset`, so screen readers say "row 120 of 4,000" even though most rows
+  aren't drawn.
+- Pass `aria-label`, such as "Transactions".
+- The box is focusable (`tabindex="0"` unless you pass another `tabIndex`), so keyboard users
+  can scroll it with the arrow and page keys. Focus shows `--sl-focus-ring`.
+- While `loadingMore` is true, the box has `aria-busy` and the loading row has a
+  [Spinner](?path=/docs/usage-feedback-spinner--docs) named from the `loading.default` message.
+- Rows that scroll out of view are removed from the page. Don't keep focus or unsaved input
+  inside a row; open details in a [Sheet](?path=/docs/usage-overlays-sheet--docs) or a new
+  screen instead.
+- Browser find-in-page only finds rows that are drawn. Offer a
+  [SearchField](?path=/docs/usage-forms-searchfield--docs) for long lists.
+
+## Arabic and right-to-left
+
+- Rows span the full width with logical padding, so their content follows the text direction.
+- The loading row's name comes from `loading.default`, which has an Arabic translation.
+- Pass an Arabic `aria-label` and row content yourself.

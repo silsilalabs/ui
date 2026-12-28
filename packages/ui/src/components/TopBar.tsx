@@ -7,13 +7,21 @@ import { cx } from '../lib/variants.js';
 import { IconButton } from './IconButton.js';
 
 export interface TopBarProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
+  /** Page title, rendered as the page's `h1`. */
   readonly title?: ReactNode;
+  /** One line under the title. Hidden while the bar is compact. */
   readonly subtitle?: ReactNode;
+  /** Content before the title, after the back button, such as an icon or avatar. */
   readonly leading?: ReactNode;
+  /** Shows a back button at the start of the bar and calls this when it is pressed. */
   readonly onBack?: () => void;
+  /** Accessible name for the back button. Defaults to the "Back" message. */
   readonly backLabel?: string;
+  /** Buttons at the end of the bar. */
   readonly actions?: ReactNode;
+  /** Shrinks the bar once the window scrolls past 24px. Defaults to `true`. */
   readonly compactOnScroll?: boolean;
+  /** Forces the compact or full state and ignores scrolling. */
   readonly compact?: boolean;
 }
 

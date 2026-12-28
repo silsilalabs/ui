@@ -99,6 +99,7 @@ function NotYou({ base, secureUrl }: { base: EmailBaseProps; secureUrl: string |
 }
 
 export interface SignInCodeEmailProps extends EmailBaseProps {
+  /** The one-time code to show. */
   readonly code: string;
   /** Minutes until the code expires. Leave out to say nothing about expiry. */
   readonly minutes?: number;
@@ -146,6 +147,7 @@ export function VerificationCodeEmail(props: VerificationCodeEmailProps) {
 }
 
 export interface SignInLinkEmailProps extends EmailBaseProps {
+  /** The sign-in link. */
   readonly url: string;
 }
 
@@ -168,6 +170,7 @@ export function SignInLinkEmail({ url, ...base }: SignInLinkEmailProps) {
 }
 
 interface LinkEmailProps extends EmailBaseProps {
+  /** The link the button opens, such as the confirm or reset page. */
   readonly url: string;
   /** A code to type instead of opening the link. */
   readonly code?: string;
@@ -361,6 +364,7 @@ export interface NewSignInEmailProps extends SecurityNoticeProps {
   readonly device: string;
   /** An approximate place, such as "Dubai, United Arab Emirates". */
   readonly location?: string;
+  /** The IP address of the sign-in. Leave out to not show it. */
   readonly ip?: string;
 }
 
@@ -397,7 +401,9 @@ export function PasswordChangedEmail(props: PasswordChangedEmailProps) {
 }
 
 export interface EmailChangedEmailProps extends SecurityNoticeProps {
+  /** The address the account used before. */
   readonly oldEmail: string;
+  /** The address the account uses now. */
   readonly newEmail: string;
 }
 
@@ -418,6 +424,7 @@ export function EmailChangedEmail({ oldEmail, newEmail, ...props }: EmailChanged
 }
 
 export interface SecurityChangeEmailProps extends SecurityNoticeProps {
+  /** Which change happened. Sets the title and text. */
   readonly change: SecurityChange;
   /** What was added, removed or changed, such as "Authenticator app", "Google" or a number. */
   readonly detail?: string;
@@ -462,13 +469,17 @@ export function AccountDeletedEmail({ children, ...base }: AccountDeletedEmailPr
 }
 
 export interface NotificationEmailProps extends EmailBaseProps {
+  /** The heading, and the inbox preview line unless `preview` is set. */
   readonly title: string;
+  /** The main text. */
   readonly body: ReactNode;
   /** The inbox preview line. Defaults to the title. */
   readonly preview?: string;
   /** Facts under the text, such as the amount and due date of a bill. */
   readonly details?: readonly EmailDetail[];
+  /** The button's label. Needs `actionUrl` too. */
   readonly actionLabel?: string;
+  /** Where the button goes. Needs `actionLabel` too. */
   readonly actionUrl?: string;
 }
 

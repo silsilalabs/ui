@@ -1,0 +1,71 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as DisplayStories from '../../components/DisplayParts.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Feedback/NotificationDot" />
+
+# NotificationDot
+
+A NotificationDot puts a small red dot, or a red count, on the corner of an icon or control: new
+notifications on a bell, unread messages on a tab. Wrap the control in it.
+
+For a count or status that is part of a row's content, use a
+[Badge](?path=/docs/usage-data-display-badge--docs). For a message that needs words, use an
+[InlineMessage](?path=/docs/usage-feedback-inlinemessage--docs).
+
+```tsx
+import { NotificationDot } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { NotificationDot } from '@silsilalabs/ui/notification-dot';
+```
+
+## Props
+
+<PropsTable of="NotificationDot" />
+
+Without `count`, it shows a plain dot. With `count`, it shows the number, or "99+" above `max`
+(99), and hides itself when the count is 0. `show` overrides both: `show={false}` hides it and
+`show` forces it on, even at 0. Other HTML props go on the wrapping `<span>`.
+
+## Examples
+
+<Canvas of={DisplayStories.PeopleAndAlerts} />
+
+A count on an icon button. Put the count in the button's name too, because the button is what
+gets focus:
+
+```tsx
+<NotificationDot count={unread}>
+  <IconButton icon={Bell} label={`Notifications, ${unread} new`} variant="secondary" />
+</NotificationDot>
+```
+
+A plain dot that only shows when there is something new:
+
+```tsx
+<NotificationDot show={hasActivity} label="New activity">
+  <Text>Activity</Text>
+</NotificationDot>
+```
+
+## Accessibility
+
+- The dot holds visually hidden text for screen readers. By default that is "\{count\} new
+  notifications" from `a11y.newNotifications` (plural forms included), or "1 new notification"
+  for a plain dot. `label` replaces it.
+- The number on the dot is `aria-hidden`, so it isn't read twice.
+- The hidden text sits next to the control, not inside its name. When the control gets focus,
+  screen readers read only the control's own name, so add the count there as well.
+- The dot doesn't take clicks (`pointer-events: none`), so the control underneath works as
+  usual.
+- In Windows high-contrast mode the dot uses system colours so it stays visible.
+- Colour alone isn't enough: the count or the control's name should say what is new.
+
+## Arabic and right-to-left
+
+- The dot sits on the top end corner: top right in English, top left in Arabic
+  (`inset-inline-end`).
+- The default screen-reader text comes from `a11y.newNotifications` in `@silsilalabs/messages`,
+  with Arabic plural forms (one, two, few, many, other).
+- The count is shown with Western digits in both languages. Pass an Arabic `label` when you set
+  your own.

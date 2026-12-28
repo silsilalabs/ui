@@ -8,13 +8,18 @@ export interface ActivityFeedItem {
   readonly id: string;
   readonly title: ReactNode;
   readonly description?: ReactNode;
+  /** When it happened, already formatted, such as "Today · 09:15". */
   readonly timestamp?: ReactNode;
+  /** Icon in the round marker. */
   readonly icon?: LucideIcon;
+  /** Custom marker content, used instead of `icon`. Hidden from screen readers. */
   readonly marker?: ReactNode;
+  /** Shown at the end of the title row, such as an amount. */
   readonly trailing?: ReactNode;
 }
 
 export interface ActivityFeedProps extends HTMLAttributes<HTMLOListElement> {
+  /** Events, newest first or in the order you want them read. */
   readonly items: readonly ActivityFeedItem[];
 }
 

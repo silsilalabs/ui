@@ -1,0 +1,84 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as DataStories from '../../components/DataAndPickers.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Data display/Stat" />
+
+# Stat
+
+A Stat is a small card with one key figure: a label, a large value, and an optional trend and
+note under it. Use a few of them in a [Grid](?path=/docs/usage-foundations-grid--docs) at the
+top of a dashboard. For money inside the value, use
+[Amount](?path=/docs/usage-data-display-amount--docs). For a figure over time, add a
+[Sparkline](?path=/docs/usage-charts-sparkline--docs) or use a
+[LineChart](?path=/docs/usage-charts-linechart--docs). For progress toward a goal, use
+[ProgressBar](?path=/docs/usage-feedback-progress--docs).
+
+```tsx
+import { Stat } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Stat } from '@silsilalabs/ui/stat';
+```
+
+## Props
+
+<PropsTable of="Stat" />
+
+Pass either `value` (any text or element, shown as is) or `numericValue`. `value` wins if you pass
+both. A `numericValue` is formatted with `Intl.NumberFormat` for the current locale, with no
+decimals for whole numbers and up to two otherwise, unless you pass `formatValue`.
+
+`animate` counts `numericValue` up from 0 on first show, and from the old value to the new one
+after a change, over 450 ms. It only works with `numericValue`.
+
+`hero` gives the card a tinted background and a larger value. Use it for one figure per screen.
+
+## Examples
+
+<Canvas of={DataStories.KpiAndProgress} />
+
+A row of figures, the first one as the hero:
+
+```tsx
+<Grid columns="auto-fit" minItemWidth="14rem" gap="4">
+  <Stat
+    hero
+    label="Net balance"
+    value={<Amount value={4825000} size="lg" />}
+    icon={Wallet}
+    delta={<Badge tone="success">+8.4%</Badge>}
+    helperText="vs last month"
+  />
+  <Stat label="Transactions" numericValue={128} helperText="This month" />
+</Grid>
+```
+
+A number that counts up, with a custom format:
+
+```tsx
+<Stat
+  label="Saved this year"
+  numericValue={6420}
+  animate
+  formatValue={(v) => formatAmount(Math.round(v), { locale, minorUnits: false, decimals: 0 })}
+/>
+```
+
+## Accessibility
+
+- Renders a `<div>` with the label, value, delta and note as plain text, in reading order. It
+  has no role and is not focusable.
+- The label is not linked to the value with ARIA. Keep the label short and right before the
+  value so it reads as one phrase.
+- The `icon` is decorative and hidden from screen readers.
+- `animate` is skipped when reduced motion is on, either from the system setting or from
+  `ThemeProvider`'s `reducedMotion`. The final value shows at once.
+- A trend in `delta` should say its direction in words or signs ("+8.4%"), not only by colour.
+
+## Arabic and right-to-left
+
+- The header row and the delta row follow the text direction, so the icon sits at the end (the
+  left in Arabic).
+- `numericValue` is formatted with `ar-AE` in Arabic and `en-AE` otherwise. A `formatValue` you
+  pass replaces this, so format for the locale yourself.
+- Pass Arabic `label` and `helperText` yourself.

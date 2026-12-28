@@ -1,0 +1,114 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as DataStories from '../../components/DataAndPickers.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Lists/List" />
+
+# List
+
+A List shows rows of the same kind, such as transactions or accounts. Each `ListItem` has a
+title, optional subtitle and meta lines, something at the start and the end, and can be pressed.
+Rows can also have swipe actions on touch screens, which are offered in a menu as well. For
+hundreds or thousands of rows, use [VirtualList](?path=/docs/usage-lists-virtuallist--docs).
+For rows people sort or compare by column, use
+[Table](?path=/docs/usage-data-display-table--docs). For rows people put in order, use
+[ReorderableList](?path=/docs/usage-lists-reorderablelist--docs).
+
+```tsx
+import { List, ListItem } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { List, ListItem } from '@silsilalabs/ui/list';
+```
+
+## Props
+
+### List
+
+<PropsTable of="List" />
+
+### ListItem
+
+<PropsTable of="ListItem" />
+
+`divided` defaults to `true`. Only put `ListItem`s directly inside a `List`.
+
+With `onPress`, the leading content, title, subtitle, meta and `children` become one
+`<button>`. `trailing` and the actions menu stay outside it, so you can put other controls
+there.
+
+Each swipe action is `{ id, label, icon?, tone?, onAction }`. Swiping toward the start by more
+than 44px reveals them; swiping back or pressing the row closes them. The same actions are
+always offered in an [ActionMenu](?path=/docs/usage-overlays-actionmenu--docs) at the end of the
+row. The menu's title is `actionsTitle`, or `title` when it is a string, and its button is named
+"More: \{title\}" from the `action.more` message.
+
+## Examples
+
+<Canvas of={DataStories.ListsFeedsAndAccordion} />
+
+Transactions that open a detail screen, with edit and delete actions:
+
+```tsx
+<List>
+  {transactions.map((tx) => (
+    <ListItem
+      key={tx.id}
+      title={tx.payee}
+      subtitle={tx.category}
+      meta={tx.dateLabel}
+      trailing={<Amount value={tx.amount} tone="expense" size="sm" />}
+      onPress={() => openTransaction(tx.id)}
+      swipeActions={[
+        { id: 'edit', label: 'Edit', icon: Pencil, onAction: () => edit(tx.id) },
+        {
+          id: 'delete',
+          label: 'Delete',
+          icon: Trash2,
+          tone: 'danger',
+          onAction: () => remove(tx.id),
+        },
+      ]}
+    />
+  ))}
+</List>
+```
+
+A plain list inside a panel, without dividers:
+
+```tsx
+<PanelBleed>
+  <List divided={false}>
+    <ListItem
+      leading={<Avatar name="Alex Morgan" size="sm" aria-hidden="true" />}
+      title="Alex Morgan"
+    />
+    <ListItem
+      leading={<Avatar name="Sam Rivera" size="sm" aria-hidden="true" />}
+      title="Sam Rivera"
+    />
+  </List>
+</PanelBleed>
+```
+
+## Accessibility
+
+- `List` renders a `<ul>` and `ListItem` an `<li>`, so screen readers announce the number of
+  rows.
+- A row with `onPress` is a native `<button type="button">` at least 44px tall, with
+  `--sl-focus-ring` on keyboard focus. Its name is all the text inside it, so keep the title
+  first and the extra lines short.
+- Swiping is a touch gesture only. Keyboard, mouse and screen reader users reach the same
+  actions through the row's actions menu, which is always there when `swipeActions` is set.
+- While hidden, the swipe buttons are out of the tab order and hidden from screen readers.
+- Don't put a second button inside `children` of a row with `onPress`; it would be a button
+  inside a button. Use `trailing` for extra controls.
+- The slide uses the motion duration tokens, which drop to near zero when reduced motion is on.
+
+## Arabic and right-to-left
+
+- Leading content sits at the start and trailing content at the end, so they swap sides in
+  Arabic.
+- The swipe direction follows the text direction: swipe left to reveal actions in English and
+  right in Arabic. The action buttons sit at the end of the row in both.
+- The menu button's name uses `action.more`, which has an Arabic translation. Pass Arabic
+  titles, action labels and `actionsTitle` yourself.

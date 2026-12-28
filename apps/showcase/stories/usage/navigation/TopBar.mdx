@@ -1,0 +1,86 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as NavStories from '../../components/NavigationAndShell.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Navigation/TopBar" />
+
+# TopBar
+
+TopBar is the sticky header of an app screen: the page title, an optional back button and the
+screen's main actions. Inside an [AppShell](?path=/docs/usage-navigation-appshell--docs), pass
+its props as `topBar` instead of rendering it yourself.
+
+TopBar is for app screens. A marketing page starts with a
+[Hero](?path=/docs/usage-marketing-hero--docs), and header links on a website use
+[NavLink](?path=/docs/usage-navigation-navlink--docs).
+
+```tsx
+import { TopBar } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { TopBar } from '@silsilalabs/ui/top-bar';
+```
+
+## Props
+
+<PropsTable of="TopBar" />
+
+The back button only shows when you pass `onBack`. Its name defaults to the "Back" message;
+set `backLabel` when the target is clearer, such as "Back to accounts".
+
+By default the bar turns compact once the window scrolls more than 24px: it gets shorter, the
+title gets smaller and the subtitle is hidden. Set `compactOnScroll={false}` to turn that off,
+or pass `compact` to fix the state. `compact` wins over scrolling, also when it is `false`.
+
+## Examples
+
+<Canvas of={NavStories.TopBarVariants} />
+
+A detail screen with a way back and one action:
+
+```tsx
+<TopBar
+  title="Edit transaction"
+  onBack={() => navigate(-1)}
+  actions={
+    <Button variant="primary" size="sm" type="submit" form="edit-transaction">
+      Save
+    </Button>
+  }
+/>
+```
+
+A list screen with a short summary under the title:
+
+```tsx
+<TopBar title="Accounts" subtitle="4 accounts · AED" />
+```
+
+The same bar inside an AppShell:
+
+```tsx
+<AppShell sidebarGroups={groups} topBar={{ title: 'Accounts', subtitle: '4 accounts' }}>
+  {children}
+</AppShell>
+```
+
+## Accessibility
+
+- Renders a `<header>` element. The title is always an `h1`, so use one TopBar per page and
+  don't add another `h1` below it.
+- The back button is an [IconButton](?path=/docs/usage-actions-iconbutton--docs) with an
+  accessible name, at least 44px on touch screens, with the standard focus ring.
+- The subtitle is hidden while the bar is compact, so don't put anything there that people
+  need to read to use the screen.
+- The bar's size change uses the motion duration tokens, which drop to almost zero with
+  `prefers-reduced-motion`.
+- Your app still gives every icon-only action in `actions` a name (use IconButton) and keeps
+  the action list short; on phones the title shares one row with the actions.
+
+## Arabic and right-to-left
+
+- The layout uses logical CSS: the back button and title sit on the right in Arabic and the
+  actions on the left.
+- The back arrow flips in right-to-left, so it always points to the start of the line.
+- The default back button name comes from the `action.back` message ("رجوع" in Arabic).
+- `title`, `subtitle` and `backLabel` are your own strings: pass Arabic ones when the locale is
+  Arabic.

@@ -13,6 +13,7 @@ import { useTheme } from '../foundations/ThemeProvider.js';
 import { cx } from '../lib/variants.js';
 
 export interface StatProps extends HTMLAttributes<HTMLDivElement> {
+  /** What the number is, such as "Net balance". */
   readonly label: ReactNode;
   /** Formatted string or element to display, or supply `numericValue` for animated count-up. */
   readonly value?: ReactNode;
@@ -24,8 +25,11 @@ export interface StatProps extends HTMLAttributes<HTMLDivElement> {
   readonly animate?: boolean;
   /** Optional trend badge or delta description rendered below the value. */
   readonly delta?: ReactNode;
+  /** Muted note after the delta, such as "vs last month". */
   readonly helperText?: ReactNode;
+  /** Icon at the end of the label row. */
   readonly icon?: LucideIcon;
+  /** Tinted card with a larger value, for the main figure on a screen. */
   readonly hero?: boolean;
 }
 

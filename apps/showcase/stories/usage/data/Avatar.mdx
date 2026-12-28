@@ -1,0 +1,67 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ContainerStories from '../../components/ContainersAndDisplay.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Data display/Avatar" />
+
+# Avatar
+
+An Avatar shows a person as a round photo, or as their initials when there is no photo or it
+fails to load. Use it next to a name in lists, comments and account menus. For several people
+in a row, use [AvatarGroup](?path=/docs/usage-data-display-avatargroup--docs). For any other
+picture, use [Image](?path=/docs/usage-data-display-image--docs).
+
+```tsx
+import { Avatar } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Avatar } from '@silsilalabs/ui/avatar';
+```
+
+## Props
+
+<PropsTable of="Avatar" />
+
+`size` defaults to `md` (40px); the sizes are `xs` (24px), `sm` (32px), `md`, `lg` (52px) and
+`xl` (68px). `tone` defaults to `secondary`; `primary` uses the brand colour for the initials
+background.
+
+Initials come from `name`: the first letters of the first and last words ("Alex Morgan" gives
+"AM"), or the first two letters of a single word. If `src` fails to load, the avatar switches to
+initials.
+
+## Examples
+
+<Canvas of={ContainerStories.PanelsBadgesAndStates} />
+
+A photo, with initials as the fallback:
+
+```tsx
+<Avatar name="Alex Morgan" src="/avatars/alex.jpg" size="lg" />
+```
+
+Next to a name in a list row, where the name is already visible:
+
+```tsx
+<ListItem
+  leading={<Avatar name="Sam Rivera" size="sm" aria-hidden="true" />}
+  title="Sam Rivera"
+  subtitle="sam@example.com"
+/>
+```
+
+## Accessibility
+
+- With a photo, it renders an `<img>` whose `alt` is `name`.
+- With initials, the outer `<span>` gets `role="img"` and `aria-label` set to `name`. The
+  initials themselves are hidden from screen readers, so the full name is read.
+- When the name is already shown next to the avatar, pass `aria-hidden="true"` so it isn't
+  read twice.
+- The avatar is not interactive. If pressing it should open a profile, wrap it in a real link
+  or button with its own name.
+
+## Arabic and right-to-left
+
+- An avatar has no direction of its own; it sits wherever the layout puts it.
+- Initials are taken from the name as written, so an Arabic name gives Arabic letters. Upper
+  casing has no effect on Arabic.
+- Pass names in the language people use; the avatar adds no text of its own.

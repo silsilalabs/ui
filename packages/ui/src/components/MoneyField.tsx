@@ -7,10 +7,13 @@ export interface MoneyFieldProps extends Omit<
 > {
   /** Whole minor units (e.g. fils: 12550 = 125.50 AED), or null when empty. */
   readonly value: number | null;
+  /** Called with whole minor units as people type, or null when the field is empty. */
   readonly onChange: (minorUnits: number | null) => void;
+  /** Currency code shown before the amount. Defaults to `AED`. */
   readonly currency?: string;
   /** Number of minor units per major unit (100 for AED/USD/EUR, 1000 for KWD/BHD). */
   readonly minorUnitsPerMajor?: number;
+  /** Accepts a leading minus sign. */
   readonly allowNegative?: boolean;
 }
 

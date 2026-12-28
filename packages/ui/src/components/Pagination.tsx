@@ -6,8 +6,11 @@ import { cx } from '../lib/variants.js';
 import { Button } from './Button.js';
 
 export interface PaginationProps extends HTMLAttributes<HTMLElement> {
+  /** Current page, from 1. */
   readonly page: number;
+  /** Number of pages. Values below 1 count as 1. */
   readonly totalPages: number;
+  /** Called with the page to show when a number or Previous/Next is pressed. */
   readonly onPageChange: (nextPage: number) => void;
 }
 

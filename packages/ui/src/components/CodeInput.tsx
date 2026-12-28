@@ -20,14 +20,19 @@ export interface CodeInputProps extends Omit<
   readonly kind?: 'numeric' | 'alphanumeric';
   /** Hide what is typed, for a PIN. */
   readonly secret?: boolean;
+  /** Controlled code. */
   readonly value?: string;
+  /** Starting code when uncontrolled. */
   readonly defaultValue?: string;
+  /** Called with the cleaned code (separators removed, letters in upper case) on every change. */
   readonly onChange?: (value: string) => void;
   /** Called once every box is filled. */
   readonly onComplete?: (value: string) => void;
   /** Visible label. Defaults to "Verification code". */
   readonly label?: ReactNode;
+  /** Help text. Defaults to "Enter the {length}-digit code". */
   readonly hint?: ReactNode;
+  /** Error message. Marks the input invalid and takes the place of the hint. */
   readonly error?: ReactNode;
 }
 

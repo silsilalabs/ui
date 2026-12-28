@@ -1,0 +1,112 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as SelectionStories from '../../components/Selection.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Pickers/Combobox" />
+
+# Combobox
+
+A Combobox is a text field with a list of options under it. People type to narrow the list and
+pick one option. Use it for long lists, such as merchants, countries or categories, where
+scrolling a [Select](?path=/docs/usage-pickers-select--docs) would be slow. For several values
+at once, use a [MultiSelect](?path=/docs/usage-pickers-multiselect--docs). To edit a value inside
+a table cell, use an [InlineCombobox](?path=/docs/usage-pickers-inlinecombobox--docs).
+
+```tsx
+import { Combobox } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Combobox } from '@silsilalabs/ui/combobox';
+```
+
+## Props
+
+<PropsTable of="Combobox" />
+
+Typing filters the options by label. The match can be anywhere in the label and ignores case and
+accents. The description is shown but not searched.
+
+Pass `value` and `onChange` to control the picked option, or `defaultValue` to let the Combobox
+keep it. `onChange` gets `null` when the choice is cleared. The text in the input is separate:
+control it with `inputValue` and `onInputChange` only when you need to, for example to load
+options from a server as people type.
+
+By default, text that matches no option doesn't stay: when the field loses focus, the input goes
+back to the picked option's label. Set `allowsCustomValue` to keep free text, and read it with `onInputChange`.
+`placeholder` defaults to the "Search…" message.
+
+## Examples
+
+<Canvas of={SelectionStories.AllSelectionControls} />
+
+A searchable list with a label and a hint:
+
+```tsx
+const [merchant, setMerchant] = useState<string | null>(null);
+
+<Combobox
+  label="Merchant"
+  hint="Type to filter"
+  options={[
+    { value: 'carrefour', label: 'Carrefour', description: 'Groceries' },
+    { value: 'talabat', label: 'Talabat', description: 'Dining' },
+    { value: 'rta', label: 'RTA', description: 'Transport' },
+  ]}
+  value={merchant}
+  onChange={setMerchant}
+/>;
+```
+
+Load options from a server as people type. Keep the typed text in state and pass the current
+results as `options`:
+
+```tsx
+const [query, setQuery] = useState('');
+const results = useMerchantSearch(query); // your own data hook
+
+<Combobox
+  label="Merchant"
+  options={results}
+  inputValue={query}
+  onInputChange={setQuery}
+  onChange={(value) => value && saveMerchant(value)}
+/>;
+```
+
+Let people type a new value that isn't in the list:
+
+```tsx
+<Combobox
+  label="Tag"
+  allowsCustomValue
+  options={[
+    { value: 'work', label: 'Work' },
+    { value: 'family', label: 'Family' },
+  ]}
+  onInputChange={setTagText}
+/>
+```
+
+## Accessibility
+
+- Built on React Aria's ComboBox. The input has the `combobox` role and the open list is a
+  `listbox` of `option`s. Arrow keys move through the list, Enter picks, and Escape closes it.
+- The chevron button opens the full list. React Aria names it "Show suggestions" in the current
+  language.
+- When nothing matches, the list shows the "No results" message.
+- `error` marks the field invalid and shows the message in a `role="alert"` paragraph, so it is
+  announced when it appears. The `hint` is plain text and is not linked to the input.
+- `required` adds an asterisk that screen readers skip, plus a hidden "Required" text in the
+  label.
+- Options are at least 44px tall on touch screens. The list's animation uses the duration
+  tokens, which drop to almost zero with reduced motion.
+- The app must give every Combobox a `label`, or an `aria-label` when the label is elsewhere.
+
+## Arabic and right-to-left
+
+- In Arabic, the input text starts on the right and the chevron button sits at the left end, the
+  end of the line. Spacing uses logical CSS properties.
+- Filtering compares text with the current locale's rules. Pass Arabic option labels for Arabic
+  screens, so people can type to find them.
+- Built-in text comes from `@silsilalabs/messages` with Arabic translations:
+  `input.searchPlaceholder` ("بحث…"), `empty.noResults.title` ("لا توجد نتائج") and
+  `a11y.required`. The chevron's name comes from React Aria in the same language.

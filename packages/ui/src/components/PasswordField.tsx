@@ -21,6 +21,7 @@ export interface PasswordFieldProps extends Omit<TextFieldProps, 'type' | 'trail
   readonly visible?: boolean;
   /** Initial visibility when uncontrolled. Defaults to hidden. */
   readonly defaultVisible?: boolean;
+  /** Called when the password is shown or hidden. */
   readonly onVisibleChange?: (visible: boolean) => void;
   /**
    * Replace the built-in eye button with your own. Return any node (for

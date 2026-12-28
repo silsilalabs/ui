@@ -39,8 +39,11 @@ export interface CommandItem {
 }
 
 export interface CommandPaletteProps {
+  /** Whether the palette is open. */
   readonly open: boolean;
+  /** Called when the palette opens or closes: the shortcut, Escape, a click outside, or after an item runs. */
   readonly onOpenChange: (open: boolean) => void;
+  /** Commands to list. Items with the same `group` are shown together under its heading. */
   readonly items: readonly CommandItem[];
   /** Called with the chosen item's id, after its own `onAction`. */
   readonly onAction?: (id: string) => void;
@@ -55,6 +58,7 @@ export interface CommandPaletteProps {
   readonly shortcut?: boolean;
   /** Shown when nothing matches. Defaults to the "No results" message. */
   readonly emptyState?: ReactNode;
+  /** Extra class for the modal element. */
   readonly className?: string;
 }
 

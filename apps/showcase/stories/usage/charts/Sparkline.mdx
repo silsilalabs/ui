@@ -1,0 +1,72 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ChartStories from '../../components/Charts.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Charts/Sparkline" />
+
+# Sparkline
+
+A Sparkline is a tiny line with no axes that shows the shape of a trend next to a number, for
+example in a [Stat](?path=/docs/usage-data-display-stat--docs) or a list row. It is a picture
+with one description, not something people explore. When people need to read values, use a
+[LineChart](?path=/docs/usage-charts-linechart--docs).
+
+```tsx
+import { Sparkline } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Sparkline } from '@silsilalabs/ui/chart';
+```
+
+## Props
+
+<PropsTable of="Sparkline" />
+
+The line is scaled to fit between the smallest and largest value; a flat series draws a line
+across the middle. Width and height are in pixels. All other props go to the `<svg>`.
+
+## Examples
+
+<Canvas of={ChartStories.Sparklines} />
+
+A trend under a balance:
+
+```tsx
+<Stat
+  label="Spending"
+  value={<Amount value={642000} />}
+  delta={<Sparkline label="Spending, last 30 days, up 12%" data={last30Days} area />}
+/>
+```
+
+A small trend at the end of a list row, in the success colour:
+
+```tsx
+<ListItem
+  title="Gold"
+  trailing={
+    <Sparkline
+      label="Gold price, last week, up 3%"
+      data={[302, 305, 304, 308, 311]}
+      width={64}
+      height={24}
+      color="var(--sl-success-solid)"
+      showEndDot={false}
+    />
+  }
+/>
+```
+
+## Accessibility
+
+- Renders an `<svg role="img">` with `label` as its name. `label` is required.
+- The label is all screen readers get, so say what the line shows in words: the measure, the
+  period and the direction, such as "Spending, last 30 days, up 12%".
+- It is not focusable and has no tooltip or hidden table. If people need the values, show a
+  [LineChart](?path=/docs/usage-charts-linechart--docs) or the numbers as text.
+- Don't rely on its colour to say whether a change is good or bad; put that in the label and
+  nearby text.
+
+## Arabic and right-to-left
+
+- The line mirrors: the oldest value is on the right and the latest, with its dot, on the left.
+- Write `label` in Arabic yourself, with numbers formatted for the locale.

@@ -1,0 +1,86 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as PhoneStories from '../../components/RatingPhoneCommand.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Forms/PhoneField" />
+
+# PhoneField
+
+PhoneField takes a phone number with a country code picker. People pick the country, then type
+the number the way they say it locally. The value comes out in international form, such as
+`+971500000000`, ready to store or send a text to.
+
+For a one-time code that was texted to the number, use
+[CodeInput](?path=/docs/usage-forms-codeinput--docs).
+
+```tsx
+import { PhoneField } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { PhoneField } from '@silsilalabs/ui/phone-field';
+```
+
+## Props
+
+<PropsTable of="PhoneField" />
+
+`onChange(value, details)` gives the international form, or `''` when the number is empty,
+plus the parts: `country` (`AE`), `dialCode` (`971`) and `national` (the digits, with leading
+zeros removed). Use `value` and `onChange` to control it, or `defaultValue` to leave it to the
+field.
+
+`defaultCountry` defaults to `AE` and is used when the value doesn't say. A pasted number that
+starts with `+` picks its own country. `preferredCountries` puts some countries at the top of
+the list, and `countries` limits the list. With a `name`, a hidden input carries the
+international form in a normal form post. `autoComplete` defaults to `tel-national`.
+
+## Examples
+
+<Canvas of={PhoneStories.PhoneNumbers} />
+
+A mobile number for sign-up, with the most likely countries first:
+
+```tsx
+const [phone, setPhone] = useState('');
+
+<PhoneField
+  label="Mobile"
+  value={phone}
+  onChange={setPhone}
+  preferredCountries={['AE', 'SA', 'EG']}
+  hint="We text a code to this number"
+  error={errors['phone']}
+/>;
+```
+
+Only Gulf countries, using the parts to check the length:
+
+```tsx
+<PhoneField
+  label="Work phone"
+  countries={['AE', 'SA', 'KW', 'QA', 'BH', 'OM']}
+  onChange={(value, { national }) => setTooShort(national.length > 0 && national.length < 8)}
+/>
+```
+
+## Accessibility
+
+- The country picker is a React Aria Select. Its button is named "Country code +971", so it
+  includes the code people see. The list opens with Enter, Space or the arrow keys, and typing
+  the first letters of a country name moves to it.
+- The number is a native `<input type="tel" inputmode="tel">` tied to the visible label, so
+  phones show the phone keypad.
+- `error` sets `aria-invalid` on the number input, links the message with `aria-describedby`
+  and announces it with `role="alert"`. Without an error, `hint` is linked instead.
+- Flags are hidden from screen readers. The country button is at least 44px wide, inside a
+  field at least 44px tall.
+- PhoneField doesn't check that a number is real or complete. Validate it in your app.
+
+## Arabic and right-to-left
+
+- Country names come from `Intl.DisplayNames` in the reader's language and are sorted for that
+  language, so Arabic readers see "الإمارات العربية المتحدة".
+- The number input and the calling codes are always left to right (`dir="ltr"`), because phone
+  numbers are read that way in Arabic too. The country button stays at the start of the field,
+  on the right in Arabic.
+- The default label and the picker name come from `input.phoneLabel` and `input.countryCode`
+  in `@silsilalabs/messages`, with Arabic translations.

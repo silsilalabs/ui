@@ -1,0 +1,91 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as NavStories from '../../components/NavigationAndShell.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Navigation/AppShell" />
+
+# AppShell
+
+AppShell is the frame of a signed-in app screen. It puts a
+[Sidebar](?path=/docs/usage-navigation-sidebar--docs) on screens 1024px and wider, a
+[BottomNav](?path=/docs/usage-navigation-bottomnav--docs) on narrower screens, an optional
+[TopBar](?path=/docs/usage-navigation-topbar--docs), and your page inside `<main>`. Use it once,
+at the root of the app layout.
+
+For public pages and landing pages, don't use AppShell. Build those from
+[Hero](?path=/docs/usage-marketing-hero--docs), [Section](?path=/docs/usage-marketing-section--docs)
+and [Footer](?path=/docs/usage-marketing-footer--docs).
+
+```tsx
+import { AppShell } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { AppShell } from '@silsilalabs/ui/app-shell';
+```
+
+## Props
+
+<PropsTable of="AppShell" />
+
+`bottomNavItems` defaults to the first five items of `sidebarGroups`, taken in order across
+all groups. Pass it when the phone navigation needs a different set, for example four main
+destinations and a "More" item that opens a [Sheet](?path=/docs/usage-overlays-sheet--docs).
+
+The sidebar's collapse button only shows when you pass `onToggleSidebar`. AppShell doesn't
+keep the collapsed state itself: hold it in your app and pass it back as `sidebarCollapsed`.
+
+## Examples
+
+<Canvas of={NavStories.ResponsiveAppShell} />
+
+A typical layout, with the active item worked out from the current route:
+
+```tsx
+const items = [
+  { id: 'home', label: 'Home', icon: Home, href: '/', active: path === '/' },
+  { id: 'activity', label: 'Activity', icon: List, href: '/activity', badge: 4 },
+  { id: 'accounts', label: 'Accounts', icon: Wallet, href: '/accounts' },
+];
+
+<AppShell
+  brand={<Logo brand="sifr" variant="lockup" size="sm" adaptive />}
+  sidebarGroups={[{ id: 'main', label: 'Workspace', items }]}
+  sidebarCollapsed={collapsed}
+  onToggleSidebar={() => setCollapsed((c) => !c)}
+  topBar={{ title: 'Activity', actions: <Button size="sm">New entry</Button> }}
+>
+  <ActivityPage />
+</AppShell>;
+```
+
+Put app-wide notices in `banner`, so they sit above the top bar:
+
+```tsx
+<AppShell sidebarGroups={groups} banner={<OfflineBanner />}>
+  {children}
+</AppShell>
+```
+
+## Accessibility
+
+- The first element is a "Skip to content" link. It is hidden until it gets keyboard focus
+  and jumps to `<main>`, which has `tabIndex={-1}` so focus lands there. Change `mainId` only
+  if your page already uses the id `sl-main-content`.
+- The sidebar and the bottom navigation are both in the DOM, but CSS hides one of them with
+  `display: none`, so only one navigation landmark is read at a time.
+- With `topBar`, the title is the page's only `h1`. Without it, add an `h1` to your page.
+- The page enter animation uses the motion duration tokens, which drop to almost zero with
+  `prefers-reduced-motion`.
+- Below 1024px `<main>` gets extra bottom padding (plus the safe-area inset), so the fixed
+  bottom bar never covers the end of the page.
+- Your app still sets `active` on the right item for the current route, moves focus to the
+  page heading or `<main>` after client-side navigation if your router doesn't, and keeps the
+  page title (`document.title`) up to date.
+
+## Arabic and right-to-left
+
+- The layout uses logical CSS. In Arabic the sidebar sits on the right, with its border on
+  the inside edge, and the top bar's actions move to the left.
+- The skip link text comes from the `nav.skipToContent` message ("انتقل إلى المحتوى" in
+  Arabic). The sidebar and bottom bar names come from `nav.main` and `nav.bottom`.
+- Item labels, group labels and the top bar title are your own strings: pass Arabic ones
+  when the locale is Arabic.

@@ -16,15 +16,25 @@ import { FormField } from './Form.js';
 import type { SelectOption } from './Select.js';
 
 export interface MultiSelectProps {
+  /** Visible label above the field. Pass one: it is the only way to name the input. */
   readonly label?: ReactNode;
+  /** Help text under the field. Hidden while `error` is shown. */
   readonly hint?: ReactNode;
+  /** Error message under the field. Marks the input invalid and is announced. */
   readonly error?: ReactNode;
+  /** Marks the field as required and shows an asterisk after the label. */
   readonly required?: boolean;
+  /** Stops typing, picking and removing chips. */
   readonly disabled?: boolean;
+  /** Text shown while nothing is picked. Defaults to the "Select an option" message. */
   readonly placeholder?: string;
+  /** Options to filter and choose from. */
   readonly options: readonly SelectOption[];
+  /** Values of the picked options, shown as chips in this order. */
   readonly values: readonly string[];
+  /** Called with the full new list of picked values. */
   readonly onChange: (nextValues: string[]) => void;
+  /** Extra class for the field wrapper. */
   readonly className?: string;
 }
 

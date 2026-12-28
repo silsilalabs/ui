@@ -19,9 +19,11 @@ import { Spinner } from './Spinner.js';
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 export interface VirtualListProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+  /** All rows, including those not drawn yet. */
   readonly items: readonly T[];
   /** Stable key for each item. */
   readonly getKey: (item: T, index: number) => string;
+  /** Draws one row's content. */
   readonly renderItem: (item: T, index: number) => ReactNode;
   /** Height of one row in pixels. Rows must all be this tall. */
   readonly itemHeight: number;

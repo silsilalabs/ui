@@ -1,0 +1,84 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as MenuStories from '../../components/MenusAndPreviews.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Overlays/HoverCard" />
+
+# HoverCard
+
+A hover card previews a linked thing (a person, an account, a medicine) when people hover over
+the link, focus it from the keyboard or long-press it on touch. The trigger still does its own
+job: following the link shows the full details, and the card only saves a trip.
+
+For a short label, use a [Tooltip](?path=/docs/usage-overlays-tooltip--docs). For controls that
+people must use, use a [Popover](?path=/docs/usage-overlays-popover--docs), which opens on press.
+
+```tsx
+import { HoverCard } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { HoverCard } from '@silsilalabs/ui/hover-card';
+```
+
+## Props
+
+<PropsTable of="HoverCard" />
+
+`delay` defaults to 500ms, `closeDelay` to 200ms, `placement` to `bottom start` and `offset` to
+8px. Leave `open` out and the card opens and closes by itself; pass `open` and `onOpenChange` to
+control it.
+
+The card is named by its trigger. If the trigger has no `id`, HoverCard gives it one. Pass
+`aria-label` or `aria-labelledby` to name the card some other way.
+
+## Examples
+
+<Canvas of={MenuStories.HoverCardPreview} />
+
+A person preview on a link, with one link inside:
+
+```tsx
+<HoverCard trigger={<Link href="/people/alex">Alex Morgan</Link>}>
+  <Stack gap="2">
+    <Inline gap="3" align="center">
+      <Avatar name="Alex Morgan" />
+      <Text weight="semibold">Alex Morgan</Text>
+    </Inline>
+    <Link href="/people/alex">View profile</Link>
+  </Stack>
+</HoverCard>
+```
+
+A medicine preview with its own name for the card:
+
+```tsx
+<HoverCard aria-label="Medicine details" trigger={<Button variant="ghost">Metformin</Button>}>
+  <Text variant="caption" tone="muted">
+    500 mg, twice a day with food.
+  </Text>
+</HoverCard>
+```
+
+## Accessibility
+
+- Built on React Aria's `PreviewTrigger`. The card is a non-modal `dialog`, named by its trigger
+  unless you pass `aria-label` or `aria-labelledby`. Tests check it with axe.
+- It opens on hover, on keyboard focus of the trigger and on touch long-press. While it is open,
+  the trigger has `aria-expanded` and is described by the card (`aria-describedby`), Tab moves
+  focus into the card, and Escape closes it.
+- Moving the pointer from the trigger to the card keeps it open, so links in the card can be
+  clicked.
+- Everything in the card must also be reachable by following the trigger, because keyboard and
+  touch users may never open it.
+- The trigger must be focusable and do something on its own, such as a
+  [Link](?path=/docs/usage-navigation-link--docs) or a
+  [Button](?path=/docs/usage-actions-button--docs). A plain `<span>` won't work.
+- The card fades in with the motion duration tokens, which drop to near zero under
+  `prefers-reduced-motion`.
+- Keep it to a title, a line or two of facts and at most one link.
+
+## Arabic and right-to-left
+
+- `placement` uses logical sides: `bottom start` lines the card up with the right edge of the
+  trigger in Arabic.
+- The card has no built-in strings; pass Arabic content yourself.
+- The card is at most 20rem wide, so longer Arabic text wraps instead of overflowing.

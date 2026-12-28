@@ -12,18 +12,24 @@ import { Button } from './Button.js';
 import { IconButton } from './IconButton.js';
 
 export interface TourStep {
+  /** Unique id for the step. */
   readonly id: string;
   /** The element the step points at: a ref, or a CSS selector such as `#add-button`. */
   readonly target: RefObject<Element | null> | string;
+  /** Heading of the tip. It also names the tip for screen readers. */
   readonly title: ReactNode;
+  /** Short text under the title. */
   readonly body?: ReactNode;
   /** Side of the target to show on. Defaults to `bottom`. */
   readonly placement?: 'top' | 'bottom' | 'start' | 'end';
 }
 
 export interface TourProps {
+  /** Steps in order. A step whose target is not on the page is skipped. */
   readonly steps: readonly TourStep[];
+  /** Whether the tour is showing. */
   readonly open: boolean;
+  /** Called with `false` when the tour closes: Skip, Done or Escape. */
   readonly onOpenChange: (open: boolean) => void;
   /** Step shown first when opened. Defaults to 0. */
   readonly startAt?: number;
@@ -31,6 +37,7 @@ export interface TourProps {
   readonly onFinish?: () => void;
   /** Called with the step's index each time a step shows. */
   readonly onStepChange?: (index: number) => void;
+  /** Class for the tip box. */
   readonly className?: string;
 }
 

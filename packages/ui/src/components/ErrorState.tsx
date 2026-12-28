@@ -10,13 +10,21 @@ import { Button } from './Button.js';
 export type ErrorStateVariant = 'generic' | 'offline' | 'timeout' | 'server';
 
 export interface ErrorStateProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
+  /** Picks the default title, text and icon. */
   readonly variant?: ErrorStateVariant;
+  /** Replaces the default icon (a warning sign, or no Wi-Fi for `offline`). */
   readonly icon?: LucideIcon;
+  /** Replaces the variant's title. */
   readonly title?: ReactNode;
+  /** Replaces the variant's text. */
   readonly description?: ReactNode;
+  /** Shows a primary "Try again" button that runs this. */
   readonly onRetry?: () => void;
+  /** Replaces the "Try again" label. */
   readonly retryLabel?: string;
+  /** Shows a spinner on the retry button while it works. */
   readonly retrying?: boolean;
+  /** Extra button or link shown after the retry button. */
   readonly action?: ReactNode;
   /** Heading level for the title, so it fits the page outline. Defaults to 3. */
   readonly headingLevel?: HeadingLevel;

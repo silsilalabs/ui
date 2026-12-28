@@ -1,0 +1,83 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as DatesStories from '../../components/DatesAndTimes.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Pickers/DateTimeField" />
+
+# DateTimeField
+
+A DateTimeField takes a date and a time of day in one field, for appointments, reminders and
+scheduled sends. People type each part, or pick the day from a calendar.
+
+For a date alone, use a [DatePicker](?path=/docs/usage-pickers-datepicker--docs). For a time
+alone, use a [TimePicker](?path=/docs/usage-pickers-timepicker--docs).
+
+```tsx
+import { DateTimeField } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { DateTimeField } from '@silsilalabs/ui/date-time-field';
+```
+
+## Props
+
+<PropsTable of="DateTimeField" />
+
+Values go in and out as local wall-clock time, `YYYY-MM-DDTHH:mm`, with no time zone. With
+`granularity="second"` they end in `:ss`. If the moment must be the same across places, store
+the user's time zone next to the value. `onChange` gets `null` when the field is cleared, and a
+string that isn't a valid date and time is ignored.
+
+Picking a day from the calendar keeps the time that was already entered. The clock follows the
+locale unless you set `hourCycle`. Without a `label`, the field is named by `aria-label`, or by
+the "Date and time" message.
+
+## Examples
+
+<Canvas of={DatesStories.Times} />
+
+An appointment field:
+
+```tsx
+const [when, setWhen] = useState<string | null>('2026-12-23T10:00');
+
+<DateTimeField label="Appointment" value={when} onChange={setWhen} />;
+```
+
+A scheduled send that can't be in the past, on a 24-hour clock:
+
+```tsx
+<DateTimeField
+  label="Send at"
+  hint="In your local time"
+  hourCycle={24}
+  minValue={nowLocal}
+  required
+  onChange={setSendAt}
+/>
+```
+
+## Accessibility
+
+- Built on React Aria's DatePicker with a time part. Each part of the date and time is a
+  `spinbutton`. Type digits to fill it, or use Arrow Up and Arrow Down to step it.
+- The calendar button is named with the `date.pickDate` message ("Choose date"). It opens the
+  calendar in a dialog, with the same keyboard support as
+  [Calendar](?path=/docs/usage-pickers-calendar--docs).
+- `hint` and `error` are linked to the field with `aria-describedby`. `error` also marks the
+  parts invalid with `aria-invalid`.
+- `required` adds an asterisk that screen readers skip, plus a hidden "Required" text in the
+  label.
+- The popover's animation uses the duration tokens, which drop to almost zero with reduced
+  motion.
+- The app must pass a `label`, or an `aria-label` when the label is elsewhere on screen.
+
+## Arabic and right-to-left
+
+- `ThemeProvider` passes the locale to React Aria (`ar-AE` for Arabic). The order of the parts,
+  the month names, the AM/PM text and the calendar follow it.
+- In Arabic, the calendar button sits at the left end of the field and the calendar opens
+  aligned to the field's start, on the right.
+- Values stay as `YYYY-MM-DDTHH:mm` in every language.
+- Built-in text comes from `@silsilalabs/messages` with Arabic translations: `date.dateTime`
+  ("التاريخ والوقت"), `date.pickDate` ("اختر تاريخًا"), `date.previousPeriod`,
+  `date.nextPeriod` and `a11y.required`.

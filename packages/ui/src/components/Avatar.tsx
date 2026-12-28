@@ -31,7 +31,9 @@ function initialsFrom(name: string): string {
 
 export interface AvatarProps
   extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'>, VariantProps<typeof avatarVariants> {
+  /** Person's name. Used as the image's alt text and to make the initials. */
   readonly name: string;
+  /** Photo URL. Initials show when it is missing or fails to load. */
   readonly src?: string;
 }
 

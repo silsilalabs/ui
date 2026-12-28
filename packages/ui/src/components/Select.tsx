@@ -44,22 +44,34 @@ export function flattenSelectItems(items: readonly SelectItem[]): SelectOption[]
 }
 
 export interface SelectProps {
+  /** Visible label above the trigger. Without one, `aria-label` or the placeholder names the field. */
   readonly label?: ReactNode;
+  /** Help text under the field. Hidden while `error` is shown. */
   readonly hint?: ReactNode;
+  /** Error message under the field. Marks the field invalid and is announced. */
   readonly error?: ReactNode;
+  /** Marks the field as required and shows an asterisk after the label. */
   readonly required?: boolean;
+  /** Stops the field from opening or changing. */
   readonly disabled?: boolean;
+  /** Text shown when nothing is picked. Defaults to the "Select an option" message. */
   readonly placeholder?: string;
+  /** Form field name, so the picked value is sent with a native form. */
   readonly name?: string;
   /**
    * Options to choose from. Mix in `{ label, options }` groups to show labelled sections,
    * e.g. accounts grouped by type. Empty groups are left out.
    */
   readonly options: readonly SelectItem[];
+  /** Value of the picked option (controlled), or `null` for none. */
   readonly value?: string | null;
+  /** Value of the option picked at first (uncontrolled). */
   readonly defaultValue?: string;
+  /** Called with the value of the option that was picked. */
   readonly onChange?: (value: string) => void;
+  /** Extra class for the field wrapper. */
   readonly className?: string;
+  /** Accessible name when there is no `label`. Defaults to the placeholder. */
   readonly 'aria-label'?: string;
 }
 

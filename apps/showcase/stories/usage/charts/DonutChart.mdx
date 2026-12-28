@@ -1,0 +1,85 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ChartStories from '../../components/Charts.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Charts/DonutChart" />
+
+# DonutChart
+
+A DonutChart shows how a total splits into parts, such as net worth by asset type, with the
+total in the middle and a legend of values and shares. People can hover, touch or use the arrow
+keys to read each slice. Keep it to a few slices. To compare sizes precisely, or for more than
+eight parts, use a [BarChart](?path=/docs/usage-charts-barchart--docs). For change over time,
+use a [LineChart](?path=/docs/usage-charts-linechart--docs).
+
+```tsx
+import { DonutChart } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { DonutChart } from '@silsilalabs/ui/chart';
+```
+
+## Props
+
+<PropsTable of="DonutChart" />
+
+Each slice is `{ label, value, id?, color? }`, drawn in the order given, clockwise from the top.
+Slices take `--sl-chart-1` to `--sl-chart-8` by position unless they have their own `color`;
+past eight they fall back to the muted neutral. Keep the order fixed so a category keeps its
+colour, and fold small parts into "Other".
+
+Negative values count as zero. The centre shows `centerLabel` and `centerValue` (the formatted
+total by default). While a slice is active, the centre shows that slice's label, value and share
+instead. When every value is zero, an empty ring is drawn.
+
+## Examples
+
+<Canvas of={ChartStories.Donut} />
+
+Net worth by asset type:
+
+```tsx
+<DonutChart
+  label="Net worth by asset type"
+  title="Allocation"
+  centerLabel="Net worth"
+  categoryHeader="Asset"
+  valueHeader="Value"
+  data={[
+    { label: 'Cash', value: 42000 },
+    { label: 'Gold', value: 31000 },
+    { label: 'Investments', value: 18000 },
+    { label: 'Other', value: 4000 },
+  ]}
+  formatValue={(v) => formatAmount(v, { locale, minorUnits: false, decimals: 0 })}
+/>
+```
+
+A smaller ring without the legend, where the values are listed elsewhere:
+
+```tsx
+<DonutChart label="Budget used" data={budgetParts} size={120} thickness={16} showLegend={false} />
+```
+
+## Accessibility
+
+- Renders a `<figure>`. `title` and `description` become its `<figcaption>`.
+- The ring is a focusable `role="group"` with `aria-roledescription` "chart" and `label` as its
+  name. `label` is required.
+- With the ring focused, the right and up arrows move to the next slice, left and down to the
+  previous one, Home and End jump to the ends, and Escape clears the selection. A polite live
+  region announces each slice with its value and share, such as "Gold: 31,000, 33%".
+- The centre text is hidden from screen readers. They get a visually hidden `<table>` with each
+  slice's value and share, captioned with `label`. `shareHeader` names the share column ("%" by
+  default).
+- The legend is a list named with `label`, with each slice's value and share in text, so the
+  colours are not the only key. Keep `showLegend` on unless the same figures are on screen.
+- Focus shows `--sl-focus-ring`. The dimming uses the motion duration tokens, which drop to near
+  zero when reduced motion is on.
+
+## Arabic and right-to-left
+
+- In Arabic the slices run counter-clockwise from the top, so the order reads from the right.
+- The arrow keys swap: in Arabic, the left arrow moves to the next slice.
+- Values and shares are formatted with `ar-AE` in Arabic and `en-AE` otherwise. A `formatValue`
+  you pass replaces the value format; shares are always formatted for the locale.
+- Pass Arabic `label`, slice labels, `centerLabel` and table headers yourself.

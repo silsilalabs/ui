@@ -1,0 +1,81 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ActionStories from '../../components/Actions.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Actions/ButtonLink" />
+
+# ButtonLink
+
+ButtonLink is a real `<a>` that looks like a [Button](?path=/docs/usage-actions-button--docs).
+Use it to move to another page or site: "View all", "Open Sifr", "Learn more". Screen readers
+announce a link, and middle-click and open-in-new-tab work as people expect.
+
+Use a Button for actions on the current screen. For links inside a sentence, use
+[Link](?path=/docs/usage-navigation-link--docs), and for header navigation use
+[NavLink](?path=/docs/usage-navigation-navlink--docs).
+
+```tsx
+import { ButtonLink } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { ButtonLink } from '@silsilalabs/ui/button-link';
+```
+
+## Props
+
+<PropsTable of="ButtonLink" />
+
+`variant`, `size`, `fullWidth` and `iconOnly` work as on Button. `size` defaults to `md`, and
+`variant` falls back to `ghost`. There is no `loading`, because a link doesn't wait for anything.
+
+`external` sets `target="_blank"` and `rel="noopener noreferrer"` unless you pass your own
+`target` or `rel`. All other `<a>` attributes, such as `download`, pass through.
+
+## Examples
+
+<Canvas of={ActionStories.ButtonLinks} />
+
+A call to action that moves forward, with an arrow that flips in Arabic:
+
+```tsx
+<ButtonLink href="/accounts" variant="primary" trailingIcon={ArrowRight} flipTrailingIconInRtl>
+  View accounts
+</ButtonLink>
+```
+
+A link to another site opens in a new tab and says so:
+
+```tsx
+<ButtonLink href="https://silsilalabs.com" external variant="secondary">
+  silsilalabs.com
+</ButtonLink>
+```
+
+A link that can't be followed yet, for example before an export is ready:
+
+```tsx
+<ButtonLink href="/export" disabled={!exportReady}>
+  Download export
+</ButtonLink>
+```
+
+## Accessibility
+
+- Renders a native `<a>`. It has no `type` attribute and activates with Enter, like any link.
+- `external` adds an external-link icon and a visually hidden "(opens in a new tab)" so people
+  know before they press it.
+- `disabled` removes `href`, adds `role="link"` and `aria-disabled="true"`, takes the link out
+  of the tab order and ignores clicks and Enter.
+- Uses the same classes as Button, so every size is at least 44px tall on touch screens and
+  shows `--sl-focus-ring` when focused from the keyboard. The press animation uses the duration
+  tokens, which drop to almost zero with reduced motion.
+- With `iconOnly`, there is no visible text: give the link an `aria-label`.
+
+## Arabic and right-to-left
+
+- The label and icons follow the text direction: `leadingIcon` sits at the start (the right in
+  Arabic).
+- Set `flipTrailingIconInRtl` when the trailing icon means "forward". The external-link icon
+  flips by itself.
+- The hidden new-tab text comes from `a11y.opensInNewTab` in `@silsilalabs/messages`, which
+  has an Arabic translation.
+- Pass the link text in the reader's language yourself.

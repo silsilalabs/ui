@@ -1,0 +1,82 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as ActionStories from '../../components/Actions.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Actions/ButtonGroup" />
+
+# ButtonGroup
+
+ButtonGroup keeps related buttons together: a row of actions in a footer, or a set of buttons
+joined into one bar with `attached`. It only lays buttons out. It doesn't track which one is
+selected.
+
+When people pick one option from a few, use
+[SegmentedControl](?path=/docs/usage-pickers-segmentedcontrol--docs) or
+[ToggleGroup](?path=/docs/usage-pickers-togglegroup--docs) instead, so the selected state is
+announced. For general spacing without a group, use
+[Inline](?path=/docs/usage-foundations-inline--docs).
+
+```tsx
+import { ButtonGroup } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { ButtonGroup } from '@silsilalabs/ui/button-group';
+```
+
+## Props
+
+<PropsTable of="ButtonGroup" />
+
+`orientation` is `horizontal` (the default) or `vertical`. `attached` defaults to `false`. When
+set, the gap goes away, the buttons share borders and only the outer corners stay round. A
+horizontal group wraps onto more lines when it runs out of space, unless it is `attached`.
+
+## Examples
+
+<Canvas of={ActionStories.AllVariantsAndStates} />
+
+Actions that belong together, with a name for the group:
+
+```tsx
+<ButtonGroup aria-label="Export">
+  <Button leadingIcon={Download}>CSV</Button>
+  <Button leadingIcon={Download}>PDF</Button>
+</ButtonGroup>
+```
+
+An attached bar of buttons that act on the same thing:
+
+```tsx
+<ButtonGroup attached aria-label="Zoom">
+  <Button onClick={zoomOut}>Smaller</Button>
+  <Button onClick={resetZoom}>100%</Button>
+  <Button onClick={zoomIn}>Larger</Button>
+</ButtonGroup>
+```
+
+Full-width buttons stacked on a phone:
+
+```tsx
+<ButtonGroup orientation="vertical">
+  <Button variant="primary" fullWidth>
+    Continue
+  </Button>
+  <Button fullWidth>Not now</Button>
+</ButtonGroup>
+```
+
+## Accessibility
+
+- Renders a `<div role="group">`. Give it an `aria-label` when the buttons need context, such
+  as "Export".
+- Each button keeps its own tab stop. There is no arrow-key movement between them.
+- In an attached group, the focused button is lifted above its neighbours so its
+  `--sl-focus-ring` isn't hidden.
+- The group adds no state. If one button is "on", use a component that announces it, such as
+  SegmentedControl or ToggleGroup.
+
+## Arabic and right-to-left
+
+- Buttons run in the text direction, so the first button sits on the right in Arabic.
+- Attached corners and the shared border use logical CSS properties, so the outer corners stay
+  round on both ends in either direction.
+- Put the buttons in reading order. Don't reverse them for Arabic.

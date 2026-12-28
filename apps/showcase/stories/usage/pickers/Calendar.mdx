@@ -1,0 +1,110 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as DatesStories from '../../components/DatesAndTimes.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Pickers/Calendar" />
+
+# Calendar
+
+`Calendar` shows a month grid on the page, without a field, for booking pages and schedules
+where the dates are the main content. `RangeCalendar` does the same for a start and end date,
+such as a stay or a report period.
+
+When the date is one field in a form, use a
+[DatePicker or DateRangePicker](?path=/docs/usage-pickers-datepicker--docs), which open the same
+grid from a field. For whole months, quarters or years, use a
+[PeriodPicker](?path=/docs/usage-pickers-periodpicker--docs).
+
+```tsx
+import { Calendar, RangeCalendar } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Calendar, RangeCalendar } from '@silsilalabs/ui/calendar';
+```
+
+## Props
+
+### Calendar
+
+<PropsTable of="Calendar" />
+
+### RangeCalendar
+
+<PropsTable of="RangeCalendar" />
+
+Dates go in and out as `YYYY-MM-DD` strings. A string that isn't a valid date is ignored. Pass
+`value` and `onChange` to control the date, or `defaultValue` to let the calendar keep it. With
+no value, the calendar opens on today's month, or on the month of `defaultFocusedValue`.
+
+`RangeCalendar` calls `onChange` once both ends are picked. A range can't run across an
+unavailable date unless you set `allowsNonContiguousRanges`. `aria-label` defaults to the
+"Calendar" message. `visibleMonths={2}` shows two months side by side, wrapping onto two rows
+when there isn't room.
+
+## Examples
+
+<Canvas of={DatesStories.InlineCalendar} />
+
+<Canvas of={DatesStories.RangeOverTwoMonths} />
+
+Pick a delivery day from tomorrow on, with closed days that can't be picked:
+
+```tsx
+const [day, setDay] = useState<string | null>(null);
+
+<Calendar
+  aria-label="Delivery day"
+  value={day}
+  onChange={setDay}
+  minValue={tomorrowIso}
+  isDateUnavailable={(iso) => closedDays.includes(iso)}
+/>;
+```
+
+Explain why a choice isn't allowed with `errorMessage`. It takes a string, so spread it in only
+when there is an error:
+
+```tsx
+<Calendar
+  aria-label="Appointment day"
+  value={picked}
+  onChange={setPicked}
+  {...(tooSoon ? { errorMessage: 'Choose a day at least 2 days ahead' } : {})}
+/>
+```
+
+A stay over two months:
+
+```tsx
+const [stay, setStay] = useState<DateRangeValue | null>(null);
+
+<RangeCalendar aria-label="Stay" visibleMonths={2} value={stay} onChange={setStay} />;
+```
+
+## Accessibility
+
+- Built on React Aria's Calendar and RangeCalendar. The calendar is named by `aria-label`, and
+  each month is a `grid`. Every day is a button named with its full date, such as "December 10,
+  2026".
+- Arrow Left and Arrow Right move by day, Arrow Up and Arrow Down by week, and Page Up and Page
+  Down by month. Enter or Space picks the focused day.
+- Days before `minValue`, after `maxValue` or marked by `isDateUnavailable` have
+  `aria-disabled="true"`. Unavailable days are also struck through, so the difference doesn't
+  rely on colour alone.
+- `errorMessage` marks the calendar invalid and shows the message under the grid.
+- The previous and next buttons are named with the `date.previousPeriod` and `date.nextPeriod`
+  messages.
+- Day cells are 36px with a mouse and grow to 44px on touch screens. A focused day shows
+  `--sl-focus-ring`.
+- The app must pass an `aria-label` that says what the date is for, such as "Delivery day", when
+  the page shows more than one calendar.
+
+## Arabic and right-to-left
+
+- `ThemeProvider` passes the locale to React Aria (`ar-AE` for Arabic), so month names, weekday
+  names and the days' spoken names are in Arabic.
+- The grid mirrors: the week starts on the right. Arrow Left moves to the next day and Arrow
+  Right to the previous one. The previous and next chevrons swap so they point the right way.
+- The default name and the button names come from `@silsilalabs/messages`: `date.calendar`
+  ("التقويم"), `date.previousPeriod` ("الفترة السابقة") and `date.nextPeriod` ("الفترة
+  التالية").
+- Values stay as `YYYY-MM-DD` in every language, so store them as they are.

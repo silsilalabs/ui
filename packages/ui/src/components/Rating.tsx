@@ -34,20 +34,29 @@ type RatingPassThrough = Omit<
   DataAttributes;
 
 export interface RatingProps extends RatingPassThrough {
+  /** Visible label. */
   readonly label?: ReactNode;
   /** Accessible name when there is no visible label. Defaults to the "Rating" message. */
   readonly 'aria-label'?: string;
+  /** Help text under the stars, linked to the group. */
   readonly hint?: ReactNode;
+  /** Error message. Marks the group invalid and takes the place of the hint. */
   readonly error?: ReactNode;
   /** Whole stars from 1 to `max`, or 0 for none. */
   readonly value?: number;
+  /** Starting stars when uncontrolled. */
   readonly defaultValue?: number;
+  /** Called with the number of stars chosen. */
   readonly onChange?: (value: number) => void;
   /** Number of stars. Defaults to 5. */
   readonly max?: number;
+  /** Star size. Defaults to `md`. */
   readonly size?: 'sm' | 'md';
+  /** Turns off every star. */
   readonly disabled?: boolean;
+  /** Marks the group required. */
   readonly required?: boolean;
+  /** Class for the group element. */
   readonly className?: string;
 }
 
@@ -133,10 +142,13 @@ Rating.displayName = 'Rating';
 export interface RatingDisplayProps {
   /** Rating to show, such as 4.3. Rounded to the nearest half star. */
   readonly value: number;
+  /** Number of stars. Defaults to 5. */
   readonly max?: number;
   /** Number of ratings, shown after the stars when given. */
   readonly count?: number;
+  /** Star size. Defaults to `sm`. */
   readonly size?: 'sm' | 'md';
+  /** Class for the wrapper. */
   readonly className?: string;
 }
 

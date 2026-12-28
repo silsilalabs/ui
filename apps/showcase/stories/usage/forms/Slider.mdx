@@ -1,0 +1,117 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as SelectionStories from '../../components/Selection.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Forms/Slider" />
+
+# Slider
+
+`Slider` picks one number by dragging a thumb along a track: a warning threshold, a savings
+rate, a lead time. `RangeSlider` has two thumbs and picks a span, such as an amount between two
+values. Both are built on React Aria and show the current value next to the label.
+
+When people need an exact value, use a [NumberField](?path=/docs/usage-forms-numberfield--docs)
+instead, or next to the slider.
+
+```tsx
+import { RangeSlider, Slider } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { RangeSlider, Slider } from '@silsilalabs/ui/slider';
+```
+
+## Props
+
+### Slider
+
+<PropsTable of="Slider" />
+
+`minValue` defaults to `0`, `maxValue` to `100` and `step` to `1`. `onChange` gives a number
+while the thumb moves, and `onChangeEnd` when it is released.
+
+`marks={true}` draws one tick per `step`, but none when that would be more than 50 ticks. An
+array draws ticks at given values; a mark with a `label` shows the label under the track.
+
+`formatValue` changes only the visible value. `formatOptions` (`Intl.NumberFormatOptions`)
+changes both the visible value, when there is no `formatValue`, and what screen readers hear.
+
+### RangeSlider
+
+<PropsTable of="RangeSlider" />
+
+`value`, `defaultValue` and `onChange` use a `[start, end]` pair. Without a value it starts at
+the whole range. `thumbLabels` names the two thumbs, such as "Minimum amount" and "Maximum
+amount".
+
+## Examples
+
+<Canvas of={SelectionStories.SlidersAndFileInput} />
+
+A percentage threshold, with the value read as a percent too:
+
+```tsx
+<Slider
+  label="Monthly budget warning"
+  minValue={10}
+  maxValue={100}
+  step={5}
+  value={threshold}
+  onChange={setThreshold}
+  formatValue={(v) => `${v}%`}
+  formatOptions={{ style: 'unit', unit: 'percent' }}
+/>
+```
+
+A few labelled stops:
+
+```tsx
+<Slider
+  label="Savings rate"
+  minValue={0}
+  maxValue={50}
+  step={5}
+  defaultValue={20}
+  marks={[
+    { value: 0, label: '0%' },
+    { value: 25, label: '25%' },
+    { value: 50, label: '50%' },
+  ]}
+/>
+```
+
+An amount range with named thumbs:
+
+```tsx
+<RangeSlider
+  label="Amount between"
+  minValue={0}
+  maxValue={1000}
+  step={50}
+  value={range}
+  onChange={setRange}
+  thumbLabels={['Minimum amount', 'Maximum amount']}
+  formatValue={([low, high]) => `AED ${low} – ${high}`}
+/>
+```
+
+## Accessibility
+
+- Each thumb is a visually hidden native range input, so screen readers announce a slider with
+  its value. Arrow keys move by `step`, Page Up and Down by a larger amount, and Home and End
+  go to the ends.
+- The track is 44px tall, so it is easy to grab on a phone. The thumb shows `--sl-focus-ring`
+  when focused from the keyboard.
+- Marks are drawn for looks and hidden from screen readers. If a mark has a meaning, say it in
+  the label or hint.
+- Without `thumbLabels`, React Aria names the two RangeSlider thumbs from the label. Pass
+  `thumbLabels` when "start" and "end" aren't clear.
+- Dragging is hard for some people. For important values, offer a NumberField too.
+
+## Arabic and right-to-left
+
+- The track runs from right to left in Arabic: the minimum is on the right, and the fill grows
+  toward the left.
+- React Aria swaps the Left and Right arrow keys in right-to-left layouts, so Left increases
+  the value. Up and Down work the same in both directions.
+- The default value text and what screen readers hear are formatted for the locale. Under
+  [ThemeProvider](?path=/docs/usage-foundations-themeprovider--docs) that is `ar-AE` in Arabic.
+  A `formatValue` function is up to you, so format it for the reader's language too.

@@ -33,7 +33,9 @@ const badgeVariants = variants({
 
 export interface BadgeProps
   extends HTMLAttributes<HTMLSpanElement>, VariantProps<typeof badgeVariants> {
+  /** Small icon before the text. */
   readonly icon?: LucideIcon;
+  /** Short text, such as a status. */
   readonly children: ReactNode;
 }
 

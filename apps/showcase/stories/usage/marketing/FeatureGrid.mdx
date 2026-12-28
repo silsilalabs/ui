@@ -1,0 +1,85 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as MarketingStories from '../../components/Marketing.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Marketing/FeatureGrid" />
+
+# FeatureGrid
+
+FeatureGrid lists product features on a marketing page: each with an optional icon, a short
+title and a sentence or two. It usually sits inside a
+[Section](?path=/docs/usage-marketing-section--docs).
+
+For lists inside an app, use a [List](?path=/docs/usage-lists-list--docs). For numbers, use
+[Stat](?path=/docs/usage-data-display-stat--docs).
+
+```tsx
+import { FeatureGrid } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { FeatureGrid } from '@silsilalabs/ui/feature-grid';
+```
+
+## Props
+
+<PropsTable of="FeatureGrid" />
+
+Each feature has a `title` and optional `id`, `icon` (a Lucide icon) and `description`. Give
+each an `id`; without one, the index is used as the key.
+
+`columns` sets the columns on wide screens: 2, 3 (the default) or 4. Below 1024px the grid shows
+two columns and below 640px one. `headingLevel` defaults to 3, to sit under a Section's `h2`.
+
+## Examples
+
+<Canvas of={MarketingStories.FeatureGridTwoColumns} />
+
+Three features under a Section:
+
+```tsx
+const FEATURES: FeatureGridItem[] = [
+  {
+    id: 'accounts',
+    icon: Wallet,
+    title: 'Every account in one place',
+    description: 'Cash, cards and savings side by side.',
+  },
+  {
+    id: 'bills',
+    icon: BellRing,
+    title: 'Bills on time',
+    description: 'Gentle reminders before anything is due.',
+  },
+  {
+    id: 'private',
+    icon: Shield,
+    title: 'Private by default',
+    description: 'Export or delete your data any time.',
+  },
+];
+
+<Section title="Why people switch">
+  <FeatureGrid features={FEATURES} />
+</Section>;
+```
+
+Four short features in a row, with titles at level 4 under a nested Section:
+
+```tsx
+<FeatureGrid features={FEATURES} columns={4} headingLevel={4} />
+```
+
+## Accessibility
+
+- Renders a `<ul>` with one `<li>` per feature, so screen readers announce how many there are.
+- Each title is a real heading at `headingLevel`.
+- Icons are decorative and hidden from screen readers. The title must say what the feature is.
+- Your app still keeps descriptions to one or two sentences, and picks a `headingLevel` that
+  follows the page outline.
+
+## Arabic and right-to-left
+
+- The grid and each item use logical CSS, so in Arabic the first feature sits on the right and
+  text aligns to the right.
+- Icons don't flip. Pick icons that read the same both ways.
+- FeatureGrid has no built-in strings. Pass Arabic titles and descriptions when the locale is
+  Arabic.

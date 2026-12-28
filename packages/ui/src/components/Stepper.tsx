@@ -11,6 +11,7 @@ export interface StepperStep {
 }
 
 export interface StepperProps extends Omit<HTMLAttributes<HTMLElement>, 'children' | 'onChange'> {
+  /** Steps in order, each with a short label and an optional description. */
   readonly steps: readonly StepperStep[];
   /** Index of the current step, from 0. Steps before it show as completed. */
   readonly current: number;

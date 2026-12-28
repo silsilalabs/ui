@@ -1,0 +1,76 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as SmallPartsStories from '../../components/SmallParts.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Actions/CopyButton" />
+
+# CopyButton
+
+CopyButton copies a piece of text to the clipboard: an account number, a reference, an invite
+link. After a press it shows a check and tells screen readers "Copied to clipboard." for a
+moment, then goes back to the copy icon.
+
+For copying a block of code, [CodeBlock](?path=/docs/usage-code-codeblock--docs) has its own
+copy button. For other icon actions, use [IconButton](?path=/docs/usage-actions-iconbutton--docs).
+
+```tsx
+import { CopyButton } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { CopyButton } from '@silsilalabs/ui/copy-button';
+```
+
+## Props
+
+<PropsTable of="CopyButton" />
+
+`value` can be a string, or a function that returns the text when the button is pressed. Use a
+function when the text is expensive to build or changes often. `label` defaults to the "Copy"
+message. `variant` defaults to `ghost` and `size` to `md`.
+
+If your `onClick` calls `event.preventDefault()`, nothing is copied. The copied state lasts for
+`resetAfter` milliseconds, or the `--sl-duration-feedback` token when you don't pass it.
+
+## Examples
+
+<Canvas of={SmallPartsStories.KeysAndCopy} />
+
+Copy an account number, with a label that says what is copied:
+
+```tsx
+<Inline gap="2" align="center">
+  <Text>Account ending 4821</Text>
+  <CopyButton value={accountNumber} label="Copy account number" />
+</Inline>
+```
+
+Build the text only when pressed, and tell people if the clipboard refused it:
+
+```tsx
+const toast = useToast();
+
+<CopyButton
+  value={() => `${origin}/invite/${inviteCode}`}
+  label="Copy invite link"
+  onCopyError={() => toast.show({ tone: 'danger', title: 'Could not copy the link' })}
+/>;
+```
+
+## Accessibility
+
+- Renders an [IconButton](?path=/docs/usage-actions-iconbutton--docs), so it is a native
+  `<button>` with a name. The name is `label` before copying and "Copied" after.
+- A visually hidden `role="status"` region with `aria-live="polite"` announces "Copied to
+  clipboard." after a successful copy.
+- The clipboard needs a secure page (HTTPS) and may ask for permission. When it fails,
+  `onCopyError` is called and nothing changes on screen, so show your own message there.
+- 44px square at `md`, with `--sl-focus-ring` when focused from the keyboard.
+- Give each copy button a specific `label` ("Copy IBAN") when there are several on a screen.
+
+## Arabic and right-to-left
+
+- The built-in strings come from `@silsilalabs/messages` with Arabic translations:
+  `action.copy` ("Copy"), `action.copied` ("Copied") and `status.copied` ("Copied to
+  clipboard.").
+- The copy and check icons have no direction and don't flip.
+- What is copied is exactly `value`, whatever the page direction. Pass a custom `label` in the
+  reader's language.

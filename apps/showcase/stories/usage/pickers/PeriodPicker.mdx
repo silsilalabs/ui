@@ -1,0 +1,77 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as DataStories from '../../components/DataAndPickers.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Pickers/PeriodPicker" />
+
+# PeriodPicker
+
+A PeriodPicker picks a whole month, quarter or year, such as the period a budget or report
+covers. Previous and next buttons step one period at a time. The label in the middle opens a
+popover where people switch between months, quarters and years and jump to any of them.
+
+For a single day, use a [DatePicker](?path=/docs/usage-pickers-datepicker--docs). For any start
+and end date, use a [DateRangePicker](?path=/docs/usage-pickers-datepicker--docs).
+
+```tsx
+import { PeriodPicker, type PeriodValue } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { PeriodPicker, type PeriodValue } from '@silsilalabs/ui/period-picker';
+```
+
+## Props
+
+<PropsTable of="PeriodPicker" />
+
+PeriodPicker is always controlled. A `PeriodValue` has a `granularity` and a `year`, plus a
+`month` from 1 to 12 or a `quarter` from 1 to 4. Stepping past December or the fourth quarter
+moves into the next year.
+
+Switching granularity keeps the year: a month becomes the quarter it falls in, and a quarter
+becomes its first month. The "Current" button picks today's period, using the device's clock,
+and closes the popover. `allowedGranularities` defaults to all three. With only one, the switch
+is hidden.
+
+## Examples
+
+<Canvas of={DataStories.DateAndPeriodPickers} />
+
+A monthly report that can also be shown by quarter or year:
+
+```tsx
+const [period, setPeriod] = useState<PeriodValue>({ granularity: 'month', year: 2026, month: 4 });
+
+<PeriodPicker value={period} onChange={setPeriod} />;
+```
+
+Months only, for a monthly budget:
+
+```tsx
+<PeriodPicker value={budgetMonth} onChange={setBudgetMonth} allowedGranularities={['month']} />
+```
+
+## Accessibility
+
+- The previous and next buttons are named with the `date.previousPeriod` and `date.nextPeriod`
+  messages. The middle button shows the current period, such as "April 2026", which is also its
+  name.
+- The popover is a dialog. Inside it, the granularity switch is a
+  [SegmentedControl](?path=/docs/usage-pickers-segmentedcontrol--docs), and each month, quarter
+  or year is a button.
+- The picked month, quarter or year in the grid is shown only by its button style, not to
+  screen readers. The middle button names the current period, so keep it visible near the
+  data it controls.
+- All buttons show `--sl-focus-ring` when focused from the keyboard.
+- The app should update the data next to the picker straight away, so the change is clear when
+  people step through periods.
+
+## Arabic and right-to-left
+
+- In Arabic, the previous button sits on the right and the next button on the left. Their
+  chevrons swap so they point the right way, and the arrow keys in the switch are reversed.
+- Month names, in the label and the grid, are formatted with `Intl` for `ar-AE` in Arabic and
+  `en-AE` in English. The year in the label is formatted the same way. The years in the
+  popover's grid and header are shown as plain numbers.
+- Built-in text comes from `@silsilalabs/messages`: `period.month`, `period.quarter`,
+  `period.year`, `period.current` and `period.quarterLabel`, which reads "Q2" in English and
+  "الربع 2" in Arabic.

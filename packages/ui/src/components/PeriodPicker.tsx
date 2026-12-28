@@ -21,9 +21,13 @@ export interface PeriodValue {
 }
 
 export interface PeriodPickerProps {
+  /** Period shown: a month, a quarter or a year. */
   readonly value: PeriodValue;
+  /** Called with the new period after a step, a pick or a change of granularity. */
   readonly onChange: (value: PeriodValue) => void;
+  /** Granularities offered in the popover. With only one, the switch is hidden. */
   readonly allowedGranularities?: readonly PeriodGranularity[];
+  /** Extra class for the root element. */
   readonly className?: string;
 }
 

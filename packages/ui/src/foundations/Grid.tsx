@@ -4,6 +4,7 @@ import { variants, type VariantProps } from '../lib/variants.js';
 const gridVariants = variants({
   base: 'sl-grid',
   variants: {
+    /** A fixed number of columns, or `auto-fit` to fit as many as `minItemWidth` allows. Defaults to `auto-fit`. */
     columns: {
       '1': 'sl-grid--cols-1',
       '2': 'sl-grid--cols-2',
@@ -11,6 +12,7 @@ const gridVariants = variants({
       '4': 'sl-grid--cols-4',
       'auto-fit': 'sl-grid--cols-auto-fit',
     },
+    /** Space between cells, on the spacing scale. Defaults to `4`. */
     gap: {
       '0': 'sl-gap-0',
       '1': 'sl-gap-1',
@@ -22,6 +24,7 @@ const gridVariants = variants({
       '7': 'sl-gap-7',
       '8': 'sl-gap-8',
     },
+    /** How items line up inside their row (`align-items`). Defaults to `stretch`. */
     align: {
       start: 'sl-align-start',
       center: 'sl-align-center',
@@ -39,6 +42,7 @@ const gridVariants = variants({
 export type GridElement = 'div' | 'section' | 'ul' | 'ol';
 
 export interface GridProps extends HTMLAttributes<HTMLElement>, VariantProps<typeof gridVariants> {
+  /** The HTML element to render. */
   readonly as?: GridElement;
   /** Minimum column width when columns="auto-fit" (e.g. "14rem" or "220px"). */
   readonly minItemWidth?: string;

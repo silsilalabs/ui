@@ -1,0 +1,100 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Navigation/Tabs" />
+
+# Tabs
+
+Tabs split one screen into a few views, such as Summary and History, and show one panel at a
+time. Each item carries its label and its panel content. Tabs are built on React Aria, so
+keyboard and screen reader support come with them.
+
+To filter one list in place (Week, Month, Year), use a
+[SegmentedControl](?path=/docs/usage-pickers-segmentedcontrol--docs). To move between pages, use
+a [Sidebar](?path=/docs/usage-navigation-sidebar--docs),
+[BottomNav](?path=/docs/usage-navigation-bottomnav--docs) or
+[NavLink](?path=/docs/usage-navigation-navlink--docs) links.
+
+```tsx
+import { Tabs } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Tabs } from '@silsilalabs/ui/tabs';
+```
+
+## Props
+
+<PropsTable of="Tabs" />
+
+Each item needs a unique `id`, a `label` and its `content`. It can also have an `icon`, a
+`badge` and `disabled`.
+
+Tabs keep their own selection unless you pass `selectedKey`; then pass `onSelectionChange` too
+and update the key yourself. Without either, the first tab that isn't disabled is selected.
+
+Only the selected panel is rendered. The others unmount, so state inside a panel (a half-typed
+field, a scroll position) is lost when people switch tabs. Keep that state above Tabs if it
+matters.
+
+## Examples
+
+Two views with a count on the first:
+
+```tsx
+<Tabs
+  aria-label="Account views"
+  items={[
+    { id: 'summary', label: 'Summary', badge: 12, content: <AccountSummary /> },
+    { id: 'history', label: 'History', content: <AccountHistory /> },
+  ]}
+/>
+```
+
+Keeping the tab in the address, so a link opens the same view:
+
+```tsx
+const [tab, setTab] = useState(searchParams.get('tab') ?? 'summary');
+
+<Tabs
+  aria-label="Account views"
+  selectedKey={tab}
+  onSelectionChange={(key) => {
+    setTab(key);
+    setSearchParams({ tab: key });
+  }}
+  items={items}
+/>;
+```
+
+A tab with an icon that can't be opened yet:
+
+```tsx
+const items: TabItem[] = [
+  { id: 'summary', label: 'Summary', content: <AccountSummary /> },
+  { id: 'reports', label: 'Reports', icon: BarChart3, disabled: true, content: null },
+];
+```
+
+## Accessibility
+
+- Renders a `tablist` with `tab` elements and one `tabpanel`, linked to each other by React
+  Aria.
+- Pass `aria-label` to name the tab list; it has no default.
+- Arrow keys move between tabs and select them as they go. Focus wraps from the last tab to the
+  first. Disabled tabs are skipped. The Tab key moves on to the panel.
+- The selected tab has a heavier weight and a bar under it, so the state doesn't rely on colour
+  alone.
+- Each tab is at least 44px tall and shows the standard focus ring inside its edge.
+- The panel fade and the bar animation use the motion duration tokens, which drop to almost
+  zero with `prefers-reduced-motion`.
+- When there are more tabs than fit, the list scrolls sideways. Keep it to a handful of short
+  labels so nothing is hidden on phones.
+
+## Arabic and right-to-left
+
+- The tab list follows the text direction, so in Arabic the first tab sits on the right.
+- Left and right arrow keys swap in right-to-left: the arrow that points to the next tab
+  moves to it. This needs the locale from
+  [ThemeProvider](?path=/docs/usage-foundations-themeprovider--docs), which sets it for React
+  Aria.
+- Tabs have no built-in strings. Pass Arabic labels and an Arabic `aria-label` when the
+  locale is Arabic. Badges show the value you pass as is.

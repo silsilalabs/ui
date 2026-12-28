@@ -14,7 +14,9 @@ const MessagesContext = createContext<Messages>(defaultMessages);
 export interface MessagesProviderProps<
   TExtra extends MessageCatalog = Record<never, never>,
 > extends CreateMessagesOptions<TExtra> {
+  /** A ready `Messages` instance to use as it is. The other options are then ignored. */
   readonly messages?: Messages;
+  /** The part of the app that reads these strings. */
   readonly children: ReactNode;
 }
 

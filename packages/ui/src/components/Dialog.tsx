@@ -12,19 +12,29 @@ import { cx } from '../lib/variants.js';
 import { IconButton } from './IconButton.js';
 
 export interface DialogProps {
+  /** Whether the dialog is shown. The dialog is always controlled. */
   readonly open: boolean;
+  /** Called with `false` when people close it with the close button, Escape or a click outside. */
   readonly onOpenChange: (open: boolean) => void;
+  /** Heading at the top. It also names the dialog for screen readers. */
   readonly title?: ReactNode;
+  /** Short muted line under the title. */
   readonly description?: ReactNode;
+  /** Largest width on wider screens: `sm` 26rem, `md` 32rem, `lg` 44rem. */
   readonly size?: 'sm' | 'md' | 'lg';
+  /** Use `alertdialog` for an urgent question that needs an answer. */
   readonly role?: 'dialog' | 'alertdialog';
+  /** Shows the close button and lets Escape and a click outside close the dialog. */
   readonly dismissable?: boolean;
   /** Keeps dialog centered instead of full-screen on phone (used by ConfirmDialog). */
   readonly compactOnPhone?: boolean;
+  /** Actions at the bottom, such as Cancel and Save. They stay in view while the body scrolls. */
   readonly footer?: ReactNode;
+  /** Class for the modal box. */
   readonly className?: string;
   /** id of the dialog element, e.g. for a trigger's aria-controls. */
   readonly id?: string;
+  /** Body content. It scrolls when it is taller than the dialog. */
   readonly children: ReactNode;
 }
 

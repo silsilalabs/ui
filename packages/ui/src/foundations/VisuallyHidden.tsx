@@ -4,6 +4,7 @@ import { variants, type VariantProps } from '../lib/variants.js';
 const visuallyHiddenVariants = variants({
   base: 'sl-visually-hidden',
   variants: {
+    /** Shows the content again while it, or something inside it, has focus, as for a skip link. */
     focusable: {
       true: 'sl-visually-hidden--focusable',
       false: '',
@@ -16,6 +17,7 @@ const visuallyHiddenVariants = variants({
 
 export interface VisuallyHiddenProps
   extends HTMLAttributes<HTMLSpanElement>, VariantProps<typeof visuallyHiddenVariants> {
+  /** The HTML element to render. */
   readonly as?: 'span' | 'div';
 }
 

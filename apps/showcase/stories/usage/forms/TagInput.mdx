@@ -1,0 +1,82 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as SelectionStories from '../../components/Selection.stories';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Forms/TagInput" />
+
+# TagInput
+
+TagInput lets people type free-form tags, such as "recurring" or "shared", and shows each one
+as a removable [Tag](?path=/docs/usage-data-display-tag--docs). Suggestions can appear while
+they type.
+
+When people must choose from a fixed list, use
+[MultiSelect](?path=/docs/usage-pickers-multiselect--docs) instead, so they can't add values
+your app doesn't know.
+
+```tsx
+import { TagInput } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { TagInput } from '@silsilalabs/ui/tag-input';
+```
+
+## Props
+
+<PropsTable of="TagInput" />
+
+`values` and `onChange` are required: the app keeps the list. Text is trimmed before it is
+added, and a tag that is already in the list is not added twice. Matching is exact, so
+"Shared" and "shared" are different tags.
+
+When people leave the field with text still typed, it is added as a tag. At `maxTags` the text
+input turns off until a tag is removed. The `ref` points at the text input.
+
+## Examples
+
+<Canvas of={SelectionStories.AllSelectionControls} />
+
+Tags with suggestions from the tags already used in the app:
+
+```tsx
+const [tags, setTags] = useState<string[]>([]);
+
+<TagInput
+  label="Tags"
+  values={tags}
+  onChange={setTags}
+  suggestions={['recurring', 'shared', 'family', 'tax', 'gift']}
+/>;
+```
+
+Lower-case every tag, and allow at most five:
+
+```tsx
+<TagInput
+  label="Labels"
+  hint="Up to five"
+  maxTags={5}
+  values={labels}
+  onChange={(next) => setLabels([...new Set(next.map((tag) => tag.toLowerCase()))])}
+/>
+```
+
+## Accessibility
+
+- The label is tied to a native text input. Enter or a comma adds the typed text as a tag.
+  Backspace in an empty input removes the last tag. Escape closes the suggestions.
+- Each tag has a remove button named "Remove" plus the tag text.
+- Suggestions are a `role="listbox"` that opens below the input. They can be picked with a
+  pointer only; keyboard users type the tag and press Enter.
+- `error` sets `aria-invalid` on the input and shows a `role="alert"` message. The hint is not
+  linked to the input, so keep it short.
+- After adding or removing a tag, nothing is announced. If that matters in your screen, add a
+  `role="status"` line, for example "3 tags".
+
+## Arabic and right-to-left
+
+- Tags and the input flow in the text direction, so the first tag is on the right in Arabic.
+- The placeholder and the remove button name come from `input.tagPlaceholder` and
+  `input.removeItem` in `@silsilalabs/messages`, with Arabic translations.
+- People can type tags in any language. The comma key adds a tag only for the Latin comma `,`;
+  the Arabic comma `،` is kept as text.
+- Pass the label, hint, error and suggestions in the reader's language.

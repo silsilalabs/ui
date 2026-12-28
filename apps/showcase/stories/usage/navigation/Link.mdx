@@ -1,0 +1,86 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { PropsTable } from '../PropsTable';
+
+<Meta title="Usage/Navigation/Link" />
+
+# Link
+
+Link is a styled `<a>` for links inside text and small "go elsewhere" actions, such as "View
+all" or "Privacy policy". It takes every native anchor prop, so it works with any router that
+renders plain links.
+
+For a link that should look like a button, use
+[ButtonLink](?path=/docs/usage-actions-buttonlink--docs). For links in a site header, use
+[NavLink](?path=/docs/usage-navigation-navlink--docs), which has an active state. For an action
+on the current screen, use a [Button](?path=/docs/usage-actions-button--docs).
+
+```tsx
+import { Link } from '@silsilalabs/ui';
+// or, for the smallest bundle:
+import { Link } from '@silsilalabs/ui/link';
+```
+
+## Props
+
+<PropsTable of="Link" />
+
+`tone` defaults to `primary` (the brand colour). Use `default` for links in body text that
+shouldn't stand out, and `muted` for secondary links. `underline` defaults to `hover`; use
+`always` inside paragraphs so links are easy to spot.
+
+`external` sets `target="_blank"` and `rel="noopener noreferrer"` unless you pass your own
+`target` or `rel`, and adds an external-link icon after the text.
+
+## Examples
+
+A link inside a sentence, always underlined:
+
+```tsx
+<Text>
+  Read our{' '}
+  <Link href="/privacy" tone="default" underline="always">
+    privacy policy
+  </Link>{' '}
+  before you connect a bank.
+</Text>
+```
+
+A link to another site:
+
+```tsx
+<Link href="https://example.com/help" external>
+  Help centre
+</Link>
+```
+
+With a client-side router, keep the real `href` and navigate in `onClick`:
+
+```tsx
+<Link
+  href="/accounts"
+  onClick={(event) => {
+    event.preventDefault();
+    navigate('/accounts');
+  }}
+>
+  All accounts
+</Link>
+```
+
+## Accessibility
+
+- Renders a native `<a>`, so Enter follows it and it is announced as a link.
+- Shows the standard focus ring when focused from the keyboard.
+- The external-link icon is hidden from screen readers and Link adds no hidden text. When a
+  link opens a new tab, say so in the text if it matters, for example "Help centre (opens in a
+  new tab)". [Footer](?path=/docs/usage-marketing-footer--docs) links add this for you.
+- With `underline="hover"`, the link is told apart from text by colour alone until it is
+  hovered. Inside paragraphs, use `underline="always"`.
+- Link has no minimum height, because it sits inside text. For a standalone link on a touch
+  screen, give it room or use ButtonLink.
+- Your app still writes link text that makes sense on its own; avoid "click here".
+
+## Arabic and right-to-left
+
+- The icon sits after the text, so on the left in Arabic, and it flips in right-to-left.
+- Link has no built-in strings. Pass Arabic link text when the locale is Arabic.

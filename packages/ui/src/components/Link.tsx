@@ -25,7 +25,9 @@ const linkVariants = variants({
 
 export interface LinkProps
   extends AnchorHTMLAttributes<HTMLAnchorElement>, VariantProps<typeof linkVariants> {
+  /** Opens in a new tab with `rel="noopener noreferrer"` and adds an external-link icon. */
   readonly external?: boolean;
+  /** Link text. */
   readonly children: ReactNode;
 }
 

@@ -13,12 +13,17 @@ import { VisuallyHidden } from '../foundations/VisuallyHidden.js';
 import { cx } from '../lib/variants.js';
 
 export interface RadioGroupProps extends Omit<AriaRadioGroupProps, 'children'> {
+  /** Visible group label. */
   readonly label?: ReactNode;
+  /** Help text under the options. Hidden while `error` is set. */
   readonly hint?: ReactNode;
+  /** Error message. Marks the group invalid and takes the place of the hint. */
   readonly error?: ReactNode;
+  /** Marks the group required and shows a marker after the label. */
   readonly required?: boolean;
   readonly orientation?: 'vertical' | 'horizontal';
   readonly className?: string;
+  /** The `Radio` options. */
   readonly children: ReactNode;
 }
 
@@ -70,7 +75,9 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function R
 RadioGroup.displayName = 'RadioGroup';
 
 export interface RadioProps extends Omit<AriaRadioProps, 'children'> {
+  /** Text next to the radio. */
   readonly label: ReactNode;
+  /** Smaller text under the label. */
   readonly description?: ReactNode;
   readonly className?: string;
 }

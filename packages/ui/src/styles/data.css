@@ -606,9 +606,53 @@
       inset-inline-end: 21px;
     }
 
-    .sl-table__th--resizable {
+    /* Specific enough to beat the clipping on resizable and virtual table headers. */
+    .sl-table thead th.sl-table__th--resizable {
       overflow: visible;
     }
+  }
+
+  /* Virtual rows: the scroll box scrolls both ways and only the rows in view are drawn.
+     Every row is exactly the row height (set inline), so cells stay on one line and row
+     lines are drawn with an inset shadow instead of a border that would add height. */
+  .sl-table-scroll--virtual {
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .sl-table-scroll--virtual:focus-visible {
+    outline: 2px solid var(--sl-focus-ring);
+    outline-offset: -2px;
+  }
+
+  .sl-table--virtual {
+    table-layout: fixed;
+  }
+
+  .sl-table--virtual thead th,
+  .sl-table--virtual tbody td,
+  .sl-table--virtual .sl-table__group-cell {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sl-table--virtual tbody td,
+  .sl-table--virtual .sl-table__group-cell {
+    padding-block: 0;
+    border-block: 0;
+    box-shadow: inset 0 -1px 0 var(--sl-line);
+  }
+
+  .sl-table--virtual .sl-table__spacer td,
+  .sl-table--virtual tbody tr.sl-table__spacer:hover td {
+    padding: 0;
+    box-shadow: none;
+    background-color: transparent;
+  }
+
+  .sl-table-cards__sentinel {
+    block-size: 1px;
   }
 
   .sl-table-cards {

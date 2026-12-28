@@ -118,7 +118,7 @@
     "./theme-provider": 8192,
     "./time-picker": 62464,
     "./timeline": 1280,
-    "./toast": 10240,
+    "./toast": 10752,
     "./toggle-group": 19456,
     "./tokens.css": 3072,
     "./tooltip": 16384,

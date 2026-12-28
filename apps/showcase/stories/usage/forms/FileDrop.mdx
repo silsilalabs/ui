@@ -84,7 +84,8 @@ One receipt in a form row:
 - FileInput is a native file input stretched over the whole row, so the label, keyboard and
   screen reader behaviour are the platform's own. The error or hint is linked with
   `aria-describedby`, and the clear button is named "Remove" plus the file name.
-- Both rows are at least 44px tall. FileInput's clear button is 32px.
+- Both rows are at least 44px tall. FileInput's clear button looks 32px but takes presses across
+  a 44px square.
 - After an upload finishes or fails, tell people with a message the app shows, such as a
   [toast](?path=/docs/usage-feedback-toast--docs).
 

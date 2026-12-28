@@ -32,7 +32,10 @@ export interface ToastOptions {
   readonly description?: string;
   /** Colour and icon. Defaults to `info`. `danger` is announced right away. */
   readonly tone?: ToastTone;
-  /** Auto-dismiss timeout in ms. Defaults to 4500 (7000 when action is provided). Set 0 to persist. */
+  /**
+   * Auto-dismiss timeout in ms. Defaults to 4500 (7000 when action is provided). Set 0 to persist.
+   * The countdown pauses while the pointer is over the toasts or focus is inside them.
+   */
   readonly durationMs?: number;
   /** One button in the toast, such as Undo. */
   readonly action?: ToastAction;
@@ -77,28 +80,81 @@ export interface ToastProviderProps {
   readonly children: ReactNode;
 }
 
+interface ToastTimer {
+  /** Time left before the toast closes itself, in milliseconds. */
+  remaining: number;
+  /** When the current countdown started. */
+  startedAt: number;
+  /** The running timeout, or undefined while paused. */
+  handle?: ReturnType<typeof setTimeout> | undefined;
+}
+
 export function ToastProvider({ maxVisible = 4, children }: ToastProviderProps) {
   const { t } = useMessages();
   const [queue, setQueue] = useState<ToastEntry[]>([]);
-  const timers = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
+  const timers = useRef<Map<string, ToastTimer>>(new Map());
   const counter = useRef(0);
+  // Timers stop while the pointer is over the toasts or focus is inside them, so people
+  // have time to read a toast and reach its action (WCAG 2.2.1).
+  const hovered = useRef(false);
+  const focused = useRef(false);
+  const paused = useRef(false);
 
   const dismiss = useCallback((id: string) => {
     const timer = timers.current.get(id);
     if (timer) {
-      clearTimeout(timer);
+      if (timer.handle !== undefined) clearTimeout(timer.handle);
       timers.current.delete(id);
     }
     setQueue((prev) => prev.filter((item) => item.id !== id));
   }, []);
 
+  const start = useCallback(
+    (id: string, timer: ToastTimer) => {
+      timer.startedAt = Date.now();
+      timer.handle = setTimeout(() => dismiss(id), timer.remaining);
+    },
+    [dismiss],
+  );
+
+  const syncPaused = useCallback(() => {
+    const next = hovered.current || focused.current;
+    if (next === paused.current) return;
+    paused.current = next;
+    for (const [id, timer] of timers.current) {
+      if (next) {
+        if (timer.handle === undefined) continue;
+        clearTimeout(timer.handle);
+        timer.handle = undefined;
+        timer.remaining = Math.max(0, timer.remaining - (Date.now() - timer.startedAt));
+      } else {
+        start(id, timer);
+      }
+    }
+  }, [start]);
+
   const clear = useCallback(() => {
-    for (const timer of timers.current.values()) clearTimeout(timer);
+    for (const timer of timers.current.values()) {
+      if (timer.handle !== undefined) clearTimeout(timer.handle);
+    }
     timers.current.clear();
     setQueue([]);
   }, []);
 
   useEffect(() => clear, [clear]);
+
+  // A focused Dismiss or action button that is removed fires no blur in Chromium, and the
+  // pointer can be left over a viewport that has emptied. Settle both whenever the toasts change.
+  const viewportRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    if (focused.current && !viewport.contains(viewport.ownerDocument.activeElement)) {
+      focused.current = false;
+    }
+    if (queue.length === 0) hovered.current = false;
+    syncPaused();
+  }, [queue, syncPaused]);
 
   const show = useCallback(
     (options: ToastOptions): string => {
@@ -110,12 +166,13 @@ export function ToastProvider({ maxVisible = 4, children }: ToastProviderProps) 
 
       const duration = options.durationMs ?? (options.action ? 7000 : 4500);
       if (duration > 0) {
-        const timer = setTimeout(() => dismiss(id), duration);
+        const timer: ToastTimer = { remaining: duration, startedAt: Date.now() };
         timers.current.set(id, timer);
+        if (!paused.current) start(id, timer);
       }
       return id;
     },
-    [dismiss, maxVisible],
+    [start, maxVisible],
   );
 
   const controller = useMemo<ToastController>(
@@ -148,10 +205,28 @@ export function ToastProvider({ maxVisible = 4, children }: ToastProviderProps) 
     <ToastContext.Provider value={controller}>
       {children}
       <div
+        ref={viewportRef}
         className="sl-toast-viewport"
         role="region"
         aria-label={t('a11y.notifications')}
         aria-live="polite"
+        onPointerEnter={() => {
+          hovered.current = true;
+          syncPaused();
+        }}
+        onPointerLeave={() => {
+          hovered.current = false;
+          syncPaused();
+        }}
+        onFocus={() => {
+          focused.current = true;
+          syncPaused();
+        }}
+        onBlur={(event) => {
+          if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+          focused.current = false;
+          syncPaused();
+        }}
       >
         {queue.map((item) => (
           <div

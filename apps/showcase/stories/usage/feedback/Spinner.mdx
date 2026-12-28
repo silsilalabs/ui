@@ -59,8 +59,8 @@ Next to text that already says it is loading, hide the spinner from screen reade
 - Set `decorative` when nearby text already says what is happening. It then has
   `aria-hidden="true"` and no role.
 - Use a specific `label` when there are several things loading, such as "Refreshing accounts".
-- The turning uses the motion duration tokens. Under `prefers-reduced-motion` those drop to near
-  zero, so don't rely on the motion alone: keep a text label close by for long waits.
+- Under `prefers-reduced-motion` (or `reducedMotion` on ThemeProvider) the spinner stops turning
+  and fades slowly in place instead. Keep a text label close by for long waits.
 
 ## Arabic and right-to-left
 

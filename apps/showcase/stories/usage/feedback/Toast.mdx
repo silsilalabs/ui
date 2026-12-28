@@ -89,9 +89,9 @@ toast.show({ title: 'Export failed', tone: 'danger', durationMs: 0 });
   read it without moving focus.
 - Focus never moves to a toast. People reach its buttons with Tab; each has a Dismiss button
   ("Dismiss", from `action.dismiss`).
-- The timer doesn't pause on hover or focus. A toast with an action stays 7 seconds, but make
-  sure the same action (such as restoring a deleted item) can also be reached elsewhere, or use
-  `durationMs: 0`.
+- The timer pauses while the pointer is over the toasts or focus is inside them, and picks up
+  where it left off afterwards. A toast with an action stays 7 seconds. Still make the same
+  action (such as restoring a deleted item) reachable elsewhere, or use `durationMs: 0`.
 - The slide-in uses the motion duration tokens, which drop to near zero under
   `prefers-reduced-motion`.
 - Keep `title` short and plain; it is all most people will read.

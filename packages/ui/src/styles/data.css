@@ -132,6 +132,19 @@
       infinite;
   }
 
+  /* Reduced motion: a full bar that fades in place instead of a sliding one (see .sl-spinner). */
+  @media (prefers-reduced-motion: reduce) {
+    .sl-progress__bar--indeterminate {
+      inline-size: 100%;
+      animation: sl-busy-fade var(--sl-duration-feedback) var(--sl-ease-standard) infinite;
+    }
+  }
+
+  [data-reduced-motion='true'] .sl-progress__bar--indeterminate {
+    inline-size: 100%;
+    animation: sl-busy-fade var(--sl-duration-feedback) var(--sl-ease-standard) infinite;
+  }
+
   .sl-ring {
     display: inline-flex;
     flex-direction: column;

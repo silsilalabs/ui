@@ -94,7 +94,8 @@ Let people type a new value that isn't in the list:
   language.
 - When nothing matches, the list shows the "No results" message.
 - `error` marks the field invalid and shows the message in a `role="alert"` paragraph, so it is
-  announced when it appears. The `hint` is plain text and is not linked to the input.
+  announced when it appears. The `hint` is linked to the input with `aria-describedby`, and the error takes its place
+  while there is one.
 - `required` adds an asterisk that screen readers skip, plus a hidden "Required" text in the
   label.
 - Options are at least 44px tall on touch screens. The list's animation uses the duration

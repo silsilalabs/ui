@@ -12,6 +12,7 @@ import {
   Group as AriaGroup,
   Label as AriaLabel,
   RangeCalendar as AriaRangeCalendar,
+  Text as AriaText,
 } from 'react-aria-components';
 import { Icon } from '../foundations/Icon.js';
 import { useMessages } from '../foundations/MessagesContext.js';
@@ -108,12 +109,16 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function D
           <Icon icon={CalendarIcon} size="sm" />
         </AriaButton>
       </AriaGroup>
-      {hint && !error && <p className="sl-field__hint">{hint}</p>}
+      {hint && !error && (
+        <AriaText slot="description" elementType="p" className="sl-field__hint">
+          {hint}
+        </AriaText>
+      )}
       {error && (
-        <p role="alert" className="sl-field__error">
+        <AriaText slot="errorMessage" elementType="p" role="alert" className="sl-field__error">
           <Icon icon={AlertCircle} size="xs" />
           <span>{error}</span>
-        </p>
+        </AriaText>
       )}
       <TopLayerPopover placement="bottom start" offset={6} className="sl-popover">
         <AriaDialog className="sl-dialog">
@@ -243,12 +248,16 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
             <Icon icon={CalendarIcon} size="sm" />
           </AriaButton>
         </AriaGroup>
-        {hint && !error && <p className="sl-field__hint">{hint}</p>}
+        {hint && !error && (
+          <AriaText slot="description" elementType="p" className="sl-field__hint">
+            {hint}
+          </AriaText>
+        )}
         {error && (
-          <p role="alert" className="sl-field__error">
+          <AriaText slot="errorMessage" elementType="p" role="alert" className="sl-field__error">
             <Icon icon={AlertCircle} size="xs" />
             <span>{error}</span>
-          </p>
+          </AriaText>
         )}
         <TopLayerPopover placement="bottom start" offset={6} className="sl-popover">
           <AriaDialog className="sl-dialog">

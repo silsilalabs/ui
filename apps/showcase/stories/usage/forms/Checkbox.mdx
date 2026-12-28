@@ -76,7 +76,8 @@ A "select all" box for a list:
 - `isIndeterminate` sets the native indeterminate state, which screen readers announce as
   "mixed".
 - `error` sets the invalid state and shows a `role="alert"` message, which is announced when
-  it appears. It is not linked with `aria-describedby`, so keep it next to the checkbox.
+  it appears. It is also linked to the checkbox with `aria-describedby`, next to any id you
+  pass in `aria-describedby` yourself.
 - The row is at least 44px tall, or 44px square for a checkbox with no label. The box shows
   `--sl-focus-ring` when focused from the keyboard.
 - A checkbox without `label` needs an `aria-label`.

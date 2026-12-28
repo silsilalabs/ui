@@ -51,11 +51,18 @@ export const ColorSwatchPicker = forwardRef<HTMLDivElement, ColorSwatchPickerPro
     const normalizedValue = value.toLowerCase();
 
     return (
-      <FormField label={label} hint={hint} error={error} className={className}>
+      <FormField
+        label={label}
+        hint={hint}
+        hintId={`${id}-hint`}
+        error={error}
+        errorId={`${id}-error`}
+        className={className}
+      >
         <div
           ref={ref}
           role="radiogroup"
-          aria-labelledby={label ? undefined : undefined}
+          {...(error || hint ? { 'aria-describedby': error ? `${id}-error` : `${id}-hint` } : {})}
           aria-label={typeof label === 'string' ? label : t('input.customColor')}
           className="sl-swatch-grid"
         >

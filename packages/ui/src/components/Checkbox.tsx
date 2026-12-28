@@ -1,4 +1,4 @@
-import { forwardRef, type ReactNode } from 'react';
+import { forwardRef, useId, type ReactNode } from 'react';
 import { AlertCircle, Check, Minus } from 'lucide-react';
 import {
   Checkbox as AriaCheckbox,
@@ -18,15 +18,18 @@ export interface CheckboxProps extends Omit<AriaCheckboxProps, 'children'> {
 }
 
 export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(function Checkbox(
-  { label, description, error, className, isInvalid, ...rest },
+  { label, description, error, className, isInvalid, 'aria-describedby': describedBy, ...rest },
   ref,
 ) {
+  const errorId = useId();
+  const linkedBy = [describedBy, error ? errorId : undefined].filter(Boolean).join(' ');
   return (
     <div className={cx('sl-field', className)}>
       <AriaCheckbox
         ref={ref}
         isInvalid={isInvalid ?? Boolean(error)}
         className="sl-choice"
+        {...(linkedBy ? { 'aria-describedby': linkedBy } : {})}
         {...rest}
       >
         {({ isSelected, isIndeterminate }) => (
@@ -50,7 +53,7 @@ export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(function Che
         )}
       </AriaCheckbox>
       {error && (
-        <p role="alert" className="sl-field__error">
+        <p id={errorId} role="alert" className="sl-field__error">
           <Icon icon={AlertCircle} size="xs" />
           <span>{error}</span>
         </p>

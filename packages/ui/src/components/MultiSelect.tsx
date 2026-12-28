@@ -109,7 +109,9 @@ export const MultiSelect = forwardRef<HTMLInputElement, MultiSelectProps>(functi
       label={label}
       htmlFor={id}
       hint={hint}
+      hintId={`${id}-hint`}
       error={error}
+      errorId={`${id}-error`}
       required={required}
       className={className}
     >
@@ -149,6 +151,7 @@ export const MultiSelect = forwardRef<HTMLInputElement, MultiSelectProps>(functi
           aria-controls={open && !disabled ? listboxId : undefined}
           aria-autocomplete="list"
           aria-invalid={error ? true : undefined}
+          {...(error || hint ? { 'aria-describedby': error ? `${id}-error` : `${id}-hint` } : {})}
           disabled={disabled}
           value={query}
           placeholder={values.length === 0 ? (placeholder ?? t('input.selectPlaceholder')) : ''}

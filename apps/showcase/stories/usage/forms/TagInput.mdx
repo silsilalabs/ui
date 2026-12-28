@@ -67,8 +67,8 @@ Lower-case every tag, and allow at most five:
 - Each tag has a remove button named "Remove" plus the tag text.
 - Suggestions are a `role="listbox"` that opens below the input. They can be picked with a
   pointer only; keyboard users type the tag and press Enter.
-- `error` sets `aria-invalid` on the input and shows a `role="alert"` message. The hint is not
-  linked to the input, so keep it short.
+- `error` sets `aria-invalid` on the input and shows a `role="alert"` message. The hint, or the
+  error while there is one, is linked to the input with `aria-describedby`.
 - After adding or removing a tag, nothing is announced. If that matters in your screen, add a
   `role="status"` line, for example "3 tags".
 

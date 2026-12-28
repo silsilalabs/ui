@@ -102,8 +102,8 @@ In a native form, `name` sends the picked value. Show what is wrong with `error`
   The list is placed so the modal doesn't hide it from screen readers, also in an app's own
   `<dialog>`.
 - `error` marks the field invalid and shows the message in a `role="alert"` paragraph, so it is
-  announced when it appears. The `hint` is plain text under the field and is not linked to the
-  trigger, so put anything people must know in the `label`.
+  announced when it appears. The `hint` is linked to the trigger with `aria-describedby`; while there
+  is an error, the error is linked instead.
 - `required` adds an asterisk that screen readers skip, plus a hidden "Required" text in the
   label.
 - The trigger and each option are at least 44px tall on touch screens. The trigger shows

@@ -151,7 +151,7 @@ export function PropsTable({ of }: PropsTableProps) {
           to the root element.
         </p>
       )}
-      <p style={{ fontSize: '0.75rem', opacity: 0.75 }}>
+      <p style={{ fontSize: '0.75rem' }}>
         Source: <code style={code}>{entry.file}</code>
       </p>
     </div>

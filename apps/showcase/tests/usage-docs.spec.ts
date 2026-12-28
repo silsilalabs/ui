@@ -69,7 +69,8 @@ test.describe('usage pages render and pass axe (en/ar)', () => {
         const findings = results.violations.map((v) => ({
           rule: v.id,
           help: v.help,
-          nodes: v.nodes.map((n) => n.target.join(' ')),
+          // Target plus axe's own summary (for contrast: the colours and the ratio).
+          nodes: v.nodes.map((n) => `${n.target.join(' ')}: ${n.failureSummary ?? ''}`),
         }));
         expect(findings, `axe violations on ${id} (${locale})`).toEqual([]);
       });

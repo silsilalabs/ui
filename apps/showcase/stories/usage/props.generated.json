@@ -10941,6 +10941,14 @@
         "source": "own"
       },
       {
+        "name": "height",
+        "type": "BlockSize<string | number>",
+        "required": false,
+        "default": "DEFAULT_VIRTUAL_HEIGHT",
+        "description": "With `virtualRows`, the height of the scrolling box. Defaults to `32rem`.",
+        "source": "own"
+      },
+      {
         "name": "layout",
         "type": "\"responsive\" | \"table\" | \"cards\"",
         "required": false,
@@ -10985,6 +10993,14 @@
         "source": "own"
       },
       {
+        "name": "overscan",
+        "type": "number",
+        "required": false,
+        "default": "DEFAULT_OVERSCAN",
+        "description": "With `virtualRows`, how many rows to draw above and below the visible ones, so fast\nscrolling doesn't flash empty space. Defaults to 8.",
+        "source": "own"
+      },
+      {
         "name": "rangeSelection",
         "type": "boolean",
         "required": false,
@@ -11005,6 +11021,14 @@
         "type": "(row: T) => ReactNode",
         "required": false,
         "description": "Row-level trailing actions (e.g. ActionMenu).",
+        "source": "own"
+      },
+      {
+        "name": "rowHeight",
+        "type": "number",
+        "required": false,
+        "default": "DEFAULT_ROW_HEIGHT",
+        "description": "With `virtualRows`, the height in CSS pixels of every body row and group header row.\nDefaults to 52 (a 44px touch target plus breathing room). Content taller than this\nmakes the scroll position drift, so keep cells to one line.",
         "source": "own"
       },
       {
@@ -11053,6 +11077,14 @@
         "required": false,
         "default": "true",
         "description": "",
+        "source": "own"
+      },
+      {
+        "name": "virtualRows",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Draws only the rows in view (plus `overscan`), so tables with thousands of rows\nscroll smoothly. The table scrolls inside its own box (`height`), every row is\n`rowHeight` tall and cell text stays on one line. Screen readers still hear the full\nrow count and each row's position. On phones the cards are added in batches of 50\nas the reader nears the end instead. Defaults to `false`.",
         "source": "own"
       }
     ],

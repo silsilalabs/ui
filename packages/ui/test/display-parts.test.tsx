@@ -25,11 +25,11 @@ describe('AvatarGroup', () => {
       <AvatarGroup
         label="Household"
         max={2}
-        people={[{ name: 'Danish Ali' }, { name: 'Arwa' }, { name: 'Sam' }, { name: 'Lee' }]}
+        people={[{ name: 'Maya Farouk' }, { name: 'Omar' }, { name: 'Sam' }, { name: 'Lee' }]}
       />,
     );
     expect(screen.getByRole('group', { name: 'Household' })).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: 'Danish Ali' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Maya Farouk' })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: '2 more people' })).toHaveTextContent('+2');
     expect(screen.queryByRole('img', { name: 'Sam' })).toBeNull();
     await expectNoAxeViolations(container);

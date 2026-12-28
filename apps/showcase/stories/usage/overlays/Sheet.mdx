@@ -79,6 +79,7 @@ Select, Combobox and DatePicker lists open above the sheet, so they work inside 
   page behind is hidden from screen readers, and focus goes back to the trigger on close.
 - `title` is a heading that names the sheet. Always pass one, because there is no `aria-label`
   prop.
+- `description` is shown under the title and linked to the sheet with `aria-describedby`.
 - The grab handle on phones is decoration only (`aria-hidden`). Closing is done with the close
   button ("Close"), Escape or a tap on the dimmed page, not by dragging.
 - The close button is a 44px-tall IconButton with the focus ring.

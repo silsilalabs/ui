@@ -19,6 +19,7 @@ import {
 } from 'react-aria-components';
 import { Icon } from '../foundations/Icon.js';
 import { useMessages } from '../foundations/MessagesContext.js';
+import { useTheme } from '../foundations/ThemeProvider.js';
 import { cx } from '../lib/variants.js';
 import { useIsPhone } from '../lib/useIsPhone.js';
 import { TopLayerPopover } from '../lib/TopLayerPopover.js';
@@ -76,6 +77,7 @@ export const ContextMenu = forwardRef<HTMLDivElement, ContextMenuProps>(function
   ref,
 ) {
   const { t } = useMessages();
+  const { direction } = useTheme();
   const isPhone = useIsPhone();
   const [point, setPoint] = useState<Point | null>(null);
   const areaRef = useRef<HTMLDivElement>(null);
@@ -135,7 +137,8 @@ export const ContextMenu = forwardRef<HTMLDivElement, ContextMenuProps>(function
       event.preventDefault();
       const target = event.target as HTMLElement;
       const rect = target.getBoundingClientRect();
-      openAt({ x: rect.left, y: rect.bottom });
+      // Anchor at the element's start corner, so the menu lines up with its leading edge.
+      openAt({ x: direction === 'rtl' ? rect.right : rect.left, y: rect.bottom });
     }
   };
 

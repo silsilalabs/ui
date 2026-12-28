@@ -82,5 +82,7 @@ Only Gulf countries, using the parts to check the length:
 - The number input and the calling codes are always left to right (`dir="ltr"`), because phone
   numbers are read that way in Arabic too. The country button stays at the start of the field,
   on the right in Arabic.
+- Arabic-Indic digits (such as `٠٥٠`) typed or pasted into the number are turned into Western
+  digits, so the value is always `+` and the digits 0 to 9.
 - The default label and the picker name come from `input.phoneLabel` and `input.countryCode`
   in `@silsilalabs/messages`, with Arabic translations.

@@ -79,7 +79,8 @@ const [range, setRange] = useState<DateRangeValue | null>(null);
   calendar in a dialog, with the same keyboard support as
   [Calendar](?path=/docs/usage-pickers-calendar--docs).
 - `error` marks the parts invalid with `aria-invalid` and shows the message in a `role="alert"`
-  paragraph. The `hint` is plain text and is not linked to the field.
+  paragraph. The `hint` is linked to the field with `aria-describedby`, and the error takes its place while
+  there is one.
 - The asterisk that `required` adds is hidden from screen readers, and these pickers add no
   hidden "Required" text. If it matters, say it in the label.
 - The popover's animation uses the duration tokens, which drop to almost zero with reduced

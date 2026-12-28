@@ -74,8 +74,8 @@ A short required choice in one row, with an error:
   them, and a disabled option is skipped.
 - `required` shows a marker after the label with a hidden "Required". `error` marks the group
   invalid and shows a `role="alert"` message.
-- The hint is plain text under the options and is not linked to the group, so keep it short
-  or put the key words in the label.
+- The hint is linked to the group with `aria-describedby`, and the error takes its place while
+  there is one. Keep it short, because screen readers read it when focus enters the group.
 - Each row is at least 44px tall. The circle shows `--sl-focus-ring` when focused from the
   keyboard.
 

@@ -99,7 +99,9 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
       label={label}
       htmlFor={id}
       hint={hint}
+      hintId={`${id}-hint`}
       error={error}
+      errorId={`${id}-error`}
       required={required}
       className={className}
     >
@@ -134,6 +136,7 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
           disabled={disabled || (maxTags !== undefined && values.length >= maxTags)}
           value={draft}
           aria-invalid={error ? true : undefined}
+          {...(error || hint ? { 'aria-describedby': error ? `${id}-error` : `${id}-hint` } : {})}
           aria-controls={
             open && !disabled && availableSuggestions.length > 0 ? listboxId : undefined
           }

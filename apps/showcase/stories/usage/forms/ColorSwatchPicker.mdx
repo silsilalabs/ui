@@ -59,6 +59,7 @@ The same palette with a way out for any other colour:
 
 - The swatches are in a `role="radiogroup"`. Each swatch is a `<button role="radio">` with
   `aria-checked` and its `label` as the name, so people hear "Plum" rather than a hex code.
+- `hint`, or `error` while there is one, is linked to the group with `aria-describedby`.
 - Every swatch is its own tab stop. Enter or Space picks it. Arrow keys don't move between
   swatches.
 - The group is named by `label` when it is a string. With no string label it is named "Custom

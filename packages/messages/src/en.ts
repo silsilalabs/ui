@@ -95,6 +95,7 @@ export const en = {
   'nav.skipToContent': 'Skip to content',
   'nav.more': 'More',
   'nav.footer': 'Footer',
+  'nav.sidebar': 'Sidebar',
   'theme.switchToLight': 'Switch to light theme',
   'theme.switchToDark': 'Switch to dark theme',
 

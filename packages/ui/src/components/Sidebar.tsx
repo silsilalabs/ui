@@ -1,4 +1,4 @@
-import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
+import { forwardRef, useId, type HTMLAttributes, type ReactNode } from 'react';
 import { PanelLeftClose, PanelLeftOpen, type LucideIcon } from 'lucide-react';
 import { Icon } from '../foundations/Icon.js';
 import { useMessages } from '../foundations/MessagesContext.js';
@@ -51,6 +51,7 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
   ref,
 ) {
   const { t } = useMessages();
+  const navId = useId();
 
   return (
     <aside
@@ -64,7 +65,9 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
           {onToggleCollapse && (
             <IconButton
               icon={collapsed ? PanelLeftOpen : PanelLeftClose}
-              label={t('nav.main')}
+              label={t('nav.sidebar')}
+              aria-expanded={!collapsed}
+              aria-controls={navId}
               variant="text"
               size="sm"
               flipInRtl
@@ -74,7 +77,7 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
         </div>
       )}
 
-      <nav aria-label={ariaLabel ?? t('nav.main')} className="sl-sidebar__nav">
+      <nav id={navId} aria-label={ariaLabel ?? t('nav.main')} className="sl-sidebar__nav">
         {groups.map((group) => (
           <div key={group.id}>
             {group.label && !collapsed && (

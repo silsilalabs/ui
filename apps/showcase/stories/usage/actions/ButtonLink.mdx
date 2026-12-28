@@ -74,8 +74,9 @@ A link that can't be followed yet, for example before an export is ready:
 
 - The label and icons follow the text direction: `leadingIcon` sits at the start (the right in
   Arabic).
-- Set `flipTrailingIconInRtl` when the trailing icon means "forward". The external-link icon
-  flips by itself.
+- Set `flipTrailingIconInRtl` when the trailing icon means "forward", and
+  `flipLeadingIconInRtl` when the leading icon means "back". The external-link icon flips by
+  itself.
 - The hidden new-tab text comes from `a11y.opensInNewTab` in `@silsilalabs/messages`, which
   has an Arabic translation.
 - Pass the link text in the reader's language yourself.

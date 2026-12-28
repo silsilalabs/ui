@@ -47,6 +47,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
           variant="ghost"
           size="sm"
           leadingIcon={ChevronLeft}
+          flipLeadingIconInRtl
           disabled={safePage <= 1}
           onClick={() => onPageChange(safePage - 1)}
         >

@@ -20,6 +20,7 @@ import { DIAL_CODES, dialCodeFor, flagFor, splitInternational } from '../lib/dia
 import { TopLayerPopover } from '../lib/TopLayerPopover.js';
 import { cx } from '../lib/variants.js';
 import { FormField } from './Form.js';
+import { toWesternDigits } from '../lib/digits.js';
 
 export interface PhoneValueDetails {
   /** ISO 3166-1 alpha-2 region, such as `AE`. */
@@ -135,7 +136,9 @@ export const PhoneField = forwardRef<HTMLInputElement, PhoneFieldProps>(function
     emit(next, national);
   };
 
-  const typeNumber = (raw: string) => {
+  const typeNumber = (typed: string) => {
+    // Arabic keyboards type ٠-٩; keep them as the digits they are.
+    const raw = toWesternDigits(typed);
     // A pasted international number picks its own country.
     if (raw.trim().startsWith('+')) {
       const parts = splitInternational(raw, country);

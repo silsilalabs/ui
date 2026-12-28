@@ -9,6 +9,7 @@ import {
 import { useMessages } from '../foundations/MessagesContext.js';
 import { cx } from '../lib/variants.js';
 import { FormField } from './Form.js';
+import { toWesternDigits } from '../lib/digits.js';
 
 export interface CodeInputProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
@@ -76,7 +77,7 @@ export const CodeInput = forwardRef<HTMLInputElement, CodeInputProps>(function C
   // No maxLength on the input: a pasted code such as "123 456" or "12-34-56" must
   // reach update() whole, so the separators are removed before the length cut.
   const update = (raw: string) => {
-    const next = raw.replace(pattern, '').slice(0, length).toUpperCase();
+    const next = toWesternDigits(raw).replace(pattern, '').slice(0, length).toUpperCase();
     if (value === undefined) setInner(next);
     onChange?.(next);
     if (next.length === length && next !== current) onComplete?.(next);

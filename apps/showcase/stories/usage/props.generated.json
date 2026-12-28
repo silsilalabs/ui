@@ -842,11 +842,19 @@
         "source": "own"
       },
       {
+        "name": "flipLeadingIconInRtl",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Mirrors the leading icon in right-to-left layouts, for arrows that point back.",
+        "source": "own"
+      },
+      {
         "name": "flipTrailingIconInRtl",
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": "",
+        "description": "Mirrors the trailing icon in right-to-left layouts, for arrows that point forward.",
         "source": "own"
       },
       {
@@ -960,6 +968,14 @@
         "required": false,
         "default": "false",
         "description": "Opens in a new tab with rel=\"noopener noreferrer\", an external-link icon and a hidden hint.",
+        "source": "own"
+      },
+      {
+        "name": "flipLeadingIconInRtl",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Mirrors the leading icon in right-to-left layouts, for arrows that point back.",
         "source": "own"
       },
       {

@@ -22,6 +22,8 @@ export interface ButtonLinkProps
   readonly leadingIcon?: LucideIcon;
   /** Icon shown after the label. */
   readonly trailingIcon?: LucideIcon;
+  /** Mirrors the leading icon in right-to-left layouts, for arrows that point back. */
+  readonly flipLeadingIconInRtl?: boolean;
   /** Mirrors the trailing icon in right-to-left layouts, for arrows that point forward. */
   readonly flipTrailingIconInRtl?: boolean;
   /** Opens in a new tab with rel="noopener noreferrer", an external-link icon and a hidden hint. */
@@ -49,6 +51,7 @@ export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(functio
     iconOnly,
     leadingIcon,
     trailingIcon,
+    flipLeadingIconInRtl = false,
     flipTrailingIconInRtl = false,
     external = false,
     disabled = false,
@@ -100,7 +103,7 @@ export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(functio
       onKeyDown={handleKeyDown}
       {...rest}
     >
-      {leadingIcon && <Icon icon={leadingIcon} size={iconSize} />}
+      {leadingIcon && <Icon icon={leadingIcon} size={iconSize} flipInRtl={flipLeadingIconInRtl} />}
       {children}
       {trailingIcon && (
         <Icon icon={trailingIcon} size={iconSize} flipInRtl={flipTrailingIconInRtl} />

@@ -46,6 +46,9 @@ export interface ButtonProps
   extends ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   readonly leadingIcon?: LucideIcon;
   readonly trailingIcon?: LucideIcon;
+  /** Mirrors the leading icon in right-to-left layouts, for arrows that point back. */
+  readonly flipLeadingIconInRtl?: boolean;
+  /** Mirrors the trailing icon in right-to-left layouts, for arrows that point forward. */
   readonly flipTrailingIconInRtl?: boolean;
   readonly children?: ReactNode;
 }
@@ -61,6 +64,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     disabled = false,
     leadingIcon,
     trailingIcon,
+    flipLeadingIconInRtl = false,
     flipTrailingIconInRtl = false,
     className,
     children,
@@ -90,7 +94,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       {loading ? (
         <Spinner size={iconSize === 'sm' ? 'xs' : 'sm'} decorative />
       ) : (
-        leadingIcon && <Icon icon={leadingIcon} size={iconSize} />
+        leadingIcon && <Icon icon={leadingIcon} size={iconSize} flipInRtl={flipLeadingIconInRtl} />
       )}
       {children}
       {!loading && trailingIcon && (
